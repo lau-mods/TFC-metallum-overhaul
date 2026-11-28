@@ -299,6 +299,52 @@
         "AGENTS.md",
         ".tmp/ (verification scripts, not committed)"
       ]
+    },
+    {
+      "id": "M15",
+      "features": [
+        "F-030"
+      ],
+      "dependsOn": [
+        "M03",
+        "M04",
+        "M05",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "approach": "First extract and audit the exact Minecraft 1.21.1/NeoForge Survivor's Butchery release in `.tmp/`. Record its version, licence, public item classes/factories, the existing nine TFC tool and head IDs, the original simple assembly recipe IDs, the tool tags used for process recognition, tier/fortune/carcass checks, JEI/HUD classifications, and the exact knife/saw head anvil rules and heat/melt values. Add `survivorsbutchercraft` as an optional AFTER/BOTH dependency, plus a compileOnly API artifact and a dedicated GameTest runtime artifact. Never package the mod or class-load it when absent.\n\nAdd an optional-import-free common table for the four tool types (`butcher_knife`, `skinning_knife`, `bonesaw`, `gut_knife`), their head IDs, knife/saw assembly family, anvil rules, and the 13 target metals (`ToolMetal` x4 plus the nine `TfcMetal.hasTools()` metals). Under `compat/survivorsbutchercraft`, guard registration with `ModList` and register the 32 TFCM items (4 tools + 4 heads for each of the four metals) using the mod's public item classes/factories. Use `ToolMetal.toolTier()` for durability, speed, attack, enchantability and repair material, preserve metal rarity, and apply `TFCMConfig.isMetalEnabled`. The existing nine TFC tools remain the mod's items. If recognition is class-based, use the public base classes; only if no public predicate exists add a narrow optional integration hook, never replace yield, durability, fortune or carcass logic.\n\nGenerate data through a new provider that imports no optional classes. Produce 16 anvil head recipes for the four TFCM metals (one ingot, metal tier, copied head rules, `apply_bonus`), 16 new assembly recipes, and 36 overrides of the nine TFC tools' original recipe IDs. All four tool types reuse the M05 knife/saw layouts: tier 2 and below use the simplified knife layout (leather string, glue) or saw layout (rivet, leather string); tier 3 and above use the full knife layout (two rivets, handle, ring, glue) or full saw layout (two rivets, handle, wire, leather string, glue). The head occupies the same `input_row`/`input_column` as the blade in M05, and the result uses `tfc:copy_forging_bonus`. Use same-metal tags for rivets, rings and wires, and the same handle/glue/leather tags as the existing knife/saw recipes. This gives 52 finished-tool recipes, and no old head-plus-stick recipe remains. Overwrite the exact existing recipe IDs in `data/survivorsbutchercraft/` for the nine TFC metals and document the intended compatibility override in `AGENTS.md`.\n\nAdd all 52 tools to the actual Survivor's Butchery process tags, add the 32 TFCM items to TFC metal/tool/rack tags, and ensure its dedicated-tool, tier-yield, durability, Fortune, carcass, JEI and HUD paths resolve them. Do not add generic `c:tools/knife` or `c:tools/saw` entries unless the target mod's public contract requires it. Generate heating, item heat/size, models, item tags and translations for the 32 new items. Heating mirrors the mod's corresponding knife/saw metal amounts, temperature and durability-based melt correction; finished tools use `use_durability`. Item heat/size follows F-027, using optional tag ingredients where TFC ignores load conditions. Textures use TFCM metal palettes with fixed wood/leather pixels; use project-created neutral silhouettes if source art cannot be reused. Record any imported art in `LICENCE`. Recipe/tag/heat/size data for the four TFCM metals carries both `neoforge:mod_loaded` and the appropriate `tfcm:metal_enabled` condition; the nine TFC overrides carry `neoforge:mod_loaded`. Collection tags use optional entries. Do not add Meat Hook, carcasses, food or another butchering process.\n\nVerify with `./gradlew runData`, compile/build, the existing no-mod GameTest run (32 items absent and clean startup), a new Survivor's Butchery GameTest run (registration, 16 forged heads, 52 assembly recipes, old recipes absent, heat/size/rack/tags, class/tag recognition and JEI/HUD data), and a separate disabled-titanium run (8 titanium items and their resources gone, other 24 intact). Add acceptance entries, an E2E client scenario for models/JEI/HUD and in-game tool use, and update `AGENTS.md` with the final IDs, tag names and verification status.",
+      "scope": [
+        "build.gradle",
+        "gradle.properties",
+        "src/main/templates/META-INF/neoforge.mods.toml",
+        "src/main/java/net/claustra01/tfcm/TFCM.java",
+        "src/main/java/net/claustra01/tfcm/common/tool/butchery/",
+        "src/main/java/net/claustra01/tfcm/compat/survivorsbutchercraft/",
+        "src/main/java/net/claustra01/tfcm/datagen/ButcheryDataProvider.java",
+        "src/main/java/net/claustra01/tfcm/datagen/TFCMDataGenerators.java",
+        "src/main/resources/assets/tfcm/lang/",
+        "src/main/resources/assets/tfcm/textures/item/metal/",
+        "src/main/resources/assets/tfcm/models/item/metal/",
+        "src/generated/resources/assets/tfcm/models/item/metal/",
+        "src/generated/resources/data/tfcm/recipe/",
+        "src/generated/resources/data/tfcm/tfc/item_heat/",
+        "src/generated/resources/data/tfcm/tfc/item_size/",
+        "src/generated/resources/data/tfcm/tags/",
+        "src/generated/resources/data/tfc/tags/item/",
+        "src/generated/resources/data/c/tags/item/",
+        "src/generated/resources/data/survivorsbutchercraft/recipe/",
+        "src/generated/resources/data/survivorsbutchercraft/tags/item/",
+        "src/gameTest/java/net/claustra01/tfcm/gametest/TFCMButcheryGameTests.java",
+        "src/gameTest/resources/m15/tfcm-common.toml",
+        "tests/acceptance.json",
+        "tests/e2e/butchery-tools.mjs",
+        ".harness-config.json",
+        "tools/textures/regenerate.py",
+        "tools/textures/reference/survivorsbutchery/",
+        "AGENTS.md",
+        "LICENCE"
+      ]
     }
   ]
 }
