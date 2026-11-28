@@ -972,6 +972,76 @@ Preconditions: 全金属、3種の範囲工具、3ディメンションの検証
 Action: 工具tier・範囲・event・loot・耐久・worldgenを検査する。  
 Expected Result: F-007〜F-008、F-017〜F-025の受入条件を満たす。
 
+### F-030: Survivor's Butchery工具連携
+#### Description
+
+Survivor's Butchery (`survivorsbutchercraft`) のMinecraft 1.21.1 / NeoForge対応版を任意依存とし、導入時に限り、`invar`、`titanium`、`netherite`、`tungsten_steel` の4金属について以下の専用工具と工具頭を登録する。
+
+| 工具 | 完成工具ID | 工具頭ID |
+|---|---|---|
+| Butcher Knife | `butcher_knife` | `butcher_knife_head` |
+| Skinning Knife | `skinning_knife` | `skinning_knife_head` |
+| Bone Saw | `bonesaw` | `bonesaw_head` |
+| Gut Knife | `gut_knife` | `gut_knife_head` |
+
+アイテムIDは `tfcm:metal/<tool>/<metal>` および `tfcm:metal/<head>/<metal>` とする。工具性能はF-007の素材tierに従い、各工具の固有挙動はSurvivor's Butcheryの既存仕様に準じる。
+
+工具頭は対応金属のIngot 1個からTFC Anvilで製造する。鍛造tierは対象金属のtierとし、鍛造操作はSurvivor's Butcheryの同種工具頭に準じる。工具頭の鍛造ボーナスは完成工具へ継承する。
+
+完成工具の組立にはF-006およびF-007で定義した部品組立方式を適用する。Butcher Knife、Skinning Knife、Gut KnifeはTFCMのKnife組立レシピ、Bone SawはSaw組立レシピと同一のクラフト配置、部品、数量および素材tier別の組立規則を使用する。対応する工具頭と完成品のみを置き換える。
+
+| 工具 | Tier 3以上の組立材料 |
+|---|---|
+| Butcher Knife | Tool Head、Short Wood Handle、Rivet ×2、Ring、Glue |
+| Skinning Knife | Tool Head、Short Wood Handle、Rivet ×2、Ring、Glue |
+| Gut Knife | Tool Head、Short Wood Handle、Rivet ×2、Ring、Glue |
+| Bone Saw | Tool Head、Saw Wood Handle、Rivet ×2、Wire、Leather String、Glue |
+
+金属製の組立部品は完成工具と同一金属のものを要求する。
+
+Survivor's Butcheryが提供する既存TFC金属9種類の完成工具についても、既存の組立レシピを同じ規則で上書きする。Tier 1・2にはTFCMの既存Knife・Sawレシピと同じ簡易組立規則を適用する。工具頭と木製の棒だけで完成工具を製作する旧レシピは残さない。
+
+Heat、加熱温度、再溶融量および残存耐久値による溶融量補正はTFCMの既存Knife・SawおよびSurvivor's Butcheryの対応工具と整合させる。
+
+追加工具はSurvivor's Butcheryの対応工程において代替工具ではなく専用工具として認識させる。工程別の工具タグに加え、専用工具判定、素材tierによる収量補正、耐久消費、幸運エンチャント、屠体生成、JEIおよびHUDの工具表示にも対応する。独自の収量倍率、追加能力、解体工程は設けない。
+
+各工具と工具頭にはF-027に従ってHeat、Size、Weight、Tag、修理材料、工具カテゴリおよび工具ラック対応を設定する。F-028に従って金属別のTexture、Model、翻訳を用意する。
+
+TFC Hot or Not連携と同様に、Survivor's Butchery未導入時は関連アイテムの登録、レシピ、タグおよび連携処理を無効とする。F-026の金属無効化設定を適用する。
+
+Meat Hook、屠体、食品および解体工程そのものの追加・変更は本機能の対象外とする。
+
+#### Acceptance Criteria
+##### AC-F030-001: 条件付き登録
+Preconditions: Survivor's Butchery導入時と未導入時の環境がある。  
+Action: 両環境で対象アイテムとレシピを確認する。  
+Expected Result: 導入時のみ4金属×8種類の計32アイテムが登録され、未導入時は関連コンテンツが登録されず正常に起動する。
+
+##### AC-F030-002: 工具頭の鍛造
+Preconditions: 対応金属のIngotと適正tierのAnvilがある。  
+Action: 各金属の4種類の工具頭を鍛造する。  
+Expected Result: Survivor's Butcheryの既存工具頭と同等の鍛造操作で製造され、鍛造ボーナスが適用される。
+
+##### AC-F030-003: 部品組立と既存レシピの上書き
+Preconditions: Survivor's Butcheryの既存9金属とTFCMの追加4金属の工具頭および組立部品がある。  
+Action: 全13金属について4種類の専用工具を組み立てる。  
+Expected Result: 計52種類の完成工具に素材tier別の部品組立レシピが適用される。既存の簡易レシピは残らず、工具頭の鍛造ボーナスを継承する。
+
+##### AC-F030-004: 専用工具判定
+Preconditions: 追加工具、対応する屠体およびSurvivor's Butcheryの加工設備がある。  
+Action: 各工具を対応工程で使用する。  
+Expected Result: 専用工具として認識され、代替工具に対する収量減少や追加耐久消費が発生しない。素材tierと幸運エンチャントによる既存の収量補正が適用される。
+
+##### AC-F030-005: 素材性能とTFC属性
+Preconditions: 4金属の完成工具と工具頭がある。  
+Action: 耐久、修理、加熱、再溶融、収納および工具ラックへの配置を確認する。  
+Expected Result: F-007およびF-027の素材性能・属性設定と整合し、独自の性能倍率や追加能力が付与されない。
+
+##### AC-F030-006: 金属無効化
+Preconditions: Survivor's Butcheryを導入し、`disabledMetals=["titanium"]` を設定する。  
+Action: ゲームを再起動する。  
+Expected Result: Titanium製の専用工具と工具頭8種類および関連レシピ・タグ・Heat定義が無効となり、他金属の連携機能は維持される。
+
 ## Global Requirements
 
 1. **仕様の独立性**：このファイルの機能・数量・確率・対象系列を実装上の正本とする。現行版の非公開実装、過去のID一覧、内部クラス名、条件分岐に依存しない。
