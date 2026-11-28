@@ -234,13 +234,21 @@ def build_recipes(image):
                 options['tone_fixed']=tool_fixed(form,tone,[tfc(form,other(base,form))])
         add(path,shape,colors,tone,**options)
     for form,source_form in BUTCHERY.items():
-        for metal,(shape_base,comparison) in TOOL_SHAPES.items():
-            path=ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
-            base=METAL_BASES[metal]
-            shape=tfc(source_form,shape_base);tone=tfc(source_form,base);options={}
-            if not form.endswith('_head'):
-                options['fixed']=tool_fixed(source_form,shape,[tfc(source_form,comparison)])
-                options['tone_fixed']=tool_fixed(source_form,tone,[tfc(source_form,other(base,source_form))])
+        head = form.endswith('_head')
+        namespace = 'survivorsbutchercraft' if head else 'butchercraft'
+        shape = ref(f'{namespace}/{form}.png')
+        # Butchercraft's metal pixels are achromatic; colored pixels are the
+        # original wooden grip. Use TFC's material-specific brightness range
+        # without borrowing its Knife/Saw geometry.
+        grip = [i for i,(r,g,b,a) in enumerate(pixels(image(shape)))
+                if a and not r == g == b] if not head else []
+        for metal in TOOL_SHAPES:
+            path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
+            base = METAL_BASES[metal]
+            tone = tfc(source_form,base)
+            options = {'fixed': grip}
+            if not head:
+                options['tone_fixed'] = tool_fixed(source_form,tone,[tfc(source_form,other(base,source_form))])
             add(path,shape,original(metal),tone,**options)
     for namespace,form in [('tfcm','block'),('tfcm','smooth'),('tfc','smooth')]:
         for path in sorted((ASSETS/f'{namespace}/textures/block/metal/{form}').glob('*.png')):

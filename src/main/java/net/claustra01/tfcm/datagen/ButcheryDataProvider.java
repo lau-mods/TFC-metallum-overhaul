@@ -241,7 +241,7 @@ public final class ButcheryDataProvider implements DataProvider {
 
     private static JsonObject model(String part, String metal, boolean handheld) {
         JsonObject json = new JsonObject();
-        json.addProperty("parent", handheld ? "tfc:item/handheld_flipped" : "minecraft:item/generated");
+        json.addProperty("parent", handheld ? "minecraft:item/handheld" : "minecraft:item/generated");
         JsonObject textures = new JsonObject();
         textures.addProperty("layer0", "tfcm:item/metal/" + part + "/" + metal);
         json.add("textures", textures);

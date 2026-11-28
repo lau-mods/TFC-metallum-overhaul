@@ -1,0 +1,10 @@
+Butchery texture variants
+
+Finished tool references: Butchercraft 2.6.5, Lance5057 and contributors.
+https://github.com/Lance5057/Butchercraft
+Tool head references: Survivor's Butchery 2.0.8-beta, vomiter-tfc-modding and contributors.
+https://github.com/vomiter-tfc-modding/SurvivorsButchercraft
+
+Both the source textures and the TFCM metal-palette adaptations are licensed CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+The TFCM variants change the metal palette while retaining the source silhouettes and original wooden grips.

@@ -1,5 +1,5 @@
 {
-  "parent": "tfc:item/handheld_flipped",
+  "parent": "minecraft:item/handheld",
   "textures": {
     "layer0": "tfcm:item/metal/bonesaw/invar"
   }
