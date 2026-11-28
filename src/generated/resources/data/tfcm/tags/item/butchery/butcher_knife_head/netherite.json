@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "survivorsbutchercraft"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "netherite"
+    }
+  ],
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/butcher_knife_head/netherite",
+      "required": false
+    }
+  ]
+}

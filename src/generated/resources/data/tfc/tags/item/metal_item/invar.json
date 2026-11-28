@@ -16,6 +16,10 @@
     {
       "id": "tfcm:metal/pommel/invar",
       "required": false
+    },
+    {
+      "id": "#tfcm:butchery/metal_items/invar",
+      "required": false
     }
   ]
 }

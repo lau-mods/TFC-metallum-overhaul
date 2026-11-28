@@ -323,10 +323,13 @@ public final class EquipmentDataProvider implements DataProvider {
     }
 
     private static JsonObject metalItemTag(ToolMetal metal) {
-        return optionalValues("tfcm:metal/tongs/" + metal.getSerializedName(),
+        JsonObject json = optionalValues("tfcm:metal/tongs/" + metal.getSerializedName(),
                 "tfcm:metal/tong_part/" + metal.getSerializedName(),
                 "tfcm:metal/crossguard/" + metal.getSerializedName(),
                 "tfcm:metal/pommel/" + metal.getSerializedName());
+        json.getAsJsonArray("values").add(ContentConditions.optional(
+                "#tfcm:butchery/metal_items/" + metal.getSerializedName()));
+        return json;
     }
 
     private static JsonObject optionalValues(String... ids) {
@@ -496,6 +499,7 @@ public final class EquipmentDataProvider implements DataProvider {
             if (part.isFinishedTool()) values.add(ContentConditions.optional(id(metal, part)));
         for (AreaToolMetal metal : AreaToolMetal.values()) for (AreaToolType type : AreaToolType.values())
             values.add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal.id()));
+        values.add(ContentConditions.optional("#tfcm:butchery/tool_rack"));
         json.add("values", values);
         json.addProperty("replace", false);
         return json;
@@ -513,7 +517,10 @@ public final class EquipmentDataProvider implements DataProvider {
     private static JsonObject toolTagFor(ToolMetal metal, ToolPart... parts) {
         String[] ids = new String[parts.length];
         for (int index = 0; index < parts.length; index++) ids[index] = id(metal, parts[index]);
-        return optionalValues(ids);
+        JsonObject json = optionalValues(ids);
+        json.getAsJsonArray("values").add(ContentConditions.optional(
+                "#tfcm:butchery/tools/" + metal.getSerializedName()));
+        return json;
     }
 
     private static void addAreaTools(JsonObject tag, String metal) {

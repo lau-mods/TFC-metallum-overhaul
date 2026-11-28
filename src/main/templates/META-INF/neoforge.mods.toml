@@ -106,6 +106,13 @@ Metallurgy and mining extensions for TerraFirmaCraft.
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="survivorsbutchercraft"
+    type="optional"
+    versionRange="[2.0.8-beta,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="jei"
     type="optional"
     versionRange="[${jei_version},)"

@@ -13,6 +13,7 @@ import net.claustra01.tfcm.common.processing.SluiceRecipeSync;
 import net.claustra01.tfcm.config.TFCMConfig;
 import net.claustra01.tfcm.compat.firmalife.FirmaLifeCompat;
 import net.claustra01.tfcm.compat.hotornot.HotOrNotCompat;
+import net.claustra01.tfcm.compat.survivorsbutchercraft.SurvivorsButchercraftCompat;
 import net.claustra01.tfcm.datagen.TFCMDataGenerators;
 import net.claustra01.tfcm.registry.TFCMArmorMaterials;
 import net.claustra01.tfcm.registry.TFCMBiomeModifiers;
@@ -61,6 +62,9 @@ public final class TFCM {
         }
         if (ModList.get().isLoaded("tfchotornot")) {
             HotOrNotCompat.register(modBus);
+        }
+        if (ModList.get().isLoaded("survivorsbutchercraft")) {
+            SurvivorsButchercraftCompat.register(modBus);
         }
         TFCMItems.ITEMS.register(modBus);
         var creativeTabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);

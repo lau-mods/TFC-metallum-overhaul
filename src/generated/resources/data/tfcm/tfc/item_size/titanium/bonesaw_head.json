@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "survivorsbutchercraft"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "titanium"
+    }
+  ],
+  "ingredient": {
+    "tag": "tfcm:butchery/bonesaw_head/titanium"
+  },
+  "size": "large",
+  "weight": "medium"
+}

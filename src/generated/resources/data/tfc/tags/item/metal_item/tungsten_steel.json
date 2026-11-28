@@ -16,6 +16,10 @@
     {
       "id": "tfcm:metal/pommel/tungsten_steel",
       "required": false
+    },
+    {
+      "id": "#tfcm:butchery/metal_items/tungsten_steel",
+      "required": false
     }
   ]
 }

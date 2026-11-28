@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "survivorsbutchercraft"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "invar"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:metal/bonesaw/invar"
+  },
+  "result_fluid": {
+    "amount": 100,
+    "id": "tfcm:metal/invar"
+  },
+  "temperature": 1250,
+  "use_durability": true
+}

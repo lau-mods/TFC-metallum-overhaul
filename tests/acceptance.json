@@ -803,6 +803,48 @@
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml",
       "classname": "tfcm:empty",
       "name": "sluicerecipesreachclientswithlootchances"
+    },
+    {
+      "acId": "AC-F030-001",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml",
+      "classname": "tfcm_m15:empty",
+      "name": "conditionalregistrationmatchesoptionalmod"
+    },
+    {
+      "acId": "AC-F030-001",
+      "report": "build/test-results/gametest-survivorsbutchery/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml",
+      "classname": "tfcm_m15:empty",
+      "name": "conditionalregistrationmatchesoptionalmod"
+    },
+    {
+      "acId": "AC-F030-002",
+      "report": "build/test-results/gametest-survivorsbutchery/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml",
+      "classname": "tfcm_m15:empty",
+      "name": "headsusesurvivorforgerulesandbonus"
+    },
+    {
+      "acId": "AC-F030-003",
+      "report": "build/test-results/gametest-survivorsbutchery/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml",
+      "classname": "tfcm_m15:empty",
+      "name": "alltoolsusetieredpartassemblyandcopybonus"
+    },
+    {
+      "acId": "AC-F030-004",
+      "report": "build/test-results/gametest-survivorsbutchery/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml",
+      "classname": "tfcm_m15:empty",
+      "name": "dedicatedtoolsresolverecognitiontierfortunecarcassjeiandhud"
+    },
+    {
+      "acId": "AC-F030-005",
+      "report": "build/test-results/gametest-survivorsbutchery/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml",
+      "classname": "tfcm_m15:empty",
+      "name": "materialperformanceheatsizerepairrackandtagsagree"
+    },
+    {
+      "acId": "AC-F030-006",
+      "report": "build/test-results/gametest-survivorsbutchery-disabled/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml",
+      "classname": "tfcm_m15:empty",
+      "name": "disabledtitaniumremovesonlyitsbutcherycontent"
     }
   ],
   "e2e": [
@@ -865,6 +907,10 @@
     {
       "acId": "AC-F028-001",
       "scenario": "tests/e2e/molten-fluids-and-pans.mjs"
+    },
+    {
+      "acId": "AC-F030-005",
+      "scenario": "tests/e2e/butchery-tools.mjs"
     }
   ]
 }

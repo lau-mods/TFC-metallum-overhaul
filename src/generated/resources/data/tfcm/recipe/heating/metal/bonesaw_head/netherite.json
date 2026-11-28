@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "survivorsbutchercraft"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "netherite"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:metal/bonesaw_head/netherite"
+  },
+  "result_fluid": {
+    "amount": 100,
+    "id": "tfcm:metal/netherite"
+  },
+  "temperature": 1535
+}

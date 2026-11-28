@@ -66,6 +66,10 @@
       "required": false
     },
     {
+      "id": "#tfcm:butchery/tools/titanium",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/titanium",
       "required": false
     },

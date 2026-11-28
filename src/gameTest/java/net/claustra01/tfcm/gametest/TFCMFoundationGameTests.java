@@ -46,13 +46,15 @@ public final class TFCMFoundationGameTests {
         Path geodeReport = Path.of(System.getProperty("tfcm.gametest.geodeReport"));
         Path worldgenReport = Path.of(System.getProperty("tfcm.gametest.worldgenReport"));
         Path assetReport = Path.of(System.getProperty("tfcm.gametest.assetReport"));
+        Path butcheryReport = Path.of(System.getProperty("tfcm.gametest.butcheryReport"));
         Files.createDirectories(report.getParent());
         GlobalTestReporter.replaceWith(new CombinedTestReporter(new JUnitLikeTestReporter(report.toFile()),
                 new JUnitLikeTestReporter(equipmentReport.toFile()), new JUnitLikeTestReporter(oreReport.toFile()),
                 new JUnitLikeTestReporter(processingReport.toFile()),
                 new JUnitLikeTestReporter(surfaceResourceReport.toFile()),
                 new JUnitLikeTestReporter(areaToolReport.toFile()), new JUnitLikeTestReporter(geodeReport.toFile()),
-                new JUnitLikeTestReporter(worldgenReport.toFile()), new JUnitLikeTestReporter(assetReport.toFile())));
+                new JUnitLikeTestReporter(worldgenReport.toFile()), new JUnitLikeTestReporter(assetReport.toFile()),
+                new JUnitLikeTestReporter(butcheryReport.toFile())));
     }
 
     @GameTest(template = "empty", batch = BATCH)
@@ -102,6 +104,10 @@ public final class TFCMFoundationGameTests {
                 require(metadata.contains("versionRange=\"[1.21.1-93-NEOFORGE,)\""), "The supported Patchouli range is missing");
                 require(metadata.contains("modId=\"firmalife\"\n    type=\"optional\""), "FirmaLife is not optional");
                 require(metadata.contains("versionRange=\"[3.0.15,)\""), "The supported FirmaLife range is missing");
+                require(metadata.contains("modId=\"survivorsbutchercraft\"\n    type=\"optional\""),
+                        "Survivor's Butchery is not optional");
+                require(metadata.contains("versionRange=\"[2.0.8-beta,)\""),
+                        "The supported Survivor's Butchery range is missing");
                 require(metadata.contains("versionRange=\"[1.21.1]\""), "Minecraft is not restricted to 1.21.1");
                 require(metadata.contains("javaVersion=\"[21,22)\""), "Java is not restricted to version 21");
                 require(!metadata.contains("modId=\"examplemod\""), "A legacy examplemod alias remains");
@@ -123,7 +129,7 @@ public final class TFCMFoundationGameTests {
 
     private record CombinedTestReporter(TestReporter foundation, TestReporter equipment, TestReporter ore,
             TestReporter processing, TestReporter surfaceResource, TestReporter areaTool,
-            TestReporter geode, TestReporter worldgen, TestReporter asset) implements TestReporter {
+            TestReporter geode, TestReporter worldgen, TestReporter asset, TestReporter butchery) implements TestReporter {
         @Override
         public void onTestFailed(GameTestInfo test) {
             foundation.onTestFailed(test);
@@ -135,6 +141,7 @@ public final class TFCMFoundationGameTests {
             geode.onTestFailed(test);
             worldgen.onTestFailed(test);
             asset.onTestFailed(test);
+            butchery.onTestFailed(test);
         }
 
         @Override
@@ -148,6 +155,7 @@ public final class TFCMFoundationGameTests {
             geode.onTestSuccess(test);
             worldgen.onTestSuccess(test);
             asset.onTestSuccess(test);
+            butchery.onTestSuccess(test);
         }
 
         @Override
@@ -161,6 +169,7 @@ public final class TFCMFoundationGameTests {
             geode.finish();
             worldgen.finish();
             asset.finish();
+            butchery.finish();
         }
     }
 }

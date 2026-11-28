@@ -91,7 +91,7 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + ',tfcm_m15'
             systemProperty 'tfcm.gametest.report', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.equipmentReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMEquipmentGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.oreReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml').getAbsolutePath()
@@ -101,14 +101,16 @@ neoForge {
             systemProperty 'tfcm.gametest.geodeReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMGeodeGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.worldgenReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.worldgen.TFCMWorldgenGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.assetReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
             systemProperty 'tfcm.gametest.firmalife', 'false'
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
         }
 
         gameTestServerFirmaLife {
             type = "gameTestServer"
             gameDirectory = layout.buildDirectory.dir('run-gametest-firmalife')
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + ',tfcm_m15'
             systemProperty 'tfcm.gametest.report', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.equipmentReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMEquipmentGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.oreReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml').getAbsolutePath()
@@ -118,15 +120,17 @@ neoForge {
             systemProperty 'tfcm.gametest.geodeReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMGeodeGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.worldgenReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.worldgen.TFCMWorldgenGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.assetReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
             systemProperty 'tfcm.gametest.firmalife', 'true'
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
         }
 
         gameTestServerHotOrNot {
             type = "gameTestServer"
             gameDirectory = layout.buildDirectory.dir('run-gametest-hotornot')
             loadedMods.set([])
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + ',tfcm_m15'
             systemProperty 'tfcm.gametest.report', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.equipmentReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMEquipmentGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.oreReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml').getAbsolutePath()
@@ -136,8 +140,32 @@ neoForge {
             systemProperty 'tfcm.gametest.geodeReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMGeodeGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.worldgenReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.worldgen.TFCMWorldgenGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.assetReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
             systemProperty 'tfcm.gametest.firmalife', 'false'
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
+        }
+
+        gameTestServerSurvivorsButchery {
+            type = "gameTestServer"
+            gameDirectory = layout.buildDirectory.dir('run-gametest-survivorsbutchery')
+            loadedMods.set([])
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'tfcm_m15'
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-survivorsbutchery/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'true'
+            systemProperty 'tfcm.gametest.disabledTitanium', 'false'
+        }
+
+        gameTestServerSurvivorsButcheryDisabled {
+            type = "gameTestServer"
+            gameDirectory = layout.buildDirectory.dir('run-gametest-survivorsbutchery-disabled')
+            loadedMods.set([])
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'tfcm_m15'
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-survivorsbutchery-disabled/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'true'
+            systemProperty 'tfcm.gametest.disabledTitanium', 'true'
         }
 
         gameTestServerContentConfig {
@@ -202,6 +230,7 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
     firmaLifeGameTestRuntime
     hotOrNotGameTestRuntime
+    survivorsButcheryGameTestRuntime
 }
 
 neoForge.runs.configureEach {
@@ -237,9 +266,20 @@ dependencies {
     compileOnly("maven.modrinth:6fOyWxrE:YtVlCFtf") {
         transitive = false
     }
+    // Survivor's Butchery's public tool classes are optional at runtime.
+    compileOnly("curse.maven:survivors-butchery-tfc-x-butchercraft-1415827:9480854") {
+        transitive = false
+    }
+    compileOnly("curse.maven:butchercraft-265715:7777338") {
+        transitive = false
+    }
     firmaLifeGameTestRuntime "curse.maven:firmalife-453394:8994973"
     hotOrNotGameTestRuntime "maven.modrinth:6fOyWxrE:YtVlCFtf"
     hotOrNotGameTestRuntime "maven.modrinth:mrSESjNK:qh51dOax"
+    survivorsButcheryGameTestRuntime "curse.maven:survivors-butchery-tfc-x-butchercraft-1415827:9480854"
+    survivorsButcheryGameTestRuntime "curse.maven:butchercraft-265715:7777338"
+    survivorsButcheryGameTestRuntime "curse.maven:survivors-abilities-1354890:9699369"
+    survivorsButcheryGameTestRuntime "curse.maven:farmers-delight-398521:8765184"
 
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
@@ -261,6 +301,7 @@ tasks.named('runGameTestServer').configure {
 
 var gameTestModJar = tasks.register('gameTestModJar', Jar) {
     archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('gametest-libs')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from sourceSets.main.output
     from sourceSets.gameTest.output
@@ -314,6 +355,41 @@ tasks.named('runGameTestServerFreshConfig').configure {
 
 tasks.named('runGameTestServerHotOrNot').configure {
     finalizedBy tasks.named('runGameTestServerContentConfig'), tasks.named('runGameTestServerFreshConfig')
+}
+
+var stageSurvivorsButcheryGameTestMods = tasks.register('stageSurvivorsButcheryGameTestMods', Sync) {
+    from configurations.survivorsButcheryGameTestRuntime
+    from gameTestModJar.flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('run-gametest-survivorsbutchery/mods')
+}
+
+var clearSurvivorsButcheryConfig = tasks.register('clearSurvivorsButcheryConfig', Delete) {
+    delete layout.buildDirectory.file('run-gametest-survivorsbutchery/config/tfcm-common.toml')
+}
+
+tasks.named('runGameTestServerSurvivorsButchery').configure {
+    dependsOn stageSurvivorsButcheryGameTestMods, clearSurvivorsButcheryConfig
+    mustRunAfter tasks.named('runGameTestServerFreshConfig')
+    finalizedBy tasks.named('runGameTestServerSurvivorsButcheryDisabled')
+}
+
+var stageSurvivorsButcheryDisabledGameTestMods = tasks.register('stageSurvivorsButcheryDisabledGameTestMods', Sync) {
+    from configurations.survivorsButcheryGameTestRuntime
+    from gameTestModJar.flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('run-gametest-survivorsbutchery-disabled/mods')
+}
+
+var stageSurvivorsButcheryDisabledConfig = tasks.register('stageSurvivorsButcheryDisabledConfig', Copy) {
+    from 'src/gameTest/resources/m15/tfcm-common.toml'
+    into layout.buildDirectory.dir('run-gametest-survivorsbutchery-disabled/config')
+}
+
+tasks.named('runGameTestServerSurvivorsButcheryDisabled').configure {
+    dependsOn stageSurvivorsButcheryDisabledGameTestMods, stageSurvivorsButcheryDisabledConfig
+}
+
+tasks.named('runGameTestServer').configure {
+    finalizedBy tasks.named('runGameTestServerSurvivorsButchery')
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

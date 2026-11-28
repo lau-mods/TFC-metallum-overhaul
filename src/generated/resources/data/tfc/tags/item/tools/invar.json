@@ -66,6 +66,10 @@
       "required": false
     },
     {
+      "id": "#tfcm:butchery/tools/invar",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/invar",
       "required": false
     },

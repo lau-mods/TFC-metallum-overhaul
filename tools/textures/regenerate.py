@@ -96,6 +96,10 @@ STANDARD = {'ingot','double_ingot','sheet','double_sheet','rod'}
 EXTENDED = {'foil','gear','heavy_sheet','nail','ring','rivet','screw','stamen','wire'}
 ARMOR = {'helmet','chestplate','greaves','boots','unfinished_helmet','unfinished_chestplate','unfinished_greaves','unfinished_boots','horse_armor'}
 FIXED_TOOLS = {'fishing_rod','pickaxe','propick','axe','shovel','hoe','chisel','hammer','saw','javelin','sword','mace','knife','scythe','shears'}
+BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',
+             'skinning_knife': 'knife', 'skinning_knife_head': 'knife_blade',
+             'bonesaw': 'saw', 'bonesaw_head': 'saw_blade',
+             'gut_knife': 'knife', 'gut_knife_head': 'knife_blade'}
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
 PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
@@ -169,6 +173,8 @@ def build_recipes(image):
         recipes.append(recipe)
     for path in sorted((ASSETS/'tfcm/textures/item/metal').glob('*/*.png')):
         form,metal = path.parent.name,path.stem
+        if form in BUTCHERY:
+            continue
         suffix = ''
         if form=='shield' and metal.endswith(('_front','_back')):
             metal,suffix=metal.rsplit('_',1);suffix='_'+suffix
@@ -227,6 +233,15 @@ def build_recipes(image):
                 options['fixed']=tool_fixed(form,shape,[tfc(form,comparison)])
                 options['tone_fixed']=tool_fixed(form,tone,[tfc(form,other(base,form))])
         add(path,shape,colors,tone,**options)
+    for form,source_form in BUTCHERY.items():
+        for metal,(shape_base,comparison) in TOOL_SHAPES.items():
+            path=ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
+            base=METAL_BASES[metal]
+            shape=tfc(source_form,shape_base);tone=tfc(source_form,base);options={}
+            if not form.endswith('_head'):
+                options['fixed']=tool_fixed(source_form,shape,[tfc(source_form,comparison)])
+                options['tone_fixed']=tool_fixed(source_form,tone,[tfc(source_form,other(base,source_form))])
+            add(path,shape,original(metal),tone,**options)
     for namespace,form in [('tfcm','block'),('tfcm','smooth'),('tfc','smooth')]:
         for path in sorted((ASSETS/f'{namespace}/textures/block/metal/{form}').glob('*.png')):
             shape=tfc(form,METAL_BASES[path.stem])
@@ -359,6 +374,8 @@ def main():
              'tfcm/textures/models/armor','tfcm/textures/entity/projectiles','tfcm/textures/item/ore_processing',
              'tfcm/textures/entity/horse/armor']
     expected = {str(p.relative_to(ASSETS)) for directory in roots for p in (ASSETS/directory).rglob('*.png')}
+    expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
+                    for form in BUTCHERY for metal in TOOL_SHAPES)
     expected.update(f'tfcm/textures/entity/horse/armor/horse_armor_{m}.png' for m in ARMOR_BASES)
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
     assert len(ore_palettes) == 37

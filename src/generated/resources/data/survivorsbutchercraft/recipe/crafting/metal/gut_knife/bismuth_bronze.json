@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "survivorsbutchercraft"
+    }
+  ],
+  "type": "tfc:advanced_shaped_crafting",
+  "input_column": 1,
+  "input_row": 0,
+  "key": {
+    "G": {
+      "tag": "c:glue"
+    },
+    "H": {
+      "tag": "c:handle/short"
+    },
+    "N": {
+      "tag": "c:leather/string"
+    },
+    "X": {
+      "item": "survivorsbutchercraft:metal/gut_knife_head/bismuth_bronze"
+    }
+  },
+  "pattern": [
+    "NX",
+    "HG"
+  ],
+  "result": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_forging_bonus"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "survivorsbutchercraft:metal/gut_knife/bismuth_bronze"
+    }
+  }
+}

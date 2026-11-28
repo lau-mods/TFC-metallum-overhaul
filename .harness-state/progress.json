@@ -1,5 +1,5 @@
 {
-  "status": "idle",
+  "status": "complete",
   "active": [],
   "completed": [
     "M01",
@@ -15,7 +15,8 @@
     "M11",
     "M12",
     "M13",
-    "M14"
+    "M14",
+    "M15"
   ],
   "lastCheckpoint": "9a1a9e3d91a768e6479b2c0221fa10c96cbaef8c",
   "fatal": null
