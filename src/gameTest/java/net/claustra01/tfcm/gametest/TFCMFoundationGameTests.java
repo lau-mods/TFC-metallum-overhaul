@@ -47,6 +47,7 @@ public final class TFCMFoundationGameTests {
         Path worldgenReport = Path.of(System.getProperty("tfcm.gametest.worldgenReport"));
         Path assetReport = Path.of(System.getProperty("tfcm.gametest.assetReport"));
         Path butcheryReport = Path.of(System.getProperty("tfcm.gametest.butcheryReport"));
+        Path prospectingReport = Path.of(System.getProperty("tfcm.gametest.prospectingReport"));
         Files.createDirectories(report.getParent());
         GlobalTestReporter.replaceWith(new CombinedTestReporter(new JUnitLikeTestReporter(report.toFile()),
                 new JUnitLikeTestReporter(equipmentReport.toFile()), new JUnitLikeTestReporter(oreReport.toFile()),
@@ -54,7 +55,8 @@ public final class TFCMFoundationGameTests {
                 new JUnitLikeTestReporter(surfaceResourceReport.toFile()),
                 new JUnitLikeTestReporter(areaToolReport.toFile()), new JUnitLikeTestReporter(geodeReport.toFile()),
                 new JUnitLikeTestReporter(worldgenReport.toFile()), new JUnitLikeTestReporter(assetReport.toFile()),
-                new JUnitLikeTestReporter(butcheryReport.toFile())));
+                new JUnitLikeTestReporter(butcheryReport.toFile()),
+                new JUnitLikeTestReporter(prospectingReport.toFile())));
     }
 
     @GameTest(template = "empty", batch = BATCH)
@@ -129,7 +131,8 @@ public final class TFCMFoundationGameTests {
 
     private record CombinedTestReporter(TestReporter foundation, TestReporter equipment, TestReporter ore,
             TestReporter processing, TestReporter surfaceResource, TestReporter areaTool,
-            TestReporter geode, TestReporter worldgen, TestReporter asset, TestReporter butchery) implements TestReporter {
+            TestReporter geode, TestReporter worldgen, TestReporter asset, TestReporter butchery,
+            TestReporter prospecting) implements TestReporter {
         @Override
         public void onTestFailed(GameTestInfo test) {
             foundation.onTestFailed(test);
@@ -142,6 +145,7 @@ public final class TFCMFoundationGameTests {
             worldgen.onTestFailed(test);
             asset.onTestFailed(test);
             butchery.onTestFailed(test);
+            prospecting.onTestFailed(test);
         }
 
         @Override
@@ -156,6 +160,7 @@ public final class TFCMFoundationGameTests {
             worldgen.onTestSuccess(test);
             asset.onTestSuccess(test);
             butchery.onTestSuccess(test);
+            prospecting.onTestSuccess(test);
         }
 
         @Override
@@ -170,6 +175,7 @@ public final class TFCMFoundationGameTests {
             worldgen.finish();
             asset.finish();
             butchery.finish();
+            prospecting.finish();
         }
     }
 }

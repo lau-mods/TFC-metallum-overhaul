@@ -15,6 +15,8 @@ public final class TFCMDataGenerators {
                 new TfcToolAssemblyDataProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
                 new ButcheryDataProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+                new ProspectingDataProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(), new OreDataProvider(event.getGenerator().getPackOutput(),
                 event.getExistingFileHelper()));
         event.getGenerator().addProvider(event.includeServer(),

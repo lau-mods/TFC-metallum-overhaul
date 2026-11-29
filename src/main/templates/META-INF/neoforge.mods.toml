@@ -113,6 +113,13 @@ Metallurgy and mining extensions for TerraFirmaCraft.
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="precisionprospecting"
+    type="optional"
+    versionRange="[2.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="jei"
     type="optional"
     versionRange="[${jei_version},)"

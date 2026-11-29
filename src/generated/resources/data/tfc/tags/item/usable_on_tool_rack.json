@@ -416,6 +416,10 @@
     {
       "id": "#tfcm:butchery/tool_rack",
       "required": false
+    },
+    {
+      "id": "#tfcm:prospecting/tool_rack",
+      "required": false
     }
   ]
 }

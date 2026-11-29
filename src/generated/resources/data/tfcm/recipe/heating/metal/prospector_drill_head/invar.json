@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "invar"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:metal/prospector_drill_head/invar"
+  },
+  "result_fluid": {
+    "amount": 400,
+    "id": "tfcm:metal/invar"
+  },
+  "temperature": 1250
+}

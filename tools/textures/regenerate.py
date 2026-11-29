@@ -100,6 +100,9 @@ BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',
              'skinning_knife': 'knife', 'skinning_knife_head': 'knife_blade',
              'bonesaw': 'saw', 'bonesaw_head': 'saw_blade',
              'gut_knife': 'knife', 'gut_knife_head': 'knife_blade'}
+PROSPECTING = {'prospector_hammer': 'hammer', 'prospector_hammer_head': 'hammer_head',
+               'prospector_drill': 'chisel', 'prospector_drill_head': 'chisel_head',
+               'mineral_prospector': 'propick', 'mineral_prospector_head': 'propick_head'}
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
 PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
@@ -173,7 +176,7 @@ def build_recipes(image):
         recipes.append(recipe)
     for path in sorted((ASSETS/'tfcm/textures/item/metal').glob('*/*.png')):
         form,metal = path.parent.name,path.stem
-        if form in BUTCHERY:
+        if form in BUTCHERY or form in PROSPECTING:
             continue
         suffix = ''
         if form=='shield' and metal.endswith(('_front','_back')):
@@ -248,6 +251,19 @@ def build_recipes(image):
             tone = tfc(source_form,base)
             options = {'fixed': grip}
             if not head:
+                options['tone_fixed'] = tool_fixed(source_form,tone,[tfc(source_form,other(base,source_form))])
+            add(path,shape,original(metal),tone,**options)
+    for form,source_form in PROSPECTING.items():
+        head = form.endswith('_head')
+        for metal in TOOL_SHAPES:
+            path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
+            shape_base,comparison = TOOL_SHAPES[metal]
+            base = METAL_BASES[metal]
+            shape = tfc(source_form,shape_base)
+            tone = tfc(source_form,base)
+            options = {}
+            if not head:
+                options['fixed'] = tool_fixed(source_form,shape,[tfc(source_form,comparison)])
                 options['tone_fixed'] = tool_fixed(source_form,tone,[tfc(source_form,other(base,source_form))])
             add(path,shape,original(metal),tone,**options)
     for namespace,form in [('tfcm','block'),('tfcm','smooth'),('tfc','smooth')]:

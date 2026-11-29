@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "netherite"
+    }
+  ],
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/prospector_hammer/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_hammer_head/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill_head/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/mineral_prospector/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/mineral_prospector_head/netherite",
+      "required": false
+    }
+  ]
+}

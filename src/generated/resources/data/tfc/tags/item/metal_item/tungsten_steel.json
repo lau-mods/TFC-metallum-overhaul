@@ -20,6 +20,10 @@
     {
       "id": "#tfcm:butchery/metal_items/tungsten_steel",
       "required": false
+    },
+    {
+      "id": "#tfcm:prospecting/metal_items/tungsten_steel",
+      "required": false
     }
   ]
 }

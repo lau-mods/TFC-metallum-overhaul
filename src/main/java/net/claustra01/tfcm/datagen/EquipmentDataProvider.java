@@ -329,6 +329,8 @@ public final class EquipmentDataProvider implements DataProvider {
                 "tfcm:metal/pommel/" + metal.getSerializedName());
         json.getAsJsonArray("values").add(ContentConditions.optional(
                 "#tfcm:butchery/metal_items/" + metal.getSerializedName()));
+        json.getAsJsonArray("values").add(ContentConditions.optional(
+                "#tfcm:prospecting/metal_items/" + metal.getSerializedName()));
         return json;
     }
 
@@ -500,6 +502,7 @@ public final class EquipmentDataProvider implements DataProvider {
         for (AreaToolMetal metal : AreaToolMetal.values()) for (AreaToolType type : AreaToolType.values())
             values.add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal.id()));
         values.add(ContentConditions.optional("#tfcm:butchery/tool_rack"));
+        values.add(ContentConditions.optional("#tfcm:prospecting/tool_rack"));
         json.add("values", values);
         json.addProperty("replace", false);
         return json;
@@ -520,6 +523,8 @@ public final class EquipmentDataProvider implements DataProvider {
         JsonObject json = optionalValues(ids);
         json.getAsJsonArray("values").add(ContentConditions.optional(
                 "#tfcm:butchery/tools/" + metal.getSerializedName()));
+        json.getAsJsonArray("values").add(ContentConditions.optional(
+                "#tfcm:prospecting/tools/" + metal.getSerializedName()));
         return json;
     }
 

@@ -45,11 +45,11 @@
     }
   },
   "runtime": {
-    "command": ".harness-state/runtime/pilot/node_modules/.bin/mct",
+    "command": "tests/e2e/mct-prospecting-runtime.mjs",
     "server": {
       "directory": ".harness-state/runtime/server",
       "command": [
-        "./run.sh",
+        "../../../tests/e2e/start-prospecting-server.mjs",
         "--nogui"
       ],
       "address": "127.0.0.1:25583",

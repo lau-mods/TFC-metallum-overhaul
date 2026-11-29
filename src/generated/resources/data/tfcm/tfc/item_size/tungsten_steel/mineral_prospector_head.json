@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "tungsten_steel"
+    }
+  ],
+  "ingredient": {
+    "tag": "tfcm:prospecting/mineral_prospector_head/tungsten_steel"
+  },
+  "size": "large",
+  "weight": "medium"
+}

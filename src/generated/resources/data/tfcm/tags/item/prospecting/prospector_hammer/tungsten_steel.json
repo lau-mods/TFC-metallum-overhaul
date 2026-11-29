@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "tungsten_steel"
+    }
+  ],
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/prospector_hammer/tungsten_steel",
+      "required": false
+    }
+  ]
+}

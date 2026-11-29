@@ -70,6 +70,10 @@
       "required": false
     },
     {
+      "id": "#tfcm:prospecting/tools/titanium",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/titanium",
       "required": false
     },

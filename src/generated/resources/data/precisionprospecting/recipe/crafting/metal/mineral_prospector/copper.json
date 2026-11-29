@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    }
+  ],
+  "type": "tfc:advanced_shaped_crafting",
+  "input_column": 1,
+  "input_row": 0,
+  "key": {
+    "H": {
+      "tag": "c:handle/medium"
+    },
+    "N": {
+      "tag": "c:string/plant"
+    },
+    "X": {
+      "item": "precisionprospecting:metal/mineral_prospector_head/copper"
+    }
+  },
+  "pattern": [
+    "NX",
+    "HN"
+  ],
+  "result": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_forging_bonus"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "precisionprospecting:metal/mineral_prospector/copper"
+    }
+  }
+}

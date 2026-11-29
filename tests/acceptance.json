@@ -845,6 +845,60 @@
       "report": "build/test-results/gametest-survivorsbutchery-disabled/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml",
       "classname": "tfcm_m15:empty",
       "name": "disabledtitaniumremovesonlyitsbutcherycontent"
+    },
+    {
+      "acId": "AC-F031-001",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "conditionalregistrationhasexactlytwentyfouritems"
+    },
+    {
+      "acId": "AC-F031-001",
+      "report": "build/test-results/gametest-precisionprospecting/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "conditionalregistrationhasexactlytwentyfouritems"
+    },
+    {
+      "acId": "AC-F031-002",
+      "report": "build/test-results/gametest-precisionprospecting/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "twelveheadsusespecifiedinputsrulesamountsandbonus"
+    },
+    {
+      "acId": "AC-F031-003",
+      "report": "build/test-results/gametest-precisionprospecting/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "allthirtynineassembliesreplaceheadandstickandcopybonus"
+    },
+    {
+      "acId": "AC-F031-004",
+      "report": "build/test-results/gametest-precisionprospecting/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "toolsdelegaterangeoffsetfalsenegativecooldownandmaterialtier"
+    },
+    {
+      "acId": "AC-F031-005",
+      "report": "build/test-results/gametest-precisionprospecting/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "allcustomorevariantsareprospectableandaggregatebyseries"
+    },
+    {
+      "acId": "AC-F031-006",
+      "report": "build/test-results/gametest-precisionprospecting/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "mineralprospectorincludesonlyspecifiedadditionalminerals"
+    },
+    {
+      "acId": "AC-F031-007",
+      "report": "build/test-results/gametest-precisionprospecting-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "netherendandoptionalchromiteremaindetectable"
+    },
+    {
+      "acId": "AC-F031-008",
+      "report": "build/test-results/gametest-precisionprospecting-disabled/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "classname": "tfcm_m16:empty",
+      "name": "disabledtitaniumandgalenaleavenobrokenprospectingreferences"
     }
   ],
   "e2e": [
@@ -911,6 +965,26 @@
     {
       "acId": "AC-F030-005",
       "scenario": "tests/e2e/butchery-tools.mjs"
+    },
+    {
+      "acId": "AC-F031-001",
+      "scenario": "tests/e2e/prospecting-tools.mjs"
+    },
+    {
+      "acId": "AC-F031-004",
+      "scenario": "tests/e2e/prospecting-tools.mjs"
+    },
+    {
+      "acId": "AC-F031-005",
+      "scenario": "tests/e2e/prospecting-tools.mjs"
+    },
+    {
+      "acId": "AC-F031-006",
+      "scenario": "tests/e2e/prospecting-tools.mjs"
+    },
+    {
+      "acId": "AC-F031-007",
+      "scenario": "tests/e2e/prospecting-tools.mjs"
     }
   ]
 }
