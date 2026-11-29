@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "titanium"
+    }
+  ],
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/prospector_hammer/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_hammer_head/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill_head/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/mineral_prospector/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/mineral_prospector_head/titanium",
+      "required": false
+    }
+  ]
+}

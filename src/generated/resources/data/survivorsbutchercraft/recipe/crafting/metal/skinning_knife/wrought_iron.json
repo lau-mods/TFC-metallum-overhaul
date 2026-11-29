@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "survivorsbutchercraft"
+    }
+  ],
+  "type": "tfc:advanced_shaped_crafting",
+  "input_column": 2,
+  "input_row": 0,
+  "key": {
+    "G": {
+      "tag": "c:glue"
+    },
+    "H": {
+      "tag": "c:handle/short"
+    },
+    "N": {
+      "tag": "c:rivets/wrought_iron"
+    },
+    "R": {
+      "tag": "c:rings/wrought_iron"
+    },
+    "X": {
+      "item": "survivorsbutchercraft:metal/skinning_knife_head/wrought_iron"
+    }
+  },
+  "pattern": [
+    " NX",
+    "NHR",
+    "G  "
+  ],
+  "result": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_forging_bonus"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "survivorsbutchercraft:metal/skinning_knife/wrought_iron"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[prospector-hammer]
+prosHammerMoldCapacity = 200
+prosHammerPrimaryRadius = 2
+prosHammerSecondaryRadius = 1
+prosHammerDisplacement = 10
+
+[prospector-drill]
+prosDrillMoldCapacity = 400
+prosDrillPrimaryRadius = 3
+prosDrillSecondaryRadius = 0
+prosDrillDisplacement = 25
+
+[mineral-prospector]
+minProsMoldCapacity = 200
+minProsPrimaryRadius = 4
+minProsSecondaryRadius = 0
+minProsDisplacement = 25

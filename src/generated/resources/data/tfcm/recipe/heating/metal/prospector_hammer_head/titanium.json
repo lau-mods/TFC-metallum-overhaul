@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "titanium"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:metal/prospector_hammer_head/titanium"
+  },
+  "result_fluid": {
+    "amount": 200,
+    "id": "tfcm:metal/titanium"
+  },
+  "temperature": 1700
+}

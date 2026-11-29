@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "invar"
+    }
+  ],
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/prospector_hammer/invar",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/invar",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/mineral_prospector/invar",
+      "required": false
+    }
+  ]
+}

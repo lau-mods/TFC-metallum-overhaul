@@ -55,6 +55,11 @@ original/{signalum,lumium,enderium}.png: Thermal Foundation 1.20.1-11.0.6.70, bu
 Pyrolusite: TFC Metallum 1.4.2 (MC 1.12.2), assets/tfc/textures/items/ore/{,small/,poor/,rich/}pyrolusite.png and blocks/ores/pyrolusite.png. The normal block retains the original overlay; poor and rich vary its vein coverage.
 Monazite: TFC Metallum U 1.0.8, assets/tfc_metallum/textures/{block,item}/ore/*_monazite.png. Both processing palettes use their shipped normal block overlay.
 
+Butchercraft 2.6.5 (CurseForge file 7777338, CC-BY-NC-SA-4.0): butchercraft/{butcher_knife,skinning_knife,bonesaw,gut_knife}.png from assets/butchercraft/textures/item/{butcherknife,skinningknife,bonesaw,gutknife}.png.
+Survivor's Butchery 2.0.8-beta (CurseForge file 9480854, CC-BY-NC-SA-4.0): survivorsbutchercraft/<tool>_head.png from assets/survivorsbutchercraft/textures/item/metal/<tool>_head/wrought_iron.png.
+
+Precision Prospecting 2.1 (Modrinth version 6byVqPH3, EUPL-1.2, NotEnoughMail): precisionprospecting/<form>/<metal>.png from assets/precisionprospecting/textures/item/metal/<form>/<metal>.png (Wrought Iron and Red Steel for geometry; Steel and Black Steel heads for lightness references).
+
 immersivetechnology/magnox-palette.json: Opaque RGB colors from assets/immersivetechnology/textures/item/metal/ingots/magnox.png in MCT-ImmersiveTechnology-1.21.1-3.0.0-b1517-alpha.jar. The silhouettes come from TFCM aluminum.
 
 immersivegeology/ores/*.json: RGB colors from assets/immersivegeology/textures/palette/palettes/<material>/pristine.png in ImmersiveGeology-0.9.1-b5526.jar. Native Lead uses the lead palette. The silhouettes and the fixed rock pixels in rocky chunks come from existing TFCM ores and processing items.

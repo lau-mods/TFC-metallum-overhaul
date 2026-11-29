@@ -91,7 +91,7 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + ',tfcm_m15,tfcm_m16'
             systemProperty 'tfcm.gametest.report', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.equipmentReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMEquipmentGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.oreReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml').getAbsolutePath()
@@ -101,14 +101,18 @@ neoForge {
             systemProperty 'tfcm.gametest.geodeReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMGeodeGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.worldgenReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.worldgen.TFCMWorldgenGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.assetReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
             systemProperty 'tfcm.gametest.firmalife', 'false'
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
+            systemProperty 'tfcm.gametest.precisionprospecting', 'false'
         }
 
         gameTestServerFirmaLife {
             type = "gameTestServer"
             gameDirectory = layout.buildDirectory.dir('run-gametest-firmalife')
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + ',tfcm_m15'
             systemProperty 'tfcm.gametest.report', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.equipmentReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMEquipmentGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.oreReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml').getAbsolutePath()
@@ -118,15 +122,18 @@ neoForge {
             systemProperty 'tfcm.gametest.geodeReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMGeodeGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.worldgenReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.worldgen.TFCMWorldgenGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.assetReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
             systemProperty 'tfcm.gametest.firmalife', 'true'
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
         }
 
         gameTestServerHotOrNot {
             type = "gameTestServer"
             gameDirectory = layout.buildDirectory.dir('run-gametest-hotornot')
             loadedMods.set([])
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + ',tfcm_m15'
             systemProperty 'tfcm.gametest.report', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.equipmentReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMEquipmentGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.oreReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml').getAbsolutePath()
@@ -136,8 +143,72 @@ neoForge {
             systemProperty 'tfcm.gametest.geodeReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMGeodeGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.worldgenReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.worldgen.TFCMWorldgenGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.assetReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
             systemProperty 'tfcm.gametest.firmalife', 'false'
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
+        }
+
+        gameTestServerSurvivorsButchery {
+            type = "gameTestServer"
+            gameDirectory = layout.buildDirectory.dir('run-gametest-survivorsbutchery')
+            loadedMods.set([])
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'tfcm_m15'
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-survivorsbutchery/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'true'
+            systemProperty 'tfcm.gametest.disabledTitanium', 'false'
+        }
+
+        gameTestServerSurvivorsButcheryDisabled {
+            type = "gameTestServer"
+            gameDirectory = layout.buildDirectory.dir('run-gametest-survivorsbutchery-disabled')
+            loadedMods.set([])
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'tfcm_m15'
+            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-survivorsbutchery-disabled/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
+            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'true'
+            systemProperty 'tfcm.gametest.disabledTitanium', 'true'
+        }
+
+        gameTestServerPrecisionProspecting {
+            type = "gameTestServer"
+            gameDirectory = layout.buildDirectory.dir('run-gametest-precisionprospecting')
+            loadedMods.set([])
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'tfcm_m16'
+            systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest-precisionprospecting/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
+            systemProperty 'tfcm.gametest.precisionprospecting', 'true'
+            systemProperty 'tfcm.gametest.firmalife', 'false'
+            systemProperty 'tfcm.gametest.disabledTitanium', 'false'
+            systemProperty 'tfcm.gametest.disabledGalena', 'false'
+        }
+
+        gameTestServerPrecisionProspectingFirmaLife {
+            type = "gameTestServer"
+            gameDirectory = layout.buildDirectory.dir('run-gametest-precisionprospecting-firmalife')
+            loadedMods.set([])
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'tfcm_m16'
+            systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest-precisionprospecting-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
+            systemProperty 'tfcm.gametest.precisionprospecting', 'true'
+            systemProperty 'tfcm.gametest.firmalife', 'true'
+            systemProperty 'tfcm.gametest.disabledTitanium', 'false'
+            systemProperty 'tfcm.gametest.disabledGalena', 'false'
+        }
+
+        gameTestServerPrecisionProspectingDisabled {
+            type = "gameTestServer"
+            gameDirectory = layout.buildDirectory.dir('run-gametest-precisionprospecting-disabled')
+            loadedMods.set([])
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'tfcm_m16'
+            systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest-precisionprospecting-disabled/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
+            systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
+            systemProperty 'tfcm.gametest.precisionprospecting', 'true'
+            systemProperty 'tfcm.gametest.firmalife', 'false'
+            systemProperty 'tfcm.gametest.disabledTitanium', 'true'
+            systemProperty 'tfcm.gametest.disabledGalena', 'true'
         }
 
         gameTestServerContentConfig {
@@ -202,6 +273,10 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
     firmaLifeGameTestRuntime
     hotOrNotGameTestRuntime
+    survivorsButcheryGameTestRuntime
+    precisionProspectingGameTestRuntime
+    e2eCommonRuntime
+    e2eClientRuntime
 }
 
 neoForge.runs.configureEach {
@@ -237,9 +312,28 @@ dependencies {
     compileOnly("maven.modrinth:6fOyWxrE:YtVlCFtf") {
         transitive = false
     }
+    // Survivor's Butchery's public tool classes are optional at runtime.
+    compileOnly("curse.maven:survivors-butchery-tfc-x-butchercraft-1415827:9480854") {
+        transitive = false
+    }
+    compileOnly("curse.maven:butchercraft-265715:7777338") {
+        transitive = false
+    }
+    // Precision Prospecting's public prospecting item implementations are optional at runtime.
+    compileOnly("maven.modrinth:QV5ehY9M:6byVqPH3") {
+        transitive = false
+    }
     firmaLifeGameTestRuntime "curse.maven:firmalife-453394:8994973"
     hotOrNotGameTestRuntime "maven.modrinth:6fOyWxrE:YtVlCFtf"
     hotOrNotGameTestRuntime "maven.modrinth:mrSESjNK:qh51dOax"
+    survivorsButcheryGameTestRuntime "curse.maven:survivors-butchery-tfc-x-butchercraft-1415827:9480854"
+    survivorsButcheryGameTestRuntime "curse.maven:butchercraft-265715:7777338"
+    survivorsButcheryGameTestRuntime "curse.maven:survivors-abilities-1354890:9699369"
+    survivorsButcheryGameTestRuntime "curse.maven:farmers-delight-398521:8765184"
+    precisionProspectingGameTestRuntime "maven.modrinth:QV5ehY9M:6byVqPH3"
+    e2eCommonRuntime "maven.modrinth:QV5ehY9M:6byVqPH3"
+    e2eCommonRuntime "curse.maven:firmalife-453394:8994973"
+    e2eClientRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
@@ -261,6 +355,7 @@ tasks.named('runGameTestServer').configure {
 
 var gameTestModJar = tasks.register('gameTestModJar', Jar) {
     archiveClassifier = 'gametest'
+    destinationDirectory = layout.buildDirectory.dir('gametest-libs')
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from sourceSets.main.output
     from sourceSets.gameTest.output
@@ -314,6 +409,145 @@ tasks.named('runGameTestServerFreshConfig').configure {
 
 tasks.named('runGameTestServerHotOrNot').configure {
     finalizedBy tasks.named('runGameTestServerContentConfig'), tasks.named('runGameTestServerFreshConfig')
+}
+
+var stageSurvivorsButcheryGameTestMods = tasks.register('stageSurvivorsButcheryGameTestMods', Sync) {
+    from configurations.survivorsButcheryGameTestRuntime
+    from gameTestModJar.flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('run-gametest-survivorsbutchery/mods')
+}
+
+var clearSurvivorsButcheryConfig = tasks.register('clearSurvivorsButcheryConfig', Delete) {
+    delete layout.buildDirectory.file('run-gametest-survivorsbutchery/config/tfcm-common.toml')
+}
+
+tasks.named('runGameTestServerSurvivorsButchery').configure {
+    dependsOn stageSurvivorsButcheryGameTestMods, clearSurvivorsButcheryConfig
+    mustRunAfter tasks.named('runGameTestServerFreshConfig')
+    finalizedBy tasks.named('runGameTestServerSurvivorsButcheryDisabled')
+}
+
+var stageSurvivorsButcheryDisabledGameTestMods = tasks.register('stageSurvivorsButcheryDisabledGameTestMods', Sync) {
+    from configurations.survivorsButcheryGameTestRuntime
+    from gameTestModJar.flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('run-gametest-survivorsbutchery-disabled/mods')
+}
+
+var stageSurvivorsButcheryDisabledConfig = tasks.register('stageSurvivorsButcheryDisabledConfig', Copy) {
+    from 'src/gameTest/resources/m15/tfcm-common.toml'
+    into layout.buildDirectory.dir('run-gametest-survivorsbutchery-disabled/config')
+}
+
+tasks.named('runGameTestServerSurvivorsButcheryDisabled').configure {
+    dependsOn stageSurvivorsButcheryDisabledGameTestMods, stageSurvivorsButcheryDisabledConfig
+    finalizedBy tasks.named('runGameTestServerPrecisionProspecting')
+}
+
+tasks.named('runGameTestServer').configure {
+    finalizedBy tasks.named('runGameTestServerSurvivorsButchery'),
+        tasks.named('runGameTestServerPrecisionProspecting'),
+        tasks.named('runGameTestServerPrecisionProspectingFirmaLife'),
+        tasks.named('runGameTestServerPrecisionProspectingDisabled')
+}
+
+var stagePrecisionProspectingGameTestMods = tasks.register('stagePrecisionProspectingGameTestMods', Sync) {
+    from configurations.precisionProspectingGameTestRuntime
+    from gameTestModJar.flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('run-gametest-precisionprospecting/mods')
+}
+
+var stagePrecisionProspectingConfig = tasks.register('stagePrecisionProspectingConfig', Copy) {
+    from 'src/gameTest/resources/m16/precision-prospecting.toml'
+    into layout.buildDirectory.dir('run-gametest-precisionprospecting/config')
+}
+
+tasks.named('runGameTestServerPrecisionProspecting').configure {
+    dependsOn stagePrecisionProspectingGameTestMods, stagePrecisionProspectingConfig
+    mustRunAfter tasks.named('runGameTestServerSurvivorsButcheryDisabled')
+    finalizedBy tasks.named('runGameTestServerPrecisionProspectingFirmaLife')
+}
+
+var stagePrecisionProspectingFirmaLifeGameTestMods = tasks.register('stagePrecisionProspectingFirmaLifeGameTestMods', Sync) {
+    from configurations.precisionProspectingGameTestRuntime
+    from configurations.firmaLifeGameTestRuntime
+    from gameTestModJar.flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('run-gametest-precisionprospecting-firmalife/mods')
+}
+
+var stagePrecisionProspectingFirmaLifeConfig = tasks.register('stagePrecisionProspectingFirmaLifeConfig', Copy) {
+    from 'src/gameTest/resources/m16/precision-prospecting.toml'
+    into layout.buildDirectory.dir('run-gametest-precisionprospecting-firmalife/config')
+}
+
+tasks.named('runGameTestServerPrecisionProspectingFirmaLife').configure {
+    dependsOn stagePrecisionProspectingFirmaLifeGameTestMods, stagePrecisionProspectingFirmaLifeConfig
+    mustRunAfter tasks.named('runGameTestServerPrecisionProspecting')
+    finalizedBy tasks.named('runGameTestServerPrecisionProspectingDisabled')
+}
+
+var stagePrecisionProspectingDisabledGameTestMods = tasks.register('stagePrecisionProspectingDisabledGameTestMods', Sync) {
+    from configurations.precisionProspectingGameTestRuntime
+    from gameTestModJar.flatMap { it.archiveFile }
+    into layout.buildDirectory.dir('run-gametest-precisionprospecting-disabled/mods')
+}
+
+var stagePrecisionProspectingDisabledConfig = tasks.register('stagePrecisionProspectingDisabledConfig', Copy) {
+    from 'src/gameTest/resources/m16/tfcm-common.toml'
+    from 'src/gameTest/resources/m16/precision-prospecting.toml'
+    into layout.buildDirectory.dir('run-gametest-precisionprospecting-disabled/config')
+}
+
+tasks.named('runGameTestServerPrecisionProspectingDisabled').configure {
+    dependsOn stagePrecisionProspectingDisabledGameTestMods, stagePrecisionProspectingDisabledConfig
+    mustRunAfter tasks.named('runGameTestServerPrecisionProspectingFirmaLife')
+}
+
+var e2eRuntimeMetadata = tasks.register('generateE2ERuntimeMetadata') {
+    var output = layout.buildDirectory.file('generated/e2eRuntime/META-INF/jarjar/metadata.json')
+    inputs.files configurations.e2eCommonRuntime, configurations.e2eClientRuntime
+    outputs.file output
+    doLast {
+        var precisionProspecting = inputs.files.files.find { it.name.startsWith('QV5ehY9M-') }
+        var firmaLife = inputs.files.files.find { it.name.startsWith('firmalife-') }
+        var jei = inputs.files.files.find { it.name.startsWith('jei-') }
+        var metadata = [jars: [
+                [identifier: [group: 'org.yaml', artifact: 'snakeyaml'],
+                 version: [range: '[2.2,)', artifactVersion: '2.2'],
+                 path: 'META-INF/jarjar/snakeyaml-2.2.jar', isObfuscated: false],
+                [identifier: [group: 'maven.modrinth', artifact: 'precision-prospecting'],
+                 version: [range: '[2.1,)', artifactVersion: '2.1'],
+                 path: "META-INF/jarjar/${precisionProspecting.name}", isObfuscated: false],
+                [identifier: [group: 'curse.maven', artifact: 'firmalife'],
+                 version: [range: '[3.0.15,)', artifactVersion: '3.0.15'],
+                 path: "META-INF/jarjar/${firmaLife.name}", isObfuscated: false],
+                [identifier: [group: 'mezz.jei', artifact: 'jei-neoforge'],
+                 version: [range: '[19.32.0.358,)', artifactVersion: '19.32.0.358'],
+                 path: "META-INF/jarjar/${jei.name}", isObfuscated: false]
+        ]]
+        output.get().asFile.parentFile.mkdirs()
+        output.get().asFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(metadata)) + '\n'
+    }
+}
+
+var e2eRuntimeJar = tasks.register('e2eRuntimeJar', Jar) {
+    dependsOn tasks.named('jar'), e2eRuntimeMetadata
+    archiveClassifier = 'e2e'
+    from({ zipTree(tasks.named('jar', Jar).get().archiveFile.get().asFile) }) {
+        exclude 'META-INF/jarjar/metadata.json'
+    }
+    from(configurations.e2eCommonRuntime) {
+        into 'META-INF/jarjar'
+    }
+    from(configurations.e2eClientRuntime) {
+        into 'META-INF/jarjar'
+    }
+    from(layout.buildDirectory.file('generated/e2eRuntime/META-INF/jarjar/metadata.json')) {
+        into 'META-INF/jarjar'
+    }
+}
+
+tasks.named('build').configure {
+    finalizedBy e2eRuntimeJar
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

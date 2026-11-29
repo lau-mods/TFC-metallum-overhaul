@@ -66,6 +66,14 @@
       "required": false
     },
     {
+      "id": "#tfcm:butchery/tools/tungsten_steel",
+      "required": false
+    },
+    {
+      "id": "#tfcm:prospecting/tools/tungsten_steel",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/tungsten_steel",
       "required": false
     },

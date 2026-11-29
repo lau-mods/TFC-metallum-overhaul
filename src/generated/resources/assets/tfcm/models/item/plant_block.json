@@ -18,5 +18,199 @@
         -2.75
       ]
     }
-  }
+  },
+  "overrides": [
+    {
+      "model": "tfcm:item/metal/butcher_knife/invar",
+      "predicate": {
+        "custom_model_data": 1
+      }
+    },
+    {
+      "model": "tfcm:item/metal/butcher_knife_head/invar",
+      "predicate": {
+        "custom_model_data": 2
+      }
+    },
+    {
+      "model": "tfcm:item/metal/skinning_knife/invar",
+      "predicate": {
+        "custom_model_data": 3
+      }
+    },
+    {
+      "model": "tfcm:item/metal/skinning_knife_head/invar",
+      "predicate": {
+        "custom_model_data": 4
+      }
+    },
+    {
+      "model": "tfcm:item/metal/bonesaw/invar",
+      "predicate": {
+        "custom_model_data": 5
+      }
+    },
+    {
+      "model": "tfcm:item/metal/bonesaw_head/invar",
+      "predicate": {
+        "custom_model_data": 6
+      }
+    },
+    {
+      "model": "tfcm:item/metal/gut_knife/invar",
+      "predicate": {
+        "custom_model_data": 7
+      }
+    },
+    {
+      "model": "tfcm:item/metal/gut_knife_head/invar",
+      "predicate": {
+        "custom_model_data": 8
+      }
+    },
+    {
+      "model": "tfcm:item/metal/butcher_knife/titanium",
+      "predicate": {
+        "custom_model_data": 9
+      }
+    },
+    {
+      "model": "tfcm:item/metal/butcher_knife_head/titanium",
+      "predicate": {
+        "custom_model_data": 10
+      }
+    },
+    {
+      "model": "tfcm:item/metal/skinning_knife/titanium",
+      "predicate": {
+        "custom_model_data": 11
+      }
+    },
+    {
+      "model": "tfcm:item/metal/skinning_knife_head/titanium",
+      "predicate": {
+        "custom_model_data": 12
+      }
+    },
+    {
+      "model": "tfcm:item/metal/bonesaw/titanium",
+      "predicate": {
+        "custom_model_data": 13
+      }
+    },
+    {
+      "model": "tfcm:item/metal/bonesaw_head/titanium",
+      "predicate": {
+        "custom_model_data": 14
+      }
+    },
+    {
+      "model": "tfcm:item/metal/gut_knife/titanium",
+      "predicate": {
+        "custom_model_data": 15
+      }
+    },
+    {
+      "model": "tfcm:item/metal/gut_knife_head/titanium",
+      "predicate": {
+        "custom_model_data": 16
+      }
+    },
+    {
+      "model": "tfcm:item/metal/butcher_knife/netherite",
+      "predicate": {
+        "custom_model_data": 17
+      }
+    },
+    {
+      "model": "tfcm:item/metal/butcher_knife_head/netherite",
+      "predicate": {
+        "custom_model_data": 18
+      }
+    },
+    {
+      "model": "tfcm:item/metal/skinning_knife/netherite",
+      "predicate": {
+        "custom_model_data": 19
+      }
+    },
+    {
+      "model": "tfcm:item/metal/skinning_knife_head/netherite",
+      "predicate": {
+        "custom_model_data": 20
+      }
+    },
+    {
+      "model": "tfcm:item/metal/bonesaw/netherite",
+      "predicate": {
+        "custom_model_data": 21
+      }
+    },
+    {
+      "model": "tfcm:item/metal/bonesaw_head/netherite",
+      "predicate": {
+        "custom_model_data": 22
+      }
+    },
+    {
+      "model": "tfcm:item/metal/gut_knife/netherite",
+      "predicate": {
+        "custom_model_data": 23
+      }
+    },
+    {
+      "model": "tfcm:item/metal/gut_knife_head/netherite",
+      "predicate": {
+        "custom_model_data": 24
+      }
+    },
+    {
+      "model": "tfcm:item/metal/butcher_knife/tungsten_steel",
+      "predicate": {
+        "custom_model_data": 25
+      }
+    },
+    {
+      "model": "tfcm:item/metal/butcher_knife_head/tungsten_steel",
+      "predicate": {
+        "custom_model_data": 26
+      }
+    },
+    {
+      "model": "tfcm:item/metal/skinning_knife/tungsten_steel",
+      "predicate": {
+        "custom_model_data": 27
+      }
+    },
+    {
+      "model": "tfcm:item/metal/skinning_knife_head/tungsten_steel",
+      "predicate": {
+        "custom_model_data": 28
+      }
+    },
+    {
+      "model": "tfcm:item/metal/bonesaw/tungsten_steel",
+      "predicate": {
+        "custom_model_data": 29
+      }
+    },
+    {
+      "model": "tfcm:item/metal/bonesaw_head/tungsten_steel",
+      "predicate": {
+        "custom_model_data": 30
+      }
+    },
+    {
+      "model": "tfcm:item/metal/gut_knife/tungsten_steel",
+      "predicate": {
+        "custom_model_data": 31
+      }
+    },
+    {
+      "model": "tfcm:item/metal/gut_knife_head/tungsten_steel",
+      "predicate": {
+        "custom_model_data": 32
+      }
+    }
+  ]
 }

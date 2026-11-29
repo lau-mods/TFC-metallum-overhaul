@@ -299,6 +299,101 @@
         "AGENTS.md",
         ".tmp/ (verification scripts, not committed)"
       ]
+    },
+    {
+      "id": "M15",
+      "features": [
+        "F-030"
+      ],
+      "dependsOn": [
+        "M03",
+        "M04",
+        "M05",
+        "M12",
+        "M13",
+        "M14"
+      ],
+      "approach": "First extract and audit the exact Minecraft 1.21.1/NeoForge Survivor's Butchery release in `.tmp/`. Record its version, licence, public item classes/factories, the existing nine TFC tool and head IDs, the original simple assembly recipe IDs, the tool tags used for process recognition, tier/fortune/carcass checks, JEI/HUD classifications, and the exact knife/saw head anvil rules and heat/melt values. Add `survivorsbutchercraft` as an optional AFTER/BOTH dependency, plus a compileOnly API artifact and a dedicated GameTest runtime artifact. Never package the mod or class-load it when absent.\n\nAdd an optional-import-free common table for the four tool types (`butcher_knife`, `skinning_knife`, `bonesaw`, `gut_knife`), their head IDs, knife/saw assembly family, anvil rules, and the 13 target metals (`ToolMetal` x4 plus the nine `TfcMetal.hasTools()` metals). Under `compat/survivorsbutchercraft`, guard registration with `ModList` and register the 32 TFCM items (4 tools + 4 heads for each of the four metals) using the mod's public item classes/factories. Use `ToolMetal.toolTier()` for durability, speed, attack, enchantability and repair material, preserve metal rarity, and apply `TFCMConfig.isMetalEnabled`. The existing nine TFC tools remain the mod's items. If recognition is class-based, use the public base classes; only if no public predicate exists add a narrow optional integration hook, never replace yield, durability, fortune or carcass logic.\n\nGenerate data through a new provider that imports no optional classes. Produce 16 anvil head recipes for the four TFCM metals (one ingot, metal tier, copied head rules, `apply_bonus`), 16 new assembly recipes, and 36 overrides of the nine TFC tools' original recipe IDs. All four tool types reuse the M05 knife/saw layouts: tier 2 and below use the simplified knife layout (leather string, glue) or saw layout (rivet, leather string); tier 3 and above use the full knife layout (two rivets, handle, ring, glue) or full saw layout (two rivets, handle, wire, leather string, glue). The head occupies the same `input_row`/`input_column` as the blade in M05, and the result uses `tfc:copy_forging_bonus`. Use same-metal tags for rivets, rings and wires, and the same handle/glue/leather tags as the existing knife/saw recipes. This gives 52 finished-tool recipes, and no old head-plus-stick recipe remains. Overwrite the exact existing recipe IDs in `data/survivorsbutchercraft/` for the nine TFC metals and document the intended compatibility override in `AGENTS.md`.\n\nAdd all 52 tools to the actual Survivor's Butchery process tags, add the 32 TFCM items to TFC metal/tool/rack tags, and ensure its dedicated-tool, tier-yield, durability, Fortune, carcass, JEI and HUD paths resolve them. Do not add generic `c:tools/knife` or `c:tools/saw` entries unless the target mod's public contract requires it. Generate heating, item heat/size, models, item tags and translations for the 32 new items. Heating mirrors the mod's corresponding knife/saw metal amounts, temperature and durability-based melt correction; finished tools use `use_durability`. Item heat/size follows F-027, using optional tag ingredients where TFC ignores load conditions. Textures use TFCM metal palettes with fixed wood/leather pixels; use project-created neutral silhouettes if source art cannot be reused. Record any imported art in `LICENCE`. Recipe/tag/heat/size data for the four TFCM metals carries both `neoforge:mod_loaded` and the appropriate `tfcm:metal_enabled` condition; the nine TFC overrides carry `neoforge:mod_loaded`. Collection tags use optional entries. Do not add Meat Hook, carcasses, food or another butchering process.\n\nVerify with `./gradlew runData`, compile/build, the existing no-mod GameTest run (32 items absent and clean startup), a new Survivor's Butchery GameTest run (registration, 16 forged heads, 52 assembly recipes, old recipes absent, heat/size/rack/tags, class/tag recognition and JEI/HUD data), and a separate disabled-titanium run (8 titanium items and their resources gone, other 24 intact). Add acceptance entries, an E2E client scenario for models/JEI/HUD and in-game tool use, and update `AGENTS.md` with the final IDs, tag names and verification status.",
+      "scope": [
+        "build.gradle",
+        "gradle.properties",
+        "src/main/templates/META-INF/neoforge.mods.toml",
+        "src/main/java/net/claustra01/tfcm/TFCM.java",
+        "src/main/java/net/claustra01/tfcm/common/tool/butchery/",
+        "src/main/java/net/claustra01/tfcm/compat/survivorsbutchercraft/",
+        "src/main/java/net/claustra01/tfcm/datagen/ButcheryDataProvider.java",
+        "src/main/java/net/claustra01/tfcm/datagen/TFCMDataGenerators.java",
+        "src/main/resources/assets/tfcm/lang/",
+        "src/main/resources/assets/tfcm/textures/item/metal/",
+        "src/main/resources/assets/tfcm/models/item/metal/",
+        "src/generated/resources/assets/tfcm/models/item/metal/",
+        "src/generated/resources/data/tfcm/recipe/",
+        "src/generated/resources/data/tfcm/tfc/item_heat/",
+        "src/generated/resources/data/tfcm/tfc/item_size/",
+        "src/generated/resources/data/tfcm/tags/",
+        "src/generated/resources/data/tfc/tags/item/",
+        "src/generated/resources/data/c/tags/item/",
+        "src/generated/resources/data/survivorsbutchercraft/recipe/",
+        "src/generated/resources/data/survivorsbutchercraft/tags/item/",
+        "src/gameTest/java/net/claustra01/tfcm/gametest/TFCMButcheryGameTests.java",
+        "src/gameTest/resources/m15/tfcm-common.toml",
+        "tests/acceptance.json",
+        "tests/e2e/butchery-tools.mjs",
+        ".harness-config.json",
+        "tools/textures/regenerate.py",
+        "tools/textures/reference/survivorsbutchery/",
+        "AGENTS.md",
+        "LICENCE"
+      ]
+    },
+    {
+      "id": "M16",
+      "features": [
+        "F-031"
+      ],
+      "dependsOn": [
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M12",
+        "M13",
+        "M14",
+        "M15"
+      ],
+      "approach": "Audit the exact Minecraft 1.21.1 / NeoForge release of Precision Prospecting (`precisionprospecting`) from its published JAR into `.tmp/`: record version, licence, public tool item classes/factories, the nine existing TFC tool/head IDs and recipe IDs, server config keys, prospecting result classes, mineral tag name, and the representative-ore mechanism. Pin that release as an optional compileOnly dependency and a dedicated GameTest runtime, add it to `neoforge.mods.toml` as optional AFTER/BOTH, and never class-load it unless `ModList` reports it present.\n\nAdd an optional-import-free common table for the three tool types (`prospector_hammer`, `prospector_drill`, `mineral_prospector`) and heads, including their 200/200/400 mB amounts and anvil inputs/rules, plus a `ProspectingMetal` table covering the four `ToolMetal` metals and PP's nine TFC metals. Under `compat/precisionprospecting`, guard registration with `ModList` and register the 24 `tfcm:metal/<tool|head>/<metal>` items using PP's public item implementations, `ToolMetal.toolTier()`, metal rarity, repair ingredient, and `TFCMConfig.isMetalEnabled`. Heads are plain items. Do not add molds, knapping, casting, or alter PP's existing TFC items. Delegate range, centre displacement, false-negative, count display, ore selection, durability consumption and prospecting events to PP; add no TFCM config and no tier 6/7 bonuses.\n\nGenerate 12 anvil head recipes for the four TFCM metals with the specified inputs, rules, metal tier and `apply_bonus`. Generate 12 new TFCM assembly recipes and 27 exact-ID overrides for PP's nine TFC metals, all using the TFCM Propick layouts: Copper `NX/HN` with plant string; tier 2 `NX/HG` with rivet and glue; tier 3+ ` NX/GHR/RL ` with rivet, two rings, leather string and glue. Use same-metal component tags, place the head at the same `input_row`/`input_column`, use `tfc:copy_forging_bonus`, and leave no head-and-stick recipe. Generate heating with 200/200/400 mB and `use_durability` on finished tools, item heat/forging/welding values, PP-equivalent size/weight, and the required metal/tool/head/rack/category tags. New TFCM content gets both `neoforge:mod_loaded` and `tfcm:metal_enabled`; the nine PP overrides get only `neoforge:mod_loaded`. Use optional tag entries and omit disabled metal/ore content so F-026 leaves no broken references.\n\nUse the existing `tfc:prospectable` integration for every TFCM and F-025 ore block, including Chromite only with FirmaLife. Add a canonical-series mapping through PP's representative-ore mechanism so grades and hosts of one series aggregate, while different series producing the same metal stay separate; if no public mapping hook exists, add only a narrow optional mapping hook and never replace PP's scan, range, false-negative or durability logic. Generate `precisionprospecting:prospectable_mineral` for Quartz, Fluorite and the 17 TFC non-metal Nether/End variants only, excluding Carobbiite, graded metal ores and geode blocks. Keep small ores, ore items, processing intermediates and YAML veins out of detection counts.\n\nAdd 24 metal-palette textures and matching models/translations. Reuse PP sprite silhouettes only when their licence permits; otherwise create compatible project-created silhouettes, preserve wooden and leather pixels, and apply the existing metal L correction. Record any imported art in `LICENCE` and update the texture regeneration/check table. Add `TFCMProspectingGameTests` covering conditional 24-item registration, head forging, all 39 assemblies and old-recipe absence, bonus propagation, range/offset/false-negative behaviour, ore aggregation and mineral exclusions, Nether/End/Chromite, heat/size/tags, durability melt correction, and disabled Titanium/Galena. Add no-PP, PP, PP+FirmaLife and disabled-config GameTest runs, acceptance entries, and `tests/e2e/prospecting-tools.mjs` for models/JEI/HUD plus wall/floor/ceiling use with changed PP server config. Verify with `./gradlew runData`, `./gradlew classes build`, all GameTest runs, the E2E scenario, and `regenerate.py --check`; update `AGENTS.md`.",
+      "scope": [
+        "build.gradle",
+        "gradle.properties",
+        "src/main/templates/META-INF/neoforge.mods.toml",
+        "src/main/java/net/claustra01/tfcm/TFCM.java",
+        "src/main/java/net/claustra01/tfcm/common/tool/prospecting/",
+        "src/main/java/net/claustra01/tfcm/compat/precisionprospecting/",
+        "src/main/java/net/claustra01/tfcm/datagen/ProspectingDataProvider.java",
+        "src/main/java/net/claustra01/tfcm/datagen/TFCMDataGenerators.java",
+        "src/main/resources/assets/tfcm/lang/",
+        "src/main/resources/assets/tfcm/textures/item/metal/",
+        "src/main/resources/assets/tfcm/models/item/metal/",
+        "src/generated/resources/assets/tfcm/models/item/metal/",
+        "src/generated/resources/data/tfcm/recipe/",
+        "src/generated/resources/data/tfcm/tfc/item_heat/",
+        "src/generated/resources/data/tfcm/tfc/item_size/",
+        "src/generated/resources/data/tfcm/tags/",
+        "src/generated/resources/data/tfc/tags/",
+        "src/generated/resources/data/c/tags/",
+        "src/generated/resources/data/precisionprospecting/recipe/",
+        "src/generated/resources/data/precisionprospecting/tags/",
+        "src/gameTest/java/net/claustra01/tfcm/gametest/TFCMProspectingGameTests.java",
+        "src/gameTest/resources/m16/tfcm-common.toml",
+        "tests/acceptance.json",
+        "tests/e2e/prospecting-tools.mjs",
+        ".harness-config.json",
+        "tools/textures/regenerate.py",
+        "tools/textures/reference/precisionprospecting/",
+        "AGENTS.md",
+        "LICENCE"
+      ]
     }
   ]
 }

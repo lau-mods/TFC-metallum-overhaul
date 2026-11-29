@@ -16,6 +16,14 @@
     {
       "id": "tfcm:metal/pommel/netherite",
       "required": false
+    },
+    {
+      "id": "#tfcm:butchery/metal_items/netherite",
+      "required": false
+    },
+    {
+      "id": "#tfcm:prospecting/metal_items/netherite",
+      "required": false
     }
   ]
 }

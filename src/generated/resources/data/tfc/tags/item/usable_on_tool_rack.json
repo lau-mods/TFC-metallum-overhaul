@@ -412,6 +412,14 @@
     {
       "id": "tfcm:metal/excavator/tungsten_steel",
       "required": false
+    },
+    {
+      "id": "#tfcm:butchery/tool_rack",
+      "required": false
+    },
+    {
+      "id": "#tfcm:prospecting/tool_rack",
+      "required": false
     }
   ]
 }

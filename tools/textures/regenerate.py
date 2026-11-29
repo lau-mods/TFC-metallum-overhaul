@@ -105,6 +105,16 @@ STANDARD = {'ingot','double_ingot','sheet','double_sheet','rod'}
 EXTENDED = {'foil','gear','heavy_sheet','nail','ring','rivet','screw','stamen','wire'}
 ARMOR = {'helmet','chestplate','greaves','boots','unfinished_helmet','unfinished_chestplate','unfinished_greaves','unfinished_boots','horse_armor'}
 FIXED_TOOLS = {'fishing_rod','pickaxe','propick','axe','shovel','hoe','chisel','hammer','saw','javelin','sword','mace','knife','scythe','shears'}
+BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',
+             'skinning_knife': 'knife', 'skinning_knife_head': 'knife_blade',
+             'bonesaw': 'saw', 'bonesaw_head': 'saw_blade',
+             'gut_knife': 'knife', 'gut_knife_head': 'knife_blade'}
+PROSPECTING_TOOLS = ('prospector_hammer', 'prospector_drill', 'mineral_prospector')
+PROSPECTING = {*PROSPECTING_TOOLS, *(tool+'_head' for tool in PROSPECTING_TOOLS)}
+# Precision Prospecting uses a larger metal fitting on tier 5 tools than on
+# tier 3 tools. Keep the highest existing tier's design for tiers 6 and 7.
+PROSPECTING_SHAPES = dict(invar='wrought_iron', titanium='red_steel',
+                          netherite='red_steel', tungsten_steel='red_steel')
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
 PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
@@ -196,7 +206,8 @@ def build_recipes(image):
                 add(target, source.relative_to(ASSETS).as_posix(), colors, fixed=rock_pixels, discrete=True)
     for path in sorted((ASSETS/'tfcm/textures/item/metal').glob('*/*.png')):
         form,metal = path.parent.name,path.stem
-        if metal == 'magnox' or metal in AD_ASTRA_METAL_BASES:
+        if (form in BUTCHERY or form in PROSPECTING
+                or metal == 'magnox' or metal in AD_ASTRA_METAL_BASES):
             continue
         suffix = ''
         if form=='shield' and metal.endswith(('_front','_back')):
@@ -256,6 +267,40 @@ def build_recipes(image):
                 options['fixed']=tool_fixed(form,shape,[tfc(form,comparison)])
                 options['tone_fixed']=tool_fixed(form,tone,[tfc(form,other(base,form))])
         add(path,shape,colors,tone,**options)
+    for form,source_form in BUTCHERY.items():
+        head = form.endswith('_head')
+        namespace = 'survivorsbutchercraft' if head else 'butchercraft'
+        shape = ref(f'{namespace}/{form}.png')
+        # Butchercraft's metal pixels are achromatic; colored pixels are the
+        # original wooden grip. Use TFC's material-specific brightness range
+        # without borrowing its Knife/Saw geometry.
+        grip = [i for i,(r,g,b,a) in enumerate(pixels(image(shape)))
+                if a and not r == g == b] if not head else []
+        for metal in TOOL_SHAPES:
+            path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
+            base = METAL_BASES[metal]
+            tone = tfc(source_form,base)
+            options = {'fixed': grip}
+            if not head:
+                options['tone_fixed'] = tool_fixed(source_form,tone,[tfc(source_form,other(base,source_form))])
+            add(path,shape,original(metal),tone,**options)
+    for form in sorted(PROSPECTING):
+        head = form.endswith('_head')
+        head_form = form if head else form+'_head'
+        for metal,shape_base in PROSPECTING_SHAPES.items():
+            path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
+            base = METAL_BASES[metal]
+            shape = ref(f'precisionprospecting/{form}/{shape_base}.png')
+            tone = ref(f'precisionprospecting/{head_form}/{base}.png')
+            options = {}
+            if not head:
+                # The corresponding original head contains the full metal
+                # palette, including shades used on the fittings. Classify
+                # by color, not by positions shared with a different tier.
+                head_palette = set(palette(image(ref(f'precisionprospecting/{head_form}/{shape_base}.png'))))
+                options['fixed'] = [i for i,p in enumerate(pixels(image(shape)))
+                                    if p[3] and p[:3] not in head_palette]
+            add(path,shape,original(metal),tone,**options)
     for namespace,form in [('tfcm','block'),('tfcm','smooth'),('tfc','smooth')]:
         for path in sorted((ASSETS/f'{namespace}/textures/block/metal/{form}').glob('*.png')):
             if path.stem == 'magnox' or path.stem in AD_ASTRA_METAL_BASES:
@@ -404,6 +449,10 @@ def main():
              'tfcm/textures/models/armor','tfcm/textures/entity/projectiles','tfcm/textures/item/ore_processing',
              'tfcm/textures/entity/horse/armor']
     expected = {p.relative_to(ASSETS).as_posix() for directory in roots for p in (ASSETS/directory).rglob('*.png')}
+    expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
+                    for form in BUTCHERY for metal in TOOL_SHAPES)
+    expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
+                    for form in PROSPECTING for metal in PROSPECTING_SHAPES)
     expected.update(f'tfcm/textures/entity/horse/armor/horse_armor_{m}.png' for m in ARMOR_BASES)
     expected.update(r['output'] for r in recipes if r.get('palette') == 'immersivetechnology/magnox-palette.json')
     expected.update(r['output'] for r in recipes if r.get('discrete'))

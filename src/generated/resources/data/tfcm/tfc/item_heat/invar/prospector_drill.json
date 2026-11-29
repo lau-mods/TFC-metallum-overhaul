@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "precisionprospecting"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "invar"
+    }
+  ],
+  "forging_temperature": 750.0,
+  "heat_capacity": 11.426666,
+  "ingredient": {
+    "tag": "tfcm:prospecting/prospector_drill/invar"
+  },
+  "welding_temperature": 1000.0
+}

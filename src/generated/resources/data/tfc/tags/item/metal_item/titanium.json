@@ -16,6 +16,14 @@
     {
       "id": "tfcm:metal/pommel/titanium",
       "required": false
+    },
+    {
+      "id": "#tfcm:butchery/metal_items/titanium",
+      "required": false
+    },
+    {
+      "id": "#tfcm:prospecting/metal_items/titanium",
+      "required": false
     }
   ]
 }

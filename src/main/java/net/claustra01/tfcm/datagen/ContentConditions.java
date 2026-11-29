@@ -30,10 +30,10 @@ final class ContentConditions {
         return modLoaded("firmalife");
     }
 
-    static JsonObject modLoaded(String mod) {
+    static JsonObject modLoaded(String modId) {
         JsonObject condition = new JsonObject();
         condition.addProperty("type", "neoforge:mod_loaded");
-        condition.addProperty("modid", mod);
+        condition.addProperty("modid", modId);
         return condition;
     }
 

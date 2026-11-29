@@ -1,34 +1,55 @@
 {
+  "parallel": 3,
   "gradle": {
     "compile": "classes",
     "build": "build",
     "gameTest": "runGameTestServer"
   },
   "agents": {
+    "plan": {
+      "type": "opencode",
+      "command": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "effort": "max"
+    },
     "implementation": {
+      "type": "codex",
       "command": "codex",
-      "model": "gpt-6-sol",
-      "effort": "medium",
-      "fast": false,
-      "provider": null
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "fast": false
     },
     "codeReview": {
-      "command": "claude",
-      "model": "claude-sonnet-5-5",
-      "effort": "medium"
+      "command": "opencode",
+      "initial": {
+          "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": null
+      },
+      "retry": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": null
+      },
+      "type": "opencode"
     },
     "e2eReview": {
-      "command": "claude",
-      "model": "claude-sonnet-5-5",
-      "effort": "high"
+      "command": "opencode",
+      "initial": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": null
+      },
+      "retry": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "effort": null
+      },
+      "type": "opencode"
     }
   },
   "runtime": {
-    "command": ".harness-state/runtime/pilot/node_modules/.bin/mct",
+    "command": "tests/e2e/mct-prospecting-runtime.mjs",
     "server": {
       "directory": ".harness-state/runtime/server",
       "command": [
-        "./run.sh",
+        "../../../tests/e2e/start-prospecting-server.mjs",
         "--nogui"
       ],
       "address": "127.0.0.1:25583",

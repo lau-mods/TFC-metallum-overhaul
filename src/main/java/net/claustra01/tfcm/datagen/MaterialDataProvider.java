@@ -9,6 +9,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import net.claustra01.tfcm.common.material.MaterialPart;
+import net.claustra01.tfcm.common.tool.ToolMetal;
+import net.claustra01.tfcm.common.tool.butchery.ButcheryToolType;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
@@ -74,7 +76,27 @@ public final class MaterialDataProvider implements DataProvider {
         JsonObject display = new JsonObject();
         display.add("thirdperson_righthand", thirdPerson);
         json.add("display", display);
+        JsonArray overrides = new JsonArray();
+        int customModelData = 1;
+        for (ToolMetal metal : ToolMetal.values()) {
+            for (ButcheryToolType type : ButcheryToolType.values()) {
+                customModelData = addButcheryDisplayModel(overrides, customModelData, type.tool(), metal);
+                customModelData = addButcheryDisplayModel(overrides, customModelData, type.head(), metal);
+            }
+        }
+        json.add("overrides", overrides);
         return json;
+    }
+
+    private static int addButcheryDisplayModel(JsonArray overrides, int customModelData, String part,
+            ToolMetal metal) {
+        JsonObject override = new JsonObject();
+        JsonObject predicate = new JsonObject();
+        predicate.addProperty("custom_model_data", customModelData);
+        override.add("predicate", predicate);
+        override.addProperty("model", "tfcm:item/metal/" + part + "/" + metal.getSerializedName());
+        overrides.add(override);
+        return customModelData + 1;
     }
 
     private static JsonArray floats(float x, float y, float z) {
