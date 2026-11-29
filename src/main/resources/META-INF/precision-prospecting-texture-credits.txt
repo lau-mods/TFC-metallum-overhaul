@@ -1,0 +1,5 @@
+Precision Prospecting 2.1 texture variants
+Original texture artwork: NotEnoughMail, https://github.com/Notenoughmail/precision-prospecting
+Source release: https://modrinth.com/mod/precision-prospecting/version/6byVqPH3
+Original artwork and recolored variants: EUPL-1.2 (https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
+Modifications: TFCM metal palette transfer; original geometry and tier-specific wooden grips preserved.

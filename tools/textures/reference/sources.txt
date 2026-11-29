@@ -57,3 +57,5 @@ Monazite: TFC Metallum U 1.0.8, assets/tfc_metallum/textures/{block,item}/ore/*_
 
 Butchercraft 2.6.5 (CurseForge file 7777338, CC-BY-NC-SA-4.0): butchercraft/{butcher_knife,skinning_knife,bonesaw,gut_knife}.png from assets/butchercraft/textures/item/{butcherknife,skinningknife,bonesaw,gutknife}.png.
 Survivor's Butchery 2.0.8-beta (CurseForge file 9480854, CC-BY-NC-SA-4.0): survivorsbutchercraft/<tool>_head.png from assets/survivorsbutchercraft/textures/item/metal/<tool>_head/wrought_iron.png.
+
+Precision Prospecting 2.1 (Modrinth version 6byVqPH3, EUPL-1.2, NotEnoughMail): precisionprospecting/<form>/<metal>.png from assets/precisionprospecting/textures/item/metal/<form>/<metal>.png (Wrought Iron and Red Steel for geometry; Steel and Black Steel heads for lightness references).

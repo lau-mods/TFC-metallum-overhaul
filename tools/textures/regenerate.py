@@ -100,9 +100,12 @@ BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',
              'skinning_knife': 'knife', 'skinning_knife_head': 'knife_blade',
              'bonesaw': 'saw', 'bonesaw_head': 'saw_blade',
              'gut_knife': 'knife', 'gut_knife_head': 'knife_blade'}
-PROSPECTING = {'prospector_hammer': 'hammer', 'prospector_hammer_head': 'hammer_head',
-               'prospector_drill': 'chisel', 'prospector_drill_head': 'chisel_head',
-               'mineral_prospector': 'propick', 'mineral_prospector_head': 'propick_head'}
+PROSPECTING_TOOLS = ('prospector_hammer', 'prospector_drill', 'mineral_prospector')
+PROSPECTING = {*PROSPECTING_TOOLS, *(tool+'_head' for tool in PROSPECTING_TOOLS)}
+# Precision Prospecting uses a larger metal fitting on tier 5 tools than on
+# tier 3 tools. Keep the highest existing tier's design for tiers 6 and 7.
+PROSPECTING_SHAPES = dict(invar='wrought_iron', titanium='red_steel',
+                          netherite='red_steel', tungsten_steel='red_steel')
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
 PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
@@ -253,18 +256,22 @@ def build_recipes(image):
             if not head:
                 options['tone_fixed'] = tool_fixed(source_form,tone,[tfc(source_form,other(base,source_form))])
             add(path,shape,original(metal),tone,**options)
-    for form,source_form in PROSPECTING.items():
+    for form in sorted(PROSPECTING):
         head = form.endswith('_head')
-        for metal in TOOL_SHAPES:
+        head_form = form if head else form+'_head'
+        for metal,shape_base in PROSPECTING_SHAPES.items():
             path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
-            shape_base,comparison = TOOL_SHAPES[metal]
             base = METAL_BASES[metal]
-            shape = tfc(source_form,shape_base)
-            tone = tfc(source_form,base)
+            shape = ref(f'precisionprospecting/{form}/{shape_base}.png')
+            tone = ref(f'precisionprospecting/{head_form}/{base}.png')
             options = {}
             if not head:
-                options['fixed'] = tool_fixed(source_form,shape,[tfc(source_form,comparison)])
-                options['tone_fixed'] = tool_fixed(source_form,tone,[tfc(source_form,other(base,source_form))])
+                # The corresponding original head contains the full metal
+                # palette, including shades used on the fittings. Classify
+                # by color, not by positions shared with a different tier.
+                head_palette = set(palette(image(ref(f'precisionprospecting/{head_form}/{shape_base}.png'))))
+                options['fixed'] = [i for i,p in enumerate(pixels(image(shape)))
+                                    if p[3] and p[:3] not in head_palette]
             add(path,shape,original(metal),tone,**options)
     for namespace,form in [('tfcm','block'),('tfcm','smooth'),('tfc','smooth')]:
         for path in sorted((ASSETS/f'{namespace}/textures/block/metal/{form}').glob('*.png')):
@@ -400,6 +407,8 @@ def main():
     expected = {str(p.relative_to(ASSETS)) for directory in roots for p in (ASSETS/directory).rglob('*.png')}
     expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
                     for form in BUTCHERY for metal in TOOL_SHAPES)
+    expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
+                    for form in PROSPECTING for metal in PROSPECTING_SHAPES)
     expected.update(f'tfcm/textures/entity/horse/armor/horse_armor_{m}.png' for m in ARMOR_BASES)
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
     assert len(ore_palettes) == 37
