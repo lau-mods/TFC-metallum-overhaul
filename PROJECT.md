@@ -1042,6 +1042,108 @@ Preconditions: Survivor's Butcheryを導入し、`disabledMetals=["titanium"]` �
 Action: ゲームを再起動する。  
 Expected Result: Titanium製の専用工具と工具頭8種類および関連レシピ・タグ・Heat定義が無効となり、他金属の連携機能は維持される。
 
+### F-031: Precision Prospecting工具・鉱石連携
+#### Description
+
+Precision Prospecting (`precisionprospecting`) のMinecraft 1.21.1 / NeoForge対応版を任意依存とし、導入時に限り、`invar`、`titanium`、`netherite`、`tungsten_steel` の4金属について以下の専用工具と工具頭を登録する。
+
+| 工具 | 完成工具ID | 工具頭ID |
+|---|---|---|
+| Prospector's Hammer | `prospector_hammer` | `prospector_hammer_head` |
+| Prospector's Drill | `prospector_drill` | `prospector_drill_head` |
+| Mineral Prospector | `mineral_prospector` | `mineral_prospector_head` |
+
+アイテムIDは `tfcm:metal/<tool>/<metal>` および `tfcm:metal/<head>/<metal>` とする。工具性能はF-007の素材tierに従い、探鉱処理はPrecision Prospectingの対応工具と同一の規則を使用する。
+
+Precision Prospectingのサーバー設定による探鉱範囲および中心変位の変更を追加工具にも適用する。独自の探鉱範囲設定を設けない。
+
+偽陰性率、検出数に応じた表示、複数鉱石の選択、耐久消費および探鉱イベントはPrecision Prospectingの既存規則に従う。Tier 5以上の偽陰性率は0%とし、Tier 6・7に独自の探鉱精度や範囲ボーナスを付与しない。
+
+工具頭は以下の材料および鍛造操作で製造する。金床tierは対象金属のtierとし、鍛造ボーナスを完成工具へ継承する。
+
+| 工具頭 | 入力材料 | 鍛造操作 | 金属量 |
+|---|---|---|---:|
+| Prospector's Hammer Head | Double Ingot ×1 | `punch_last`, `shrink_not_last` | 200 mB |
+| Prospector's Drill Head | Tuyere ×1 | `punch_last`, `hit_any`, `hit_any` | 400 mB |
+| Mineral Prospector Head | Double Ingot ×1 | `hit_last`, `draw_not_last` | 200 mB |
+
+Precision Prospectingの既存Head Mold、Knapping、HeatingおよびCastingは維持する。追加4金属には既存の上位金属と同様に金床加工による工具頭の製造を適用する。新たな鋳型や上位金属の鋳造経路は追加しない。
+
+完成工具の組立にはF-006およびF-007で定義した部品組立方式を適用する。3種類の探鉱工具はすべてTFCMのPropick組立レシピと同一のクラフト配置、材料、数量および素材tier別の組立規則を使用する。工具頭と完成品のみを対応する工具へ置き換える。
+
+| 金属 | 組立材料 |
+|---|---|
+| Copper | Tool Head、Medium Handle、Plant String ×2 |
+| Bronze、Black Bronze、Bismuth Bronze | Tool Head、Medium Handle、Rivet、Glue |
+| Tier 3以上 | Tool Head、Medium Handle、Rivet、Ring ×2、Leather String、Glue |
+
+金属製の組立部品は完成工具と同一金属のものを要求する。
+
+Precision Prospectingが提供する既存TFC金属9種類の完成工具についても、同じ規則で既存の組立レシピを上書きする。工具頭と木製の棒だけで完成工具を製造する旧レシピは残さない。
+
+工具頭および完成工具の基準溶融量は、Precision Prospectingと同様にProspector's HammerとMineral Prospectorを200 mB、Prospector's Drillを400 mBとする。完成工具の再溶融量には残存耐久値を反映する。Heatおよび鍛造・溶接温度は対象金属の定義に従う。
+
+F-009およびF-025で登録するすべての鉱石ブロックについて、Precision Prospectingの探鉱処理に統合する。
+
+Prospector's HammerおよびProspector's Drillには `tfc:prospectable` を通じて、以下の鉱石ブロックを検出対象とする。
+
+- TFCM独自鉱石21種類の全品位・全母岩バリアント。
+- TFC既存鉱石のNetherrack・End Stoneバリアント。
+- FirmaLife導入時のChromiteのNetherrack・End Stoneバリアント。
+
+Mineral Prospectorには `precisionprospecting:prospectable_mineral` を通じて、Quartz、FluoriteおよびTFC既存の非金属鉱物17種類のNetherrack・End Stoneバリアントを追加する。
+
+Carobbiiteは品位を持たないが、Berylliumの原料となる金属鉱石として扱うため、Mineral Prospectorの追加検出対象には含めない。Precision Prospectingが既に検出対象とするTFC鉱物の分類は変更しない。
+
+同一鉱石系列のTFCM追加ブロックは、品位・母岩の違いによって別の鉱石として集計しない。TFCの代表鉱石ブロックの仕組みに統合し、探鉱時には同一系列の検出数を合算する。生成金属が同一でも異なる鉱石系列は統合しない。
+
+直接クリックによる検出および範囲探鉱の双方で、適切な鉱石名を表示する。探鉱結果の判定には実際に配置された鉱石ブロックを使用し、YAMLの鉱脈生成定義、鉱石アイテム、Small Ore等の地表指標、加工中間体を鉱脈の検出数に加えない。晶洞の鉱物ブロックおよびClusterは本機能の追加検出対象外とする。
+
+各工具と工具頭にはF-027に従ってHeat、Size、Weight、Tag、修理材料、工具カテゴリおよび工具ラック対応を設定する。F-028に従って金属別のTexture、Model、翻訳を用意する。
+
+Precision Prospecting未導入時は関連工具・工具頭の登録、レシピ、専用タグおよび連携処理を無効とする。TFCMの通常のPropickおよび鉱石検出機能は維持する。F-026の金属・鉱石無効化設定を適用し、未登録アイテム・ブロックへの参照を残さない。
+
+#### Acceptance Criteria
+##### AC-F031-001: 条件付き登録
+Preconditions: Precision Prospecting導入時と未導入時の環境がある。  
+Action: 両環境で対象アイテムとレシピを確認する。  
+Expected Result: 導入時のみ4金属×6種類の計24アイテムが登録され、未導入時は関連コンテンツが登録されず正常に起動する。
+
+##### AC-F031-002: 工具頭の鍛造
+Preconditions: 対応金属のDouble Ingot、Tuyereおよび適正tierのAnvilがある。  
+Action: 各金属の3種類の工具頭を鍛造する。  
+Expected Result: 指定された材料、金属量、鍛造操作で工具頭が製造され、鍛造ボーナスが適用される。
+
+##### AC-F031-003: 部品組立と既存レシピの上書き
+Preconditions: Precision Prospectingの既存9金属とTFCMの追加4金属の工具頭および組立部品がある。  
+Action: 全13金属について3種類の探鉱工具を組み立てる。  
+Expected Result: 計39種類の完成工具に素材tier別の部品組立レシピが適用される。既存の簡易組立レシピは残らず、工具頭の鍛造ボーナスを継承する。
+
+##### AC-F031-004: 探鉱範囲と素材tier
+Preconditions: 4金属の各探鉱工具と検査範囲の内外に配置した鉱石がある。  
+Action: 壁、床、天井に対して各工具を使用し、Precision Prospectingの設定変更後も検査する。  
+Expected Result: 元Modと同じ探鉱範囲、方向、中心変位、偽陰性率およびクールダウンが適用される。Tier 5以上では偽陰性が発生しない。
+
+##### AC-F031-005: TFCM独自鉱石の検出
+Preconditions: F-009の全21鉱石について、品位・母岩の異なる鉱石ブロックを配置する。  
+Action: Prospector's HammerおよびProspector's Drillで直接検出と範囲探鉱を行う。  
+Expected Result: すべての追加鉱石を検出対象として認識し、同一系列の品位・母岩バリアントを合算して適切な鉱石名を表示する。
+
+##### AC-F031-006: Mineral Prospectorの検出対象
+Preconditions: Quartz、Fluorite、Carobbiite、品位あり金属鉱石および既存TFC非金属鉱物の追加ブロックがある。  
+Action: Mineral Prospectorで各鉱物を探査する。  
+Expected Result: Quartz、Fluoriteおよび対応するTFC非金属鉱物を検出する。Carobbiiteと品位あり金属鉱石を検出対象に追加しない。
+
+##### AC-F031-007: 異世界鉱石とFirmaLife
+Preconditions: F-025のNetherrack・End Stone鉱石およびFirmaLife導入時のChromiteがある。  
+Action: Nether・Endにおいて対象鉱石を探鉱する。  
+Expected Result: 各鉱石が対応する探鉱工具で正常に検出され、母岩やディメンションによって検出対象から除外されない。
+
+##### AC-F031-008: 金属・鉱石無効化
+Preconditions: Precision Prospectingを導入し、`disabledMetals=["titanium"]` および `disabledOres=["galena"]` を設定する。  
+Action: ゲームを再起動し、レジストリ、レシピ、タグ、Heatおよび探鉱処理を確認する。  
+Expected Result: Titanium製探鉱工具・工具頭6種類とGalenaの関連参照が無効となり、他の金属・鉱石の連携機能が維持される。
+
 ## Global Requirements
 
 1. **仕様の独立性**：このファイルの機能・数量・確率・対象系列を実装上の正本とする。現行版の非公開実装、過去のID一覧、内部クラス名、条件分岐に依存しない。
