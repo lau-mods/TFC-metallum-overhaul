@@ -50,6 +50,10 @@ public final class GeodeDataProvider implements DataProvider {
         JsonObject customWorldgen = new JsonObject();
         customWorldgen.addProperty("type", "tfcm:custom_worldgen");
         files.add(save(output, data, "tfcm/neoforge/biome_modifier/custom_worldgen", customWorldgen));
+        JsonObject noOpQuartz = new JsonObject();
+        noOpQuartz.addProperty("type", "minecraft:no_op");
+        noOpQuartz.add("config", new JsonObject());
+        files.add(save(output, data, "minecraft/worldgen/configured_feature/ore_quartz", noOpQuartz));
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
 

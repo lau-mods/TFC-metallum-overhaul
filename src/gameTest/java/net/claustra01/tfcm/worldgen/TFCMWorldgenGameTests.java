@@ -35,6 +35,7 @@ import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.GeodeConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.neoforged.fml.ModList;
@@ -490,6 +491,10 @@ public final class TFCMWorldgenGameTests {
                 require(CustomWorldgenBiomeModifier.isTFCVein(placed(helper, "firmalife", "vein/normal_chromite")),
                         "FirmaLife's vein would generate twice");
             }
+            var quartz = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
+                    .get(ResourceLocation.withDefaultNamespace("ore_quartz"));
+            require(quartz != null && quartz.feature() == Feature.NO_OP,
+                    "Vanilla minecraft:ore_quartz was not overridden with minecraft:no_op");
         });
     }
 
