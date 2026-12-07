@@ -132,7 +132,8 @@ final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
     private static List<Component> info(VeinDisplay vein) {
         String type = ResourceLocation.parse(vein.type()).getPath();
         List<Component> info = new ArrayList<>();
-        info.add(Component.translatable("tfcm.jei.ore_vein.dimension." + vein.dimension()));
+        info.add(Component.translatableWithFallback(
+                "tfcm.jei.ore_vein.dimension." + vein.dimension().replace(':', '.'), vein.dimension()));
         info.add(Component.translatable("tfcm.jei.ore_vein.type." + type));
         info.add(Component.translatable("tfcm.jei.ore_vein.y", vein.minY(), vein.maxY()));
         info.add(Component.translatable("tfcm.jei.ore_vein.rarity", vein.rarity()));

@@ -51,8 +51,9 @@ public final class TFCMFreshConfigGameTests {
                         "The complete ore ID comment is missing");
                 require(config.contains("disabledMetals = []") && config.contains("disabledOres = []"),
                         "A generated comment changed the config values");
-                for (String name : java.util.List.of("overworld", "nether", "end")) {
-                    require(Files.isRegularFile(FMLPaths.CONFIGDIR.get().resolve("tfcm/" + name + ".yaml")),
+                for (String name : java.util.List.of(
+                        "overworld.yaml", "minecraft/the_nether.yaml", "minecraft/the_end.yaml")) {
+                    require(Files.isRegularFile(FMLPaths.CONFIGDIR.get().resolve("tfcm/" + name)),
                             "The default worldgen file was not created: " + name);
                 }
                 require(TFCMConfig.isMetalEnabled(Metal.LEAD) && TFCMConfig.isOreEnabled("galena"),

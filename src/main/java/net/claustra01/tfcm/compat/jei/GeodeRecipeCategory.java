@@ -78,7 +78,8 @@ final class GeodeRecipeCategory implements IRecipeCategory<GeodeDisplay> {
                 .collect(Collectors.joining(", "));
         graphics.drawString(font, font.plainSubstrByWidth(name, getWidth()), 0, 0, TEXT_COLOR, false);
         List<Component> info = List.of(
-                Component.translatable("tfcm.jei.ore_vein.dimension." + geode.dimension()),
+                Component.translatableWithFallback(
+                        "tfcm.jei.ore_vein.dimension." + geode.dimension().replace(':', '.'), geode.dimension()),
                 Component.translatable("tfcm.jei.ore_vein.y", geode.minY(), geode.maxY()),
                 Component.translatable("tfcm.jei.ore_vein.rarity", geode.rarity()));
         for (int index = 0; index < info.size(); index++) {

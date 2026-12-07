@@ -28,8 +28,11 @@ import net.minecraft.world.level.levelgen.RandomSupport;
 import net.neoforged.fml.loading.FMLPaths;
 
 public final class YamlWorldgenLoader {
+    public static final String OVERWORLD = "minecraft:overworld";
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final List<String> FILES = List.of("overworld", "nether", "end");
+    private static final String OVERWORLD_FILE = "overworld.yaml";
+    private static final List<String> DEFAULT_FILES = List.of(
+            OVERWORLD_FILE, "minecraft/the_nether.yaml", "minecraft/the_end.yaml");
     private static final Set<String> VEIN_TYPES = Set.of("tfc:cluster_vein", "tfc:disc_vein",
             "tfc:kaolin_disc_vein", "tfc:pipe_vein");
 
@@ -42,12 +45,12 @@ public final class YamlWorldgenLoader {
     }
 
     static void installDefaults(Path directory) {
-        for (String name : FILES) {
-            Path file = directory.resolve(name + ".yaml");
+        for (String relativePath : DEFAULT_FILES) {
+            Path file = directory.resolve(relativePath);
             if (Files.exists(file)) continue;
-            try (InputStream defaults = YamlWorldgenLoader.class.getResourceAsStream(defaultResource(name))) {
+            try (InputStream defaults = YamlWorldgenLoader.class.getResourceAsStream(defaultResource(relativePath))) {
                 if (defaults == null) throw new IOException("missing bundled default");
-                Files.createDirectories(directory);
+                Files.createDirectories(file.getParent());
                 Files.copy(defaults, file);
             } catch (IOException exception) {
                 LOGGER.warn("Could not create TFCM worldgen file {}: {}", file, exception.getMessage());
@@ -56,22 +59,51 @@ public final class YamlWorldgenLoader {
     }
 
     static String defaultResource(String name) {
-        return "/tfcm/worldgen/" + name + ".yaml";
+        return "/tfcm/worldgen/" + name;
     }
 
     public static Map<String, Dimension> loadAll() {
-        Path directory = FMLPaths.CONFIGDIR.get().resolve("tfcm");
+        return loadAll(FMLPaths.CONFIGDIR.get().resolve("tfcm"));
+    }
+
+    static Map<String, Dimension> loadAll(Path directory) {
         Map<String, Dimension> result = new LinkedHashMap<>();
-        for (String name : FILES) {
-            Path file = directory.resolve(name + ".yaml");
-            try {
-                result.put(name, Files.exists(file) ? parse(name, Files.readString(file)) : Dimension.EMPTY);
-            } catch (IOException | RuntimeException exception) {
-                LOGGER.warn("Skipping invalid TFCM worldgen file {}: {}", file, exception.getMessage());
-                result.put(name, Dimension.EMPTY);
+        Path overworldFile = directory.resolve(OVERWORLD_FILE);
+        result.put(OVERWORLD, loadFile(OVERWORLD, overworldFile));
+        if (Files.isDirectory(directory)) {
+            try (var stream = Files.walk(directory)) {
+                stream.filter(Files::isRegularFile)
+                        .filter(file -> !file.equals(overworldFile) && file.getFileName().toString().endsWith(".yaml"))
+                        .sorted()
+                        .forEach(file -> {
+                            String rel = directory.relativize(file).toString().replace('\\', '/');
+                            int slash = rel.indexOf('/');
+                            if (slash <= 0) {
+                                LOGGER.warn("Skipping TFCM worldgen file {}: expected <mod_id>/<dimension_id>.yaml", file);
+                                return;
+                            }
+                            String dim = rel.substring(0, slash) + ":" + rel.substring(slash + 1, rel.length() - 5);
+                            if (ResourceLocation.tryParse(dim) == null || dim.equals(OVERWORLD)) {
+                                LOGGER.warn("Skipping TFCM worldgen file {}: invalid dimension {}", file, dim);
+                                return;
+                            }
+                            result.put(dim, loadFile(dim, file));
+                        });
+            } catch (IOException exception) {
+                LOGGER.warn("Could not scan TFCM worldgen directory {}: {}", directory, exception.getMessage());
             }
         }
         return Collections.unmodifiableMap(result);
+    }
+
+    private static Dimension loadFile(String dimension, Path file) {
+        if (!Files.exists(file)) return Dimension.EMPTY;
+        try {
+            return parse(dimension, Files.readString(file));
+        } catch (IOException | RuntimeException exception) {
+            LOGGER.warn("Skipping invalid TFCM worldgen file {}: {}", file, exception.getMessage());
+            return Dimension.EMPTY;
+        }
     }
 
     public static Dimension parse(String dimension, String yaml) {
@@ -92,11 +124,18 @@ public final class YamlWorldgenLoader {
             warn(warnings, dimension, "root", exception.getMessage());
             return Dimension.EMPTY;
         }
+        List<String> hostrocks = List.of();
+        try {
+            hostrocks = strings(root.get("hostrocks"));
+        } catch (IllegalArgumentException exception) {
+            warn(warnings, dimension, "hostrocks", exception.getMessage());
+        }
         List<Vein> veins = new ArrayList<>();
         List<Geode> geodes = new ArrayList<>();
         Set<String> ids = new HashSet<>();
+        List<String> defaultRocks = hostrocks;
         parseEntries(root.get("veins"), dimension, "veins", ids, warnings,
-                (id, entry) -> veins.add(vein(dimension, id, entry)));
+                (id, entry) -> veins.add(vein(defaultRocks, id, entry)));
         parseEntries(root.get("geodes"), dimension, "geodes", ids, warnings,
                 (id, entry) -> geodes.add(geode(entry)));
         return new Dimension(List.copyOf(veins), List.copyOf(geodes));
@@ -123,17 +162,14 @@ public final class YamlWorldgenLoader {
         }
     }
 
-    private static Vein vein(String dimension, String id, Map<String, Object> entry) {
+    private static Vein vein(List<String> hostrocks, String id, Map<String, Object> entry) {
         String type = string(entry, "type", "");
         require(VEIN_TYPES.contains(type), "unsupported vein type " + type);
         List<WeightedBlock> blocks = weightedBlocks(entry.get("blocks"));
         Map<String, Integer> tiers = integerMap(entry.get("tier"));
         List<String> rocks = strings(entry.get("rocks"));
-        if (rocks.isEmpty()) {
-            if (dimension.equals("nether")) rocks = List.of("minecraft:netherrack");
-            else if (dimension.equals("end")) rocks = List.of("minecraft:end_stone");
-            else throw new IllegalArgumentException("rocks is required in overworld");
-        }
+        if (rocks.isEmpty()) rocks = hostrocks;
+        require(!rocks.isEmpty(), "rocks is required");
         Map<String, List<WeightedBlock>> blocksByRock = new LinkedHashMap<>();
         for (String rock : rocks) {
             String replacement = rockBlock(rock);

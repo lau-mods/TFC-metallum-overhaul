@@ -1,5 +1,8 @@
-# TFCM nether world generation. Copied to config/tfcm/nether.yaml on first start and never overwritten.
-# Delete the file in config/tfcm to get this default back on the next start.
+# TFCM nether world generation. Copied to config/tfcm/minecraft/the_nether.yaml on first start and never overwritten.
+# Delete the file in config/tfcm/minecraft to get this default back on the next start.
+hostrocks:
+  - minecraft:netherrack
+
 # Nothing generates in the Nether until an entry is added here, for example:
 #  - id: tfcm:veins/nether_native_gold
 #    blocks:

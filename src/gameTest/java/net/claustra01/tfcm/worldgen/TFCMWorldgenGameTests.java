@@ -56,14 +56,18 @@ public final class TFCMWorldgenGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void threeDimensionFilesKeepTheirOwnDefinitions(GameTestHelper helper) {
         try {
-            var overworld = YamlWorldgenLoader.parse("overworld", yaml("overworld_vein",
+            var overworld = YamlWorldgenLoader.parse("minecraft:overworld", yaml("overworld_vein",
                     "tfc:cluster_vein", "minecraft:stone", "minecraft:iron_ore") + geode("minecraft:stone"));
-            var nether = YamlWorldgenLoader.parse("nether", yaml("nether_vein",
-                    "tfc:disc_vein", null, "minecraft:nether_quartz_ore"));
-            var end = YamlWorldgenLoader.parse("end", yaml("end_vein",
-                    "tfc:pipe_vein", null, "minecraft:end_stone"));
+            var nether = YamlWorldgenLoader.parse("minecraft:the_nether",
+                    "hostrocks: [minecraft:netherrack]\n"
+                            + yaml("nether_vein", "tfc:disc_vein", null, "minecraft:nether_quartz_ore"));
+            var end = YamlWorldgenLoader.parse("minecraft:the_end",
+                    "hostrocks: [minecraft:end_stone]\n"
+                            + yaml("end_vein", "tfc:pipe_vein", null, "minecraft:end_stone"));
             var modifier = new CustomWorldgenBiomeModifier(Map.of(
-                    "overworld", overworld, "nether", nether, "end", end));
+                    "minecraft:overworld", overworld,
+                    "minecraft:the_nether", nether,
+                    "minecraft:the_end", end));
 
             Builder overworldBuilder = builder(helper, Biomes.PLAINS, List.of());
             Builder secondOverworldBuilder = builder(helper, Biomes.FOREST, List.of());
@@ -98,7 +102,7 @@ public final class TFCMWorldgenGameTests {
                     .states().containsKey(BuiltInRegistries.BLOCK.get(ResourceLocation.parse("minecraft:netherrack")))
                     && ((PipeVeinConfig) endFeatures.getFirst().value().feature().value().config()).config()
                     .states().containsKey(BuiltInRegistries.BLOCK.get(ResourceLocation.parse("minecraft:end_stone"))),
-                    "Nether and End did not use their default replacement rocks");
+                    "Nether and End did not use their configured hostrocks");
             require(overworldFeatures.getFirst() == features(secondOverworldBuilder).getFirst(),
                     "Biomes did not share the dimension's placed feature holders");
             helper.succeed();
@@ -160,7 +164,7 @@ public final class TFCMWorldgenGameTests {
                         max_slant: 4
                         sign: -0.5
                     """;
-            List<WorldgenDefinition.Vein> definitions = YamlWorldgenLoader.parse("overworld", yaml).veins();
+            List<WorldgenDefinition.Vein> definitions = YamlWorldgenLoader.parse("minecraft:overworld", yaml).veins();
             require(definitions.size() == 4, "Not all four TFC vein types were parsed");
             var cluster = (ClusterVeinConfig) CustomWorldgenBiomeModifier.placedVein(definitions.get(0))
                     .feature().value().config();
@@ -230,6 +234,8 @@ public final class TFCMWorldgenGameTests {
                           underground_count: 3
                     """;
             String netherYaml = """
+                    hostrocks:
+                      - minecraft:netherrack
                     veins:
                       - id: itemless
                         type: tfc:pipe_vein
@@ -242,14 +248,14 @@ public final class TFCMWorldgenGameTests {
                           block: tfcm:ore/small_fluorite
                     """;
             var definitions = new LinkedHashMap<String, WorldgenDefinition.Dimension>();
-            definitions.put("overworld", YamlWorldgenLoader.parse("overworld", overworldYaml));
-            definitions.put("nether", YamlWorldgenLoader.parse("nether", netherYaml));
+            definitions.put("minecraft:overworld", YamlWorldgenLoader.parse("minecraft:overworld", overworldYaml));
+            definitions.put("minecraft:the_nether", YamlWorldgenLoader.parse("minecraft:the_nether", netherYaml));
             var server = helper.getLevel().getServer();
             List<VeinDisplay> veins = VeinDisplay.build(definitions, server);
             require(veins.size() == 2, "Each valid YAML vein did not become one display");
 
             VeinDisplay graded = veins.get(0);
-            require(graded.dimension().equals("overworld") && graded.id().equals("graded")
+            require(graded.dimension().equals("minecraft:overworld") && graded.id().equals("graded")
                     && graded.type().equals("tfc:cluster_vein") && graded.minY() == -32 && graded.maxY() == 48
                     && graded.rarity() == 20 && graded.density() == 0.4F && graded.size() == 12,
                     "Vein values were not taken from the YAML");
@@ -270,7 +276,7 @@ public final class TFCMWorldgenGameTests {
                     && graded.indicator().get().undergroundCount() == 3, "Indicator values were not kept");
 
             VeinDisplay itemless = veins.get(1);
-            require(itemless.dimension().equals("nether")
+            require(itemless.dimension().equals("minecraft:the_nether")
                     && items(itemless.rocks()).equals(List.of("minecraft:netherrack"))
                     && itemless.ores().size() == 1
                     && items(itemless.ores().getFirst().stacks()).equals(List.of("minecraft:nether_gold_ore"))
@@ -294,7 +300,8 @@ public final class TFCMWorldgenGameTests {
                     "Vein displays did not survive the payload codec");
 
             var registered = VeinDisplaySync.definitions(server);
-            require(registered.keySet().containsAll(List.of("overworld", "nether", "end")),
+            require(registered.keySet().containsAll(List.of(
+                            "minecraft:overworld", "minecraft:the_nether", "minecraft:the_end")),
                     "The registered TFCM biome modifier's definitions were not found");
             boolean enabled = TFCMConfig.ENABLE_CUSTOM_VEIN_GENERATION.get();
             var sent = VeinDisplaySync.build(server);
@@ -311,7 +318,7 @@ public final class TFCMWorldgenGameTests {
     public static void geodeDisplaysShowOnlyClusters(GameTestHelper helper) {
         try {
             var definitions = new LinkedHashMap<String, WorldgenDefinition.Dimension>();
-            definitions.put("end", YamlWorldgenLoader.parse("end", """
+            definitions.put("minecraft:the_end", YamlWorldgenLoader.parse("minecraft:the_end", """
                     geodes:
                       - id: clusters
                         ymin: -20
@@ -335,7 +342,7 @@ public final class TFCMWorldgenGameTests {
             List<GeodeDisplay> geodes = GeodeDisplay.build(definitions);
             require(geodes.size() == 1, "A geode without a cluster was shown");
             GeodeDisplay geode = geodes.getFirst();
-            require(geode.dimension().equals("end") && geode.minY() == -20 && geode.maxY() == 20
+            require(geode.dimension().equals("minecraft:the_end") && geode.minY() == -20 && geode.maxY() == 20
                     && geode.rarity() == 30, "Geode values were not taken from the YAML");
             require(items(geode.clusters()).equals(List.of("minecraft:amethyst_cluster", "tfcm:mineral/quartz_cluster")),
                     "Only the clusters were not shown in YAML order");
@@ -344,7 +351,7 @@ public final class TFCMWorldgenGameTests {
                     helper.getLevel().registryAccess(), ConnectionType.NEOFORGE);
             VeinDisplaySync.Payload.STREAM_CODEC.encode(buffer, new VeinDisplaySync.Payload(List.of(), geodes));
             GeodeDisplay decoded = VeinDisplaySync.Payload.STREAM_CODEC.decode(buffer).geodes().getFirst();
-            require(decoded.dimension().equals("end") && decoded.minY() == -20 && decoded.rarity() == 30
+            require(decoded.dimension().equals("minecraft:the_end") && decoded.minY() == -20 && decoded.rarity() == 30
                     && items(decoded.clusters()).equals(items(geode.clusters())),
                     "Geode displays did not survive the payload codec");
             helper.succeed();
@@ -384,7 +391,7 @@ public final class TFCMWorldgenGameTests {
                         blocks: [{block: missing:ore}]
                     geodes: invalid_section
                     """;
-            var parsed = YamlWorldgenLoader.parse("overworld", invalid, warnings::add);
+            var parsed = YamlWorldgenLoader.parse("minecraft:overworld", invalid, warnings::add);
             require(parsed.veins().size() == 1 && parsed.veins().getFirst().id().equals("duplicate"),
                     "The first valid duplicate entry did not win");
             require(parsed.veins().getFirst().blocksByRock().values().iterator().next().getFirst().block()
@@ -399,27 +406,27 @@ public final class TFCMWorldgenGameTests {
             List<Holder<PlacedFeature>> original = List.of(vein, gravel, dike, standardGeode);
 
             var emptyModifier = new CustomWorldgenBiomeModifier(Map.of(
-                    "overworld", WorldgenDefinition.Dimension.EMPTY,
-                    "nether", WorldgenDefinition.Dimension.EMPTY,
-                    "end", WorldgenDefinition.Dimension.EMPTY));
+                    "minecraft:overworld", WorldgenDefinition.Dimension.EMPTY,
+                    "minecraft:the_nether", WorldgenDefinition.Dimension.EMPTY,
+                    "minecraft:the_end", WorldgenDefinition.Dimension.EMPTY));
             Builder fallback = builder(helper, Biomes.PLAINS, original);
-            emptyModifier.modify("overworld", fallback);
+            emptyModifier.modify("minecraft:overworld", fallback);
             require(features(fallback).containsAll(List.of(vein, gravel, dike))
                     && !features(fallback).contains(standardGeode),
                     "Empty Overworld did not keep TFC veins, gravel and dikes while removing standard geodes");
             Builder emptyNether = builder(helper, Biomes.NETHER_WASTES, List.of());
             Builder emptyEnd = builder(helper, Biomes.END_HIGHLANDS, List.of());
-            emptyModifier.modify("nether", emptyNether);
-            emptyModifier.modify("end", emptyEnd);
+            emptyModifier.modify("minecraft:the_nether", emptyNether);
+            emptyModifier.modify("minecraft:the_end", emptyEnd);
             require(features(emptyNether).isEmpty() && features(emptyEnd).isEmpty(),
                     "Empty Nether or End generated features");
 
-            var customModifier = new CustomWorldgenBiomeModifier(Map.of("overworld", parsed));
+            var customModifier = new CustomWorldgenBiomeModifier(Map.of("minecraft:overworld", parsed));
             Builder replaced = builder(helper, Biomes.PLAINS, original);
-            customModifier.modify("overworld", replaced);
+            customModifier.modify("minecraft:overworld", replaced);
             require(!features(replaced).contains(vein) && !features(replaced).contains(standardGeode)
                     && features(replaced).containsAll(List.of(gravel, dike))
-                    && features(replaced).contains(customModifier.features("overworld").getFirst()),
+                    && features(replaced).contains(customModifier.features("minecraft:overworld").getFirst()),
                     "Valid custom veins did not replace only TFC ore veins");
             helper.succeed();
         } catch (Throwable throwable) {
@@ -432,7 +439,7 @@ public final class TFCMWorldgenGameTests {
         helper.succeedIf(() -> {
             try {
                 List<String> warnings = new ArrayList<>();
-                var overworld = YamlWorldgenLoader.parse("overworld", bundled("overworld"), warnings::add);
+                var overworld = YamlWorldgenLoader.parse("minecraft:overworld", bundled("overworld.yaml"), warnings::add);
                 boolean firmaLife = ModList.get().isLoaded("firmalife");
                 require(warnings.stream().allMatch(warning -> !firmaLife && warning.contains("firmalife")),
                         "Bundled overworld.yaml has invalid entries: " + warnings);
@@ -441,20 +448,30 @@ public final class TFCMWorldgenGameTests {
                 require(overworld.veins().stream().anyMatch(vein -> vein.id().equals("tfcm:vein/normal_uraninite")
                         && vein.indicator().rarity() == 0), "An indicator rarity of 0 was rejected");
                 overworld.veins().forEach(CustomWorldgenBiomeModifier::placedVein);
-                var nether = YamlWorldgenLoader.parse("nether", bundled("nether"));
-                var end = YamlWorldgenLoader.parse("end", bundled("end"));
+                var nether = YamlWorldgenLoader.parse("minecraft:the_nether", bundled("minecraft/the_nether.yaml"));
+                var end = YamlWorldgenLoader.parse("minecraft:the_end", bundled("minecraft/the_end.yaml"));
                 require(nether.veins().isEmpty() && nether.geodes().isEmpty()
                         && end.veins().isEmpty() && end.geodes().isEmpty(),
                         "Nether and End must not generate anything by default");
 
                 Path directory = Files.createTempDirectory("tfcm-worldgen");
-                Path existing = directory.resolve("nether.yaml");
+                Path existing = directory.resolve("minecraft/the_nether.yaml");
+                Files.createDirectories(existing.getParent());
                 Files.writeString(existing, "veins: []\n# mine\n");
                 YamlWorldgenLoader.installDefaults(directory);
                 require(Files.readString(existing).equals("veins: []\n# mine\n"), "An existing file was overwritten");
-                require(Files.readString(directory.resolve("overworld.yaml")).equals(bundled("overworld"))
-                        && Files.readString(directory.resolve("end.yaml")).equals(bundled("end")),
+                require(Files.readString(directory.resolve("overworld.yaml")).equals(bundled("overworld.yaml"))
+                        && Files.readString(directory.resolve("minecraft/the_end.yaml"))
+                        .equals(bundled("minecraft/the_end.yaml")),
                         "Missing files did not get the bundled defaults");
+
+                Path custom = directory.resolve("examplemod/moon.yaml");
+                Files.createDirectories(custom.getParent());
+                Files.writeString(custom, "hostrocks: [minecraft:end_stone]\n"
+                        + yaml("moon_vein", "tfc:cluster_vein", null, "tfcm:ore/normal_native_gold/{rock}"));
+                var loaded = YamlWorldgenLoader.loadAll(directory);
+                require(loaded.get("examplemod:moon").veins().getFirst().blocksByRock().keySet()
+                        .equals(java.util.Set.of("minecraft:end_stone")), "Custom dimension did not use hostrocks");
             } catch (IOException exception) {
                 throw new GameTestAssertException("Cannot read worldgen defaults: " + exception.getMessage());
             }

@@ -180,11 +180,11 @@ public final class TFCMContentConfigGameTests {
                     """;
             String platinum = galena.replace("disabled_galena", "enabled_platinum")
                     .replace("normal_galena", "normal_native_platinum");
-            require(YamlWorldgenLoader.parse("overworld", galena).veins().isEmpty(),
+            require(YamlWorldgenLoader.parse("minecraft:overworld", galena).veins().isEmpty(),
                     "A disabled Galena YAML candidate remains valid");
-            require(YamlWorldgenLoader.parse("overworld", platinum).veins().size() == 1,
+            require(YamlWorldgenLoader.parse("minecraft:overworld", platinum).veins().size() == 1,
                     "Disabling Galena removed another YAML ore candidate");
-            for (String dimension : new String[] {"nether", "end"}) {
+            for (String dimension : new String[] {"minecraft:the_nether", "minecraft:the_end"}) {
                 require(YamlWorldgenLoader.parse(dimension, galena).veins().isEmpty(),
                         "Disabled Galena remains in " + dimension + " worldgen");
             }

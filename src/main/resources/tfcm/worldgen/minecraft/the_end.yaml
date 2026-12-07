@@ -1,0 +1,8 @@
+# TFCM end world generation. Copied to config/tfcm/minecraft/the_end.yaml on first start and never overwritten.
+# Delete the file in config/tfcm/minecraft to get this default back on the next start.
+hostrocks:
+  - minecraft:end_stone
+
+# Nothing generates in the End until an entry is added here.
+veins: []
+geodes: []

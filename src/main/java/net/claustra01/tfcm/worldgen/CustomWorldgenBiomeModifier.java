@@ -4,10 +4,10 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.AbstractList;
 import java.util.ArrayList;
-import java.util.Objects;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 import com.mojang.datafixers.util.Pair;
@@ -60,6 +60,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo.BiomeInfo.Builder;
+import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 public final class CustomWorldgenBiomeModifier implements BiomeModifier {
     public static final MapCodec<CustomWorldgenBiomeModifier> CODEC =
@@ -104,7 +105,7 @@ public final class CustomWorldgenBiomeModifier implements BiomeModifier {
         Dimension definition = definitions.getOrDefault(dimension, Dimension.EMPTY);
         List<Holder<PlacedFeature>> undergroundOres = builder.getGenerationSettings()
                 .getFeatures(GenerationStep.Decoration.UNDERGROUND_ORES);
-        if (dimension.equals("overworld")) {
+        if (dimension.equals(YamlWorldgenLoader.OVERWORLD)) {
             undergroundOres.removeIf(CustomWorldgenBiomeModifier::isStandardTFCMGeode);
             if (!definition.veins().isEmpty()) undergroundOres.removeIf(CustomWorldgenBiomeModifier::isTFCVein);
         }
@@ -120,9 +121,15 @@ public final class CustomWorldgenBiomeModifier implements BiomeModifier {
     }
 
     private static String dimension(Holder<Biome> biome) {
-        if (biome.is(BiomeTags.IS_NETHER)) return "nether";
-        if (biome.is(BiomeTags.IS_END)) return "end";
-        if (biome.is(BiomeTags.IS_OVERWORLD) || biome.is(TFC_OVERWORLD)) return "overworld";
+        var server = ServerLifecycleHooks.getCurrentServer();
+        if (server != null) {
+            for (var entry : server.registryAccess().registryOrThrow(Registries.LEVEL_STEM).entrySet()) {
+                if (entry.getValue().generator().getBiomeSource().possibleBiomes().contains(biome)) {
+                    return entry.getKey().location().toString();
+                }
+            }
+        }
+        if (biome.is(BiomeTags.IS_OVERWORLD) || biome.is(TFC_OVERWORLD)) return YamlWorldgenLoader.OVERWORLD;
         return null;
     }
 
