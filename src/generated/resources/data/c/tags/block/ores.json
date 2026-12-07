@@ -86,14 +86,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_native_platinum/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_platinum/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_native_platinum/granite",
       "required": false
     },
@@ -175,14 +167,6 @@
     },
     {
       "id": "tfcm:ore/normal_native_platinum/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_platinum/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_platinum/end_stone",
       "required": false
     },
     {
@@ -270,14 +254,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_native_platinum/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_platinum/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_native_naquadah/granite",
       "required": false
     },
@@ -359,14 +335,6 @@
     },
     {
       "id": "tfcm:ore/poor_native_naquadah/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_naquadah/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_naquadah/end_stone",
       "required": false
     },
     {
@@ -454,14 +422,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_native_naquadah/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_naquadah/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_native_naquadah/granite",
       "required": false
     },
@@ -543,14 +503,6 @@
     },
     {
       "id": "tfcm:ore/rich_native_naquadah/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_naquadah/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_naquadah/end_stone",
       "required": false
     },
     {
@@ -638,14 +590,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_native_iridium/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_iridium/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_native_iridium/granite",
       "required": false
     },
@@ -727,14 +671,6 @@
     },
     {
       "id": "tfcm:ore/normal_native_iridium/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_iridium/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_iridium/end_stone",
       "required": false
     },
     {
@@ -822,14 +758,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_native_iridium/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_iridium/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_native_osmium/granite",
       "required": false
     },
@@ -911,14 +839,6 @@
     },
     {
       "id": "tfcm:ore/poor_native_osmium/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_osmium/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_osmium/end_stone",
       "required": false
     },
     {
@@ -1006,14 +926,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_native_osmium/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_osmium/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_native_osmium/granite",
       "required": false
     },
@@ -1095,14 +1007,6 @@
     },
     {
       "id": "tfcm:ore/rich_native_osmium/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_osmium/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_osmium/end_stone",
       "required": false
     },
     {
@@ -1190,14 +1094,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_rutile/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_rutile/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_rutile/granite",
       "required": false
     },
@@ -1279,14 +1175,6 @@
     },
     {
       "id": "tfcm:ore/normal_rutile/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_rutile/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_rutile/end_stone",
       "required": false
     },
     {
@@ -1374,14 +1262,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_rutile/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_rutile/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_cobaltite/granite",
       "required": false
     },
@@ -1463,14 +1343,6 @@
     },
     {
       "id": "tfcm:ore/poor_cobaltite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_cobaltite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_cobaltite/end_stone",
       "required": false
     },
     {
@@ -1558,14 +1430,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_cobaltite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_cobaltite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_cobaltite/granite",
       "required": false
     },
@@ -1647,14 +1511,6 @@
     },
     {
       "id": "tfcm:ore/rich_cobaltite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_cobaltite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_cobaltite/end_stone",
       "required": false
     },
     {
@@ -1742,14 +1598,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_spodumene/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_spodumene/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_spodumene/granite",
       "required": false
     },
@@ -1831,14 +1679,6 @@
     },
     {
       "id": "tfcm:ore/normal_spodumene/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_spodumene/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_spodumene/end_stone",
       "required": false
     },
     {
@@ -1926,14 +1766,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_spodumene/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_spodumene/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_bauxite/granite",
       "required": false
     },
@@ -2015,14 +1847,6 @@
     },
     {
       "id": "tfcm:ore/poor_bauxite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_bauxite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_bauxite/end_stone",
       "required": false
     },
     {
@@ -2110,14 +1934,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_bauxite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_bauxite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_bauxite/granite",
       "required": false
     },
@@ -2199,14 +2015,6 @@
     },
     {
       "id": "tfcm:ore/rich_bauxite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_bauxite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_bauxite/end_stone",
       "required": false
     },
     {
@@ -2294,14 +2102,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_galena/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_galena/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_galena/granite",
       "required": false
     },
@@ -2383,14 +2183,6 @@
     },
     {
       "id": "tfcm:ore/normal_galena/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_galena/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_galena/end_stone",
       "required": false
     },
     {
@@ -2478,14 +2270,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_galena/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_galena/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_uraninite/granite",
       "required": false
     },
@@ -2567,14 +2351,6 @@
     },
     {
       "id": "tfcm:ore/poor_uraninite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_uraninite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_uraninite/end_stone",
       "required": false
     },
     {
@@ -2662,14 +2438,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_uraninite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_uraninite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_uraninite/granite",
       "required": false
     },
@@ -2751,14 +2519,6 @@
     },
     {
       "id": "tfcm:ore/rich_uraninite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_uraninite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_uraninite/end_stone",
       "required": false
     },
     {
@@ -2846,14 +2606,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_mithril_matrix/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_mithril_matrix/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_mithril_matrix/granite",
       "required": false
     },
@@ -2935,14 +2687,6 @@
     },
     {
       "id": "tfcm:ore/normal_mithril_matrix/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_mithril_matrix/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_mithril_matrix/end_stone",
       "required": false
     },
     {
@@ -3030,14 +2774,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_mithril_matrix/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_mithril_matrix/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_stibnite/granite",
       "required": false
     },
@@ -3119,14 +2855,6 @@
     },
     {
       "id": "tfcm:ore/poor_stibnite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_stibnite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_stibnite/end_stone",
       "required": false
     },
     {
@@ -3214,14 +2942,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_stibnite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_stibnite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_stibnite/granite",
       "required": false
     },
@@ -3303,14 +3023,6 @@
     },
     {
       "id": "tfcm:ore/rich_stibnite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_stibnite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_stibnite/end_stone",
       "required": false
     },
     {
@@ -3398,14 +3110,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_wolframite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_wolframite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_wolframite/granite",
       "required": false
     },
@@ -3487,14 +3191,6 @@
     },
     {
       "id": "tfcm:ore/normal_wolframite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_wolframite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_wolframite/end_stone",
       "required": false
     },
     {
@@ -3582,14 +3278,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_wolframite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_wolframite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_thorianite/granite",
       "required": false
     },
@@ -3671,14 +3359,6 @@
     },
     {
       "id": "tfcm:ore/poor_thorianite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_thorianite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_thorianite/end_stone",
       "required": false
     },
     {
@@ -3766,14 +3446,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_thorianite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_thorianite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_thorianite/granite",
       "required": false
     },
@@ -3855,14 +3527,6 @@
     },
     {
       "id": "tfcm:ore/rich_thorianite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_thorianite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_thorianite/end_stone",
       "required": false
     },
     {
@@ -3950,14 +3614,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_magnesite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_magnesite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_magnesite/granite",
       "required": false
     },
@@ -4039,14 +3695,6 @@
     },
     {
       "id": "tfcm:ore/normal_magnesite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_magnesite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_magnesite/end_stone",
       "required": false
     },
     {
@@ -4134,14 +3782,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_magnesite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_magnesite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_zircon/granite",
       "required": false
     },
@@ -4223,14 +3863,6 @@
     },
     {
       "id": "tfcm:ore/poor_zircon/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_zircon/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_zircon/end_stone",
       "required": false
     },
     {
@@ -4318,14 +3950,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_zircon/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_zircon/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_zircon/granite",
       "required": false
     },
@@ -4407,14 +4031,6 @@
     },
     {
       "id": "tfcm:ore/rich_zircon/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_zircon/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_zircon/end_stone",
       "required": false
     },
     {
@@ -4502,14 +4118,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/poor_pyrolusite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_pyrolusite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/normal_pyrolusite/granite",
       "required": false
     },
@@ -4591,14 +4199,6 @@
     },
     {
       "id": "tfcm:ore/normal_pyrolusite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_pyrolusite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_pyrolusite/end_stone",
       "required": false
     },
     {
@@ -4686,14 +4286,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/rich_pyrolusite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_pyrolusite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/poor_monazite/granite",
       "required": false
     },
@@ -4775,14 +4367,6 @@
     },
     {
       "id": "tfcm:ore/poor_monazite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_monazite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_monazite/end_stone",
       "required": false
     },
     {
@@ -4870,14 +4454,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/normal_monazite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_monazite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/rich_monazite/granite",
       "required": false
     },
@@ -4959,14 +4535,6 @@
     },
     {
       "id": "tfcm:ore/rich_monazite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_monazite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_monazite/end_stone",
       "required": false
     },
     {
@@ -5054,14 +4622,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/fluorite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/fluorite/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/quartz/granite",
       "required": false
     },
@@ -5146,14 +4706,6 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/quartz/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/quartz/end_stone",
-      "required": false
-    },
-    {
       "id": "tfcm:ore/carobbiite/granite",
       "required": false
     },
@@ -5235,442 +4787,6 @@
     },
     {
       "id": "tfcm:ore/carobbiite/marble",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/carobbiite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/carobbiite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_bismuthinite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_bismuthinite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_bismuthinite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_bismuthinite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_bismuthinite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_bismuthinite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_cassiterite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_cassiterite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_cassiterite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_cassiterite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_cassiterite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_cassiterite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_garnierite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_garnierite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_garnierite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_garnierite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_garnierite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_garnierite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_hematite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_hematite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_hematite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_hematite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_hematite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_hematite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_limonite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_limonite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_limonite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_limonite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_limonite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_limonite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_magnetite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_magnetite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_magnetite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_magnetite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_magnetite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_magnetite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_malachite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_malachite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_malachite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_malachite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_malachite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_malachite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_copper/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_copper/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_copper/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_copper/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_copper/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_copper/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_gold/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_gold/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_gold/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_gold/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_gold/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_gold/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_silver/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_native_silver/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_silver/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_native_silver/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_silver/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_native_silver/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_sphalerite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_sphalerite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_sphalerite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_sphalerite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_sphalerite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_sphalerite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_tetrahedrite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/poor_tetrahedrite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_tetrahedrite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/normal_tetrahedrite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_tetrahedrite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/rich_tetrahedrite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/amethyst/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/amethyst/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/borax/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/borax/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/cinnabar/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/cinnabar/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/cryolite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/cryolite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/diamond/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/diamond/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/emerald/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/emerald/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/graphite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/graphite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/gypsum/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/gypsum/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/lapis_lazuli/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/lapis_lazuli/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/opal/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/opal/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/pyrite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/pyrite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/ruby/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/ruby/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/saltpeter/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/saltpeter/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/sapphire/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/sapphire/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/sulfur/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/sulfur/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/sylvite/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/sylvite/end_stone",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/topaz/netherrack",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/topaz/end_stone",
-      "required": false
-    },
-    {
-      "id": "#tfcm:firmalife_ores",
       "required": false
     }
   ]

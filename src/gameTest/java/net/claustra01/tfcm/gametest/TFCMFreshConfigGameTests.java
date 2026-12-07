@@ -45,12 +45,18 @@ public final class TFCMFreshConfigGameTests {
         helper.succeedIf(() -> {
             try {
                 String config = Files.readString(FMLPaths.CONFIGDIR.get().resolve("tfcm-common.toml"));
-                require(config.contains("Accepted metal IDs: " + String.join(", ", TFCMConfig.metalIds())),
-                        "The complete metal ID comment is missing");
-                require(config.contains("Accepted ore IDs: " + String.join(", ", TFCMConfig.oreIds())),
-                        "The complete ore ID comment is missing");
+                require(config.contains("#Accepted metal IDs:\n#  - " + String.join("\n#  - ", TFCMConfig.metalIds())),
+                        "The complete vertical metal ID comment is missing");
+                require(config.contains("#Accepted ore IDs:\n#  - " + String.join("\n#  - ", TFCMConfig.oreIds())),
+                        "The complete vertical ore ID comment is missing");
                 require(config.contains("disabledMetals = []") && config.contains("disabledOres = []"),
                         "A generated comment changed the config values");
+                require(config.contains("netherrack=minecraft:block/netherrack")
+                        && config.contains("end_stone=minecraft:block/end_stone")
+                        && TFCMConfig.oreHosts().equals(java.util.Map.of(
+                                "netherrack", "minecraft:block/netherrack",
+                                "end_stone", "minecraft:block/end_stone")),
+                        "Default oreHosts config is missing");
                 for (String name : java.util.List.of(
                         "overworld.yaml", "minecraft/the_nether.yaml", "minecraft/the_end.yaml")) {
                     require(Files.isRegularFile(FMLPaths.CONFIGDIR.get().resolve("tfcm/" + name)),

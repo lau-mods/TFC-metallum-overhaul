@@ -16,10 +16,12 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import net.claustra01.tfcm.TFCM;
+import net.claustra01.tfcm.common.block.HostOreBlock;
 import net.claustra01.tfcm.common.metal.Metal;
 import net.claustra01.tfcm.common.metal.MetalForm;
 import net.claustra01.tfcm.common.metal.TfcMetal;
 import net.claustra01.tfcm.common.material.MaterialPart;
+import net.claustra01.tfcm.common.ore.DynamicOreHostPack;
 import net.claustra01.tfcm.common.ore.Ore;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
 import net.claustra01.tfcm.common.processing.ProcessingSeries;
@@ -48,6 +50,7 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
@@ -90,7 +93,12 @@ public final class TFCMAssetIntegrityGameTests {
             require(items.add(id), "Duplicate item " + id);
             checkModel(ResourceLocation.fromNamespaceAndPath(TFCM.MOD_ID, "item/" + id.getPath()));
             Item item = BuiltInRegistries.ITEM.get(id);
-            require(language.has(item.getDescriptionId()), "Item translation " + id);
+            if (item instanceof BlockItem blockItem && blockItem.getBlock() instanceof HostOreBlock) {
+                require(!item.getName(item.getDefaultInstance()).getString().equals(item.getDescriptionId()),
+                        "Item translation " + id);
+            } else {
+                require(language.has(item.getDescriptionId()), "Item translation " + id);
+            }
         });
     }
 
@@ -99,7 +107,11 @@ public final class TFCMAssetIntegrityGameTests {
             String statePath = "assets/tfcm/blockstates/" + id.getPath() + ".json";
             checkBlockstateModels(readJson(statePath));
             Block block = BuiltInRegistries.BLOCK.get(id);
-            require(language.has(block.getDescriptionId()), "Block translation " + id);
+            if (block instanceof HostOreBlock) {
+                require(!block.getName().getString().equals(block.getDescriptionId()), "Block translation " + id);
+            } else {
+                require(language.has(block.getDescriptionId()), "Block translation " + id);
+            }
             if (!(block instanceof LiquidBlock)) {
                 ResourceLocation loot = block.getLootTable().location();
                 if (!loot.equals(ResourceLocation.parse("minecraft:empty")))
@@ -485,6 +497,25 @@ public final class TFCMAssetIntegrityGameTests {
                 String full = english.get(host).getAsString();
                 require(full.endsWith(name) && !full.equals(name), "Prospected name is not the ore name " + key);
             }
+            try (var enStream = DynamicOreHostPack.openResource("assets/tfcm/lang/en_us.json");
+                 var jaStream = DynamicOreHostPack.openResource("assets/tfcm/lang/ja_jp.json")) {
+                require(enStream != null && jaStream != null, "Dynamic host ore lang files missing");
+                JsonObject dynEn = JsonParser.parseReader(new InputStreamReader(enStream, StandardCharsets.UTF_8))
+                        .getAsJsonObject();
+                JsonObject dynJa = JsonParser.parseReader(new InputStreamReader(jaStream, StandardCharsets.UTF_8))
+                        .getAsJsonObject();
+                BuiltInRegistries.BLOCK.stream().filter(HostOreBlock.class::isInstance).forEach(block -> {
+                    require(!block.getName().getString().equals(block.getDescriptionId()),
+                            "Host ore missing name " + BuiltInRegistries.BLOCK.getKey(block));
+                    String prospectedKey = block.getDescriptionId() + ".prospected";
+                    require(dynEn.has(prospectedKey) && dynJa.has(prospectedKey),
+                            "Host ore missing prospected translation " + prospectedKey);
+                    require(!dynJa.get(prospectedKey).getAsString().matches(".*[A-Za-z].*"),
+                            "Untranslated Japanese host prospected name " + prospectedKey);
+                });
+            } catch (IOException exception) {
+                throw new GameTestAssertException("Cannot read dynamic host ore lang");
+            }
         });
     }
 
@@ -538,7 +569,7 @@ public final class TFCMAssetIntegrityGameTests {
     }
 
     private static JsonObject readJson(String path) {
-        try (var stream = TFCMAssetIntegrityGameTests.class.getClassLoader().getResourceAsStream(path)) {
+        try (var stream = openResource(path)) {
             require(stream != null, "Resource " + path);
             return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
         } catch (java.io.IOException exception) {
@@ -636,7 +667,16 @@ public final class TFCMAssetIntegrityGameTests {
     }
 
     private static boolean resourceExists(String path) {
-        return TFCMAssetIntegrityGameTests.class.getClassLoader().getResource(path) != null;
+        try (var stream = openResource(path)) {
+            return stream != null;
+        } catch (IOException exception) {
+            return false;
+        }
+    }
+
+    private static java.io.InputStream openResource(String path) {
+        var stream = TFCMAssetIntegrityGameTests.class.getClassLoader().getResourceAsStream(path);
+        return stream != null ? stream : DynamicOreHostPack.openResource(path);
     }
 
     private static void require(boolean condition, String message) {

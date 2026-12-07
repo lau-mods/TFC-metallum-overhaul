@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.function.Supplier;
 
 import net.claustra01.tfcm.TFCM;
+import net.claustra01.tfcm.common.block.HostOreBlock;
 import net.claustra01.tfcm.common.block.geode.GeodeMineral;
 import net.claustra01.tfcm.common.metal.Metal;
 import net.claustra01.tfcm.common.metal.MetalForm;
@@ -23,11 +24,13 @@ import net.claustra01.tfcm.common.tool.area.AreaToolType;
 import net.claustra01.tfcm.config.TFCMConfig;
 import net.dries007.tfc.common.items.MoldItem;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
@@ -158,12 +161,9 @@ public final class TFCMItems {
             }
             ORE_PROCESSING.put(series, forms);
         }
-        TFCMBlocks.ORES.values().forEach(blocks -> blocks.forEach((name, block) -> ITEMS.register("ore/" + name,
-                () -> new BlockItem(block.get(), new Item.Properties()))));
-        TFCMBlocks.TFC_ORES.forEach((name, block) -> ITEMS.register("ore/" + name,
-                () -> new BlockItem(block.get(), new Item.Properties())));
-        TFCMBlocks.CHROMITE_ORES.forEach((name, block) -> ITEMS.register("ore/" + name,
-                () -> new BlockItem(block.get(), new Item.Properties())));
+        TFCMBlocks.ORES.values().forEach(blocks -> blocks.forEach(TFCMItems::registerOreBlockItem));
+        TFCMBlocks.TFC_ORES.forEach(TFCMItems::registerOreBlockItem);
+        TFCMBlocks.CHROMITE_ORES.forEach(TFCMItems::registerOreBlockItem);
         for (GeodeMineral mineral : GeodeMineral.values()) {
             registerGeodeBlock("mineral/" + mineral.id() + "_block", TFCMBlocks.MINERAL_BLOCKS.get(mineral));
             registerGeodeBlock("mineral/budding_" + mineral.id(), TFCMBlocks.BUDDING_BLOCKS.get(mineral));
@@ -172,6 +172,20 @@ public final class TFCMItems {
             registerGeodeBlock("mineral/large_" + mineral.id() + "_bud", TFCMBlocks.LARGE_BUDS.get(mineral));
             registerGeodeBlock("mineral/" + mineral.id() + "_cluster", TFCMBlocks.CLUSTERS.get(mineral));
         }
+    }
+
+    private static void registerOreBlockItem(String name, Supplier<? extends Block> block) {
+        ITEMS.register("ore/" + name, () -> new BlockItem(block.get(), new Item.Properties()) {
+            @Override
+            public Component getName(ItemStack stack) {
+                return getBlock() instanceof HostOreBlock hostOre ? hostOre.getName() : super.getName(stack);
+            }
+
+            @Override
+            public Component getDescription() {
+                return getBlock() instanceof HostOreBlock hostOre ? hostOre.getName() : super.getDescription();
+            }
+        });
     }
 
     private static void registerGeodeBlock(String id, Supplier<? extends Block> block) {

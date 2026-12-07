@@ -46,21 +46,8 @@ public final class OreDataProvider implements DataProvider {
         List<String> oreBlocks = new ArrayList<>();
         List<String> pickaxeBlocks = new ArrayList<>();
         for (Ore ore : Ore.values()) addCustomOre(output, files, oreBlocks, pickaxeBlocks, ore);
-        for (String ore : TfcOre.GRADED) {
-            for (OreGrade grade : OreGrade.values()) addForeignOre(output, files, oreBlocks, pickaxeBlocks,
-                    grade.id() + "_" + ore, "tfc", false);
-        }
-        for (String ore : TfcOre.UNGRADED) addForeignOre(output, files, oreBlocks, pickaxeBlocks, ore, "tfc", false);
-        for (OreGrade grade : OreGrade.values()) addForeignOre(output, files, oreBlocks, pickaxeBlocks,
-                grade.id() + "_chromite", "firmalife", true);
-        List<String> chromiteBlocks = new ArrayList<>();
-        for (OreGrade grade : OreGrade.values()) {
-            chromiteBlocks.add("tfcm:ore/" + grade.id() + "_chromite/netherrack");
-            chromiteBlocks.add("tfcm:ore/" + grade.id() + "_chromite/end_stone");
-        }
         for (String ore : TfcOre.samples()) addGroundcover(output, files, ore, TfcOre.sampleTexture(ore), TfcOre.sampleDrop(ore));
         addItemTags(output, files);
-        files.add(save(output, data, "tfcm/tags/block/firmalife_ores", tag(chromiteBlocks)));
         files.add(save(output, data, "c/tags/block/ores", tag(oreBlocks)));
         files.add(save(output, data, "tfcm/tags/block/ores", tag(pickaxeBlocks)));
         files.add(save(output, data, "tfc/tags/block/prospectable", tag(List.of("#tfcm:ores"))));
@@ -166,17 +153,6 @@ public final class OreDataProvider implements DataProvider {
             List<String> pickaxes, String name, String overlay, String drop, String oreId, boolean conditional) {
         for (Rock rock : Rock.values()) addHost(output, files, ores, pickaxes, name, rock.getSerializedName(),
                 "tfc:block/rock/raw/" + rock.getSerializedName(), overlay, drop, oreId, conditional);
-        addHost(output, files, ores, pickaxes, name, "netherrack", "minecraft:block/netherrack", overlay, drop, oreId, conditional);
-        addHost(output, files, ores, pickaxes, name, "end_stone", "minecraft:block/end_stone", overlay, drop, oreId, conditional);
-    }
-
-    private void addForeignOre(CachedOutput output, List<CompletableFuture<?>> files, List<String> ores,
-            List<String> pickaxes, String name, String namespace, boolean conditional) {
-        String overlay = namespace + ":block/ore/" + name;
-        String drop = namespace + ":ore/" + name;
-        String oreId = name.replaceFirst("^(poor|normal|rich)_", "");
-        addHost(output, files, ores, pickaxes, name, "netherrack", "minecraft:block/netherrack", overlay, drop, oreId, conditional);
-        addHost(output, files, ores, pickaxes, name, "end_stone", "minecraft:block/end_stone", overlay, drop, oreId, conditional);
     }
 
     private void addHost(CachedOutput output, List<CompletableFuture<?>> files, List<String> ores,

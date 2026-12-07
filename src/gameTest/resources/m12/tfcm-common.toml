@@ -1,2 +1,3 @@
 disabledMetals = ["lead", "unknown_metal"]
 disabledOres = ["galena", "unknown_ore"]
+oreHosts = ["netherrack=minecraft:block/netherrack", "blackstone=minecraft:block/blackstone", "invalid_entry"]

@@ -11,7 +11,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 import net.claustra01.tfcm.common.ore.Ore;
-import net.claustra01.tfcm.common.ore.TfcOre;
 import net.claustra01.tfcm.common.tool.ToolMetal;
 import net.claustra01.tfcm.common.tool.prospecting.ProspectingMetal;
 import net.claustra01.tfcm.common.tool.prospecting.ProspectingToolType;
@@ -201,12 +200,6 @@ public final class ProspectingDataProvider implements DataProvider {
         for (Ore ore : List.of(Ore.QUARTZ, Ore.FLUORITE)) {
             for (Rock rock : Rock.values()) values.add(ContentConditions.optional(
                     "tfcm:ore/" + ore.id() + "/" + rock.getSerializedName()));
-            values.add(ContentConditions.optional("tfcm:ore/" + ore.id() + "/netherrack"));
-            values.add(ContentConditions.optional("tfcm:ore/" + ore.id() + "/end_stone"));
-        }
-        for (String ore : TfcOre.UNGRADED) {
-            values.add(ContentConditions.optional("tfcm:ore/" + ore + "/netherrack"));
-            values.add(ContentConditions.optional("tfcm:ore/" + ore + "/end_stone"));
         }
         return json;
     }

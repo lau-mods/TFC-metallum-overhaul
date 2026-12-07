@@ -7,6 +7,7 @@ import java.util.function.Supplier;
 import net.claustra01.tfcm.common.condition.MetalEnabledCondition;
 import net.claustra01.tfcm.common.condition.OreEnabledCondition;
 import net.claustra01.tfcm.common.material.PlantFiberHarvest;
+import net.claustra01.tfcm.common.ore.DynamicOreHostPack;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
 import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.claustra01.tfcm.common.processing.SluiceRecipeSync;
@@ -90,6 +91,7 @@ public final class TFCM {
         modBus.addListener(TFCM::registerCapabilities);
         modBus.addListener(SluiceRecipeSync::registerPayloads);
         modBus.addListener(VeinDisplaySync::registerPayloads);
+        modBus.addListener(DynamicOreHostPack::addPackFinders);
         NeoForge.EVENT_BUS.addListener(SluiceRecipeSync::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(VeinDisplaySync::onDatapackSync);
         NeoForge.EVENT_BUS.addListener(PlantFiberHarvest::onRightClickBlock);

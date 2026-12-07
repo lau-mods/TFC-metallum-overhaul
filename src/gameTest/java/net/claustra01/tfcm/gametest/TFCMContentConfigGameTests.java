@@ -103,12 +103,33 @@ public final class TFCMContentConfigGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void disabledOreRemovesOnlyItsSeries(GameTestHelper helper) {
         helper.succeedIf(() -> {
+            require(TFCMConfig.oreHosts().keySet().equals(java.util.Set.of("netherrack", "blackstone")),
+                    "Configured oreHosts did not ignore invalid entry and load configured hosts");
             require(!BuiltInRegistries.ITEM.containsKey(id("ore/normal_galena")), "Galena ore remains registered");
             require(!BuiltInRegistries.ITEM.containsKey(id("ore/small_galena")), "Small Galena remains registered");
             require(!BuiltInRegistries.BLOCK.containsKey(id("ore/normal_galena/netherrack")),
                     "A Galena block remains registered");
-            require(!BuiltInRegistries.BLOCK.containsKey(id("ore/normal_galena/end_stone")),
-                    "An End Galena block remains registered");
+            require(!BuiltInRegistries.BLOCK.containsKey(id("ore/normal_galena/blackstone")),
+                    "A custom-host Galena block remains registered");
+            require(!BuiltInRegistries.BLOCK.containsKey(id("ore/normal_native_platinum/end_stone")),
+                    "An unconfigured end_stone host ore block remains registered");
+            var blackstonePlatinum = id("ore/normal_native_platinum/blackstone");
+            var blackstoneCopper = id("ore/normal_native_copper/blackstone");
+            require(BuiltInRegistries.BLOCK.containsKey(blackstonePlatinum)
+                    && BuiltInRegistries.BLOCK.containsKey(blackstoneCopper),
+                    "Custom blackstone host ores were not registered");
+            var blackstoneBlock = BuiltInRegistries.BLOCK.get(blackstonePlatinum);
+            require(!blackstoneBlock.getName().getString().equals(blackstoneBlock.getDescriptionId()),
+                    "Custom blackstone ore has no localized display name");
+            require(blackstoneBlock.defaultBlockState().is(TagKey.create(Registries.BLOCK,
+                    ResourceLocation.parse("c:ores")))
+                    && blackstoneBlock.defaultBlockState().is(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE),
+                    "Custom blackstone ore is missing required tags");
+            require(resource(helper, "tfcm:loot_table/blocks/ore/normal_native_platinum/blackstone.json")
+                    .getAsJsonArray("pools").get(0).getAsJsonObject().getAsJsonArray("entries")
+                    .get(0).getAsJsonObject().get("name").getAsString()
+                    .equals("tfcm:ore/normal_native_platinum"),
+                    "Custom blackstone ore loot table does not drop the expected ore");
             require(!BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK,
                     ResourceLocation.parse("c:ores"))).orElseThrow().stream()
                     .anyMatch(holder -> BuiltInRegistries.BLOCK.getKey(holder.value()).getNamespace().equals(TFCM.MOD_ID)

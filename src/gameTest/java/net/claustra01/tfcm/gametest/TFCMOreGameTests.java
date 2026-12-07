@@ -7,6 +7,7 @@ import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.common.ore.Ore;
 import net.claustra01.tfcm.common.ore.OreGrade;
 import net.claustra01.tfcm.common.ore.TfcOre;
+import net.claustra01.tfcm.config.TFCMConfig;
 import net.claustra01.tfcm.registry.TFCMBlocks;
 import net.claustra01.tfcm.registry.TFCMFluids;
 import net.claustra01.tfcm.registry.TFCMItems;
@@ -65,17 +66,20 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void customOreHostsUseRockAndDimensionStrength(GameTestHelper helper) {
         helper.succeedIf(() -> {
+            int hostCount = TFCMConfig.oreHosts().size();
             for (Ore ore : Ore.values()) {
                 int gradeCount = ore.graded() ? OreGrade.values().length : 1;
-                require(TFCMBlocks.ORES.get(ore).size() == gradeCount * (Rock.values().length + 2),
+                require(TFCMBlocks.ORES.get(ore).size() == gradeCount * (Rock.values().length + hostCount),
                         "Ore does not have every host variant: " + ore.id());
                 for (OreGrade grade : ore.graded() ? OreGrade.values() : new OreGrade[] {null}) {
                     String name = ore.itemName(grade);
-                    checkStrength(helper, TFCMBlocks.ORES.get(ore).get(name + "/netherrack").get(), 3, 10, 1);
-                    checkStrength(helper, TFCMBlocks.ORES.get(ore).get(name + "/end_stone").get(), 3, 9, 2);
+                    int x = 1;
+                    for (String host : TFCMConfig.oreHosts().keySet()) {
+                        checkStrength(helper, TFCMBlocks.ORES.get(ore).get(name + "/" + host).get(), 3, 10, x++);
+                    }
                     for (Rock rock : Rock.values()) {
                         Block block = TFCMBlocks.ORES.get(ore).get(name + "/" + rock.getSerializedName()).get();
-                        checkStrength(helper, block, rock.category().hardness(6.5f), 10, 3);
+                        checkStrength(helper, block, rock.category().hardness(6.5f), 10, x);
                         require(singleDrop(helper, block).is(item("ore/" + name).getItem()),
                                 "Wrong host ore drop: " + name + "/" + rock.getSerializedName());
                     }
@@ -162,8 +166,8 @@ public final class TFCMOreGameTests {
                 for (OreGrade grade : OreGrade.values()) checkDimensionVariants(grade.id() + "_" + ore);
             }
             for (String ore : TfcOre.UNGRADED) checkDimensionVariants(ore);
-            require(TFCMBlocks.TFC_ORES.size() == (12 * 3 + 17) * 2,
-                    "TFC ores must expose exactly fifty-three names in two host variants");
+            require(TFCMBlocks.TFC_ORES.size() == (12 * 3 + 17) * TFCMConfig.oreHosts().size(),
+                    "TFC ores must expose fifty-three names for every configured host");
         });
     }
 
@@ -171,9 +175,10 @@ public final class TFCMOreGameTests {
     public static void chromiteExistsOnlyWithFirmaLife(GameTestHelper helper) {
         helper.succeedIf(() -> {
             boolean loaded = ModList.get().isLoaded("firmalife");
-            require(TFCMBlocks.CHROMITE_ORES.size() == (loaded ? 6 : 0), "Wrong conditional Chromite block count");
+            require(TFCMBlocks.CHROMITE_ORES.size() == (loaded ? 3 * TFCMConfig.oreHosts().size() : 0),
+                    "Wrong conditional Chromite block count");
             for (OreGrade grade : OreGrade.values()) {
-                for (String host : List.of("netherrack", "end_stone")) {
+                for (String host : TFCMConfig.oreHosts().keySet()) {
                     String name = grade.id() + "_chromite/" + host;
                     require(BuiltInRegistries.BLOCK.containsKey(id("ore/" + name)) == loaded,
                             "Chromite registration did not follow FirmaLife presence");
@@ -210,19 +215,21 @@ public final class TFCMOreGameTests {
                 require(singleDrop(helper, block).is(expectedDrop.getItem()),
                         "Dimension ore has the wrong grade or host loot: " + name);
             }
-            checkProspectingAndLoot(helper, TFCMBlocks.TFC_ORES.get("normal_native_copper/end_stone").get(),
+            String firstHost = TFCMConfig.oreHosts().keySet().iterator().next();
+            String secondHost = TFCMConfig.oreHosts().keySet().stream().skip(1).findFirst().orElse(firstHost);
+            checkProspectingAndLoot(helper, TFCMBlocks.TFC_ORES.get("normal_native_copper/" + secondHost).get(),
                     tfcItem("ore/normal_native_copper"));
             checkProspectingAndLoot(helper,
-                    TFCMBlocks.ORES.get(Ore.NATIVE_PLATINUM).get("poor_native_platinum/netherrack").get(),
+                    TFCMBlocks.ORES.get(Ore.NATIVE_PLATINUM).get("poor_native_platinum/" + firstHost).get(),
                     item("ore/poor_native_platinum"));
             checkMiningTools(helper,
-                    TFCMBlocks.ORES.get(Ore.NATIVE_PLATINUM).get("rich_native_platinum/end_stone").get(),
+                    TFCMBlocks.ORES.get(Ore.NATIVE_PLATINUM).get("rich_native_platinum/" + secondHost).get(),
                     item("ore/rich_native_platinum"));
         });
     }
 
     private static void checkDimensionVariants(String name) {
-        for (String host : List.of("netherrack", "end_stone")) {
+        for (String host : TFCMConfig.oreHosts().keySet()) {
             ResourceLocation id = id("ore/" + name + "/" + host);
             require(BuiltInRegistries.BLOCK.containsKey(id), "Missing TFC dimension ore " + id);
         }
@@ -232,7 +239,12 @@ public final class TFCMOreGameTests {
         Map<String, DeferredBlock<Block>> ores = new java.util.LinkedHashMap<>(TFCMBlocks.TFC_ORES);
         for (Map<String, DeferredBlock<Block>> custom : TFCMBlocks.ORES.values()) {
             custom.forEach((name, block) -> {
-                if (name.endsWith("/netherrack") || name.endsWith("/end_stone")) ores.put(name, block);
+                for (String host : TFCMConfig.oreHosts().keySet()) {
+                    if (name.endsWith("/" + host)) {
+                        ores.put(name, block);
+                        break;
+                    }
+                }
             });
         }
         return ores;

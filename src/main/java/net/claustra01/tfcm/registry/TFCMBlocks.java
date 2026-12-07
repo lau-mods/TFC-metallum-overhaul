@@ -5,6 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 import net.claustra01.tfcm.TFCM;
+import net.claustra01.tfcm.common.block.HostOreBlock;
 import net.claustra01.tfcm.common.block.PlantBlock;
 import net.claustra01.tfcm.common.block.geode.GeodeMineral;
 import net.claustra01.tfcm.common.block.geode.MineralBuddingBlock;
@@ -153,13 +154,15 @@ public final class TFCMBlocks {
         for (Rock rock : Rock.values()) {
             registerOre(blocks, name, rock.getSerializedName(), rock.category().hardness(6.5f), 10);
         }
-        registerOre(blocks, name, "netherrack", 3, 10);
-        registerOre(blocks, name, "end_stone", 3, 9);
+        registerDimensionOre(blocks, name);
     }
 
     public static void registerDimensionOre(Map<String, DeferredBlock<Block>> target, String name) {
-        registerOre(target, name, "netherrack", 3, 10);
-        registerOre(target, name, "end_stone", 3, 9);
+        TFCMConfig.oreHosts().forEach((host, texture) -> {
+            String key = name + "/" + host;
+            target.put(key, BLOCKS.register("ore/" + key,
+                    () -> new HostOreBlock(name, host, texture, oreProperties(3, 10))));
+        });
     }
 
     private static void registerOre(Map<String, DeferredBlock<Block>> target, String name, String host,
