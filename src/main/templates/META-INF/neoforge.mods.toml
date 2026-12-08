@@ -92,13 +92,6 @@ Metallurgy and mining extensions for TerraFirmaCraft.
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="tfcoverdims"
-    type="required"
-    versionRange="[0.1.5,)"
-    ordering="AFTER"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
     modId="firmalife"
     type="optional"
     versionRange="[3.0.15,)"

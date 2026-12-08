@@ -304,7 +304,6 @@ dependencies {
 
     implementation "maven.modrinth:terrafirmacraft:4.2.12"
     implementation "maven.modrinth:patchouli:1.21.1-93-neoforge"
-    implementation "curse.maven:tfc-overdims-1772161:9719778"
     implementation(jarJar("org.yaml:snakeyaml:2.2"))
     localRuntime "org.yaml:snakeyaml:2.2"
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"

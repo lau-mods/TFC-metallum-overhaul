@@ -66,7 +66,6 @@ public final class TFCMFoundationGameTests {
             require(ModList.get().isLoaded(TFCM.MOD_ID), "TFCM was not loaded");
             require(version("tfc").equals("4.2.12"), "TFC 4.2.12 was not loaded");
             require(ModList.get().isLoaded("patchouli"), "Patchouli was not loaded");
-            require(ModList.get().isLoaded("tfcoverdims"), "TFC Overdims was not loaded");
             require(helper.getLevel().getServer().getRecipeManager().getRecipes().stream()
                     .anyMatch(recipe -> recipe.id().getNamespace().equals("tfc")), "TFC recipes were not loaded");
         });
@@ -105,8 +104,6 @@ public final class TFCMFoundationGameTests {
                 require(metadata.contains("versionRange=\"[4.2.12,)\""), "The supported TFC range is missing");
                 require(metadata.contains("modId=\"patchouli\"\n    type=\"required\""), "Patchouli is not a required dependency");
                 require(metadata.contains("versionRange=\"[1.21.1-93-NEOFORGE,)\""), "The supported Patchouli range is missing");
-                require(metadata.contains("modId=\"tfcoverdims\"\n    type=\"required\""), "TFC Overdims is not a required dependency");
-                require(metadata.contains("versionRange=\"[0.1.5,)\""), "The supported TFC Overdims range is missing");
                 require(metadata.contains("modId=\"firmalife\"\n    type=\"optional\""), "FirmaLife is not optional");
                 require(metadata.contains("versionRange=\"[3.0.15,)\""), "The supported FirmaLife range is missing");
                 require(metadata.contains("modId=\"survivorsbutchercraft\"\n    type=\"optional\""),
