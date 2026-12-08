@@ -1,7 +1,9 @@
 package net.claustra01.tfcm.config;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -17,6 +19,7 @@ import net.claustra01.tfcm.common.ore.TfcOre;
 import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -91,8 +94,26 @@ public final class TFCMConfig {
         return List.copyOf(ids);
     }
 
-    private static String listComment(String header, List<String> ids) {
-        return header + "\n  - " + String.join("\n  - ", ids);
+    public static String listComment(String header, List<String> ids) {
+        var lines = new ArrayList<String>();
+        for (int i = 0; i < ids.size(); i += 5) {
+            lines.add("  " + String.join(", ", ids.subList(i, Math.min(i + 5, ids.size()))));
+        }
+        return header + "\n" + String.join(",\n", lines);
+    }
+
+    public static void onLoad(ModConfigEvent.Loading event) {
+        if (event.getConfig().getSpec() != SPEC) return;
+        Path path = FMLPaths.CONFIGDIR.get().resolve(event.getConfig().getFileName());
+        if (!Files.isRegularFile(path)) return;
+        try {
+            String content = Files.readString(path);
+            String formatted = content.replaceAll("(?m)^([^#\\r\\n].*)(\\R)(?=#)", "$1$2$2");
+            if (!formatted.equals(content)) {
+                Files.writeString(path, formatted);
+            }
+        } catch (IOException ignored) {
+        }
     }
 
     private static Map<String, String> parseOreHosts(List<?> configured) {

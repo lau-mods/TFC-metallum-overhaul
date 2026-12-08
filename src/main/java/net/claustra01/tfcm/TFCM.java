@@ -86,6 +86,7 @@ public final class TFCM {
         TFCMFluids.FLUIDS.register(modBus);
         MetalEnabledCondition.CONDITIONS.register(modBus);
         OreEnabledCondition.CONDITIONS.register(modBus);
+        modBus.addListener(TFCMConfig::onLoad);
         modBus.addListener(TFCMDataGenerators::gatherData);
         modBus.addListener(TFCM::addAnvilBlocks);
         modBus.addListener(TFCM::registerCapabilities);

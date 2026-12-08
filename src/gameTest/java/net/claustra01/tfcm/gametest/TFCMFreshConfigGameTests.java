@@ -44,11 +44,18 @@ public final class TFCMFreshConfigGameTests {
     public static void generatedConfigListsEveryAcceptedIdWithoutDisablingContent(GameTestHelper helper) {
         helper.succeedIf(() -> {
             try {
-                String config = Files.readString(FMLPaths.CONFIGDIR.get().resolve("tfcm-common.toml"));
-                require(config.contains("#Accepted metal IDs:\n#  - " + String.join("\n#  - ", TFCMConfig.metalIds())),
-                        "The complete vertical metal ID comment is missing");
-                require(config.contains("#Accepted ore IDs:\n#  - " + String.join("\n#  - ", TFCMConfig.oreIds())),
-                        "The complete vertical ore ID comment is missing");
+                String config = Files.readString(FMLPaths.CONFIGDIR.get().resolve("tfcm-common.toml"))
+                        .replace("\r\n", "\n");
+                require(config.contains("#" + TFCMConfig.listComment("Accepted metal IDs:", TFCMConfig.metalIds())
+                        .replace("\n", "\n#")),
+                        "The complete grouped metal ID comment is missing");
+                require(config.contains("#" + TFCMConfig.listComment("Accepted ore IDs:", TFCMConfig.oreIds())
+                        .replace("\n", "\n#")),
+                        "The complete grouped ore ID comment is missing");
+                require(config.contains("enableCustomVeinGeneration = true\n\n#Content is disabled")
+                        && config.contains("disabledMetals = []\n\n#Unknown IDs are ignored.")
+                        && config.contains("disabledOres = []\n\n#Extra host rocks"),
+                        "Config entries are not separated by blank lines");
                 require(config.contains("disabledMetals = []") && config.contains("disabledOres = []"),
                         "A generated comment changed the config values");
                 require(config.contains("netherrack=minecraft:block/netherrack")
