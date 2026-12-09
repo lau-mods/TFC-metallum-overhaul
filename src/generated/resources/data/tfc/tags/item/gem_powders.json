@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "tfcm:powder/rose_quartz",
+      "required": false
+    },
+    {
       "id": "tfcm:powder/fluorite",
       "required": false
     }

@@ -194,6 +194,10 @@
     {
       "id": "#c:dusts/stainless_steel",
       "required": false
+    },
+    {
+      "id": "#c:dusts/rose_quartz",
+      "required": false
     }
   ]
 }

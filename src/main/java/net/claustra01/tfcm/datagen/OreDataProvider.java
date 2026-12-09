@@ -52,17 +52,30 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, data, "tfcm/tags/block/ores", tag(pickaxeBlocks)));
         files.add(save(output, data, "tfc/tags/block/prospectable", tag(List.of("#tfcm:ores"))));
         files.add(save(output, data, "tfc/tags/block/mineable/propick", tag(List.of("#tfcm:ores"))));
-        files.add(save(output, data, "tfc/tags/item/gem_powders", tag(List.of("tfcm:powder/quartz", "tfcm:powder/fluorite"))));
-        files.add(save(output, data, "tfc/tags/item/bowl_powders", tag(List.of("tfcm:powder/quartz", "tfcm:powder/fluorite"))));
+        List<String> gemPowders = List.of("tfcm:powder/quartz", "tfcm:powder/rose_quartz", "tfcm:powder/fluorite");
+        files.add(save(output, data, "tfc/tags/item/gem_powders", tag(gemPowders)));
+        files.add(save(output, data, "tfc/tags/item/bowl_powders", tag(gemPowders)));
         files.add(save(output, data, "c/tags/item/gems/quartz", tag(List.of("tfcm:gem/cut_quartz"))));
+        files.add(save(output, data, "c/tags/item/gems/rose_quartz", tag(List.of("tfcm:gem/rose_quartz"))));
         files.add(save(output, data, "c/tags/item/gems/certus_quartz", tag(List.of("tfcm:gem/certus_quartz"))));
-        files.add(save(output, data, "c/tags/item/gems", tag(List.of("#c:gems/quartz", "#c:gems/certus_quartz"))));
+        files.add(save(output, data, "c/tags/item/gems",
+                tag(List.of("#c:gems/quartz", "#c:gems/rose_quartz", "#c:gems/certus_quartz"))));
+        files.add(save(output, data, "c/tags/item/dusts/rose_quartz", tag(List.of("tfcm:powder/rose_quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/quartz", conditioned("quartz", null, quern("quartz"))));
+        files.add(save(output, data, "tfcm/recipe/quern/rose_quartz",
+                conditioned("rose_quartz", null, quern("rose_quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/fluorite", conditioned("fluorite", null, quern("fluorite"))));
-        files.add(save(output, data, "tfcm/recipe/crafting/cut_quartz", conditioned("quartz", null, polishing())));
+        files.add(save(output, data, "tfcm/recipe/crafting/cut_quartz",
+                conditioned("quartz", null, polishing("tfcm:ore/quartz", "tfcm:gem/cut_quartz"))));
+        files.add(save(output, data, "tfcm/recipe/crafting/rose_quartz",
+                conditioned("rose_quartz", null, polishing("tfcm:ore/rose_quartz", "tfcm:gem/rose_quartz"))));
         files.add(save(output, assets, "tfcm/models/item/powder/quartz", generatedModel("tfcm:item/powder/quartz")));
+        files.add(save(output, assets, "tfcm/models/item/powder/rose_quartz",
+                generatedModel("tfcm:item/powder/rose_quartz")));
         files.add(save(output, assets, "tfcm/models/item/powder/fluorite", generatedModel("tfcm:item/powder/fluorite")));
         files.add(save(output, assets, "tfcm/models/item/gem/cut_quartz", generatedModel("tfcm:item/gem/cut_quartz")));
+        files.add(save(output, assets, "tfcm/models/item/gem/rose_quartz",
+                generatedModel("tfcm:item/gem/rose_quartz")));
         files.add(save(output, assets, "tfcm/models/item/gem/certus_quartz", generatedModel("tfcm:item/gem/certus_quartz")));
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
@@ -314,12 +327,12 @@ public final class OreDataProvider implements DataProvider {
         return json;
     }
 
-    private static JsonObject polishing() {
+    private static JsonObject polishing(String input, String output) {
         JsonObject json = new JsonObject();
         json.addProperty("type", "tfc:advanced_shapeless_crafting");
         JsonArray ingredients = new JsonArray();
         ingredients.add(ingredient("tfc:sandpaper"));
-        ingredients.add(ingredient("tfcm:ore/quartz"));
+        ingredients.add(ingredient(input));
         json.add("ingredients", ingredients);
         json.add("primary_ingredient", ingredient("tfc:sandpaper"));
         JsonObject modifier = new JsonObject();
@@ -330,7 +343,7 @@ public final class OreDataProvider implements DataProvider {
         remainder.add("modifiers", modifiers);
         json.add("remainder", remainder);
         JsonObject result = new JsonObject();
-        result.addProperty("id", "tfcm:gem/cut_quartz");
+        result.addProperty("id", output);
         result.addProperty("count", 1);
         json.add("result", result);
         return json;

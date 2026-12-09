@@ -92,6 +92,90 @@
       "required": false
     },
     {
+      "id": "tfcm:ore/rose_quartz/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rose_quartz/marble",
+      "required": false
+    },
+    {
       "id": "tfcm:ore/fluorite/granite",
       "required": false
     },

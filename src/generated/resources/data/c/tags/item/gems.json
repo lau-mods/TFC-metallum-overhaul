@@ -6,6 +6,10 @@
       "required": false
     },
     {
+      "id": "#c:gems/rose_quartz",
+      "required": false
+    },
+    {
       "id": "#c:gems/certus_quartz",
       "required": false
     }

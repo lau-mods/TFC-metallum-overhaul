@@ -61,6 +61,7 @@ public final class TFCMItems {
     public static final DeferredItem<Item> ROCK_POWDER = ITEMS.registerSimpleItem("ore_processing/rock_powder");
     public static final DeferredItem<Item> CUT_QUARTZ = ITEMS.registerSimpleItem("gem/cut_quartz");
     public static final DeferredItem<Item> CERTUS_QUARTZ = ITEMS.registerSimpleItem("gem/certus_quartz");
+    public static final DeferredItem<Item> ROSE_QUARTZ = ITEMS.registerSimpleItem("gem/rose_quartz");
     public static final DeferredItem<BlockItem> PLANT_BLOCK = ITEMS.register("plant_block",
             () -> new BlockItem(TFCMBlocks.PLANT_BLOCK.get(), new Item.Properties()));
     public static final DeferredItem<BucketItem> MOLTEN_ANDESITE_BUCKET = ITEMS.register(
@@ -146,6 +147,8 @@ public final class TFCMItems {
         }
         if (TFCMConfig.isOreEnabled("quartz"))
             ORE_POWDERS.put(Ore.QUARTZ, ITEMS.registerSimpleItem("powder/quartz"));
+        if (TFCMConfig.isOreEnabled("rose_quartz"))
+            ORE_POWDERS.put(Ore.ROSE_QUARTZ, ITEMS.registerSimpleItem("powder/rose_quartz"));
         if (TFCMConfig.isOreEnabled("fluorite"))
             ORE_POWDERS.put(Ore.FLUORITE, ITEMS.registerSimpleItem("powder/fluorite"));
         for (SandPile sand : SandPile.values()) {

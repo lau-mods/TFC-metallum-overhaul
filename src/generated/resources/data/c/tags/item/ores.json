@@ -226,6 +226,10 @@
       "required": false
     },
     {
+      "id": "#c:ores/rose_quartz",
+      "required": false
+    },
+    {
       "id": "#c:ores/beryllium",
       "required": false
     },

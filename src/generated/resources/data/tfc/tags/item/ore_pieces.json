@@ -226,6 +226,10 @@
       "required": false
     },
     {
+      "id": "tfcm:ore/rose_quartz",
+      "required": false
+    },
+    {
       "id": "tfcm:ore/carobbiite",
       "required": false
     }

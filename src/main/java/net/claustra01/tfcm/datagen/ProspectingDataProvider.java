@@ -197,7 +197,7 @@ public final class ProspectingDataProvider implements DataProvider {
     private static JsonObject mineralTag() {
         JsonObject json = modConditioned();
         JsonArray values = values(json);
-        for (Ore ore : List.of(Ore.QUARTZ, Ore.FLUORITE)) {
+        for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE)) {
             for (Rock rock : Rock.values()) values.add(ContentConditions.optional(
                     "tfcm:ore/" + ore.id() + "/" + rock.getSerializedName()));
         }

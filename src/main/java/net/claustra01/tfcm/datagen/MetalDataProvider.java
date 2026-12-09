@@ -537,8 +537,13 @@ public final class MetalDataProvider implements DataProvider {
         }
         files.add(save(output, "c/tags/fluid/molten_metal", allMetalFluids(true)));
         for (MetalForm form : MetalForm.values()) {
-            if (form != MetalForm.SLAB && form != MetalForm.STAIRS)
-                files.add(save(output, "c/tags/item/" + form.tag(), allFormTags(form.tag())));
+            if (form != MetalForm.SLAB && form != MetalForm.STAIRS) {
+                JsonObject tag = allFormTags(form.tag());
+                if (form == MetalForm.DUST) {
+                    tag.getAsJsonArray("values").add(ContentConditions.optional("#c:dusts/rose_quartz"));
+                }
+                files.add(save(output, "c/tags/item/" + form.tag(), tag));
+            }
         }
     }
 

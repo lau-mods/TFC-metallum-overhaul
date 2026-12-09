@@ -48,8 +48,8 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void customOreItemsAndGradesAreComplete(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(Ore.values().length == 21, "M06 must define exactly twenty-one custom ores");
-            require(TFCMItems.GRADED_ORES.size() == 18 && TFCMItems.ORES.size() == 3,
+            require(Ore.values().length == 22, "M06 must define exactly twenty-two custom ores");
+            require(TFCMItems.GRADED_ORES.size() == 18 && TFCMItems.ORES.size() == 4,
                     "Wrong graded or ungraded ore count");
             for (Ore ore : Ore.values()) {
                 if (ore.graded()) {
@@ -93,7 +93,7 @@ public final class TFCMOreGameTests {
         helper.succeedIf(() -> {
             require(TFCMBlocks.SMALL_ORES.size() == 18 && TFCMItems.SMALL_ORES.size() == 18,
                     "Every graded ore needs a small ore block item");
-            require(TFCMBlocks.ORE_GROUNDCOVER.size() == 3 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
+            require(TFCMBlocks.ORE_GROUNDCOVER.size() == 4 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
                     "Ungraded ore groundcover is missing");
             BlockPos position = helper.absolutePos(new BlockPos(1, 1, 1));
             TFCMBlocks.TFC_ORE_GROUNDCOVER.forEach((ore, block) -> {
@@ -104,7 +104,7 @@ public final class TFCMOreGameTests {
                         ResourceLocation.parse(TfcOre.sampleDrop(ore)))),
                         "Ungraded groundcover did not yield its raw item: " + ore);
             });
-            for (Ore ore : List.of(Ore.QUARTZ, Ore.FLUORITE, Ore.CAROBBIITE)) {
+            for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE, Ore.CAROBBIITE)) {
                 require(!BuiltInRegistries.ITEM.containsKey(id("ore/small_" + ore.id())),
                         "Ungraded groundcover must not have a BlockItem");
                 require(BuiltInRegistries.BLOCK.containsKey(id("ore/small_" + ore.id())),
@@ -131,25 +131,42 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void quartzGemsRegisterAndPolishLikeTfcGems(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(TFCMItems.CUT_QUARTZ.isBound() && TFCMItems.CERTUS_QUARTZ.isBound(), "Quartz gems are missing");
+            require(TFCMItems.CUT_QUARTZ.isBound() && TFCMItems.ROSE_QUARTZ.isBound()
+                    && TFCMItems.CERTUS_QUARTZ.isBound(), "Quartz gems are missing");
             TagKey<Item> quartzGems = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:gems/quartz"));
+            TagKey<Item> roseQuartzGems = TagKey.create(Registries.ITEM,
+                    ResourceLocation.parse("c:gems/rose_quartz"));
             TagKey<Item> certusQuartzGems = TagKey.create(Registries.ITEM,
                     ResourceLocation.parse("c:gems/certus_quartz"));
+            TagKey<Item> roseQuartzOres = TagKey.create(Registries.ITEM,
+                    ResourceLocation.parse("c:ores/rose_quartz"));
+            TagKey<Item> orePieces = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:ore_pieces"));
+            require(new ItemStack(TFCMItems.ORES.get(Ore.ROSE_QUARTZ).get()).is(roseQuartzOres)
+                    && new ItemStack(TFCMItems.ORES.get(Ore.ROSE_QUARTZ).get()).is(orePieces),
+                    "Raw Rose Quartz is missing its ore tags");
             require(new ItemStack(TFCMItems.CUT_QUARTZ.get()).is(quartzGems),
                     "Cut Quartz is missing from c:gems/quartz");
+            require(new ItemStack(TFCMItems.ROSE_QUARTZ.get()).is(roseQuartzGems)
+                    && !new ItemStack(TFCMItems.ROSE_QUARTZ.get()).is(quartzGems),
+                    "Rose Quartz must use c:gems/rose_quartz instead of c:gems/quartz");
             require(new ItemStack(TFCMItems.CERTUS_QUARTZ.get()).is(certusQuartzGems)
                     && !new ItemStack(TFCMItems.CERTUS_QUARTZ.get()).is(quartzGems),
                     "Certus Quartz must use c:gems/certus_quartz instead of c:gems/quartz");
-            CraftingRecipe recipe = (CraftingRecipe) recipe(helper, "crafting/cut_quartz");
-            CraftingInput input = CraftingInput.of(2, 1, List.of(tfcItem("sandpaper"), item("ore/quartz")));
-            require(recipe.matches(input, helper.getLevel()), "Quartz polishing does not use TFC sandpaper");
-            require(recipe.assemble(input, helper.getLevel().registryAccess()).is(TFCMItems.CUT_QUARTZ),
-                    "Quartz polishing returned the wrong gem");
-            NonNullList<ItemStack> remainder = recipe.getRemainingItems(input);
-            require(remainder.getFirst().is(tfcItem("sandpaper").getItem())
-                    && remainder.getFirst().getDamageValue() == 1,
-                    "Quartz polishing did not damage TFC sandpaper once");
+            checkPolishing(helper, "cut_quartz", "ore/quartz", TFCMItems.CUT_QUARTZ.get());
+            checkPolishing(helper, "rose_quartz", "ore/rose_quartz", TFCMItems.ROSE_QUARTZ.get());
         });
+    }
+
+    private static void checkPolishing(GameTestHelper helper, String recipeName, String rawItem, Item gem) {
+        CraftingRecipe recipe = (CraftingRecipe) recipe(helper, "crafting/" + recipeName);
+        CraftingInput input = CraftingInput.of(2, 1, List.of(tfcItem("sandpaper"), item(rawItem)));
+        require(recipe.matches(input, helper.getLevel()), recipeName + " polishing does not use TFC sandpaper");
+        require(recipe.assemble(input, helper.getLevel().registryAccess()).is(gem),
+                recipeName + " polishing returned the wrong gem");
+        NonNullList<ItemStack> remainder = recipe.getRemainingItems(input);
+        require(remainder.getFirst().is(tfcItem("sandpaper").getItem())
+                && remainder.getFirst().getDamageValue() == 1,
+                recipeName + " polishing did not damage TFC sandpaper once");
     }
 
     @GameTest(template = "empty", batch = BATCH)
@@ -157,7 +174,7 @@ public final class TFCMOreGameTests {
         helper.succeedIf(() -> {
             TagKey<Item> gemPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:gem_powders"));
             TagKey<Item> bowlPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:bowl_powders"));
-            for (Ore ore : List.of(Ore.QUARTZ, Ore.FLUORITE)) {
+            for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE)) {
                 QuernRecipe recipe = (QuernRecipe) recipe(helper, "quern/" + ore.id());
                 ItemStack result = recipe.assemble(item("ore/" + ore.id()));
                 require(result.is(TFCMItems.ORE_POWDERS.get(ore)) && result.getCount() == 4,

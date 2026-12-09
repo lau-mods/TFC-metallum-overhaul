@@ -269,8 +269,9 @@ public final class TFCMProspectingGameTests {
         helper.succeedIf(() -> {
             if (!loaded() || disabledGalena()) return;
             TagKey<Block> minerals = blockTag(PRECISION, "prospectable_mineral");
-            for (Ore ore : List.of(Ore.QUARTZ, Ore.FLUORITE)) for (var block : TFCMBlocks.ORES.get(ore).values())
-                require(block.get().defaultBlockState().is(minerals), ore.id() + " is absent from mineral detection");
+            for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE))
+                for (var block : TFCMBlocks.ORES.get(ore).values())
+                    require(block.get().defaultBlockState().is(minerals), ore.id() + " is absent from mineral detection");
             for (var block : TFCMBlocks.ORES.get(Ore.CAROBBIITE).values())
                 require(!block.get().defaultBlockState().is(minerals), "Carobbiite was added as a mineral");
             for (Ore ore : Ore.values()) if (ore.graded()) for (var block : TFCMBlocks.ORES.get(ore).values())

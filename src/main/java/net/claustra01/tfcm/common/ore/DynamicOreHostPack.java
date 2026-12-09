@@ -185,7 +185,7 @@ public final class DynamicOreHostPack extends AbstractPackResources {
                 }
             } else {
                 String name = ore.id();
-                boolean mineral = ore == Ore.QUARTZ || ore == Ore.FLUORITE;
+                boolean mineral = ore == Ore.QUARTZ || ore == Ore.ROSE_QUARTZ || ore == Ore.FLUORITE;
                 variants.add(new Variant(name, name, "tfcm:block/ore/" + name, "tfcm:ore/" + name, mineral));
             }
         }
