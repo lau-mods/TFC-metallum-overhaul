@@ -771,7 +771,7 @@ Expected Result: Quarry Hammerが製作でき、Mining Hammerとの性能の違�
 ### F-022: Gem・Quartz・Fluorite
 #### Description
 
-Raw Quartz `tfcm:ore/quartz`、Cut Quartz `tfcm:gem/cut_quartz`、Certus Quartz `tfcm:gem/certus_quartz` を登録する。QuartzとFluoriteはQuernで各4個の対応Powderへ粉砕する。Quartzの研磨はTFCの既存宝石加工レシピに準じ、同じ材料・製作手順・工具損耗規則を用いる。特定の別Modを必要とする道具を要求しない。Cut Quartz・Certus Quartzをcommon gem tagで扱う。Fluorite・QuartzのPowderはTFCのgem powderおよびbowl powderとして登録する。
+Raw Quartz `tfcm:ore/quartz`、Cut Quartz `tfcm:gem/cut_quartz`、Certus Quartz `tfcm:gem/certus_quartz` を登録する。QuartzとFluoriteはQuernで各4個の対応Powderへ粉砕する。Quartzの研磨はTFCの既存宝石加工レシピに準じ、同じ材料・製作手順・工具損耗規則を用いる。特定の別Modを必要とする道具を要求しない。Cut Quartzを`c:gems/quartz`、Certus QuartzをAE2互換の`c:gems/certus_quartz`で扱い、`c:gems`は両方を参照する。Fluorite・QuartzのPowderはTFCのgem powderおよびbowl powderとして登録する。
 
 #### Acceptance Criteria
 ##### AC-F022-001: Gemの登録と研磨

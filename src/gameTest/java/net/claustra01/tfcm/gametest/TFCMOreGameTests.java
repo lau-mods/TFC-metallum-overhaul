@@ -132,6 +132,14 @@ public final class TFCMOreGameTests {
     public static void quartzGemsRegisterAndPolishLikeTfcGems(GameTestHelper helper) {
         helper.succeedIf(() -> {
             require(TFCMItems.CUT_QUARTZ.isBound() && TFCMItems.CERTUS_QUARTZ.isBound(), "Quartz gems are missing");
+            TagKey<Item> quartzGems = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:gems/quartz"));
+            TagKey<Item> certusQuartzGems = TagKey.create(Registries.ITEM,
+                    ResourceLocation.parse("c:gems/certus_quartz"));
+            require(new ItemStack(TFCMItems.CUT_QUARTZ.get()).is(quartzGems),
+                    "Cut Quartz is missing from c:gems/quartz");
+            require(new ItemStack(TFCMItems.CERTUS_QUARTZ.get()).is(certusQuartzGems)
+                    && !new ItemStack(TFCMItems.CERTUS_QUARTZ.get()).is(quartzGems),
+                    "Certus Quartz must use c:gems/certus_quartz instead of c:gems/quartz");
             CraftingRecipe recipe = (CraftingRecipe) recipe(helper, "crafting/cut_quartz");
             CraftingInput input = CraftingInput.of(2, 1, List.of(tfcItem("sandpaper"), item("ore/quartz")));
             require(recipe.matches(input, helper.getLevel()), "Quartz polishing does not use TFC sandpaper");

@@ -54,8 +54,9 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, data, "tfc/tags/block/mineable/propick", tag(List.of("#tfcm:ores"))));
         files.add(save(output, data, "tfc/tags/item/gem_powders", tag(List.of("tfcm:powder/quartz", "tfcm:powder/fluorite"))));
         files.add(save(output, data, "tfc/tags/item/bowl_powders", tag(List.of("tfcm:powder/quartz", "tfcm:powder/fluorite"))));
-        files.add(save(output, data, "c/tags/item/gems/quartz", tag(List.of("tfcm:gem/cut_quartz", "tfcm:gem/certus_quartz"))));
-        files.add(save(output, data, "c/tags/item/gems", tag(List.of("#c:gems/quartz"))));
+        files.add(save(output, data, "c/tags/item/gems/quartz", tag(List.of("tfcm:gem/cut_quartz"))));
+        files.add(save(output, data, "c/tags/item/gems/certus_quartz", tag(List.of("tfcm:gem/certus_quartz"))));
+        files.add(save(output, data, "c/tags/item/gems", tag(List.of("#c:gems/quartz", "#c:gems/certus_quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/quartz", conditioned("quartz", null, quern("quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/fluorite", conditioned("fluorite", null, quern("fluorite"))));
         files.add(save(output, data, "tfcm/recipe/crafting/cut_quartz", conditioned("quartz", null, polishing())));
