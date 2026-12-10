@@ -185,20 +185,30 @@ public final class TFCMOreGameTests {
             TagKey<Item> bowlPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:bowl_powders"));
             for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE)) {
                 QuernRecipe recipe = (QuernRecipe) recipe(helper, "quern/" + ore.id());
-                ItemStack result = recipe.assemble(item("ore/" + ore.id()));
+                ItemStack oreStack = item("ore/" + ore.id());
+                require(recipe.matches(oreStack), "Ore is not accepted for " + ore.id());
+                ItemStack result = recipe.assemble(oreStack);
                 require(result.is(TFCMItems.ORE_POWDERS.get(ore)) && result.getCount() == 4,
                         "Wrong quern result for " + ore.id());
                 require(result.is(gemPowders) && result.is(bowlPowders), "Powder tags missing for " + ore.id());
             }
-            QuernRecipe certus = (QuernRecipe) recipe(helper, "quern/certus_quartz");
-            ItemStack certusStack = new ItemStack(TFCMItems.CERTUS_QUARTZ.get());
-            require(certus.matches(certusStack), "Certus Quartz must be querned from the gem");
-            ItemStack certusResult = certus.assemble(certusStack);
-            require(certusResult.is(TFCMItems.CERTUS_QUARTZ_POWDER) && certusResult.getCount() == 4,
-                    "Wrong quern result for certus quartz");
-            require(certusResult.is(gemPowders) && certusResult.is(bowlPowders),
-                    "Powder tags missing for certus_quartz");
+            checkGemQuern(helper, "quern/quartz", TFCMItems.CUT_QUARTZ.get(),
+                    TFCMItems.ORE_POWDERS.get(Ore.QUARTZ).get(), gemPowders, bowlPowders);
+            checkGemQuern(helper, "quern/rose_quartz", TFCMItems.ROSE_QUARTZ.get(),
+                    TFCMItems.ORE_POWDERS.get(Ore.ROSE_QUARTZ).get(), gemPowders, bowlPowders);
+            checkGemQuern(helper, "quern/certus_quartz", TFCMItems.CERTUS_QUARTZ.get(),
+                    TFCMItems.CERTUS_QUARTZ_POWDER.get(), gemPowders, bowlPowders);
         });
+    }
+
+    private static void checkGemQuern(GameTestHelper helper, String recipeName, Item gem, Item powder,
+            TagKey<Item> gemPowders, TagKey<Item> bowlPowders) {
+        QuernRecipe recipe = (QuernRecipe) recipe(helper, recipeName);
+        ItemStack stack = new ItemStack(gem);
+        require(recipe.matches(stack), recipeName + " does not accept the gem");
+        ItemStack result = recipe.assemble(stack);
+        require(result.is(powder) && result.getCount() == 4, recipeName + " gem produced the wrong powder");
+        require(result.is(gemPowders) && result.is(bowlPowders), recipeName + " powder tags are missing");
     }
 
     @GameTest(template = "empty", batch = BATCH)

@@ -771,7 +771,7 @@ Expected Result: Quarry Hammerが製作でき、Mining Hammerとの性能の違�
 ### F-022: Gem・Quartz・Fluorite
 #### Description
 
-Raw Quartz `tfcm:ore/quartz`、Cut Quartz `tfcm:gem/cut_quartz`、Certus Quartz `tfcm:gem/certus_quartz`、Certus Quartz Powder `tfcm:powder/certus_quartz`、Rose Quartz `tfcm:ore/rose_quartz`・`tfcm:gem/rose_quartz`・`tfcm:powder/rose_quartz` を登録する。Rose QuartzはQuartzと同じく岩石ホストの鉱石ブロック・small ore・Raw itemを持ち、RawをTFC Sandpaperでgemへ研磨する。Quartz、Rose Quartz、FluoriteはQuernで各4個の対応Powderへ粉砕する。Certus Quartzはgemのみから4個のCertus Quartz Powderへ粉砕する。Quartzの研磨はTFCの既存宝石加工レシピに準じ、同じ材料・製作手順・工具損耗規則を用いる。特定の別Modを必要とする道具を要求しない。Cut Quartzを`c:gems/quartz`、Rose Quartzを`c:gems/rose_quartz`、Certus QuartzをAE2互換の`c:gems/certus_quartz`で扱い、`c:gems`は3つを参照する。Fluorite・Quartz・Rose Quartz・Certus QuartzのPowderはTFCのgem powderおよびbowl powder、Rose QuartzとCertus QuartzのPowderはそれぞれ`c:dusts/rose_quartz`・`c:dusts/certus_quartz`として登録する。
+Raw Quartz `tfcm:ore/quartz`、Cut Quartz `tfcm:gem/cut_quartz`、Certus Quartz `tfcm:gem/certus_quartz`、Certus Quartz Powder `tfcm:powder/certus_quartz`、Rose Quartz `tfcm:ore/rose_quartz`・`tfcm:gem/rose_quartz`・`tfcm:powder/rose_quartz` を登録する。Rose QuartzはQuartzと同じく岩石ホストの鉱石ブロック・small ore・Raw itemを持ち、RawをTFC Sandpaperでgemへ研磨する。QuartzとRose Quartzはraw ore itemとgemの両方から、Fluoriteはraw ore itemから、Quernで各4個の対応Powderへ粉砕する。Certus Quartzはgemのみから4個のCertus Quartz Powderへ粉砕する。Quartzの研磨はTFCの既存宝石加工レシピに準じ、同じ材料・製作手順・工具損耗規則を用いる。特定の別Modを必要とする道具を要求しない。Cut Quartzを`c:gems/quartz`、Rose Quartzを`c:gems/rose_quartz`、Certus QuartzをAE2互換の`c:gems/certus_quartz`で扱い、`c:gems`は3つを参照する。Fluorite・Quartz・Rose Quartz・Certus QuartzのPowderはTFCのgem powderおよびbowl powder、Rose QuartzとCertus QuartzのPowderはそれぞれ`c:dusts/rose_quartz`・`c:dusts/certus_quartz`として登録する。
 
 #### Acceptance Criteria
 ##### AC-F022-001: Gemの登録と研磨
@@ -782,7 +782,7 @@ Expected Result: Cut Quartzを入手でき、他の必須Modを増やさない�
 ##### AC-F022-002: Quern粉砕
 Preconditions: Quartz、Rose Quartz、Fluorite、Certus Quartzが各1個ある。  
 Action: TFC Quernで粉砕する。  
-Expected Result: Quartz Powder、Rose Quartz Powder、Fluorite Powder、Certus Quartz Powderがそれぞれ4個生成され、TFC powder tagが適用される。Certus Quartzはgemのみを入力にできる。
+Expected Result: Quartz Powder、Rose Quartz Powder、Fluorite Powder、Certus Quartz Powderがそれぞれ4個生成され、TFC powder tagが適用される。QuartzとRose Quartzはraw ore itemとgemのどちらからも、Certus Quartzはgemのみを入力にできる。
 
 ### F-023: Quartz・Amethyst・Certus Quartz晶洞
 #### Description

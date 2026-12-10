@@ -6,9 +6,14 @@
     }
   ],
   "type": "tfc:quern",
-  "ingredient": {
-    "item": "tfcm:ore/quartz"
-  },
+  "ingredient": [
+    {
+      "item": "tfcm:ore/quartz"
+    },
+    {
+      "item": "tfcm:gem/cut_quartz"
+    }
+  ],
   "result": {
     "count": 4,
     "id": "tfcm:powder/quartz"
