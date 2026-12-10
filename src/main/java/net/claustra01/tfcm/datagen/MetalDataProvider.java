@@ -541,6 +541,7 @@ public final class MetalDataProvider implements DataProvider {
                 JsonObject tag = allFormTags(form.tag());
                 if (form == MetalForm.DUST) {
                     tag.getAsJsonArray("values").add(ContentConditions.optional("#c:dusts/rose_quartz"));
+                    tag.getAsJsonArray("values").add(ContentConditions.optional("#c:dusts/certus_quartz"));
                 }
                 files.add(save(output, "c/tags/item/" + form.tag(), tag));
             }

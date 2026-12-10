@@ -132,12 +132,17 @@ public final class TFCMOreGameTests {
     public static void quartzGemsRegisterAndPolishLikeTfcGems(GameTestHelper helper) {
         helper.succeedIf(() -> {
             require(TFCMItems.CUT_QUARTZ.isBound() && TFCMItems.ROSE_QUARTZ.isBound()
-                    && TFCMItems.CERTUS_QUARTZ.isBound(), "Quartz gems are missing");
+                    && TFCMItems.CERTUS_QUARTZ.isBound() && TFCMItems.CERTUS_QUARTZ_POWDER.isBound(),
+                    "Quartz gems are missing");
             TagKey<Item> quartzGems = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:gems/quartz"));
             TagKey<Item> roseQuartzGems = TagKey.create(Registries.ITEM,
                     ResourceLocation.parse("c:gems/rose_quartz"));
             TagKey<Item> certusQuartzGems = TagKey.create(Registries.ITEM,
                     ResourceLocation.parse("c:gems/certus_quartz"));
+            TagKey<Item> certusQuartzDusts = TagKey.create(Registries.ITEM,
+                    ResourceLocation.parse("c:dusts/certus_quartz"));
+            TagKey<Item> gemPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:gem_powders"));
+            TagKey<Item> bowlPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:bowl_powders"));
             TagKey<Item> roseQuartzOres = TagKey.create(Registries.ITEM,
                     ResourceLocation.parse("c:ores/rose_quartz"));
             TagKey<Item> orePieces = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:ore_pieces"));
@@ -152,6 +157,10 @@ public final class TFCMOreGameTests {
             require(new ItemStack(TFCMItems.CERTUS_QUARTZ.get()).is(certusQuartzGems)
                     && !new ItemStack(TFCMItems.CERTUS_QUARTZ.get()).is(quartzGems),
                     "Certus Quartz must use c:gems/certus_quartz instead of c:gems/quartz");
+            require(new ItemStack(TFCMItems.CERTUS_QUARTZ_POWDER.get()).is(certusQuartzDusts)
+                    && new ItemStack(TFCMItems.CERTUS_QUARTZ_POWDER.get()).is(gemPowders)
+                    && new ItemStack(TFCMItems.CERTUS_QUARTZ_POWDER.get()).is(bowlPowders),
+                    "Certus Quartz Powder is missing its dust or powder tags");
             checkPolishing(helper, "cut_quartz", "ore/quartz", TFCMItems.CUT_QUARTZ.get());
             checkPolishing(helper, "rose_quartz", "ore/rose_quartz", TFCMItems.ROSE_QUARTZ.get());
         });
@@ -181,6 +190,14 @@ public final class TFCMOreGameTests {
                         "Wrong quern result for " + ore.id());
                 require(result.is(gemPowders) && result.is(bowlPowders), "Powder tags missing for " + ore.id());
             }
+            QuernRecipe certus = (QuernRecipe) recipe(helper, "quern/certus_quartz");
+            ItemStack certusStack = new ItemStack(TFCMItems.CERTUS_QUARTZ.get());
+            require(certus.matches(certusStack), "Certus Quartz must be querned from the gem");
+            ItemStack certusResult = certus.assemble(certusStack);
+            require(certusResult.is(TFCMItems.CERTUS_QUARTZ_POWDER) && certusResult.getCount() == 4,
+                    "Wrong quern result for certus quartz");
+            require(certusResult.is(gemPowders) && certusResult.is(bowlPowders),
+                    "Powder tags missing for certus_quartz");
         });
     }
 

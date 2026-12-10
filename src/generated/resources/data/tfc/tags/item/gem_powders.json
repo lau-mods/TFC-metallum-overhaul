@@ -12,6 +12,10 @@
     {
       "id": "tfcm:powder/fluorite",
       "required": false
+    },
+    {
+      "id": "tfcm:powder/certus_quartz",
+      "required": false
     }
   ]
 }

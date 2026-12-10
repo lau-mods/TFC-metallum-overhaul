@@ -52,7 +52,8 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, data, "tfcm/tags/block/ores", tag(pickaxeBlocks)));
         files.add(save(output, data, "tfc/tags/block/prospectable", tag(List.of("#tfcm:ores"))));
         files.add(save(output, data, "tfc/tags/block/mineable/propick", tag(List.of("#tfcm:ores"))));
-        List<String> gemPowders = List.of("tfcm:powder/quartz", "tfcm:powder/rose_quartz", "tfcm:powder/fluorite");
+        List<String> gemPowders = List.of("tfcm:powder/quartz", "tfcm:powder/rose_quartz", "tfcm:powder/fluorite",
+                "tfcm:powder/certus_quartz");
         files.add(save(output, data, "tfc/tags/item/gem_powders", tag(gemPowders)));
         files.add(save(output, data, "tfc/tags/item/bowl_powders", tag(gemPowders)));
         files.add(save(output, data, "c/tags/item/gems/quartz", tag(List.of("tfcm:gem/cut_quartz"))));
@@ -61,10 +62,13 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, data, "c/tags/item/gems",
                 tag(List.of("#c:gems/quartz", "#c:gems/rose_quartz", "#c:gems/certus_quartz"))));
         files.add(save(output, data, "c/tags/item/dusts/rose_quartz", tag(List.of("tfcm:powder/rose_quartz"))));
+        files.add(save(output, data, "c/tags/item/dusts/certus_quartz",
+                tag(List.of("tfcm:powder/certus_quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/quartz", conditioned("quartz", null, quern("quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/rose_quartz",
                 conditioned("rose_quartz", null, quern("rose_quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/fluorite", conditioned("fluorite", null, quern("fluorite"))));
+        files.add(save(output, data, "tfcm/recipe/quern/certus_quartz", gemQuern("certus_quartz", "certus_quartz")));
         files.add(save(output, data, "tfcm/recipe/crafting/cut_quartz",
                 conditioned("quartz", null, polishing("tfcm:ore/quartz", "tfcm:gem/cut_quartz"))));
         files.add(save(output, data, "tfcm/recipe/crafting/rose_quartz",
@@ -73,6 +77,8 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, assets, "tfcm/models/item/powder/rose_quartz",
                 generatedModel("tfcm:item/powder/rose_quartz")));
         files.add(save(output, assets, "tfcm/models/item/powder/fluorite", generatedModel("tfcm:item/powder/fluorite")));
+        files.add(save(output, assets, "tfcm/models/item/powder/certus_quartz",
+                generatedModel("tfcm:item/powder/certus_quartz")));
         files.add(save(output, assets, "tfcm/models/item/gem/cut_quartz", generatedModel("tfcm:item/gem/cut_quartz")));
         files.add(save(output, assets, "tfcm/models/item/gem/rose_quartz",
                 generatedModel("tfcm:item/gem/rose_quartz")));
@@ -322,6 +328,17 @@ public final class OreDataProvider implements DataProvider {
         json.add("ingredient", ingredient("tfcm:ore/" + ore));
         JsonObject result = new JsonObject();
         result.addProperty("id", "tfcm:powder/" + ore);
+        result.addProperty("count", 4);
+        json.add("result", result);
+        return json;
+    }
+
+    private static JsonObject gemQuern(String gem, String powder) {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "tfc:quern");
+        json.add("ingredient", ingredient("tfcm:gem/" + gem));
+        JsonObject result = new JsonObject();
+        result.addProperty("id", "tfcm:powder/" + powder);
         result.addProperty("count", 4);
         json.add("result", result);
         return json;

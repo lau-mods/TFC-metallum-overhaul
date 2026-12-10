@@ -198,6 +198,10 @@
     {
       "id": "#c:dusts/rose_quartz",
       "required": false
+    },
+    {
+      "id": "#c:dusts/certus_quartz",
+      "required": false
     }
   ]
 }

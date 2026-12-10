@@ -61,6 +61,7 @@ public final class TFCMItems {
     public static final DeferredItem<Item> ROCK_POWDER = ITEMS.registerSimpleItem("ore_processing/rock_powder");
     public static final DeferredItem<Item> CUT_QUARTZ = ITEMS.registerSimpleItem("gem/cut_quartz");
     public static final DeferredItem<Item> CERTUS_QUARTZ = ITEMS.registerSimpleItem("gem/certus_quartz");
+    public static final DeferredItem<Item> CERTUS_QUARTZ_POWDER = ITEMS.registerSimpleItem("powder/certus_quartz");
     public static final DeferredItem<Item> ROSE_QUARTZ = ITEMS.registerSimpleItem("gem/rose_quartz");
     public static final DeferredItem<BlockItem> PLANT_BLOCK = ITEMS.register("plant_block",
             () -> new BlockItem(TFCMBlocks.PLANT_BLOCK.get(), new Item.Properties()));
