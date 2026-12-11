@@ -64,6 +64,10 @@ METAL_BASES = {'compressed_iron': 'wrought_iron',
  'signalum': 'copper',
  'lumium': 'gold',
  'enderium': 'blue_steel',
+ 'desh': 'copper',
+ 'ostrum': 'black_steel',
+ 'calorite': 'red_steel',
+ 'etrium': 'sterling_silver',
  'chromium': 'steel',
  'stainless_steel': 'steel',
  'bismuth_bronze': 'bismuth_bronze',
@@ -113,6 +117,18 @@ PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AR
 # Preserve its original dark values while retaining Black Steel's geometry.
 SOURCE_RANGE = {'naquadah'}
 
+# Existing mineral shapes supply geometry; Ad Astra supplies only color swatches.
+AD_ASTRA_ORE_BASES = {'desh': 'native_platinum', 'ostrum': 'galena',
+                     'calorite': 'rutile', 'etrium': 'monazite'}
+PROCESSING_FORMS = ('rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet', 'briquet')
+
+
+def ad_astra_ore_paths():
+    for ore, base in AD_ASTRA_ORE_BASES.items():
+        for kind in ('block', 'item'):
+            root = f'tfcm/textures/{kind}/ore'
+            yield f'{root}/{ore}.png', f'{root}/normal_{base}.png', ore
+
 
 def build_recipes(image):
     """Derive recipes from form rules and actual named PNGs, not a per-file table."""
@@ -125,6 +141,8 @@ def build_recipes(image):
     def tfc(form, metal):
         return ref(f'tfc/{form}/{metal}.png')
     def original(metal):
+        if metal in AD_ASTRA_ORE_BASES:
+            return ref(f'ad_astra/{metal}.png')
         ig = f'immersivegeology/{metal}.png'
         if (REFERENCE/ig).is_file():
             return ref(ig)
@@ -177,7 +195,11 @@ def build_recipes(image):
         if tone and Path(path).stem not in SOURCE_RANGE:
             recipe['tone'] = tone
         recipes.append(recipe)
-    for path in sorted((ASSETS/'tfcm/textures/item/metal').glob('*/*.png')):
+    item_metal = ASSETS/'tfcm/textures/item/metal'
+    item_paths = set(item_metal.glob('*/*.png'))
+    item_paths.update(item_metal/f'{form}/{metal}.png' for metal in AD_ASTRA_ORE_BASES
+                      for form in STANDARD | EXTENDED | {'plate', 'dust', 'nugget'})
+    for path in sorted(item_paths):
         form,metal = path.parent.name,path.stem
         if form in BUTCHERY or form in PROSPECTING:
             continue
@@ -274,7 +296,11 @@ def build_recipes(image):
                                     if p[3] and p[:3] not in head_palette]
             add(path,shape,original(metal),tone,**options)
     for namespace,form in [('tfcm','block'),('tfcm','smooth'),('tfc','smooth')]:
-        for path in sorted((ASSETS/f'{namespace}/textures/block/metal/{form}').glob('*.png')):
+        root = ASSETS/f'{namespace}/textures/block/metal/{form}'
+        paths = set(root.glob('*.png'))
+        if (namespace, form) in (('tfcm', 'block'), ('tfc', 'smooth')):
+            paths.update(root/f'{metal}.png' for metal in AD_ASTRA_ORE_BASES)
+        for path in sorted(paths):
             shape=tfc(form,METAL_BASES[path.stem])
             options = {'smooth_ingot': tfc('ingot',METAL_BASES[path.stem])} if form == 'smooth' else {}
             add(path,shape,original(path.stem),shape,**options)
@@ -303,9 +329,14 @@ def build_recipes(image):
         def projectile(name):return ref(f'tfc/projectiles/{name}_javelin.png')
         shape=projectile(old);tone=projectile(base)
         add(path,shape,original(metal),tone,fixed=fixed(shape,[projectile(comparison)]),tone_fixed=fixed(tone,[projectile(other(base))]))
-    ores={};processing=ASSETS/'tfcm/textures/item/ore_processing'
+    for output, shape, ore in ad_astra_ore_paths():
+        add(ASSETS/output, shape, original(ore), shape)
+    ores={name: f'tfcm/textures/block/ore/{name}.png' for name in AD_ASTRA_ORE_BASES}
+    processing=ASSETS/'tfcm/textures/item/ore_processing'
     for path in sorted((processing/'chunks').glob('*.png')):
         name=path.stem
+        if name in ores:
+            continue
         for group in ('tfc','firmalife','tfcm'):
             found=next((f'{group}/ore/{stem}.png' for stem in ('normal_'+name,name) if (REFERENCE/f'{group}/ore/{stem}.png').is_file()),None)
             if found:
@@ -314,7 +345,10 @@ def build_recipes(image):
             overlay = f'tfcm/textures/block/ore/normal_{name}.png'
             assert (ASSETS/overlay).is_file(), name
             ores[name] = overlay
-    for path in sorted(processing.rglob('*.png')):
+    processing_paths = set(processing.rglob('*.png'))
+    processing_paths.update(processing/f'{form}/{ore}.png' for ore in AD_ASTRA_ORE_BASES
+                            for form in PROCESSING_FORMS)
+    for path in sorted(processing_paths):
         form,name=path.parent.name,path.stem;options={}
         if name in ('rock_overlay','rock_powder'):
             add(path,project(path));continue
@@ -343,6 +377,7 @@ def main():
             images[name] = load((ASSETS if name.startswith("tfcm/textures/") else REFERENCE)/name)
         return images[name]
     recipes,ore_palettes,used_references = build_recipes(image)
+    generated_ores = {output for output, _, _ in ad_astra_ore_paths()}
     outputs = set()
     differences = []
     records = []
@@ -358,7 +393,7 @@ def main():
             records.append([relative,0,'copy',len(palette(shape)),len(palette(shape)),len(fixed)])
         else:
             source = image(r['palette'])
-            if r['palette'].startswith('immersivegeology/'):
+            if r['palette'].startswith(('immersivegeology/', 'ad_astra/')):
                 assert source.height == 1, relative
             else:
                 assert source.height == source.width, relative
@@ -392,6 +427,8 @@ def main():
         if Path(relative).parent.name == 'nugget':
             result = result.transpose(Image.Transpose.ROTATE_270)  # Clockwise, like the vanilla gold nugget.
         assert list(result.size) == r['size'],(relative,result.size,r['size'])
+        if relative in generated_ores:
+            images[relative] = result
         target = args.output/relative
         target.parent.mkdir(parents=True,exist_ok=True)
         if 'palette' not in r:
@@ -410,8 +447,16 @@ def main():
     expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
                     for form in PROSPECTING for metal in PROSPECTING_SHAPES)
     expected.update(f'tfcm/textures/entity/horse/armor/horse_armor_{m}.png' for m in ARMOR_BASES)
+    expected.update(generated_ores)
+    for metal in AD_ASTRA_ORE_BASES:
+        expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
+                        for form in STANDARD | EXTENDED | {'plate', 'dust', 'nugget'})
+        expected.update(f'tfcm/textures/item/ore_processing/{form}/{metal}.png'
+                        for form in PROCESSING_FORMS)
+        expected.add(f'tfcm/textures/block/metal/block/{metal}.png')
+        expected.add(f'tfc/textures/block/metal/smooth/{metal}.png')
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
-    assert len(ore_palettes) == 37
+    assert len(ore_palettes) == 41
     args.output.mkdir(parents=True,exist_ok=True)
     with (args.output/'color-counts.csv').open('w',newline='') as f:
         writer = csv.writer(f)

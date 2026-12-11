@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "etrium"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:ore_processing/rocky_chunks/etrium"
+  },
+  "loot_table": "tfcm:ore_processing/rocky_chunks/etrium",
+  "model_stages": [
+    "tfcm:item/pan/rocky_chunks/etrium_full",
+    "tfcm:item/pan/rocky_chunks/etrium_half",
+    "tfcm:item/pan/empty"
+  ]
+}

@@ -147,6 +147,22 @@
     {
       "id": "#c:metal/dirty_dust/borax",
       "required": false
+    },
+    {
+      "id": "#c:metal/dirty_dust/desh",
+      "required": false
+    },
+    {
+      "id": "#c:metal/dirty_dust/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:metal/dirty_dust/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/dirty_dust/etrium",
+      "required": false
     }
   ]
 }

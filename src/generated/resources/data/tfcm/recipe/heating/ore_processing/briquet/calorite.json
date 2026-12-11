@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "calorite"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "calorite"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:ore_processing/briquet/calorite"
+  },
+  "result_fluid": {
+    "amount": 100,
+    "id": "tfcm:metal/calorite"
+  },
+  "temperature": 1450
+}

@@ -220,13 +220,13 @@
       "acId": "AC-F010-001",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "processingtablehasthirtymetalandfivenonmetalseries"
+      "name": "processingtablehasthirtysixmetalandfivenonmetalseries"
     },
     {
       "acId": "AC-F010-001",
       "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "processingtablehasthirtymetalandfivenonmetalseries"
+      "name": "processingtablehasthirtysixmetalandfivenonmetalseries"
     },
     {
       "acId": "AC-F010-002",

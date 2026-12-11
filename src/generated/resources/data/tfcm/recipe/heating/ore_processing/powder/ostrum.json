@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "ostrum"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "ostrum"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:ore_processing/powder/ostrum"
+  },
+  "result_fluid": {
+    "amount": 5,
+    "id": "tfcm:metal/ostrum"
+  },
+  "temperature": 1250
+}

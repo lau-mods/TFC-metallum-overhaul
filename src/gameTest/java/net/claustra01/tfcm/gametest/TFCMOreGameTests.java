@@ -48,8 +48,8 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void customOreItemsAndGradesAreComplete(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(Ore.values().length == 22, "M06 must define exactly twenty-two custom ores");
-            require(TFCMItems.GRADED_ORES.size() == 18 && TFCMItems.ORES.size() == 4,
+            require(Ore.values().length == 26, "Expected exactly 26 custom ores");
+            require(TFCMItems.GRADED_ORES.size() == 18 && TFCMItems.ORES.size() == 8,
                     "Wrong graded or ungraded ore count");
             for (Ore ore : Ore.values()) {
                 if (ore.graded()) {
@@ -93,7 +93,7 @@ public final class TFCMOreGameTests {
         helper.succeedIf(() -> {
             require(TFCMBlocks.SMALL_ORES.size() == 18 && TFCMItems.SMALL_ORES.size() == 18,
                     "Every graded ore needs a small ore block item");
-            require(TFCMBlocks.ORE_GROUNDCOVER.size() == 4 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
+            require(TFCMBlocks.ORE_GROUNDCOVER.size() == 8 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
                     "Ungraded ore groundcover is missing");
             BlockPos position = helper.absolutePos(new BlockPos(1, 1, 1));
             TFCMBlocks.TFC_ORE_GROUNDCOVER.forEach((ore, block) -> {
@@ -104,16 +104,16 @@ public final class TFCMOreGameTests {
                         ResourceLocation.parse(TfcOre.sampleDrop(ore)))),
                         "Ungraded groundcover did not yield its raw item: " + ore);
             });
-            for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE, Ore.CAROBBIITE)) {
+            TFCMBlocks.ORE_GROUNDCOVER.forEach((ore, block) -> {
                 require(!BuiltInRegistries.ITEM.containsKey(id("ore/small_" + ore.id())),
                         "Ungraded groundcover must not have a BlockItem");
                 require(BuiltInRegistries.BLOCK.containsKey(id("ore/small_" + ore.id())),
                         "Ungraded groundcover block is missing");
-                Block groundcover = TFCMBlocks.ORE_GROUNDCOVER.get(ore).get();
+                Block groundcover = block.get();
                 helper.getLevel().setBlock(position, groundcover.defaultBlockState(), Block.UPDATE_ALL);
                 require(singleDrop(helper, groundcover).is(TFCMItems.ORES.get(ore)),
                         "Ungraded groundcover did not yield its raw ore: " + ore.id());
-            }
+            });
             Block smallOre = TFCMBlocks.SMALL_ORES.get(Ore.NATIVE_PLATINUM).get();
             helper.getLevel().setBlock(position, smallOre.defaultBlockState(), Block.UPDATE_ALL);
             require(singleDrop(helper, smallOre).is(TFCMItems.SMALL_ORES.get(Ore.NATIVE_PLATINUM)),

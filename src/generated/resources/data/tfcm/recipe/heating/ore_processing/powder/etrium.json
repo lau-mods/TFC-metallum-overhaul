@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "etrium"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "etrium"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:ore_processing/powder/etrium"
+  },
+  "result_fluid": {
+    "amount": 5,
+    "id": "tfcm:metal/etrium"
+  },
+  "temperature": 1535
+}

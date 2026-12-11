@@ -46,7 +46,11 @@ public enum Metal {
     HIGH_SPEED_STEEL(5, 1450, false, 0xFF848E9F, 0.008571429f, Rarity.UNCOMMON),
     SIGNALUM(4, 1500, false, 0xFFCE3912, 0.00857f, Rarity.RARE),
     LUMIUM(4, 1500, false, 0xFFE2B773, 0.00857f, Rarity.RARE),
-    ENDERIUM(5, 1700, false, 0xFF16576C, 0.00857f, Rarity.RARE);
+    ENDERIUM(5, 1700, false, 0xFF16576C, 0.00857f, Rarity.RARE),
+    DESH(5, 1100, false, 0xFFAF6245, 0.008571429f, Rarity.UNCOMMON),
+    OSTRUM(6, 1250, false, 0xFF714D58, 0.008571429f, Rarity.RARE),
+    CALORITE(6, 1450, false, 0xFF982C40, 0.008571429f, Rarity.RARE),
+    ETRIUM(7, 1535, false, 0xFF6AB3AB, 0.008571429f, Rarity.EPIC);
 
     private final String id;
     private final int forgingTier;

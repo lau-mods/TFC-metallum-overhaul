@@ -4872,6 +4872,342 @@
     {
       "id": "tfcm:ore/carobbiite/marble",
       "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/desh/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/etrium/marble",
+      "required": false
     }
   ]
 }

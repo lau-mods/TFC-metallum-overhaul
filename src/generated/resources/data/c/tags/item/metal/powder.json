@@ -131,6 +131,22 @@
     {
       "id": "#c:metal/powder/borax",
       "required": false
+    },
+    {
+      "id": "#c:metal/powder/desh",
+      "required": false
+    },
+    {
+      "id": "#c:metal/powder/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:metal/powder/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/powder/etrium",
+      "required": false
     }
   ]
 }

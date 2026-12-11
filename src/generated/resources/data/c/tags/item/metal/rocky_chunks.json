@@ -147,6 +147,22 @@
     {
       "id": "#c:metal/rocky_chunks/borax",
       "required": false
+    },
+    {
+      "id": "#c:metal/rocky_chunks/desh",
+      "required": false
+    },
+    {
+      "id": "#c:metal/rocky_chunks/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:metal/rocky_chunks/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/rocky_chunks/etrium",
+      "required": false
     }
   ]
 }

@@ -42,10 +42,10 @@ Preconditions: Minecraft 1.21.1以外の環境、または必須依存が欠け�
 Action: TFCMをロードする。  
 Expected Result: 依存関係の不一致として明確に拒否される。旧形式を読み込むための移行処理は行われない。
 
-### F-002: 独自金属42種
+### F-002: 独自金属46種
 #### Description
 
-以下42種の独自金属を登録する。表の鍛造tierと融点は今回の設計上の基準値である。全金属に熱容量・温度・流体・色・表示名・タグを持たせ、TFCの金属取り扱いに統合する。工具対象欄の「○」だけにF-007の完全な工具・防具体系を付与する。
+以下46種の独自金属を登録する。表の鍛造tierと融点は今回の設計上の基準値である。全金属に熱容量・温度・流体・色・表示名・タグを持たせ、TFCの金属取り扱いに統合する。工具対象欄の「○」だけにF-007の完全な工具・防具体系を付与する。
 
 | 金属ID | 鍛造tier | 融点 ℃ | 工具対象 |
 |---|---:|---:|:---:|
@@ -91,6 +91,12 @@ Expected Result: 依存関係の不一致として明確に拒否される。旧
 | `signalum` | 4 | 1500 | — |
 | `lumium` | 4 | 1500 | — |
 | `enderium` | 5 | 1700 | — |
+| `desh` | 2 | 1100 | — |
+| `ostrum` | 3 | 1250 | — |
+| `calorite` | 4 | 1450 | — |
+| `etrium` | 5 | 1535 | — |
+
+Desh、Ostrum、Calorite、EtriumはAd Astra由来の架空金属として常設する。比熱は4種とも `0.008571429` とし、レア度は順にUncommon、Rare、Rare、Epicとする。Ad AstraのIngotから採ったRGB色見本を既存のTFC明度補正に使う。登録と加工はTFCM内で行う。
 
 全金属の基本形状は `ingot`、`double_ingot`、`sheet`、`double_sheet`、`rod`、metal block、block slab、block stairsの8種とする。通常のアイテムIDは `tfcm:metal/<form>/<metal>`、ブロックIDは `tfcm:metal/block/<metal>`、スラブと階段は `<metal>_slab` と `<metal>_stairs` を使用する。高炭素中間素材 `tfcm:metal/ingot/high_carbon_tungsten_steel` を別途登録する。
 
@@ -98,17 +104,17 @@ Expected Result: 依存関係の不一致として明確に拒否される。旧
 ##### AC-F002-001: 金属と形状の完全登録
 Preconditions: 内容無効化設定が空の新規環境がある。  
 Action: 登録済みの金属・形状・block・fluidを列挙する。  
-Expected Result: 表の42金属と各8形状、固有の溶融流体がすべて存在し、重複IDや未登録参照がない。
+Expected Result: 表の46金属と各8形状、固有の溶融流体がすべて存在し、重複IDや未登録参照がない。
 
 ##### AC-F002-002: 金属固有値
-Preconditions: 42金属の仕様値を読み込んだ環境がある。
+Preconditions: 46金属の仕様値を読み込んだ環境がある。
 Action: 融点、鍛造tier、工具提供対象を一覧表と照合する。  
 Expected Result: 各値が一致し、工具対象外の金属に架空の完全工具セットを登録しない。
 
 ##### AC-F002-003: 高炭素中間素材
 Preconditions: Tungsten Steelが有効な環境がある。  
 Action: 高炭素Tungsten Steelインゴットを確認する。  
-Expected Result: 通常の42金属とは別の中間アイテムとして存在し、F-003の鋼加工に使用される。
+Expected Result: 通常の46金属とは別の中間アイテムとして存在し、F-003の鋼加工に使用される。
 
 ### F-003: 金属の鋳造・鍛造・溶接・合金
 #### Description
@@ -156,15 +162,15 @@ Expected Result: Andesite 1個から90 mB、追加金属10 mBからAndesite Allo
 ### F-004: 拡張金属形状
 #### Description
 
-全42金属に `foil`、`gear`、`heavy_sheet`、`nail`、`ring`、`rivet`、`screw`、`stamen`、`wire` の9形状を常設する。IDは `tfcm:metal/<form>/<metal>` とする。Foil・Gear・Nail・Ring・Rivet・Screw・Stamen・WireはTFC Anvil加工、Heavy SheetはWeldingで製造する。各形状の素材投入量、完成個数、鍛造操作列は基準となるTFC加工ルールと一致させる。根拠のない独自の消費量は設定しない。
+全46金属に `foil`、`gear`、`heavy_sheet`、`nail`、`ring`、`rivet`、`screw`、`stamen`、`wire` の9形状を常設する。IDは `tfcm:metal/<form>/<metal>` とする。Foil・Gear・Nail・Ring・Rivet・Screw・Stamen・WireはTFC Anvil加工、Heavy SheetはWeldingで製造する。各形状の素材投入量、完成個数、鍛造操作列は基準となるTFC加工ルールと一致させる。根拠のない独自の消費量は設定しない。
 
 加工形状すべてにTFC Heating、item size/weight、金属別および形状別common tag、翻訳、アイコン、モデルを用意する。
 
 #### Acceptance Criteria
 ##### AC-F004-001: 9形状の登録
-Preconditions: 全42金属が有効な環境がある。
+Preconditions: 全46金属が有効な環境がある。
 Action: 拡張形状を列挙する。  
-Expected Result: 42金属それぞれに9形状があり、特定の追加Modの有無に依存しない。
+Expected Result: 46金属それぞれに9形状があり、特定の追加Modの有無に依存しない。
 
 ##### AC-F004-002: TFC加工と熱
 Preconditions: 必要な金属材料とTFC Anvil・Welding設備がある。  
@@ -204,7 +210,7 @@ Action: Ingotを粉砕し、生成物を溶融する。
 Expected Result: Dustが1個生成され、同金属100 mBへ溶融する。鉱石のPowderへ混同・変換されない。
 
 ##### AC-F005-004: 全金属への適用
-Preconditions: 42金属を有効にした環境がある。
+Preconditions: 46金属を有効にした環境がある。
 Action: Plate、Nugget、Dustの登録・レシピ・熱・タグ・アセットを検査する。  
 Expected Result: 対象金属間で欠落がなく、追加形状の参照に未登録IDを使用しない。
 
@@ -314,13 +320,15 @@ Expected Result: それぞれ対応金属1400 mBへ戻り、`tfc:anvils` 系tag�
 ### F-009: 独自鉱石と品位・母岩
 #### Description
 
-独自鉱石は21種類とする。品位あり18種類はPoor、Normal、Richの3品位とSmall Oreを持つ。品位なし3種類は単一の鉱石アイテムを持つ。
+独自鉱石は26種類とする。品位あり18種類はPoor、Normal、Richの3品位とSmall Oreを持つ。品位なし8種類は単一の鉱石アイテムを持つ。
 
 Pyrolusite（軟マンガン鉱）はTFC Metallum 1.4.2（Minecraft 1.12.2）、Monazite（モナズ石）はTFC Metallum U 1.0.8のテクスチャを使用する。鉱脈の追加は任意で、Overworld YAMLのblockに `tfcm:ore/{tier}_pyrolusite/{rock}` または `tfcm:ore/{tier}_monazite/{rock}` を指定できる。
 
-| 品位あり18鉱石 | 品位なし3鉱石 |
+| 品位あり18鉱石 | 品位なし8鉱石 |
 |---|---|
-| `native_platinum`、`native_naquadah`、`native_iridium`、`native_osmium`、`rutile`、`cobaltite`、`spodumene`、`bauxite`、`galena`、`uraninite`、`mithril_matrix`、`stibnite`、`wolframite`、`thorianite`、`magnesite`、`zircon`、`pyrolusite`、`monazite` | `fluorite`、`quartz`、`carobbiite` |
+| `native_platinum`、`native_naquadah`、`native_iridium`、`native_osmium`、`rutile`、`cobaltite`、`spodumene`、`bauxite`、`galena`、`uraninite`、`mithril_matrix`、`stibnite`、`wolframite`、`thorianite`、`magnesite`、`zircon`、`pyrolusite`、`monazite` | `fluorite`、`quartz`、`rose_quartz`、`carobbiite`、`desh`、`ostrum`、`calorite`、`etrium` |
+
+Desh、Ostrum、Calorite、EtriumにはTFCMの品位なし鉱石と地表サンプルを用意する。鉱脈の配置はワールドごとのYAMLで指定できる。ブロックIDは `tfcm:ore/desh/{rock}` と同じ形式を使う。
 
 全鉱石にTFCの各母岩に埋まったブロックとNetherrack・End Stone版を登録する。品位あり鉱石のアイテムIDは `tfcm:ore/<grade>_<ore>`、品位なしアイテムは `tfcm:ore/<ore>`、母岩ブロックは末尾に `/<rock>` を付ける。Small Oreは `tfcm:ore/small_<ore>` を使用する。Fluorite・Quartzには地表の小鉱石表現を用意し、単独の取得用BlockItemを作らない。
 
@@ -330,7 +338,7 @@ Nether鉱石は硬度3・爆発耐性10、End鉱石は硬度3・爆発耐性9と
 ##### AC-F009-001: 鉱石の登録
 Preconditions: 無効化設定が空の環境がある。  
 Action: 全鉱石と品位を列挙する。  
-Expected Result: 品位あり18種、品位なし3種が指定のIDで登録される。
+Expected Result: 品位あり18種、品位なし8種が指定のIDで登録される。
 
 ##### AC-F009-002: 母岩と異世界のブロック
 Preconditions: 各種TFC母岩、Netherrack、End Stoneがある。  
@@ -345,7 +353,7 @@ Expected Result: 品位あり鉱石のSmall Oreと、品位なし鉱石の小鉱
 ### F-010: 鉱石処理定義表
 #### Description
 
-鉱石の粉砕・洗浄は、金属鉱石32種類と非金属鉱物5種類の計37系列で構成する。表の「砂」は二次洗浄で排出するSand Pileの色、「主岩」「副岩」は一次洗浄で出るLoose Rock、「宝石」は一次洗浄の極低確率出力、「副産物A」はCreate・IEのStep 3、「副産物B」はStep 4で得る別鉱石のDirty Dustを示す。副産物B欄は既存TFC経路の値とし、CreateではMithril MatrixのみNative Silverへ変更する。他の系列は共通とする。Gemが「なし」の系列ではGem抽選を設定しない。
+鉱石の粉砕・洗浄は、金属鉱石36種類と非金属鉱物5種類の計41系列で構成する。表の「砂」は二次洗浄で排出するSand Pileの色、「主岩」「副岩」は一次洗浄で出るLoose Rock、「宝石」は一次洗浄の極低確率出力、「副産物A」はCreate・IEのStep 3、「副産物B」はStep 4で得る別鉱石のDirty Dustを示す。副産物B欄は既存TFC経路の値とし、CreateではMithril MatrixのみNative Silverへ変更する。他の系列は共通とする。Gemが「なし」の系列ではGem抽選を設定しない。
 
 金属鉱石は一次粉砕後の `rocky_chunks`、`chunks`、`dirty_dust`、`powder` と最終の対応金属を持つ。非金属鉱物は同じ洗浄工程を持つが、最終出力を表のPowder等とし、金属流体の生成は個別に定義されている場合だけ行う。
 
@@ -388,6 +396,10 @@ Expected Result: 品位あり鉱石のSmall Oreと、品位なし鉱石の小鉱
 | Graphite | Black | Schist | Phyllite | Diamond | Magnetite | Hematite | Graphite Powder |
 | Sulfur | Yellow | Tuff | Basalt | Pyrite | Cinnabar | Hematite | Sulfur Powder |
 | Borax | White | Granite | Gneiss | Topaz | Carobbiite | Graphite | Borax Powder |
+| Desh | Brown | Basalt | Gabbro | Opal | Magnetite | Rutile | Desh |
+| Ostrum | Red | Tuff | Basalt | Amethyst | Pyrolusite | Hematite | Ostrum |
+| Calorite | Red | Basalt | Andesite | Ruby | Cinnabar | Sulfur | Calorite |
+| Etrium | Green | Gneiss | Quartzite | Emerald | Native Iridium | Garnierite | Etrium |
 
 Pyrolusiteにはマンガン酸化鉱床に共産するHematiteとLimoniteを割り当てる。Monazite、Zircon、Rutile、Cassiteriteの組み合わせは、砂鉱床での重鉱物の共産に基づく。[USGSのマンガン鉱床調査](https://pubs.usgs.gov/bul/0979b/report.pdf)・[砂錫鉱床モデル](https://pubs.usgs.gov/bul/b1693/html/bull3pke.htm)・[重鉱物砂鉱床モデル](https://www.usgs.gov/publications/deposit-model-heavy-mineral-sands-coastal-environments)
 
@@ -399,7 +411,7 @@ Native NaquadahとMithril Matrixの行は**本プロジェクトで確定した�
 
 F-011〜F-014のTFC単独経路を維持し、同じOre → Rocky Chunks → Chunks → Dirty Dust → Powderを使用する。各工程で設備を自由に組み合わせられる。Create・IEのレシピは、それぞれのMod導入時のみ有効にする。
 
-Step 1のRocky Chunks出力は以下のとおり。「＋確率」は追加1個の独立抽選を示す。MineralはCarobbiiteと品位なし非金属5系列を含む。
+Step 1のRocky Chunks出力は以下のとおり。「＋確率」は追加1個の独立抽選を示す。MineralはCarobbiite、Desh、Ostrum、Calorite、Etriumと品位なし非金属5系列を含む。
 
 | 品位 | Create Crushing Wheels | IE Crusher |
 |---|---|---|
@@ -417,10 +429,10 @@ Step 1のRocky Chunks出力は以下のとおり。「＋確率」は追加1個�
 | Step 4: Dirty Dust → Powder | Create Encased Fan / Splashing | Powder 100%、対応色Sand Pile 25%、同系列Dirty Dust 25%、副産物B Dirty Dust 0.5% |
 
 #### Acceptance Criteria
-##### AC-F010-001: 37系列の処理
+##### AC-F010-001: 41系列の処理
 Preconditions: TFCMとTFCが動作し、FirmaLifeを必要とするChromite系列についてはFirmaLifeも導入されている。  
 Action: 鉱石処理定義を列挙し、入力と最終出力を表と照合する。  
-Expected Result: 金属鉱石32系列、非金属鉱物5系列が存在し、表にない系列を生成しない。
+Expected Result: 金属鉱石36系列、非金属鉱物5系列が存在し、表にない系列を生成しない。
 
 ##### AC-F010-002: NaquadahとMithril Matrix
 Preconditions: Native Naquadah、Mithril Matrixの鉱石と加工設備がある。  
@@ -887,7 +899,7 @@ Expected Result: 品位・母岩を区別した正しいlootを得て、探鉱�
 ### F-026: 金属・鉱石の個別無効化
 #### Description
 
-Common Configに `disabledMetals` と `disabledOres` を設ける。設定ファイル `config/tfcm-common.toml` の該当節には、指定可能な金属・鉱石のID一覧をコメントとして自動出力する。金属42種と対応する鉱石名を漏れなく列挙し、実際に受け付ける指定名と一致させる。コメントは無効化の指定として解釈せず、既存の設定値は上書きしない。IDの小文字名で対象を指定する。未知名は無視し、変更反映にはゲーム再起動が必要である。金属を無効化した場合は基本形状、拡張形状、Plate/Nugget/Dust、金属工具・防具・金床・採掘工具など同金属由来のレジストリ登録を抑制する。鉱石を無効化した場合は鉱石アイテム・ブロック、Small Ore、加工中間体、loot、recipe、カスタム生成候補を対象として抑制する。
+Common Configに `disabledMetals` と `disabledOres` を設ける。設定ファイル `config/tfcm-common.toml` の該当節には、指定可能な金属・鉱石のID一覧をコメントとして自動出力する。金属46種と対応する鉱石名を漏れなく列挙し、実際に受け付ける指定名と一致させる。コメントは無効化の指定として解釈せず、既存の設定値は上書きしない。IDの小文字名で対象を指定する。未知名は無視し、変更反映にはゲーム再起動が必要である。金属を無効化した場合は基本形状、拡張形状、Plate/Nugget/Dust、金属工具・防具・金床・採掘工具など同金属由来のレジストリ登録を抑制する。鉱石を無効化した場合は鉱石アイテム・ブロック、Small Ore、加工中間体、loot、recipe、カスタム生成候補を対象として抑制する。
 
 不正な参照が残らないよう、registry側だけでなくレシピ・タグ・熱定義・戦利品・ワールド生成の読込み条件にも同一の有効判定を適用する。意図せず別金属・別鉱石を連動無効化しない。
 
@@ -937,7 +949,7 @@ Manganese、Molybdenum、Neodymium、Vanadium、Hastelloy、High Speed Steel、C
 
 Signalum、Lumium、Enderiumの金属値はTFC Metallum U 1.0.8に従う。比熱は各0.00857、rarityはRare。色はThermal Foundationの同名Ingotを使い、明度基準は順にCopper、Gold、Blue Steel、流体色は不透明画素の平均RGBとする。
 
-42金属の溶融流体とバケツのtintは元Ingotの不透明画素の平均RGBとする。IGは保存済みの色見本を等重みで平均する。
+46金属の溶融流体とバケツのtintは元Ingotの不透明画素の平均RGBとする。IGは保存済みの色見本を等重みで平均する。
 
 金属ごとの色は既存アセットの金属色を利用し、TFCの道具・形状では木柄や革部品等の非金属部分を保つ。Plate、Nugget、Dust、Mining Hammer、Quarry Hammerに不足するアセットは、使用可能な既存素材の再構成または新規制作によって用意する。アセットの存在を理由にゲーム上の新機能を創作しない。
 
@@ -955,7 +967,7 @@ Expected Result: 金属形状が正しいサイズで表示され、アセット
 ### F-029: 統合検証とリリース品質
 #### Description
 
-新規実装として以下を必須とする。専用サーバー/クライアントでの起動、Data Generation、レシピJSONの解析、全登録IDの照合、(42金属+TFC金属)×基本・追加形状の網羅、(37鉱石+TFC構成)系列のレシピ確認、TFC設備での手動実行、3ディメンションの生成、3種の範囲採掘工具の保護・loot・耐久・方向試験、FirmaLife導入時と未導入時の両試験を行う。
+新規実装として以下を必須とする。専用サーバー/クライアントでの起動、Data Generation、レシピJSONの解析、全登録IDの照合、(46金属+TFC金属)×基本・追加形状の網羅、(41鉱石+TFC構成)系列のレシピ確認、TFC設備での手動実行、3ディメンションの生成、3種の範囲採掘工具の保護・loot・耐久・方向試験、FirmaLife導入時と未導入時の両試験を行う。
 
 ゲーム内の数値は本書に列挙したものを使用する。新しい仕組みに必要な値が本書にない場合は実装側で値を作らず、Open Questionsへ記録して仕様決定後に実装する。
 
@@ -966,7 +978,7 @@ Action: Java 21で完全ビルドし、クライアント・専用サーバー�
 Expected Result: ビルド成功、正常ロード、レジストリ競合やresource読み込みエラーなし。
 
 ##### AC-F029-002: 鉱石処理の網羅
-Preconditions: 37系列の入力鉱石とTFC加工設備がある。
+Preconditions: 41系列の入力鉱石とTFC加工設備がある。
 Action: Step 1〜5を必要な全系列で実行しloot・加工量を検査する。  
 Expected Result: 本書の数量と確率、Native Naquadah・Mithril Matrixの固有設定、Dirty Pile廃止が確認される。
 

@@ -131,6 +131,22 @@
     {
       "id": "#c:metal/pellet/borax",
       "required": false
+    },
+    {
+      "id": "#c:metal/pellet/desh",
+      "required": false
+    },
+    {
+      "id": "#c:metal/pellet/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:metal/pellet/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/pellet/etrium",
+      "required": false
     }
   ]
 }

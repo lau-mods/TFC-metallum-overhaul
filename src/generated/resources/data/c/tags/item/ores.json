@@ -236,6 +236,22 @@
     {
       "id": "#c:ores/carobbiite",
       "required": false
+    },
+    {
+      "id": "#c:ores/desh",
+      "required": false
+    },
+    {
+      "id": "#c:ores/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:ores/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:ores/etrium",
+      "required": false
     }
   ]
 }

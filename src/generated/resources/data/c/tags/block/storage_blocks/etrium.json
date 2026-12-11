@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "etrium"
+    }
+  ],
+  "values": [
+    "tfcm:metal/block/etrium"
+  ]
+}

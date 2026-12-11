@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "desh"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:ore_processing/dirty_dust/desh"
+  },
+  "loot_table": "tfcm:ore_processing/dirty_dust/desh",
+  "model_stages": [
+    "tfcm:item/pan/dirty_dust/desh_full",
+    "tfcm:item/pan/dirty_dust/desh_half",
+    "tfcm:item/pan/empty"
+  ]
+}
