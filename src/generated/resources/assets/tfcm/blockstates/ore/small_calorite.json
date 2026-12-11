@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "tfcm:block/groundcover/calorite"
+      },
+      {
+        "model": "tfcm:block/groundcover/calorite",
+        "y": 90
+      },
+      {
+        "model": "tfcm:block/groundcover/calorite",
+        "y": 180
+      },
+      {
+        "model": "tfcm:block/groundcover/calorite",
+        "y": 270
+      }
+    ]
+  }
+}

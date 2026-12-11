@@ -167,6 +167,54 @@
     {
       "id": "#c:storage_blocks/enderium",
       "required": false
+    },
+    {
+      "id": "#c:storage_blocks/desh",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/etrium",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/ferroboron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/tough_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/zircaloy",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/hsla_steel",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/super_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/neutronium",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/extreme_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/high_carbon",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "extreme_alloy"
+    }
+  ],
+  "values": [
+    {
+      "id": "tfcm:metal/ingot/extreme_alloy",
+      "required": false
+    }
+  ]
+}

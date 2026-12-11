@@ -271,11 +271,13 @@ neoForge {
 // "optional", meaning it will not be pulled by dependents of this mod.
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    oreCrushingRuntime
+    runtimeOnly.extendsFrom oreCrushingRuntime
     firmaLifeGameTestRuntime
     hotOrNotGameTestRuntime
     survivorsButcheryGameTestRuntime
     precisionProspectingGameTestRuntime
-    e2eCommonRuntime
+    e2eCommonRuntime.extendsFrom oreCrushingRuntime
     e2eClientRuntime
 }
 
@@ -304,6 +306,8 @@ dependencies {
 
     implementation "maven.modrinth:terrafirmacraft:4.2.12"
     implementation "maven.modrinth:patchouli:1.21.1-93-neoforge"
+    oreCrushingRuntime "maven.modrinth:TdN6LxjM:2BJCZeon" // Lychee 6.7.4 NeoForge
+    oreCrushingRuntime "maven.modrinth:ufdDoWPd:YOY80nwg" // Kiwi 15.8.9 NeoForge, required by Lychee
     implementation(jarJar("org.yaml:snakeyaml:2.2"))
     localRuntime "org.yaml:snakeyaml:2.2"
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
@@ -509,6 +513,8 @@ var e2eRuntimeMetadata = tasks.register('generateE2ERuntimeMetadata') {
     doLast {
         var precisionProspecting = inputs.files.files.find { it.name.startsWith('QV5ehY9M-') }
         var firmaLife = inputs.files.files.find { it.name.startsWith('firmalife-') }
+        var lychee = inputs.files.files.find { it.name.startsWith('TdN6LxjM-') }
+        var kiwi = inputs.files.files.find { it.name.startsWith('ufdDoWPd-') }
         var jei = inputs.files.files.find { it.name.startsWith('jei-') }
         var metadata = [jars: [
                 [identifier: [group: 'org.yaml', artifact: 'snakeyaml'],
@@ -520,6 +526,12 @@ var e2eRuntimeMetadata = tasks.register('generateE2ERuntimeMetadata') {
                 [identifier: [group: 'curse.maven', artifact: 'firmalife'],
                  version: [range: '[3.0.15,)', artifactVersion: '3.0.15'],
                  path: "META-INF/jarjar/${firmaLife.name}", isObfuscated: false],
+                [identifier: [group: 'maven.modrinth', artifact: 'lychee'],
+                 version: [range: '[6.7.4+neoforge,)', artifactVersion: '6.7.4+neoforge'],
+                 path: "META-INF/jarjar/${lychee.name}", isObfuscated: false],
+                [identifier: [group: 'maven.modrinth', artifact: 'kiwi'],
+                 version: [range: '[15.4.1,)', artifactVersion: '15.8.9'],
+                 path: "META-INF/jarjar/${kiwi.name}", isObfuscated: false],
                 [identifier: [group: 'mezz.jei', artifact: 'jei-neoforge'],
                  version: [range: '[19.32.0.358,)', artifactVersion: '19.32.0.358'],
                  path: "META-INF/jarjar/${jei.name}", isObfuscated: false]

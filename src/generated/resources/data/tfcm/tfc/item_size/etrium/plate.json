@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "etrium"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:metal/plate/etrium"
+  },
+  "size": "normal",
+  "weight": "medium"
+}

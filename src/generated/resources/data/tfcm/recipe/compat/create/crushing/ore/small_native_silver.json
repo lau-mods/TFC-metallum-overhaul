@@ -18,11 +18,11 @@
   "processing_time": 400,
   "results": [
     {
-      "count": 1,
+      "count": 2,
       "id": "tfcm:ore_processing/rocky_chunks/native_silver"
     },
     {
-      "chance": 0.2,
+      "chance": 0.4,
       "count": 1,
       "id": "tfcm:ore_processing/rocky_chunks/native_silver"
     }

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "tfcm:block/groundcover/ostrum"
+      },
+      {
+        "model": "tfcm:block/groundcover/ostrum",
+        "y": 90
+      },
+      {
+        "model": "tfcm:block/groundcover/ostrum",
+        "y": 180
+      },
+      {
+        "model": "tfcm:block/groundcover/ostrum",
+        "y": 270
+      }
+    ]
+  }
+}

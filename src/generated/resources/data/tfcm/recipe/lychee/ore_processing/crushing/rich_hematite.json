@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "hematite"
+    }
+  ],
+  "type": "lychee:block_interacting",
+  "block_in": {
+    "blocks": "#c:stones/hardened"
+  },
+  "item_in": "tfc:ore/rich_hematite",
+  "post": {
+    "type": "drop_item",
+    "count": 7,
+    "id": "tfcm:ore_processing/rocky_chunks/hematite"
+  }
+}

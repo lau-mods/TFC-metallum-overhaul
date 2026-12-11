@@ -266,8 +266,9 @@ public final class TFCMAssetIntegrityGameTests {
                     "/assets/tfcm/textures/item/metal/dust/" + metal.id() + ".png")) {
                 var nugget = ImageIO.read(nuggetStream);
                 var dust = ImageIO.read(dustStream);
-                require(nugget != null && dust != null && nugget.getWidth() == 16 && nugget.getHeight() == 16
-                        && dust.getWidth() == 16 && dust.getHeight() == 16,
+                int height = metal == Metal.NEUTRONIUM ? 64 : 16;
+                require(nugget != null && dust != null && nugget.getWidth() == 16 && nugget.getHeight() == height
+                        && dust.getWidth() == 16 && dust.getHeight() == height,
                         "Metal sprite dimensions " + metal.id());
                 boolean different = false;
                 boolean transparent = false;
@@ -276,6 +277,13 @@ public final class TFCMAssetIntegrityGameTests {
                     transparent |= (nugget.getRGB(x, y) >>> 24) == 0 && (dust.getRGB(x, y) >>> 24) == 0;
                 }
                 require(different && transparent, "Distinct transparent metal shapes " + metal.id());
+                if (metal == Metal.NEUTRONIUM) {
+                    for (String form : List.of("nugget", "dust")) {
+                        JsonObject animation = readJson("assets/tfcm/textures/item/metal/" + form
+                                + "/neutronium.png.mcmeta").getAsJsonObject("animation");
+                        require(animation.get("frametime").getAsInt() == 2, "Neutronium animation timing " + form);
+                    }
+                }
             } catch (IOException exception) {
                 throw new GameTestAssertException("Cannot read metal shapes " + metal.id());
             }

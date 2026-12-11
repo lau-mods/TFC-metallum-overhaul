@@ -92,6 +92,13 @@ Metallurgy and mining extensions for TerraFirmaCraft.
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="lychee"
+    type="required"
+    versionRange="[6.7.4+neoforge,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="firmalife"
     type="optional"
     versionRange="[3.0.15,)"

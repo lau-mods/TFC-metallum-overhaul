@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "bauxite"
+    }
+  ],
+  "type": "lychee:block_interacting",
+  "block_in": {
+    "blocks": "#c:stones/hardened"
+  },
+  "item_in": "tfcm:ore/rich_bauxite",
+  "post": {
+    "type": "drop_item",
+    "count": 7,
+    "id": "tfcm:ore_processing/rocky_chunks/bauxite"
+  }
+}

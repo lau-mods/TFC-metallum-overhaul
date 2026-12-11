@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "high_carbon"
+    }
+  ],
+  "values": [
+    {
+      "id": "tfcm:metal/plate/high_carbon",
+      "required": false
+    }
+  ]
+}

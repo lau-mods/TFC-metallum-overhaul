@@ -168,6 +168,54 @@
       "id": "#c:screws/enderium",
       "required": false
     },
+    {
+      "id": "#c:screws/desh",
+      "required": false
+    },
+    {
+      "id": "#c:screws/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:screws/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:screws/etrium",
+      "required": false
+    },
+    {
+      "id": "#c:screws/ferroboron",
+      "required": false
+    },
+    {
+      "id": "#c:screws/tough_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:screws/zircaloy",
+      "required": false
+    },
+    {
+      "id": "#c:screws/hsla_steel",
+      "required": false
+    },
+    {
+      "id": "#c:screws/super_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:screws/neutronium",
+      "required": false
+    },
+    {
+      "id": "#c:screws/extreme_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:screws/high_carbon",
+      "required": false
+    },
     "#c:screws/bismuth",
     "#c:screws/bismuth_bronze",
     "#c:screws/black_bronze",

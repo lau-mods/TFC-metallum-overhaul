@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "quartz"
+    }
+  ],
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "tfcm:gem/cut_quartz"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 4,
+      "id": "tfcm:powder/quartz"
+    }
+  ]
+}

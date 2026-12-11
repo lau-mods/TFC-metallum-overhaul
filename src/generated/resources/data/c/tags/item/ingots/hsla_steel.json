@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "hsla_steel"
+    }
+  ],
+  "values": [
+    {
+      "id": "tfcm:metal/ingot/hsla_steel",
+      "required": false
+    }
+  ]
+}

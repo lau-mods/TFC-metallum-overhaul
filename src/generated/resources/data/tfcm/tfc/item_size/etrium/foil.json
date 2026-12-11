@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "etrium"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:metal/foil/etrium"
+  },
+  "size": "large",
+  "weight": "medium"
+}

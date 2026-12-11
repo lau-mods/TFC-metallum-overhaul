@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "calorite"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "calorite"
+    }
+  ],
+  "heat_capacity": 0.14285716,
+  "ingredient": {
+    "item": "tfcm:ore_processing/powder/calorite"
+  }
+}

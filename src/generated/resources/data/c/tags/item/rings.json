@@ -168,6 +168,54 @@
       "id": "#c:rings/enderium",
       "required": false
     },
+    {
+      "id": "#c:rings/desh",
+      "required": false
+    },
+    {
+      "id": "#c:rings/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:rings/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:rings/etrium",
+      "required": false
+    },
+    {
+      "id": "#c:rings/ferroboron",
+      "required": false
+    },
+    {
+      "id": "#c:rings/tough_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:rings/zircaloy",
+      "required": false
+    },
+    {
+      "id": "#c:rings/hsla_steel",
+      "required": false
+    },
+    {
+      "id": "#c:rings/super_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:rings/neutronium",
+      "required": false
+    },
+    {
+      "id": "#c:rings/extreme_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:rings/high_carbon",
+      "required": false
+    },
     "#c:rings/bismuth",
     "#c:rings/bismuth_bronze",
     "#c:rings/black_bronze",

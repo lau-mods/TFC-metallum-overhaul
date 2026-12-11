@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "ostrum"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:ore_processing/rocky_chunks/ostrum"
+  },
+  "loot_table": "tfcm:ore_processing/rocky_chunks/ostrum",
+  "model_stages": [
+    "tfcm:item/pan/rocky_chunks/ostrum_full",
+    "tfcm:item/pan/rocky_chunks/ostrum_half",
+    "tfcm:item/pan/empty"
+  ]
+}

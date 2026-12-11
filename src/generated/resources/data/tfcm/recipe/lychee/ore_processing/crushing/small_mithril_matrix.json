@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "mithril_matrix"
+    }
+  ],
+  "type": "lychee:block_interacting",
+  "block_in": {
+    "blocks": "#c:stones/hardened"
+  },
+  "item_in": "tfcm:ore/small_mithril_matrix",
+  "post": {
+    "type": "drop_item",
+    "count": 2,
+    "id": "tfcm:ore_processing/rocky_chunks/mithril_matrix"
+  }
+}

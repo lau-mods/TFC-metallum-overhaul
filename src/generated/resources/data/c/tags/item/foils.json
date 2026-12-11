@@ -168,6 +168,54 @@
       "id": "#c:foils/enderium",
       "required": false
     },
+    {
+      "id": "#c:foils/desh",
+      "required": false
+    },
+    {
+      "id": "#c:foils/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:foils/calorite",
+      "required": false
+    },
+    {
+      "id": "#c:foils/etrium",
+      "required": false
+    },
+    {
+      "id": "#c:foils/ferroboron",
+      "required": false
+    },
+    {
+      "id": "#c:foils/tough_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:foils/zircaloy",
+      "required": false
+    },
+    {
+      "id": "#c:foils/hsla_steel",
+      "required": false
+    },
+    {
+      "id": "#c:foils/super_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:foils/neutronium",
+      "required": false
+    },
+    {
+      "id": "#c:foils/extreme_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:foils/high_carbon",
+      "required": false
+    },
     "#c:foils/bismuth",
     "#c:foils/bismuth_bronze",
     "#c:foils/black_bronze",

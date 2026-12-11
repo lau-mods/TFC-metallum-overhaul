@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "extreme_alloy"
+    }
+  ],
+  "values": [
+    "tfcm:metal/heavy_sheet/extreme_alloy"
+  ]
+}

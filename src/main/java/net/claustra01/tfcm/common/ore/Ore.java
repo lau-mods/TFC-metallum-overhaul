@@ -24,7 +24,10 @@ public enum Ore {
     FLUORITE(false),
     QUARTZ(false),
     ROSE_QUARTZ(false),
-    CAROBBIITE(false);
+    CAROBBIITE(false),
+    DESH(false),
+    OSTRUM(false),
+    CALORITE(false);
 
     private final boolean graded;
 

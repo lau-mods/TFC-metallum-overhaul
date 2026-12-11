@@ -29,7 +29,10 @@ public final class OreDataProvider implements DataProvider {
             Map.entry(Ore.MITHRIL_MATRIX, Metal.MITHRIL), Map.entry(Ore.STIBNITE, Metal.ANTIMONY),
             Map.entry(Ore.WOLFRAMITE, Metal.TUNGSTEN), Map.entry(Ore.THORIANITE, Metal.THORIUM),
             Map.entry(Ore.PYROLUSITE, Metal.MANGANESE), Map.entry(Ore.MONAZITE, Metal.NEODYMIUM),
-            Map.entry(Ore.MAGNESITE, Metal.MAGNESIUM), Map.entry(Ore.ZIRCON, Metal.ZIRCONIUM));
+            Map.entry(Ore.MAGNESITE, Metal.MAGNESIUM), Map.entry(Ore.ZIRCON, Metal.ZIRCONIUM),
+            Map.entry(Ore.CAROBBIITE, Metal.BERYLLIUM),
+            Map.entry(Ore.DESH, Metal.DESH), Map.entry(Ore.OSTRUM, Metal.OSTRUM),
+            Map.entry(Ore.CALORITE, Metal.CALORITE));
     private final Path data;
     private final Path assets;
     private final IndicatorModels indicators;
@@ -142,10 +145,13 @@ public final class OreDataProvider implements DataProvider {
         for (Ore ore : Ore.values()) {
             if (!ore.graded()) {
                 String item = "tfcm:ore/" + ore.id();
-                if (ore == Ore.CAROBBIITE) {
+                Metal metal = ORE_METALS.get(ore);
+                if (metal != null) {
                     metalOres.add(item);
-                    files.add(save(output, data, "c/tags/item/ores/beryllium", tag(List.of(item))));
-                    commonOres.add("#c:ores/beryllium");
+                    if (!metal.id().equals(ore.id())) {
+                        files.add(save(output, data, "c/tags/item/ores/" + metal.id(), tag(List.of(item))));
+                        commonOres.add("#c:ores/" + metal.id());
+                    }
                 }
                 orePieces.add(item);
                 files.add(save(output, data, "c/tags/item/ores/" + ore.id(), tag(List.of(item))));

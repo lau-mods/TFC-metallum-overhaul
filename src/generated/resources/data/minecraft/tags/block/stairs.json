@@ -167,6 +167,54 @@
     {
       "id": "tfcm:metal/block/enderium_stairs",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/block/desh_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/ostrum_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/calorite_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/etrium_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/ferroboron_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/tough_alloy_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/zircaloy_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/hsla_steel_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/super_alloy_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/neutronium_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/extreme_alloy_stairs",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/high_carbon_stairs",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "high_carbon"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:metal/gear/high_carbon"
+  },
+  "result_fluid": {
+    "amount": 400,
+    "id": "tfcm:metal/high_carbon"
+  },
+  "temperature": 1600
+}

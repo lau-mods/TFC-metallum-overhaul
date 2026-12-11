@@ -59,3 +59,5 @@ Butchercraft 2.6.5 (CurseForge file 7777338, CC-BY-NC-SA-4.0): butchercraft/{but
 Survivor's Butchery 2.0.8-beta (CurseForge file 9480854, CC-BY-NC-SA-4.0): survivorsbutchercraft/<tool>_head.png from assets/survivorsbutchercraft/textures/item/metal/<tool>_head/wrought_iron.png.
 
 Precision Prospecting 2.1 (Modrinth version 6byVqPH3, EUPL-1.2, NotEnoughMail): precisionprospecting/<form>/<metal>.png from assets/precisionprospecting/textures/item/metal/<form>/<metal>.png (Wrought Iron and Red Steel for geometry; Steel and Black Steel heads for lightness references).
+
+original/{ferroboron,tough_alloy,zircaloy,hsla_steel,super_alloy,neutronium,extreme_alloy,high_carbon}.png: NuclearCraft: Neoteric 1.3.14 (Minecraft 1.21.1, NeoForge, Modrinth YJ7McdOU), assets/nuclearcraft/textures/item/material/ingot/<metal>.png. extreme_alloy.png and high_carbon.png are extreme.png and hard_carbon.png upstream, respectively. neutronium.png.mcmeta is the upstream four-frame animation timing metadata. MIT, Copyright (c) 2023 Sergey.

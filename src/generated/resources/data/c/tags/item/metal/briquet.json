@@ -131,6 +131,18 @@
     {
       "id": "#c:metal/briquet/borax",
       "required": false
+    },
+    {
+      "id": "#c:metal/briquet/desh",
+      "required": false
+    },
+    {
+      "id": "#c:metal/briquet/ostrum",
+      "required": false
+    },
+    {
+      "id": "#c:metal/briquet/calorite",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "tfcm:block/groundcover/desh"
+      },
+      {
+        "model": "tfcm:block/groundcover/desh",
+        "y": 90
+      },
+      {
+        "model": "tfcm:block/groundcover/desh",
+        "y": 180
+      },
+      {
+        "model": "tfcm:block/groundcover/desh",
+        "y": 270
+      }
+    ]
+  }
+}

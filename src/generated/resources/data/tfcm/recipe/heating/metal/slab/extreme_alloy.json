@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "extreme_alloy"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:metal/block/extreme_alloy_slab"
+  },
+  "result_fluid": {
+    "amount": 50,
+    "id": "tfcm:metal/extreme_alloy"
+  },
+  "temperature": 2000
+}

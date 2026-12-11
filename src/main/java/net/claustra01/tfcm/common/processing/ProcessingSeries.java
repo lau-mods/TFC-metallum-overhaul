@@ -40,7 +40,10 @@ public enum ProcessingSeries {
     GRAPHITE(SandPile.BLACK, "schist", "phyllite", "diamond", "hematite", null, null, false, true, false),
     SULFUR(SandPile.YELLOW, "tuff", "basalt", "pyrite", "hematite", null, null, false, true, false),
     BORAX(SandPile.WHITE, "granite", "gneiss", "topaz", "graphite", "tfcm:metal/boron", 2076,
-            false, true, false);
+            false, true, false),
+    DESH(SandPile.BROWN, "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", 1100, false, false),
+    OSTRUM(SandPile.RED, "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", 1250, false, false),
+    CALORITE(SandPile.RED, "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", 1450, false, false);
 
     private final SandPile sand;
     private final String primaryRock;

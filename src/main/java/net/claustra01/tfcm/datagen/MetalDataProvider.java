@@ -78,6 +78,8 @@ public final class MetalDataProvider implements DataProvider {
         }
         for (TfcMetal metal : TfcMetal.values()) addTfcMetalForms(output, files, metal);
         addCollectionTags(output, files);
+        addNeotericTags(output, files, Metal.EXTREME_ALLOY, "extreme");
+        addNeotericTags(output, files, Metal.HIGH_CARBON, "hard_carbon");
         addSpecialRecipes(output, files);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
@@ -205,6 +207,16 @@ public final class MetalDataProvider implements DataProvider {
                 range("tfc:metal/wrought_iron", .6, .7), range("tfc:metal/nickel", .3, .4))));
         files.add(save(output, "tfcm/recipe/alloy/osmiridium", alloy(Metal.OSMIRIDIUM,
                 range("tfcm:metal/osmium", .6, .8), range("tfcm:metal/iridium", .2, .4))));
+        files.add(save(output, "tfcm/recipe/alloy/ferroboron", alloy(Metal.FERROBORON,
+                range("tfcm:metal/boron", .45, .55), range("tfc:metal/steel", .45, .55))));
+        files.add(save(output, "tfcm/recipe/alloy/tough_alloy", alloy(Metal.TOUGH_ALLOY,
+                range("tfcm:metal/ferroboron", .45, .55), range("tfcm:metal/lithium", .45, .55))));
+        files.add(save(output, "tfcm/recipe/alloy/zircaloy", alloy(Metal.ZIRCALOY,
+                range("tfcm:metal/zirconium", .85, .9), range("tfc:metal/tin", .1, .15))));
+        files.add(save(output, "tfcm/recipe/alloy/hsla_steel", alloy(Metal.HSLA_STEEL,
+                range("tfc:metal/wrought_iron", .92, .95), range("tfcm:metal/manganese", .05, .08))));
+        files.add(save(output, "tfcm/recipe/alloy/super_alloy", alloy(Metal.SUPER_ALLOY,
+                range("tfcm:metal/tough_alloy", .45, .55), range("tfcm:metal/titanium", .45, .55))));
         JsonObject hastelloy = alloy(Metal.HASTELLOY,
                 range("tfc:metal/nickel", .45, .55), range("firmalife:metal/chromium", .2, .3),
                 range("tfcm:metal/molybdenum", .1, .15), range("tfc:metal/wrought_iron", .05, .08),
@@ -668,6 +680,20 @@ public final class MetalDataProvider implements DataProvider {
         json.addProperty("min", min);
         json.addProperty("max", max);
         return json;
+    }
+
+    private void addNeotericTags(CachedOutput output, List<CompletableFuture<?>> files, Metal metal, String alias) {
+        for (MetalForm form : List.of(MetalForm.INGOT, MetalForm.DUST, MetalForm.PLATE)) {
+            files.add(save(output, "c/tags/item/" + form.tag() + "/" + alias,
+                    optionalMetalItemTag(metal, form)));
+        }
+        JsonObject molten = conditioned(metal);
+        JsonArray values = new JsonArray();
+        values.add(ContentConditions.optional("tfcm:metal/" + metal.id()));
+        values.add(ContentConditions.optional("tfcm:metal/flowing_" + metal.id()));
+        molten.add("values", values);
+        files.add(save(output, "c/tags/fluid/" + alias, molten));
+        files.add(save(output, "c/tags/fluid/molten_" + alias, molten));
     }
 
     // Tag loading ignores resource conditions. Keep other mods' ingots and dusts

@@ -232,6 +232,18 @@
     {
       "id": "tfcm:ore/carobbiite",
       "required": false
+    },
+    {
+      "id": "tfcm:ore/desh",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/ostrum",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/calorite",
+      "required": false
     }
   ]
 }

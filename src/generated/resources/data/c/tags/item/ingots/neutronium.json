@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "neutronium"
+    }
+  ],
+  "values": [
+    {
+      "id": "tfcm:metal/ingot/neutronium",
+      "required": false
+    }
+  ]
+}

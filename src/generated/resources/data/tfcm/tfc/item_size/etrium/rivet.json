@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "etrium"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:metal/rivet/etrium"
+  },
+  "size": "very_small",
+  "weight": "very_light"
+}
