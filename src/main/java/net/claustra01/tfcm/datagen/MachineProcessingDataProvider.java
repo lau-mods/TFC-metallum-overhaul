@@ -14,6 +14,28 @@ import net.minecraft.data.PackOutput;
 
 /** Optional machine routes share TFC's existing processing intermediates. */
 public final class MachineProcessingDataProvider implements DataProvider {
+    // TFC's nine gem powders plus the four TFCM powders use the same gem/raw ore inputs as the Quern.
+    private static final List<GemPowder> GEM_POWDERS = List.of(
+            new GemPowder("tfc:powder/amethyst", null, tfcGem("amethyst")),
+            new GemPowder("tfc:powder/diamond", null, tfcGem("diamond")),
+            new GemPowder("tfc:powder/emerald", null, tfcGem("emerald")),
+            new GemPowder("tfc:powder/lapis_lazuli", null, tfcGem("lapis_lazuli")),
+            new GemPowder("tfc:powder/opal", null, tfcGem("opal")),
+            new GemPowder("tfc:powder/pyrite", null, tfcGem("pyrite")),
+            new GemPowder("tfc:powder/ruby", null, tfcGem("ruby")),
+            new GemPowder("tfc:powder/sapphire", null, tfcGem("sapphire")),
+            new GemPowder("tfc:powder/topaz", null, tfcGem("topaz")),
+            new GemPowder("tfcm:powder/quartz", "quartz", List.of(
+                    new GemSource("tfcm:gem/cut_quartz", "gem"),
+                    new GemSource("tfcm:ore/quartz", "ore"))),
+            new GemPowder("tfcm:powder/rose_quartz", "rose_quartz", List.of(
+                    new GemSource("tfcm:gem/rose_quartz", "gem"),
+                    new GemSource("tfcm:ore/rose_quartz", "ore"))),
+            new GemPowder("tfcm:powder/fluorite", "fluorite",
+                    List.of(new GemSource("tfcm:ore/fluorite", "ore"))),
+            new GemPowder("tfcm:powder/certus_quartz", null,
+                    List.of(new GemSource("tfcm:gem/certus_quartz", "gem"))));
+
     private final Path recipes;
 
     public MachineProcessingDataProvider(PackOutput output) {
@@ -60,7 +82,23 @@ public final class MachineProcessingDataProvider implements DataProvider {
             addByproductVariants(output, files, series, "create", "splashing/dirty_dust/" + series.id(),
                     create("splashing", item("dirty_dust", series), powder), byproductB, .005f);
         }
+        for (GemPowder gem : GEM_POWDERS) addGemPowder(output, files, gem);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
+    }
+
+    // The Quern produces four powders. Create uses its 200-tick milling baseline and IE the
+    // 3200 FE of its own four-output gem block crushing.
+    private void addGemPowder(CachedOutput output, List<CompletableFuture<?>> files, GemPowder gem) {
+        String name = gem.powder().substring(gem.powder().lastIndexOf('/') + 1);
+        for (GemSource source : gem.sources()) {
+            String path = "gem_powder/" + name + "_from_" + source.kind();
+            JsonArray results = new JsonArray();
+            results.add(stack(gem.powder(), 4, 1));
+            files.add(saveGem(output, "create", "milling/" + path,
+                    create("milling", source.item(), results), gem.condition()));
+            files.add(saveGem(output, "immersiveengineering", "crusher/" + path,
+                    crusher(source.item(), gem.powder(), 4, 3200), gem.condition()));
+        }
     }
 
     private void addOre(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series,
@@ -109,6 +147,15 @@ public final class MachineProcessingDataProvider implements DataProvider {
         files.add(save(output, series, mod, path + "_without_byproduct", base));
     }
 
+    private CompletableFuture<?> saveGem(CachedOutput output, String mod, String path, JsonObject recipe,
+            String oreCondition) {
+        JsonArray conditions = new JsonArray();
+        conditions.add(ContentConditions.modLoaded(mod));
+        if (oreCondition != null) conditions.add(ContentConditions.ore(oreCondition));
+        recipe.add("neoforge:conditions", conditions);
+        return DataProvider.saveStable(output, recipe, recipes.resolve(mod + "/" + path + ".json"));
+    }
+
     private CompletableFuture<?> save(CachedOutput output, ProcessingSeries series, String mod,
             String path, JsonObject recipe) {
         JsonArray conditions = recipe.has("neoforge:conditions")
@@ -138,12 +185,16 @@ public final class MachineProcessingDataProvider implements DataProvider {
     }
 
     private static JsonObject crusher(String input, String result, int count) {
+        // IE 12.4.2 uses 6000 FE for both ore and raw-ore crushing.
+        return crusher(input, result, count, 6000);
+    }
+
+    private static JsonObject crusher(String input, String result, int count, int energy) {
         JsonObject recipe = new JsonObject();
         recipe.addProperty("type", "immersiveengineering:crusher");
         recipe.add("input", ingredient(input));
         recipe.add("result", stack(result, count, 1));
-        // IE 12.4.2 uses 6000 FE for both ore and raw-ore crushing.
-        recipe.addProperty("energy", 6000);
+        recipe.addProperty("energy", energy);
         recipe.add("secondaries", new JsonArray());
         return recipe;
     }
@@ -201,6 +252,16 @@ public final class MachineProcessingDataProvider implements DataProvider {
             case OSTRUM -> "pyrolusite";
             case CALORITE -> "cinnabar";
         };
+    }
+
+    private static List<GemSource> tfcGem(String name) {
+        return List.of(new GemSource("tfc:gem/" + name, "gem"), new GemSource("tfc:ore/" + name, "ore"));
+    }
+
+    private record GemPowder(String powder, String condition, List<GemSource> sources) {
+    }
+
+    private record GemSource(String item, String kind) {
     }
 
     @Override
