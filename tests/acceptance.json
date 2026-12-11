@@ -244,13 +244,13 @@
       "acId": "AC-F011-001",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "gradedhammercrushingyieldsonethreefivesevenanddamageshammer"
+      "name": "gradedcrushingyieldstwothreefiveseven"
     },
     {
       "acId": "AC-F011-002",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "ungradedmetalandmineralhammercrushingyieldfiveandseven"
+      "name": "ungradedmetalandmineralcrushingyieldfiveandseven"
     },
     {
       "acId": "AC-F012-001",

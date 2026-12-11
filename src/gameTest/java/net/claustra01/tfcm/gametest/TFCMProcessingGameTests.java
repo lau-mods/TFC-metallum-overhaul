@@ -18,16 +18,25 @@ import net.claustra01.tfcm.registry.TFCMItems;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.QuernRecipe;
 import net.dries007.tfc.util.data.Deposit;
-import net.minecraft.core.NonNullList;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
+import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -89,7 +98,7 @@ public final class TFCMProcessingGameTests {
             require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 32,
                     "Processing table must contain exactly 32 metal series");
             boolean firmaLife = ModList.get().isLoaded("firmalife");
-            require(recipePresent(helper, "crafting/ore_processing/hammer/normal_chromite") == firmaLife,
+            require(recipePresent(helper, "lychee/ore_processing/crushing/normal_chromite") == firmaLife,
                     "Chromite processing availability does not match FirmaLife");
             require((Deposit.get(stack(ProcessingSeries.CHROMITE, ProcessingForm.ROCKY_CHUNKS)) != null) == firmaLife,
                     "Chromite Sluice input availability does not match FirmaLife");
@@ -131,17 +140,17 @@ public final class TFCMProcessingGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void gradedHammerCrushingYieldsTwoThreeFiveSevenAndDamagesHammer(GameTestHelper helper) {
+    public static void gradedCrushingYieldsTwoThreeFiveSeven(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            GRADED_OUTPUTS.forEach((grade, count) -> checkHammer(helper, "native_naquadah", grade, count, "tfcm"));
+            GRADED_OUTPUTS.forEach((grade, count) -> checkCrushing(helper, "native_naquadah", grade, count, "tfcm"));
         });
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void ungradedMetalAndMineralHammerCrushingYieldFiveAndSeven(GameTestHelper helper) {
+    public static void ungradedMetalAndMineralCrushingYieldFiveAndSeven(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            checkHammer(helper, "carobbiite", null, 5, "tfcm");
-            checkHammer(helper, "cinnabar", null, 7, "tfc");
+            checkCrushing(helper, "carobbiite", null, 5, "tfcm");
+            checkCrushing(helper, "cinnabar", null, 7, "tfc");
         });
     }
 
@@ -232,8 +241,8 @@ public final class TFCMProcessingGameTests {
         helper.succeedIf(() -> {
             for (ExpectedSeries expected : EXPECTED.stream().filter(ExpectedSeries::nonMetal).toList()) {
                 ProcessingSeries series = ProcessingSeries.valueOf(expected.id().toUpperCase());
-                require(recipePresent(helper, "crafting/ore_processing/hammer/" + expected.id()),
-                        "Non-metal Hammer recipe is missing: " + expected.id());
+                require(recipePresent(helper, "lychee/ore_processing/crushing/" + expected.id()),
+                        "Non-metal crushing recipe is missing: " + expected.id());
                 QuernRecipe quern = (QuernRecipe) recipe(helper, "quern/ore_processing/" + expected.id());
                 require(quern.assemble(stack(series, ProcessingForm.CHUNKS)).is(
                         TFCMItems.ORE_PROCESSING.get(series).get(ProcessingForm.DIRTY_DUST)),
@@ -287,10 +296,10 @@ public final class TFCMProcessingGameTests {
                 if (expected.id().equals("chromite") && !firmaLife) continue;
                 ProcessingSeries series = ProcessingSeries.valueOf(expected.id().toUpperCase());
                 if (expected.graded()) {
-                    GRADED_OUTPUTS.forEach((grade, count) -> checkHammer(helper, expected.id(), grade,
+                    GRADED_OUTPUTS.forEach((grade, count) -> checkCrushing(helper, expected.id(), grade,
                             count, expected.oreNamespace()));
                 } else {
-                    checkHammer(helper, expected.id(), null, expected.nonMetal() ? 7 : 5,
+                    checkCrushing(helper, expected.id(), null, expected.nonMetal() ? 7 : 5,
                             expected.oreNamespace());
                 }
                 require(Deposit.get(stack(series, ProcessingForm.ROCKY_CHUNKS)) != null,
@@ -421,21 +430,36 @@ public final class TFCMProcessingGameTests {
         }
     }
 
-    private static void checkHammer(GameTestHelper helper, String series, String grade, int count, String namespace) {
+    private static void checkCrushing(GameTestHelper helper, String series, String grade, int count, String namespace) {
         String suffix = grade == null ? series : grade + "_" + series;
-        CraftingRecipe recipe = (CraftingRecipe) recipe(helper, "crafting/ore_processing/hammer/" + suffix);
-        ItemStack hammer = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tfc:metal/hammer/copper")).getDefaultInstance();
-        String inputName = grade == null ? series : grade.equals("small") ? "small_" + series : suffix;
-        ItemStack input = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(namespace,
-                "ore/" + inputName)).getDefaultInstance();
-        CraftingInput crafting = CraftingInput.of(2, 1, List.of(hammer, input));
-        require(recipe.matches(crafting, helper.getLevel()), "Hammer recipe does not match " + suffix);
-        ItemStack result = recipe.assemble(crafting, helper.getLevel().registryAccess());
+        require(recipePresent(helper, "lychee/ore_processing/crushing/" + suffix),
+                "Missing Lychee crushing recipe for " + suffix);
+        require(!recipePresent(helper, "crafting/ore_processing/hammer/" + suffix),
+                "Old Hammer recipe still exists for " + suffix);
+        ItemStack input = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(
+                namespace, "ore/" + suffix)), 2);
+        var level = helper.getLevel();
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, input);
+        BlockPos pos = helper.absolutePos(new BlockPos(1, 1, 1));
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0, 0.5, 0), Direction.UP, pos, false);
+        level.setBlockAndUpdate(pos, Blocks.STONE.defaultBlockState());
+        require(!CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit).isCanceled()
+                && player.getMainHandItem().getCount() == 2, "Ordinary stone accepted " + suffix);
+
+        var hardened = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("tfc:rock/hardened/basalt"));
+        level.setBlockAndUpdate(pos, hardened.defaultBlockState());
+        require(CommonHooks.onRightClickBlock(player, InteractionHand.MAIN_HAND, pos, hit).isCanceled(),
+                "Hardened stone did not accept " + suffix);
+        require(player.getMainHandItem().getCount() == 1, "Crushing did not consume one ore for " + suffix);
+        require(level.getBlockState(pos).is(hardened), "Crushing changed the hardened stone");
+
+        var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(1));
+        require(drops.size() == 1, "Crushing did not drop one stack for " + suffix);
+        ItemStack result = drops.getFirst().getItem();
         require(result.getCount() == count && result.is(BuiltInRegistries.ITEM.get(
-                id("ore_processing/rocky_chunks/" + series))), "Wrong Rocky Chunk count for " + suffix);
-        NonNullList<ItemStack> remainder = recipe.getRemainingItems(crafting);
-        require(remainder.getFirst().is(hammer.getItem()) && remainder.getFirst().getDamageValue() == 1,
-                "Hammer did not take one durability damage for " + suffix);
+                id("ore_processing/rocky_chunks/" + series))), "Wrong Rocky Chunk output for " + suffix);
+        drops.getFirst().discard();
     }
 
     private static void checkCraft(GameTestHelper helper, String recipeName, ProcessingSeries series,

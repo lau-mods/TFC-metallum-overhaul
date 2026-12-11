@@ -66,6 +66,8 @@ public final class TFCMFoundationGameTests {
             require(ModList.get().isLoaded(TFCM.MOD_ID), "TFCM was not loaded");
             require(version("tfc").equals("4.2.12"), "TFC 4.2.12 was not loaded");
             require(ModList.get().isLoaded("patchouli"), "Patchouli was not loaded");
+            require(ModList.get().isLoaded("lychee") && ModList.get().isLoaded("kiwi"),
+                    "Lychee and Kiwi were not loaded");
             require(helper.getLevel().getServer().getRecipeManager().getRecipes().stream()
                     .anyMatch(recipe -> recipe.id().getNamespace().equals("tfc")), "TFC recipes were not loaded");
         });
@@ -79,7 +81,7 @@ public final class TFCMFoundationGameTests {
             require(loaded == expected, "FirmaLife presence did not match the GameTest environment");
             ResourceLocation chromite = ResourceLocation.fromNamespaceAndPath("firmalife", "ore/normal_chromite");
             ResourceLocation chromiteProcessing = ResourceLocation.fromNamespaceAndPath(
-                    TFCM.MOD_ID, "crafting/ore_processing/hammer/normal_chromite");
+                    TFCM.MOD_ID, "lychee/ore_processing/crushing/normal_chromite");
             require(BuiltInRegistries.ITEM.containsKey(chromite) == expected,
                     "FirmaLife Chromite registration did not match the GameTest environment");
             require(helper.getLevel().getServer().getRecipeManager().getRecipes().stream()

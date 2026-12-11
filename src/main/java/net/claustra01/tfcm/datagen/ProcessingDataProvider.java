@@ -101,10 +101,10 @@ public final class ProcessingDataProvider implements DataProvider {
 
     private void addSeries(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series) {
         if (series.graded()) {
-            addHammer(output, files, series, "small", 2);
-            addHammer(output, files, series, "poor", 3);
-            addHammer(output, files, series, "normal", 5);
-            addHammer(output, files, series, "rich", 7);
+            addCrushing(output, files, series, "small", 2);
+            addCrushing(output, files, series, "poor", 3);
+            addCrushing(output, files, series, "normal", 5);
+            addCrushing(output, files, series, "rich", 7);
             String namespace = oreNamespace(series);
             if (!namespace.equals("tfcm")) {
                 for (String grade : List.of("poor", "normal", "rich")) {
@@ -113,7 +113,7 @@ public final class ProcessingDataProvider implements DataProvider {
                 }
             }
         } else {
-            addHammer(output, files, series, null, series.nonMetal() ? 7 : 5);
+            addCrushing(output, files, series, null, series.nonMetal() ? 7 : 5);
         }
         addDeposit(output, files, series, ProcessingForm.ROCKY_CHUNKS);
         files.add(save(output, data, "tfcm/loot_table/ore_processing/rocky_chunks/" + series.id(),
@@ -130,11 +130,11 @@ public final class ProcessingDataProvider implements DataProvider {
         }
     }
 
-    private void addHammer(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series,
+    private void addCrushing(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series,
             String grade, int count) {
         String suffix = grade == null ? series.id() : grade + "_" + series.id();
-        files.add(save(output, data, "tfcm/recipe/crafting/ore_processing/hammer/" + suffix,
-                conditional(series, hammer(oreItem(series, grade), item(series, ProcessingForm.ROCKY_CHUNKS), count))));
+        files.add(save(output, data, "tfcm/recipe/lychee/ore_processing/crushing/" + suffix,
+                conditional(series, crushing(oreItem(series, grade), item(series, ProcessingForm.ROCKY_CHUNKS), count))));
     }
 
     private void addCompression(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series) {
@@ -251,22 +251,16 @@ public final class ProcessingDataProvider implements DataProvider {
                 : ingredient(item(series, form));
     }
 
-    private static JsonObject hammer(String input, String output, int count) {
+    private static JsonObject crushing(String input, String output, int count) {
         JsonObject json = new JsonObject();
-        json.addProperty("type", "tfc:advanced_shapeless_crafting");
-        JsonArray ingredients = new JsonArray();
-        ingredients.add(tagIngredient("c:tools/hammer"));
-        ingredients.add(ingredient(input));
-        json.add("ingredients", ingredients);
-        json.add("primary_ingredient", tagIngredient("c:tools/hammer"));
-        JsonObject modifier = new JsonObject();
-        modifier.addProperty("type", "tfc:damage_crafting_remainder");
-        JsonArray modifiers = new JsonArray();
-        modifiers.add(modifier);
-        JsonObject remainder = new JsonObject();
-        remainder.add("modifiers", modifiers);
-        json.add("remainder", remainder);
-        json.add("result", result(output, count));
+        json.addProperty("type", "lychee:block_interacting");
+        json.addProperty("item_in", input);
+        JsonObject block = new JsonObject();
+        block.addProperty("blocks", "#c:stones/hardened");
+        json.add("block_in", block);
+        JsonObject drop = result(output, count);
+        drop.addProperty("type", "drop_item");
+        json.add("post", drop);
         return json;
     }
 

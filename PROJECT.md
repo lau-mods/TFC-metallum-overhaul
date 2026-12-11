@@ -21,13 +21,14 @@ TerraFirmaCraft（以下「TFC」）の冶金・鉱山・工具製作・資源�
 ### F-001: 対応環境と依存関係
 #### Description
 
-Minecraft 1.21.1 / NeoForge / Java 21専用とする。2026-10-28時点の実装・検証基準は、NeoForge 21.1.265、TFC 4.2.12、FirmaLife 3.0.15、Patchouli 1.21.1-93-NEOFORGEである。TFCは必須、FirmaLifeは追加鉱石・金属との連携時のみ必要とする。PatchouliはTFCの必須依存として環境に含める。TFCM自身が独立して必要とする追加の実行時依存は設けない。Tongsの登録のみ、対応機能を提供するModが導入されている場合に限る。
+Minecraft 1.21.1 / NeoForge / Java 21専用とする。2026-10-28時点の実装・検証基準は、NeoForge 21.1.265、TFC 4.2.12、FirmaLife 3.0.15、Patchouli 1.21.1-93-NEOFORGEである。TFCは必須、FirmaLifeは追加鉱石・金属との連携時のみ必要とする。PatchouliはTFCの必須依存として環境に含める。鉱石の右クリック粉砕にはLychee 6.7.4（NeoForge）を必須とし、Lycheeが要求するKiwiも導入する。Tongsの登録のみ、対応機能を提供するModが導入されている場合に限る。
 
 TFCMはクライアント・専用サーバー双方で動作し、共通処理からクライアント専用クラスを参照しない。対象Minecraft版以外のビルド、旧版のデータ変換、旧IDへのalias、ワールド移行機能は実装しない。
 
 #### Acceptance Criteria
 ##### AC-F001-001: 単独導入
-Preconditions: Minecraft 1.21.1、対応NeoForge、TFC 4.2.12およびTFCが要求するPatchouliを導入した環境がある。  
+Preconditions: Minecraft 1.21.1、対応NeoForge、TFC 4.2.12、Patchouli、Lychee、Kiwiを導入した環境がある。
+
 Action: TFCMを追加し、クライアントと専用サーバーを起動する。  
 Expected Result: 必要な登録、レシピ読込、ワールド作成が正常に完了する。任意の追加Modを導入しなくても本書の基本機能が動作する。
 
@@ -431,10 +432,10 @@ Preconditions: Gemのある鉱石とGemのない鉱石がある。
 Action: 各経路の処理を行い、loot tableと追加レシピの出力を調べる。  
 Expected Result: 主岩・副岩・砂・宝石・副産物が表と経路別の定義に一致する。Gemなしの系列にはGem抽選を追加せず、TFC単独経路では副産物Aを生成しない。
 
-### F-011: Step 1 — 鉱石のHammer粉砕
+### F-011: Step 1 — 硬化岩での鉱石粉砕
 #### Description
 
-`#c:tools/hammer` を材料と共に使用するTFCのAdvanced Shapeless Craftingを実装する。Hammerは消費せず、TFCのCrafting Remainderで損耗させる。入力鉱石1個当たりのRocky Chunk出力は以下のとおりとする。
+鉱石を手に持ち、`#c:stones/hardened` の任意のブロックを右クリックすると、Lycheeの `block_interacting` レシピが鉱石を1個消費し、Rocky Chunkをその場に落とす。硬化岩はそのまま残る。入力鉱石1個当たりの出力は以下のとおりとする。
 
 | 原料の区分 | Rocky Chunk |
 |---|---:|
@@ -448,12 +449,14 @@ Expected Result: 主岩・副岩・砂・宝石・副産物が表と経路別の
 #### Acceptance Criteria
 ##### AC-F011-001: 品位別粉砕
 Preconditions: 同じ鉱石のSmall、Poor、Normal、Richがある。  
-Action: TFC Hammerで各1個を加工する。  
-Expected Result: Rocky Chunkが順に2、3、5、7個得られ、工具の耐久がTFCの規則で減る。
+Action: 各鉱石を手に持って硬化岩を1回ずつ右クリックする。
+
+Expected Result: 鉱石がそれぞれ1個減り、Rocky Chunkが順に2、3、5、7個ドロップする。
 
 ##### AC-F011-002: 品位なし鉱石と非金属鉱物
 Preconditions: Carobbiiteと非金属鉱物がある。  
-Action: Hammer粉砕する。  
+Action: 各鉱物を手に持って硬化岩を右クリックする。
+
 Expected Result: Carobbiiteから5個、非金属鉱物から7個のRocky Chunkを得る。
 
 ### F-012: Step 2 — Sluice一次洗浄
