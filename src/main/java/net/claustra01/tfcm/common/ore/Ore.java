@@ -27,8 +27,7 @@ public enum Ore {
     CAROBBIITE(false),
     DESH(false),
     OSTRUM(false),
-    CALORITE(false),
-    ETRIUM(false);
+    CALORITE(false);
 
     private final boolean graded;
 

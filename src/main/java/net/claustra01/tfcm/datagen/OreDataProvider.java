@@ -32,7 +32,7 @@ public final class OreDataProvider implements DataProvider {
             Map.entry(Ore.MAGNESITE, Metal.MAGNESIUM), Map.entry(Ore.ZIRCON, Metal.ZIRCONIUM),
             Map.entry(Ore.CAROBBIITE, Metal.BERYLLIUM),
             Map.entry(Ore.DESH, Metal.DESH), Map.entry(Ore.OSTRUM, Metal.OSTRUM),
-            Map.entry(Ore.CALORITE, Metal.CALORITE), Map.entry(Ore.ETRIUM, Metal.ETRIUM));
+            Map.entry(Ore.CALORITE, Metal.CALORITE));
     private final Path data;
     private final Path assets;
     private final IndicatorModels indicators;

@@ -143,10 +143,6 @@
     {
       "id": "#c:metal/briquet/calorite",
       "required": false
-    },
-    {
-      "id": "#c:metal/briquet/etrium",
-      "required": false
     }
   ]
 }

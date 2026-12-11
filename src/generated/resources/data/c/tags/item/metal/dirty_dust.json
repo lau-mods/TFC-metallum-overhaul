@@ -159,10 +159,6 @@
     {
       "id": "#c:metal/dirty_dust/calorite",
       "required": false
-    },
-    {
-      "id": "#c:metal/dirty_dust/etrium",
-      "required": false
     }
   ]
 }

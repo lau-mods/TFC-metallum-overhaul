@@ -232,10 +232,6 @@
     {
       "id": "tfcm:ore/calorite",
       "required": false
-    },
-    {
-      "id": "tfcm:ore/etrium",
-      "required": false
     }
   ]
 }

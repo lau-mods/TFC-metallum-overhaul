@@ -159,10 +159,6 @@
     {
       "id": "#c:metal/chunks/calorite",
       "required": false
-    },
-    {
-      "id": "#c:metal/chunks/etrium",
-      "required": false
     }
   ]
 }

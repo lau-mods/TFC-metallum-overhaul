@@ -248,10 +248,6 @@
     {
       "id": "#c:ores/calorite",
       "required": false
-    },
-    {
-      "id": "#c:ores/etrium",
-      "required": false
     }
   ]
 }

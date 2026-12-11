@@ -87,7 +87,7 @@ final class IndicatorModels {
             Map.entry("wolframite", Shape.BLADES_B), Map.entry("pyrolusite", Shape.BLADES_A),
             Map.entry("monazite", Shape.CRYSTALS_C),
             Map.entry("desh", Shape.NUGGETS_A), Map.entry("ostrum", Shape.CUBES_A),
-            Map.entry("calorite", Shape.BLADES_A), Map.entry("etrium", Shape.CRYSTALS_C),
+            Map.entry("calorite", Shape.BLADES_A),
             Map.entry("galena", Shape.CUBES_A), Map.entry("pyrite", Shape.CUBES_A), Map.entry("sylvite", Shape.CUBES_A),
             Map.entry("fluorite", Shape.CUBES_B), Map.entry("carobbiite", Shape.CUBES_B),
             Map.entry("thorianite", Shape.CUBES_B),

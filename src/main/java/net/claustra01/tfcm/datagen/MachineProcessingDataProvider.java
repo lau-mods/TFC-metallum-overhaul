@@ -200,7 +200,6 @@ public final class MachineProcessingDataProvider implements DataProvider {
             case DESH -> "magnetite";
             case OSTRUM -> "pyrolusite";
             case CALORITE -> "cinnabar";
-            case ETRIUM -> "native_iridium";
         };
     }
 

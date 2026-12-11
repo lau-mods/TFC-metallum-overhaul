@@ -1,7 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "tfcm:item/ore_processing/rocky_chunks/etrium",
-    "layer1": "tfcm:item/ore_processing/rocky_chunks/rock_overlay"
-  }
-}

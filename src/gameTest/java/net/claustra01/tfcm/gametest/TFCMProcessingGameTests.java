@@ -86,21 +86,20 @@ public final class TFCMProcessingGameTests {
             series("borax", "white", "granite", "gneiss", "topaz", "graphite", "tfcm:metal/boron", false, true, "tfc"),
             series("desh", "brown", "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", false, false, "tfcm"),
             series("ostrum", "red", "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", false, false, "tfcm"),
-            series("calorite", "red", "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", false, false, "tfcm"),
-            series("etrium", "green", "gneiss", "quartzite", "emerald", "garnierite", "tfcm:metal/etrium", false, false, "tfcm"));
+            series("calorite", "red", "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", false, false, "tfcm"));
 
     private TFCMProcessingGameTests() {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void processingTableHasThirtySixMetalAndFiveNonMetalSeries(GameTestHelper helper) {
+    public static void processingTableHasThirtyFiveMetalAndFiveNonMetalSeries(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(ProcessingSeries.values().length == 41 && EXPECTED.size() == 41,
-                    "Processing table must contain exactly 41 series");
+            require(ProcessingSeries.values().length == 40 && EXPECTED.size() == 40,
+                    "Processing table must contain exactly 40 series");
             require(EXPECTED.stream().filter(ExpectedSeries::nonMetal).count() == 5,
                     "Processing table must contain exactly five non-metal series");
-            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 36,
-                    "Processing table must contain exactly 36 metal series");
+            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 35,
+                    "Processing table must contain exactly 35 metal series");
             boolean firmaLife = ModList.get().isLoaded("firmalife");
             require(recipePresent(helper, "lychee/ore_processing/crushing/normal_chromite") == firmaLife,
                     "Chromite processing availability does not match FirmaLife");
