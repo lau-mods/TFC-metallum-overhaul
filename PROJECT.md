@@ -402,7 +402,7 @@ Step 1のRocky Chunks出力は以下のとおり。「＋確率」は追加1個�
 
 | 品位 | Create Crushing Wheels | IE Crusher |
 |---|---|---|
-| Small | 1個＋20%で1個 | 1個＋50%で1個 |
+| Small | 2個＋40%で1個 | 2個＋50%で1個 |
 | Poor | 3個＋60%で1個 | 4個＋50%で1個 |
 | Normal | 6個 | 7個＋50%で1個 |
 | Rich | 8個＋40%で1個 | 10個＋50%で1個 |
@@ -438,7 +438,7 @@ Expected Result: 主岩・副岩・砂・宝石・副産物が表と経路別の
 
 | 原料の区分 | Rocky Chunk |
 |---|---:|
-| Small Ore | 1 |
+| Small Ore | 2 |
 | Poor Ore | 3 |
 | Normal Ore | 5 |
 | Rich Ore | 7 |
@@ -449,7 +449,7 @@ Expected Result: 主岩・副岩・砂・宝石・副産物が表と経路別の
 ##### AC-F011-001: 品位別粉砕
 Preconditions: 同じ鉱石のSmall、Poor、Normal、Richがある。  
 Action: TFC Hammerで各1個を加工する。  
-Expected Result: Rocky Chunkが順に1、3、5、7個得られ、工具の耐久がTFCの規則で減る。
+Expected Result: Rocky Chunkが順に2、3、5、7個得られ、工具の耐久がTFCの規則で減る。
 
 ##### AC-F011-002: 品位なし鉱石と非金属鉱物
 Preconditions: Carobbiiteと非金属鉱物がある。  

@@ -25,7 +25,7 @@ public final class MachineProcessingDataProvider implements DataProvider {
         List<CompletableFuture<?>> files = new ArrayList<>();
         for (ProcessingSeries series : ProcessingSeries.values()) {
             if (series.graded()) {
-                addOre(output, files, series, "small", 1, .2f, 1);
+                addOre(output, files, series, "small", 2, .4f, 2);
                 addOre(output, files, series, "poor", 3, .6f, 4);
                 addOre(output, files, series, "normal", 6, 0, 7);
                 addOre(output, files, series, "rich", 8, .4f, 10);

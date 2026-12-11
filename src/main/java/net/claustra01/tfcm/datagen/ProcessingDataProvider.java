@@ -101,7 +101,7 @@ public final class ProcessingDataProvider implements DataProvider {
 
     private void addSeries(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series) {
         if (series.graded()) {
-            addHammer(output, files, series, "small", 1);
+            addHammer(output, files, series, "small", 2);
             addHammer(output, files, series, "poor", 3);
             addHammer(output, files, series, "normal", 5);
             addHammer(output, files, series, "rich", 7);

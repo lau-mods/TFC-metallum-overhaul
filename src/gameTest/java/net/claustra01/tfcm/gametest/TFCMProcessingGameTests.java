@@ -35,7 +35,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class TFCMProcessingGameTests {
     private static final String BATCH = "tfcm_foundation";
-    private static final Map<String, Integer> GRADED_OUTPUTS = Map.of("small", 1, "poor", 3,
+    private static final Map<String, Integer> GRADED_OUTPUTS = Map.of("small", 2, "poor", 3,
             "normal", 5, "rich", 7);
     private static final List<ExpectedSeries> EXPECTED = List.of(
             series("native_copper", "red", "basalt", "andesite", "opal", "hematite", "tfc:metal/copper", true, false, "tfc"),
@@ -131,7 +131,7 @@ public final class TFCMProcessingGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void gradedHammerCrushingYieldsOneThreeFiveSevenAndDamagesHammer(GameTestHelper helper) {
+    public static void gradedHammerCrushingYieldsTwoThreeFiveSevenAndDamagesHammer(GameTestHelper helper) {
         helper.succeedIf(() -> {
             GRADED_OUTPUTS.forEach((grade, count) -> checkHammer(helper, "native_naquadah", grade, count, "tfcm"));
         });
