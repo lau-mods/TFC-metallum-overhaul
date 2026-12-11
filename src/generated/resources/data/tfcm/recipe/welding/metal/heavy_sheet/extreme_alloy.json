@@ -1,0 +1,20 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "extreme_alloy"
+    }
+  ],
+  "type": "tfc:welding",
+  "first_input": {
+    "tag": "c:double_sheets/extreme_alloy"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfcm:metal/heavy_sheet/extreme_alloy"
+  },
+  "second_input": {
+    "tag": "c:sheets/extreme_alloy"
+  },
+  "tier": 5
+}

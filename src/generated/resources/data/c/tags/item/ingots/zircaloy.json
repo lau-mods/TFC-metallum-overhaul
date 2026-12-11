@@ -1,0 +1,14 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "zircaloy"
+    }
+  ],
+  "values": [
+    {
+      "id": "tfcm:metal/ingot/zircaloy",
+      "required": false
+    }
+  ]
+}

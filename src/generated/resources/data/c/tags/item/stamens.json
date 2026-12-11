@@ -184,6 +184,38 @@
       "id": "#c:stamens/etrium",
       "required": false
     },
+    {
+      "id": "#c:stamens/ferroboron",
+      "required": false
+    },
+    {
+      "id": "#c:stamens/tough_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:stamens/zircaloy",
+      "required": false
+    },
+    {
+      "id": "#c:stamens/hsla_steel",
+      "required": false
+    },
+    {
+      "id": "#c:stamens/super_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:stamens/neutronium",
+      "required": false
+    },
+    {
+      "id": "#c:stamens/extreme_alloy",
+      "required": false
+    },
+    {
+      "id": "#c:stamens/high_carbon",
+      "required": false
+    },
     "#c:stamens/bismuth",
     "#c:stamens/bismuth_bronze",
     "#c:stamens/black_bronze",

@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "extreme_alloy"
+    }
+  ],
+  "type": "tfc:quern",
+  "ingredient": {
+    "tag": "c:ingots/extreme_alloy"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfcm:metal/dust/extreme_alloy"
+  }
+}

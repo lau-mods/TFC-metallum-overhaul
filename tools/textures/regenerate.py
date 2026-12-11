@@ -68,6 +68,14 @@ METAL_BASES = {'compressed_iron': 'wrought_iron',
  'ostrum': 'black_steel',
  'calorite': 'red_steel',
  'etrium': 'sterling_silver',
+ 'ferroboron': 'wrought_iron',
+ 'tough_alloy': 'black_steel',
+ 'zircaloy': 'tin',
+ 'hsla_steel': 'blue_steel',
+ 'super_alloy': 'steel',
+ 'neutronium': 'black_steel',
+ 'extreme_alloy': 'black_steel',
+ 'high_carbon': 'black_steel',
  'chromium': 'steel',
  'stainless_steel': 'steel',
  'bismuth_bronze': 'bismuth_bronze',
@@ -115,11 +123,14 @@ AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
 PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
 # TFC's ranges wash out this near-black material, even with Cast Iron.
 # Preserve its original dark values while retaining Black Steel's geometry.
-SOURCE_RANGE = {'naquadah'}
+SOURCE_RANGE = {'naquadah', 'neutronium'}
 
 # Existing mineral shapes supply geometry; Ad Astra supplies only color swatches.
 AD_ASTRA_ORE_BASES = {'desh': 'native_platinum', 'ostrum': 'galena', 'calorite': 'rutile'}
 AD_ASTRA_METALS = {*AD_ASTRA_ORE_BASES, 'etrium'}
+NEOTERIC_METALS = {'ferroboron', 'tough_alloy', 'zircaloy', 'hsla_steel', 'super_alloy',
+                   'neutronium', 'extreme_alloy', 'high_carbon'}
+MATERIAL_FORMS = STANDARD | EXTENDED | {'plate', 'dust', 'nugget'}
 PROCESSING_FORMS = ('rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet', 'briquet')
 
 
@@ -128,6 +139,25 @@ def ad_astra_ore_paths():
         for kind in ('block', 'item'):
             root = f'tfcm/textures/{kind}/ore'
             yield f'{root}/{ore}.png', f'{root}/normal_{base}.png', ore
+
+
+def animate_metal(shape, source, smooth_ingot, rotate):
+    frame_size = source.width
+    assert source.height % frame_size == 0
+    frames = []
+    for y in range(0, source.height, frame_size):
+        frame = source.crop((0, y, frame_size, y + frame_size))
+        painted = (recolor_smooth(shape, frame, smooth_ingot, shape) if smooth_ingot is not None
+                   else recolor(shape, palette(frame)))
+        if rotate:
+            painted = painted.transpose(Image.Transpose.ROTATE_270)
+        frames.append(painted)
+    assert len({frame.tobytes() for frame in frames}) > 1
+    width, height = frames[0].size
+    strip = Image.new('RGBA', (width, height * len(frames)))
+    for index, frame in enumerate(frames):
+        strip.paste(frame, (0, index * height))
+    return strip, frames
 
 
 def build_recipes(image):
@@ -189,6 +219,11 @@ def build_recipes(image):
                 if a and ((leather and r>g>b) or (bindings and r>=g>b))]
     def add(path, shape, palette_source=None, tone=None, **options):
         size=Image.open(path).size if path.exists() else image(shape).size
+        if path.stem == 'neutronium':
+            source = image(palette_source)
+            width, height = image(shape).size
+            size = (width, height * (source.height // source.width))
+            options['animation'] = ref(palette_source + '.mcmeta')
         recipe = dict(output=str(path.relative_to(ASSETS)), shape=shape, size=list(size), **options)
         if palette_source:
             recipe['palette'] = palette_source
@@ -197,8 +232,8 @@ def build_recipes(image):
         recipes.append(recipe)
     item_metal = ASSETS/'tfcm/textures/item/metal'
     item_paths = set(item_metal.glob('*/*.png'))
-    item_paths.update(item_metal/f'{form}/{metal}.png' for metal in AD_ASTRA_METALS
-                      for form in STANDARD | EXTENDED | {'plate', 'dust', 'nugget'})
+    item_paths.update(item_metal/f'{form}/{metal}.png'
+                      for metal in AD_ASTRA_METALS | NEOTERIC_METALS for form in MATERIAL_FORMS)
     for path in sorted(item_paths):
         form,metal = path.parent.name,path.stem
         if form in BUTCHERY or form in PROSPECTING:
@@ -299,7 +334,7 @@ def build_recipes(image):
         root = ASSETS/f'{namespace}/textures/block/metal/{form}'
         paths = set(root.glob('*.png'))
         if (namespace, form) in (('tfcm', 'block'), ('tfc', 'smooth')):
-            paths.update(root/f'{metal}.png' for metal in AD_ASTRA_METALS)
+            paths.update(root/f'{metal}.png' for metal in AD_ASTRA_METALS | NEOTERIC_METALS)
         for path in sorted(paths):
             shape=tfc(form,METAL_BASES[path.stem])
             options = {'smooth_ingot': tfc('ingot',METAL_BASES[path.stem])} if form == 'smooth' else {}
@@ -379,6 +414,7 @@ def main():
     recipes,ore_palettes,used_references = build_recipes(image)
     generated_ores = {output for output, _, _ in ad_astra_ore_paths()}
     outputs = set()
+    sidecars = set()
     differences = []
     records = []
     cache = {}
@@ -391,6 +427,13 @@ def main():
         if 'palette' not in r:
             result = shape.copy()
             records.append([relative,0,'copy',len(palette(shape)),len(palette(shape)),len(fixed)])
+        elif 'animation' in r:
+            source = image(r['palette'])
+            smooth = image(r['smooth_ingot']) if 'smooth_ingot' in r else None
+            result, frames = animate_metal(shape, source, smooth, Path(relative).parent.name == 'nugget')
+            for index, frame in enumerate(frames):
+                colors = palette(source.crop((0, index * source.width, source.width, (index + 1) * source.width)))
+                records.append([relative,index,'animated source palette',len(colors),len(palette(frame)),0])
         else:
             source = image(r['palette'])
             if r['palette'].startswith(('immersivegeology/', 'ad_astra/')):
@@ -424,7 +467,7 @@ def main():
             result = recolor_smooth(shape,source,image(r['smooth_ingot']),shape) if 'smooth_ingot' in r else recolor(shape,colors,fixed)
             records.append([relative,0,'D smooth' if 'smooth_ingot' in r else 'L' if correction else 'source palette',
                             len(colors),len(palette(result,fixed)),len(fixed)])
-        if Path(relative).parent.name == 'nugget':
+        if Path(relative).parent.name == 'nugget' and 'animation' not in r:
             result = result.transpose(Image.Transpose.ROTATE_270)  # Clockwise, like the vanilla gold nugget.
         assert list(result.size) == r['size'],(relative,result.size,r['size'])
         if relative in generated_ores:
@@ -435,6 +478,14 @@ def main():
             shutil.copyfile(REFERENCE/r['shape'],target)
         else:
             result.save(target,optimize=True)
+        if 'animation' in r:
+            sidecar = relative + '.mcmeta'
+            sidecars.add(sidecar)
+            metadata = (REFERENCE / r['animation']).read_bytes()
+            (args.output / sidecar).write_bytes(metadata)
+            installed = ASSETS / sidecar
+            if not installed.exists() or installed.read_bytes() != metadata:
+                differences.append(sidecar)
         current = load(ASSETS/relative) if (ASSETS/relative).exists() else None
         if current is None or current.size != result.size or current.tobytes() != result.tobytes():
             differences.append(relative)
@@ -448,9 +499,8 @@ def main():
                     for form in PROSPECTING for metal in PROSPECTING_SHAPES)
     expected.update(f'tfcm/textures/entity/horse/armor/horse_armor_{m}.png' for m in ARMOR_BASES)
     expected.update(generated_ores)
-    for metal in AD_ASTRA_METALS:
-        expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
-                        for form in STANDARD | EXTENDED | {'plate', 'dust', 'nugget'})
+    for metal in AD_ASTRA_METALS | NEOTERIC_METALS:
+        expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png' for form in MATERIAL_FORMS)
         expected.add(f'tfcm/textures/block/metal/block/{metal}.png')
         expected.add(f'tfc/textures/block/metal/smooth/{metal}.png')
     expected.update(f'tfcm/textures/item/ore_processing/{form}/{ore}.png'
@@ -470,7 +520,7 @@ def main():
     if args.check and differences:
         raise SystemExit(f'{len(differences)} textures differ: {differences[:5]}')
     if args.apply:
-        for relative in sorted(outputs):
+        for relative in sorted(outputs | sidecars):
             (ASSETS/relative).parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(args.output/relative,ASSETS/relative)
     print(f'{len(outputs)} textures; {len(differences)} pixel changes; '

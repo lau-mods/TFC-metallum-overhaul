@@ -14,7 +14,7 @@
 
 ## M02 metals
 
-- 46金属の通常item IDは`tfcm:metal/<form>/<metal>`、block IDは`tfcm:metal/block/<metal>`、slab/stairsはblock ID末尾に`_slab`/`_stairs`を付ける。溶融流体は`tfcm:metal/<metal>`、bucketは`tfcm:bucket/metal/<metal>`を使用する。
+- 54金属の通常item IDは`tfcm:metal/<form>/<metal>`、block IDは`tfcm:metal/block/<metal>`、slab/stairsはblock ID末尾に`_slab`/`_stairs`を付ける。溶融流体は`tfcm:metal/<metal>`、bucketは`tfcm:bucket/metal/<metal>`を使用する。
 - 高炭素中間素材は`tfcm:metal/ingot/high_carbon_tungsten_steel`、独立流体は`tfcm:molten_andesite`とする。金属別データには`tfcm:metal_enabled` load conditionを付ける。
 - `MetalDataProvider`がcasting、anvil、welding、heating、alloy、fluid/item heat、item size、common item/block/fluid tag、採掘tag、block lootを`src/generated/resources`へ生成する。変更後は`./gradlew runData`で生成物を同期する。
 - Double IngotとDouble SheetのWelding tierはTFCと同じく金属tierの1つ下（最小0）とし、同金属の金床を作る前に製作できるようにする。Metal Block、Slab、Stairsの表示名はTFCと同じ`<Metal> Plated Block/Slab/Stairs`とする。
@@ -26,14 +26,14 @@
 
 ## M03 metal forms
 
-- 46金属すべてに`foil`、`gear`、`heavy_sheet`、`nail`、`ring`、`rivet`、`screw`、`stamen`、`wire`、`plate`、`nugget`、`dust`を常設し、IDは`tfcm:metal/<form>/<metal>`とする。
+- 54金属すべてに`foil`、`gear`、`heavy_sheet`、`nail`、`ring`、`rivet`、`screw`、`stamen`、`wire`、`plate`、`nugget`、`dust`を常設し、IDは`tfcm:metal/<form>/<metal>`とする。
 - FoilはSheet 1→2、GearはDouble Sheet 1→1、Nail/Rivet/ScrewはStamen 1→5、RingはStamen 1→2、Stamen/WireはRod 1→2、PlateはIngot 1→1を金属tierのAnvilで作る。Heavy SheetはDouble Sheet 1とSheet 1→1のWeldingだけで作る。
 - Gearは`punch_last,hit_second_last,upset_third_last`、Nailは`punch_last,hit_not_last,bend_not_last`、Ringは`hit_last,draw_second_last,draw_third_last`、Rivetは`draw_not_last,bend_any,hit_any`、Screwは`hit_any,hit_any,draw_last`、Stamenは`bend_last,draw_second_last,draw_third_last`、それ以外のAnvil形状はTFC Sheet/Rodと同じ`hit_last,hit_second_last,hit_third_last`を使用する。TFC 4.2.12本体には拡張形状とPlateの同名レシピはないため、拡張形状の数値・操作列はTFC本体からは照合できない。
 - NuggetはIngot 1→9、Nugget 9→Ingot 1のCrafting Grid加工。溶融量はNugget 1個10 mB、9個90 mBとし、100 mBへの補正を行わない。DustはIngot 1→Dust 1のTFC Quern加工で、Create導入時はMillstone（200 tick）、IE導入時はCrusher（3,000 FE）でも同じ加工ができる。Nuggetの画像は元の横向きの輪郭を時計回りに90度回転し、Vanilla Gold Nuggetと同じ向きにする。PlateとDustの溶融量は各100 mB。Dustは鉱石Powderと別アイテム・別タグにする。
 - 金属別common item tagは`c:<form>s/<metal>`（Heavy Sheetは`c:heavy_sheets/<metal>`）を用い、集合タグ`c:<form>s`にも含める。各形状のHeating、item heat、size/weight、翻訳、modelとtextureを生成・登録する。
 - TFC More Items・TFC Metal Tools相当として、SheetとRodを持つTFC 4.2.12の19金属（`TfcMetal`: Bismuth、Bismuth Bronze、Black Bronze、Black Steel、Blue Steel、Brass、Bronze、Cast Iron、Copper、Gold、Nickel、Red Steel、Rose Gold、Silver、Steel、Sterling Silver、Tin、Wrought Iron、Zinc）にもF-004・F-005の12形状を`tfcm:metal/<form>/<metal>`で常設する。加工規則、個数、溶融量、size/weightは上記の同形状と同じとし、Anvil・Welding tierはTFC本体の同金属Rod/Sheetレシピに合わせる（TFCがtierを持たない金属は省略）。熱特性はTFCの同金属Ingot item heatとfluid heat、溶融先は`tfc:metal/<metal>`、Nugget 9個はTFC Ingotへ戻す。`c:<form>s/<metal>`と集合タグへ含め、textureはTFC More Itemsの同金属形状へ同金属IngotパレットをL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
 - FirmaLife 3.0.15のChromium、Stainless Steel（`TfcMetal`内）はFirmaLife導入時だけ上記12形状を登録する。tierは4、溶融先は`firmalife:metal/<metal>`、Nugget 9個はFirmaLifeのIngotへ戻し、熱特性はFirmaLifeの値で、recipeには`neoforge:mod_loaded`条件を付ける。TFCのitem heat/sizeとtagは読込条件を見ないため、heat/sizeは`c:<form>s/<metal>`経由、tagは任意entryとする。textureはFirmaLifeのIngotパレットをSteel系の明度幅へL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
-- `./gradlew runData`で生成物を同期し、`./gradlew classes build runGameTestServer`でTFC単独とFirmaLife追加の両GameTest runを検証する。M03 GameTestは9拡張形状の登録・加工・熱、Plate、Nugget、Dust、46金属への適用を確認する。
+- `./gradlew runData`で生成物を同期し、`./gradlew classes build runGameTestServer`でTFC単独とFirmaLife追加の両GameTest runを検証する。M03 GameTestは9拡張形状の登録・加工・熱、Plate、Nugget、Dust、54金属への適用を確認する。
 
 ## M04 material parts
 
@@ -197,3 +197,5 @@
 - Area-tool wood uses the complete shared Wrought Iron/Steel Hammer palette; intersecting all area-tool silhouettes drops a wood highlight absent from some variants. For Steel/Black Steel armor, preserve the original brown leather in completed icons and worn layers; Black Bronze boots retain their cream bindings and brown footwear. Detect these materials in the original style, before recoloring, and exclude them from the metal lightness range. Do not classify arbitrary warm-colored metal as leather. Generate all four equipped horse-armor textures at `tfcm/textures/entity/horse/armor/horse_armor_<metal>.png`, as resolved by Minecraft AnimalArmorItem from the armor material ID; preserve the shared original saddle/cloth pixels.
 
 - Desh、Ostrum、Calorite、EtriumはAd Astra 1.21.1のIngotから抽出したRGB色見本を使用する。Desh、Ostrum、Caloriteのブロック・鉱石itemの形状にはNative Platinum、Galena、Rutileを順に使い、各工程の色は生成済み鉱石のブロック用overlayから採る。Etriumは金属素材として登録する。
+
+- NuclearCraft: Neoteric 1.3.14のIngotをFerroboron、Tough Alloy、Zircaloy、HSLA Steel、Super Alloy、Neutronium、Extreme Alloy、High Carbonの色見本とする。Extreme Alloyは `extreme.png`、High Carbonは `hard_carbon.png` を使う。NeutroniumはBlack Steel形状と原色の明度を使い、17アイテム形状、メッキブロック、TFC Smoothを4フレーム・各2 tickでアニメーションさせる。Nuggetはフレームごとに回転する。

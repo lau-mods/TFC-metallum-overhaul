@@ -183,6 +183,38 @@
     {
       "id": "tfcm:metal/block/etrium_slab",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/block/ferroboron_slab",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/tough_alloy_slab",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/zircaloy_slab",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/hsla_steel_slab",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/super_alloy_slab",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/neutronium_slab",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/extreme_alloy_slab",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/block/high_carbon_slab",
+      "required": false
     }
   ]
 }

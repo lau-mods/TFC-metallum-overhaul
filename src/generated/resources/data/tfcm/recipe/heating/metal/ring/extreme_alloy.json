@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "extreme_alloy"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:metal/ring/extreme_alloy"
+  },
+  "result_fluid": {
+    "amount": 12,
+    "id": "tfcm:metal/extreme_alloy"
+  },
+  "temperature": 2000
+}

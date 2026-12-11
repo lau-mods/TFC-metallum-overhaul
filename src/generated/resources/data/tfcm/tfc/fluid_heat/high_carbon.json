@@ -1,0 +1,11 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "high_carbon"
+    }
+  ],
+  "fluid": "tfcm:metal/high_carbon",
+  "melt_temperature": 1600,
+  "specific_heat_capacity": 0.008571429
+}

@@ -50,7 +50,15 @@ public enum Metal {
     DESH(5, 1100, false, 0xFFAF6245, 0.008571429f, Rarity.UNCOMMON),
     OSTRUM(6, 1250, false, 0xFF714D58, 0.008571429f, Rarity.RARE),
     CALORITE(6, 1450, false, 0xFF982C40, 0.008571429f, Rarity.RARE),
-    ETRIUM(7, 1535, false, 0xFF6AB3AB, 0.008571429f, Rarity.EPIC);
+    ETRIUM(7, 1535, false, 0xFF6AB3AB, 0.008571429f, Rarity.EPIC),
+    FERROBORON(5, 1500, false, 0xFF3D3D3D, 0.008571429f, Rarity.RARE),
+    TOUGH_ALLOY(5, 1600, false, 0xFF130F1B, 0.008571429f, Rarity.RARE),
+    ZIRCALOY(5, 1855, false, 0xFFBABAB0, 0.008571429f, Rarity.RARE),
+    HSLA_STEEL(5, 1450, false, 0xFF726C9B, 0.008571429f, Rarity.RARE),
+    SUPER_ALLOY(5, 1800, false, 0xFF62595C, 0.008571429f, Rarity.EPIC),
+    NEUTRONIUM(7, 3000, false, 0xFF120E1A, 0.008571429f, Rarity.EPIC),
+    EXTREME_ALLOY(6, 2000, false, 0xFF531D38, 0.008571429f, Rarity.EPIC),
+    HIGH_CARBON(5, 1600, false, 0xFF0E3051, 0.008571429f, Rarity.RARE);
 
     private final String id;
     private final int forgingTier;
