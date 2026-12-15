@@ -1136,6 +1136,12 @@ geodes:
         weight: 5
       - block: tfcm:mineral/small_quartz_bud
         weight: 8
+    indicator:
+      block: tfcm:ore/small_quartz
+      rarity: 12
+      depth: 64
+      underground_rarity: 1
+      underground_count: 4
   - id: tfcm:amethyst_geode
     ymin: -48
     ymax: 32
@@ -1159,3 +1165,9 @@ geodes:
         weight: 5
       - block: tfcm:mineral/small_amethyst_bud
         weight: 8
+    indicator:
+      block: tfcm:ore/small_amethyst
+      rarity: 12
+      depth: 64
+      underground_rarity: 1
+      underground_count: 4

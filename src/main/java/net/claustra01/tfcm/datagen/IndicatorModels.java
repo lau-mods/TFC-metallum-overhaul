@@ -93,6 +93,7 @@ final class IndicatorModels {
             Map.entry("thorianite", Shape.CUBES_B),
             Map.entry("halite", Shape.CUBES_C), Map.entry("cobaltite", Shape.CUBES_C),
             Map.entry("quartz", Shape.CRYSTALS_A), Map.entry("rose_quartz", Shape.CRYSTALS_A),
+            Map.entry("certus_quartz", Shape.CRYSTALS_A),
             Map.entry("amethyst", Shape.CRYSTALS_B), Map.entry("nether_quartz", Shape.CRYSTALS_B),
             Map.entry("spodumene", Shape.CRYSTALS_C), Map.entry("zircon", Shape.CRYSTALS_C),
             Map.entry("emerald", Shape.CRYSTALS_C), Map.entry("topaz", Shape.CRYSTALS_C),

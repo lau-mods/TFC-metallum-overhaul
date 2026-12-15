@@ -21,7 +21,7 @@ public final class WorldgenDefinition {
 
     public record Geode(int minY, int maxY, int rarity, WeightedBlock outer,
             WeightedBlock middle, List<WeightedBlock> inner, List<WeightedBlock> filling,
-            List<WeightedBlock> innerPlacements) {
+            List<WeightedBlock> innerPlacements, Indicator indicator) {
     }
 
     public record WeightedBlock(String block, double weight) {

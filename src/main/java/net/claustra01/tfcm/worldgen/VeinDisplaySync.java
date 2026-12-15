@@ -44,7 +44,7 @@ public final class VeinDisplaySync {
     public static Payload build(MinecraftServer server) {
         if (!TFCMConfig.ENABLE_CUSTOM_VEIN_GENERATION.get()) return new Payload(List.of(), List.of());
         Map<String, Dimension> definitions = definitions(server);
-        return new Payload(VeinDisplay.build(definitions, server), GeodeDisplay.build(definitions));
+        return new Payload(VeinDisplay.build(definitions, server), GeodeDisplay.build(definitions, server));
     }
 
     static Map<String, Dimension> definitions(MinecraftServer server) {

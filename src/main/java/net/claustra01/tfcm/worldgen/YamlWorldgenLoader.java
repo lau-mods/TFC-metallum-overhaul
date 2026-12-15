@@ -209,9 +209,16 @@ public final class YamlWorldgenLoader {
         String template = string(entry, "block", "");
         require(!template.isEmpty(), "indicator block is required");
         Map<String, WeightedBlock> unique = new LinkedHashMap<>();
-        for (String rock : rocks) {
-            for (WeightedBlock weighted : expand(List.of(new WeightedBlock(template, 1)), rockBlock(rock), tiers)) {
+        if (rocks.isEmpty()) {
+            require(!template.contains("{rock}"), "indicator block uses {rock} without rocks");
+            for (WeightedBlock weighted : expand(List.of(new WeightedBlock(template, 1)), "tfc:rock/raw/granite", tiers)) {
                 unique.putIfAbsent(weighted.block(), weighted);
+            }
+        } else {
+            for (String rock : rocks) {
+                for (WeightedBlock weighted : expand(List.of(new WeightedBlock(template, 1)), rockBlock(rock), tiers)) {
+                    unique.putIfAbsent(weighted.block(), weighted);
+                }
             }
         }
         unique.values().forEach(weighted -> block(weighted.block()));
@@ -236,8 +243,9 @@ public final class YamlWorldgenLoader {
         inner.forEach(value -> block(value.block()));
         filling.forEach(value -> block(value.block()));
         placements.forEach(value -> block(value.block()));
+        Indicator indicator = indicator(entry.get("indicator"), List.of(), Map.of());
         return new Geode(minY, maxY, positiveInt(entry, "rarity", 1), outer, middle,
-                inner, filling, placements);
+                inner, filling, placements, indicator);
     }
 
     private static List<WeightedBlock> expand(List<WeightedBlock> blocks, String rock,

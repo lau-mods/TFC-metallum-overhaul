@@ -69,6 +69,19 @@ final class GeodeRecipeCategory implements IRecipeCategory<GeodeDisplay> {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 1 + index * CELL_WIDTH, SLOT_Y)
                     .addItemStack(geode.clusters().get(index)).setStandardSlotBackground();
         }
+        geode.indicator().filter(indicator -> !indicator.stacks().isEmpty()).ifPresent(indicator -> builder
+                .addSlot(RecipeIngredientRole.OUTPUT, getWidth() - 19, SLOT_Y).addItemStacks(indicator.stacks())
+                .setStandardSlotBackground()
+                .addRichTooltipCallback((view, tooltip) -> {
+                    tooltip.add(Component.translatable("tfcm.jei.ore_vein.indicator"));
+                    tooltip.add(indicator.rarity() > 0
+                            ? Component.translatable("tfcm.jei.ore_vein.indicator.surface",
+                                    indicator.rarity(), indicator.depth())
+                            : Component.translatable("tfcm.jei.ore_vein.indicator.no_surface"));
+                    if (indicator.undergroundCount() > 0) tooltip.add(Component.translatable(
+                            "tfcm.jei.ore_vein.indicator.underground",
+                            indicator.undergroundCount(), indicator.undergroundRarity()));
+                }));
     }
 
     @Override

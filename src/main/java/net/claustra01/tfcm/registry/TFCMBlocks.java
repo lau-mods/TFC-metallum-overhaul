@@ -57,6 +57,8 @@ public final class TFCMBlocks {
             new EnumMap<>(GeodeMineral.class);
     public static final Map<GeodeMineral, DeferredBlock<AmethystClusterBlock>> CLUSTERS =
             new EnumMap<>(GeodeMineral.class);
+    public static final DeferredBlock<GroundcoverBlock> CERTUS_QUARTZ_GROUNDCOVER =
+            registerGroundcover("certus_quartz");
     public static final DeferredBlock<PlantBlock> PLANT_BLOCK = BLOCKS.register("plant_block",
             () -> new PlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(.5f)));
     public static final DeferredBlock<LiquidBlock> MOLTEN_ANDESITE = BLOCKS.register("molten_andesite",

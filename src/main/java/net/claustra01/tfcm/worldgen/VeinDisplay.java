@@ -93,7 +93,7 @@ public record VeinDisplay(String dimension, String id, String type, int minY, in
     }
 
     /** Indicators without an item, such as TFCM's ungraded samples, are shown by the first item they drop. */
-    private static ItemStack indicator(String block, MinecraftServer server) {
+    static ItemStack indicator(String block, MinecraftServer server) {
         ItemStack stack = stack(block);
         if (!stack.isEmpty()) return stack;
         LootTable table = server.reloadableRegistries().getLootTable(

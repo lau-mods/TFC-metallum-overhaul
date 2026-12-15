@@ -20,6 +20,7 @@ import net.claustra01.tfcm.datagen.TFCMDataGenerators;
 import net.claustra01.tfcm.registry.TFCMArmorMaterials;
 import net.claustra01.tfcm.registry.TFCMBiomeModifiers;
 import net.claustra01.tfcm.registry.TFCMBlocks;
+import net.claustra01.tfcm.registry.TFCMFeatures;
 import net.claustra01.tfcm.registry.TFCMFluids;
 import net.claustra01.tfcm.registry.TFCMItems;
 import net.claustra01.tfcm.worldgen.VeinDisplaySync;
@@ -58,6 +59,7 @@ public final class TFCM {
         TFCMConfig.loadDisabledContent();
         YamlWorldgenLoader.installDefaults();
         TFCMBiomeModifiers.SERIALIZERS.register(modBus);
+        TFCMFeatures.FEATURES.register(modBus);
         TFCMArmorMaterials.ARMOR_MATERIALS.register(modBus);
         if (ModList.get().isLoaded("firmalife")) {
             FirmaLifeCompat.register();

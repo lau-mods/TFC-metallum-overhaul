@@ -331,6 +331,12 @@ public final class TFCMWorldgenGameTests {
                         filling: [{block: minecraft:air}]
                         inner_placements: [{block: minecraft:amethyst_cluster}, {block: minecraft:small_amethyst_bud, weight: 3},
                           {block: tfcm:mineral/quartz_cluster}]
+                        indicator:
+                          block: tfcm:ore/small_certus_quartz
+                          rarity: 12
+                          depth: 64
+                          underground_rarity: 1
+                          underground_count: 4
                       - id: buds_only
                         ymin: 0
                         ymax: 10
@@ -340,20 +346,35 @@ public final class TFCMWorldgenGameTests {
                         filling: [{block: minecraft:air}]
                         inner_placements: [{block: minecraft:large_amethyst_bud}]
                     """));
-            List<GeodeDisplay> geodes = GeodeDisplay.build(definitions);
+            var certusSample = ResourceLocation.fromNamespaceAndPath(TFCM.MOD_ID, "ore/small_certus_quartz");
+            require(BuiltInRegistries.BLOCK.containsKey(certusSample)
+                    && !BuiltInRegistries.ITEM.containsKey(certusSample),
+                    "Certus Quartz surface indicator block was not registered without a BlockItem");
+            var endFeatures = new CustomWorldgenBiomeModifier(definitions).features("minecraft:the_end");
+            require(endFeatures.getFirst().value().feature().value().config() instanceof GeodeWithIndicatorFeature.Config geodeCfg
+                    && geodeCfg.indicator().isPresent() && geodeCfg.indicator().get().depth() == 64,
+                    "Geode with indicator did not build GeodeWithIndicatorFeature");
+            List<GeodeDisplay> geodes = GeodeDisplay.build(definitions, helper.getLevel().getServer());
             require(geodes.size() == 1, "A geode without a cluster was shown");
             GeodeDisplay geode = geodes.getFirst();
             require(geode.dimension().equals("minecraft:the_end") && geode.minY() == -20 && geode.maxY() == 20
                     && geode.rarity() == 30, "Geode values were not taken from the YAML");
             require(items(geode.clusters()).equals(List.of("minecraft:amethyst_cluster", "tfcm:mineral/quartz_cluster")),
                     "Only the clusters were not shown in YAML order");
+            require(geode.indicator().isPresent()
+                    && items(geode.indicator().get().stacks()).equals(List.of("tfcm:gem/certus_quartz"))
+                    && geode.indicator().get().rarity() == 12 && geode.indicator().get().depth() == 64
+                    && geode.indicator().get().undergroundCount() == 4,
+                    "Geode indicator display did not resolve small_certus_quartz to its gem drop");
 
             var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(),
                     helper.getLevel().registryAccess(), ConnectionType.NEOFORGE);
             VeinDisplaySync.Payload.STREAM_CODEC.encode(buffer, new VeinDisplaySync.Payload(List.of(), geodes));
             GeodeDisplay decoded = VeinDisplaySync.Payload.STREAM_CODEC.decode(buffer).geodes().getFirst();
             require(decoded.dimension().equals("minecraft:the_end") && decoded.minY() == -20 && decoded.rarity() == 30
-                    && items(decoded.clusters()).equals(items(geode.clusters())),
+                    && items(decoded.clusters()).equals(items(geode.clusters()))
+                    && decoded.indicator().isPresent()
+                    && items(decoded.indicator().get().stacks()).equals(List.of("tfcm:gem/certus_quartz")),
                     "Geode displays did not survive the payload codec");
             helper.succeed();
         } catch (Throwable throwable) {

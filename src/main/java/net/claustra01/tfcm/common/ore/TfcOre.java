@@ -22,7 +22,11 @@ public final class TfcOre {
     }
 
     public static String sampleTexture(String ore) {
-        return ore.equals("nether_quartz") ? "minecraft:item/quartz" : "tfc:item/ore/" + ore;
+        return switch (ore) {
+            case "nether_quartz" -> "minecraft:item/quartz";
+            case "amethyst" -> "tfc:item/gem/amethyst";
+            default -> "tfc:item/ore/" + ore;
+        };
     }
 
     private TfcOre() {

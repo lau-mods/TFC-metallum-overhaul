@@ -16,6 +16,7 @@ import com.mojang.serialization.MapCodec;
 import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.config.TFCMConfig;
 import net.claustra01.tfcm.registry.TFCMBiomeModifiers;
+import net.claustra01.tfcm.registry.TFCMFeatures;
 import net.claustra01.tfcm.worldgen.WorldgenDefinition.Dimension;
 import net.claustra01.tfcm.worldgen.WorldgenDefinition.Geode;
 import net.claustra01.tfcm.worldgen.WorldgenDefinition.Vein;
@@ -152,10 +153,7 @@ public final class CustomWorldgenBiomeModifier implements BiomeModifier {
         Map<Block, IWeighted<BlockState>> states = new LinkedHashMap<>();
         vein.blocksByRock().forEach((rock, outputs) -> states.put(block(rock), new Weighted<>(outputs.stream()
                 .map(output -> Pair.of(block(output.block()).defaultBlockState(), output.weight())).toList())));
-        Optional<Indicator> indicator = Optional.ofNullable(vein.indicator()).map(value -> new Indicator(
-                value.depth(), value.rarity(), value.undergroundRarity(), value.undergroundCount(),
-                new Weighted<>(value.blocks().stream().map(entry -> Pair.of(
-                        block(entry.block()).defaultBlockState(), entry.weight())).toList())));
+        Optional<Indicator> indicator = toTfcIndicator(vein.indicator());
         VeinConfig base = new VeinConfig(states, indicator, vein.rarity(), vein.density(), vein.minY(), vein.maxY(),
                 vein.project(), vein.projectOffset(), vein.seed(), vein.nearLava());
         return switch (vein.type()) {
@@ -208,10 +206,22 @@ public final class CustomWorldgenBiomeModifier implements BiomeModifier {
         GeodeConfiguration config = new GeodeConfiguration(blocks, new GeodeLayerSettings(1.7, 2.2, 3.2, 4.2),
                 new GeodeCrackSettings(.95, 2, 2), .35, 0, false, UniformInt.of(4, 6),
                 UniformInt.of(3, 4), UniformInt.of(1, 2), -16, 16, .05, 1);
-        return new PlacedFeature(Holder.direct(new ConfiguredFeature<>(Feature.GEODE, config)),
+        Optional<Indicator> indicator = toTfcIndicator(geode.indicator());
+        ConfiguredFeature<?, ?> configured = indicator.isPresent()
+                ? new ConfiguredFeature<>(TFCMFeatures.GEODE_WITH_INDICATOR.get(),
+                        new GeodeWithIndicatorFeature.Config(config, indicator))
+                : new ConfiguredFeature<>(Feature.GEODE, config);
+        return new PlacedFeature(Holder.direct(configured),
                 List.of(RarityFilter.onAverageOnceEvery(geode.rarity()), InSquarePlacement.spread(),
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(geode.minY()),
                                 VerticalAnchor.absolute(geode.maxY())), BiomeFilter.biome()));
+    }
+
+    private static Optional<Indicator> toTfcIndicator(WorldgenDefinition.Indicator indicator) {
+        return Optional.ofNullable(indicator).map(value -> new Indicator(
+                value.depth(), value.rarity(), value.undergroundRarity(), value.undergroundCount(),
+                new Weighted<>(value.blocks().stream().map(entry -> Pair.of(
+                        block(entry.block()).defaultBlockState(), entry.weight())).toList())));
     }
 
     private static BlockStateProvider provider(List<WeightedBlock> values) {

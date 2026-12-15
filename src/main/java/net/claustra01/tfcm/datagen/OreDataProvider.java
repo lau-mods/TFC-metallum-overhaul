@@ -89,6 +89,7 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, assets, "tfcm/models/item/gem/rose_quartz",
                 generatedModel("tfcm:item/gem/rose_quartz")));
         files.add(save(output, assets, "tfcm/models/item/gem/certus_quartz", generatedModel("tfcm:item/gem/certus_quartz")));
+        addGroundcover(output, files, "certus_quartz", "tfcm:item/gem/certus_quartz", "tfcm:gem/certus_quartz", false);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
 
@@ -125,16 +126,23 @@ public final class OreDataProvider implements DataProvider {
                     generatedModel("tfcm:item/ore/" + ore.id())));
             addHosts(output, files, ores, pickaxes, ore.id(), "tfcm:block/ore/" + ore.id(),
                     "tfcm:ore/" + ore.id(), ore.id(), false);
-            addGroundcover(output, files, ore.id(), "tfcm:item/ore/" + ore.id(), "tfcm:ore/" + ore.id());
+            String sampleTexture = ore == Ore.QUARTZ ? "tfcm:item/gem/cut_quartz" : "tfcm:item/ore/" + ore.id();
+            addGroundcover(output, files, ore.id(), sampleTexture, "tfcm:ore/" + ore.id());
         }
     }
 
     // Surface samples of ungraded ores: placed like a small ore, but only ever yield the raw item.
     private void addGroundcover(CachedOutput output, List<CompletableFuture<?>> files, String ore, String texture,
             String drop) {
+        addGroundcover(output, files, ore, texture, drop, true);
+    }
+
+    private void addGroundcover(CachedOutput output, List<CompletableFuture<?>> files, String ore, String texture,
+            String drop, boolean conditioned) {
         files.add(save(output, assets, "tfcm/models/block/groundcover/" + ore, indicators.model(ore, texture)));
         files.add(save(output, assets, "tfcm/blockstates/ore/small_" + ore, smallBlockState(ore)));
-        files.add(save(output, data, "tfcm/loot_table/blocks/ore/small_" + ore, blockLoot(drop, ore, false)));
+        files.add(save(output, data, "tfcm/loot_table/blocks/ore/small_" + ore,
+                blockLoot(drop, conditioned ? ore : null, false)));
     }
 
     private void addItemTags(CachedOutput output, List<CompletableFuture<?>> files) {
@@ -258,7 +266,7 @@ public final class OreDataProvider implements DataProvider {
     private static JsonObject blockLoot(String drop, String ore, boolean conditional) {
         JsonObject json = new JsonObject();
         json.addProperty("type", "minecraft:block");
-        json.add("neoforge:conditions", conditions(ore, conditional));
+        if (ore != null) json.add("neoforge:conditions", conditions(ore, conditional));
         JsonObject entry = new JsonObject();
         entry.addProperty("type", "minecraft:item");
         entry.addProperty("name", drop);
