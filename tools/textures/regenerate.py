@@ -125,20 +125,13 @@ PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AR
 # Preserve its original dark values while retaining Black Steel's geometry.
 SOURCE_RANGE = {'naquadah', 'neutronium'}
 
-# Existing mineral shapes supply geometry; Ad Astra supplies only color swatches.
-AD_ASTRA_ORE_BASES = {'desh': 'native_platinum', 'ostrum': 'galena', 'calorite': 'rutile'}
-AD_ASTRA_METALS = {*AD_ASTRA_ORE_BASES, 'etrium'}
+# Raw items and block overlays are maintained directly in the assets.
+AD_ASTRA_ORES = {'desh', 'ostrum', 'calorite'}
+AD_ASTRA_METALS = {*AD_ASTRA_ORES, 'etrium'}
 NEOTERIC_METALS = {'ferroboron', 'tough_alloy', 'zircaloy', 'hsla_steel', 'super_alloy',
                    'neutronium', 'extreme_alloy', 'high_carbon'}
 MATERIAL_FORMS = STANDARD | EXTENDED | {'plate', 'dust', 'nugget'}
 PROCESSING_FORMS = ('rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet', 'briquet')
-
-
-def ad_astra_ore_paths():
-    for ore, base in AD_ASTRA_ORE_BASES.items():
-        for kind in ('block', 'item'):
-            root = f'tfcm/textures/{kind}/ore'
-            yield f'{root}/{ore}.png', f'{root}/normal_{base}.png', ore
 
 
 def animate_metal(shape, source, smooth_ingot, rotate):
@@ -364,9 +357,7 @@ def build_recipes(image):
         def projectile(name):return ref(f'tfc/projectiles/{name}_javelin.png')
         shape=projectile(old);tone=projectile(base)
         add(path,shape,original(metal),tone,fixed=fixed(shape,[projectile(comparison)]),tone_fixed=fixed(tone,[projectile(other(base))]))
-    for output, shape, ore in ad_astra_ore_paths():
-        add(ASSETS/output, shape, original(ore), shape)
-    ores={name: f'tfcm/textures/block/ore/{name}.png' for name in AD_ASTRA_ORE_BASES}
+    ores = {name: f'tfcm/textures/block/ore/{name}.png' for name in AD_ASTRA_ORES}
     processing=ASSETS/'tfcm/textures/item/ore_processing'
     for path in sorted((processing/'chunks').glob('*.png')):
         name=path.stem
@@ -381,7 +372,7 @@ def build_recipes(image):
             assert (ASSETS/overlay).is_file(), name
             ores[name] = overlay
     processing_paths = set(processing.rglob('*.png'))
-    processing_paths.update(processing/f'{form}/{ore}.png' for ore in AD_ASTRA_ORE_BASES
+    processing_paths.update(processing/f'{form}/{ore}.png' for ore in AD_ASTRA_ORES
                             for form in PROCESSING_FORMS)
     for path in sorted(processing_paths):
         form,name=path.parent.name,path.stem;options={}
@@ -412,7 +403,6 @@ def main():
             images[name] = load((ASSETS if name.startswith("tfcm/textures/") else REFERENCE)/name)
         return images[name]
     recipes,ore_palettes,used_references = build_recipes(image)
-    generated_ores = {output for output, _, _ in ad_astra_ore_paths()}
     outputs = set()
     sidecars = set()
     differences = []
@@ -470,8 +460,6 @@ def main():
         if Path(relative).parent.name == 'nugget' and 'animation' not in r:
             result = result.transpose(Image.Transpose.ROTATE_270)  # Clockwise, like the vanilla gold nugget.
         assert list(result.size) == r['size'],(relative,result.size,r['size'])
-        if relative in generated_ores:
-            images[relative] = result
         target = args.output/relative
         target.parent.mkdir(parents=True,exist_ok=True)
         if 'palette' not in r:
@@ -498,13 +486,12 @@ def main():
     expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
                     for form in PROSPECTING for metal in PROSPECTING_SHAPES)
     expected.update(f'tfcm/textures/entity/horse/armor/horse_armor_{m}.png' for m in ARMOR_BASES)
-    expected.update(generated_ores)
     for metal in AD_ASTRA_METALS | NEOTERIC_METALS:
         expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png' for form in MATERIAL_FORMS)
         expected.add(f'tfcm/textures/block/metal/block/{metal}.png')
         expected.add(f'tfc/textures/block/metal/smooth/{metal}.png')
     expected.update(f'tfcm/textures/item/ore_processing/{form}/{ore}.png'
-                    for ore in AD_ASTRA_ORE_BASES for form in PROCESSING_FORMS)
+                    for ore in AD_ASTRA_ORES for form in PROCESSING_FORMS)
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
     assert len(ore_palettes) == 40
     args.output.mkdir(parents=True,exist_ok=True)
