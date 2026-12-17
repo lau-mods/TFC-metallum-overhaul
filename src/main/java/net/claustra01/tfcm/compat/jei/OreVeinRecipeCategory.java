@@ -1,7 +1,6 @@
 package net.claustra01.tfcm.compat.jei;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -18,7 +17,6 @@ import net.claustra01.tfcm.worldgen.VeinDisplay;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -101,7 +99,8 @@ final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
     @Override
     public void draw(VeinDisplay vein, IRecipeSlotsView view, GuiGraphics graphics, double mouseX, double mouseY) {
         Font font = Minecraft.getInstance().font;
-        graphics.drawString(font, font.plainSubstrByWidth(name(vein), getWidth()), 0, 0, TEXT_COLOR, false);
+        String name = Language.getInstance().getOrDefault(vein.name());
+        graphics.drawString(font, font.plainSubstrByWidth(name, getWidth()), 0, 0, TEXT_COLOR, false);
         arrow.draw(graphics, 21, SLOT_Y);
         graphics.pose().pushPose();
         graphics.pose().scale(.5f, .5f, 1);
@@ -117,16 +116,6 @@ final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
             graphics.drawString(font, Language.getInstance().getVisualOrder(line),
                     INFO_X + index % 2 * INFO_COLUMN_WIDTH, INFO_Y + 1 + index / 2 * LINE_HEIGHT, TEXT_COLOR, false);
         }
-    }
-
-    /** The ore names without grade or rock, as the Prospector's Pick reports them; plain block names otherwise. */
-    private static String name(VeinDisplay vein) {
-        LinkedHashSet<String> names = new LinkedHashSet<>();
-        for (VeinDisplay.Ore ore : vein.ores()) {
-            String key = ore.stacks().getFirst().getDescriptionId();
-            names.add(I18n.get(I18n.exists(key + ".prospected") ? key + ".prospected" : key));
-        }
-        return String.join(", ", names);
     }
 
     private static List<Component> info(VeinDisplay vein) {

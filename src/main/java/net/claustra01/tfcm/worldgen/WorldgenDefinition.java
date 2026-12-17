@@ -8,7 +8,7 @@ public final class WorldgenDefinition {
         public static final Dimension EMPTY = new Dimension(List.of(), List.of());
     }
 
-    public record Vein(String id, String type, Map<String, List<WeightedBlock>> blocksByRock,
+    public record Vein(String id, String name, String type, Map<String, List<WeightedBlock>> blocksByRock,
             int minY, int maxY, int rarity, float density, int size, int height,
             int radius, int minSkew, int maxSkew, int minSlant, int maxSlant, float sign,
             long seed, boolean project, boolean projectOffset, boolean nearLava,

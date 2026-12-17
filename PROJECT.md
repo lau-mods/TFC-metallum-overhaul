@@ -857,7 +857,7 @@ config/tfcm/end.yaml
 
 正規YAMLは次の要素を扱う。
 
-- `veins`：鉱脈定義の配列。各項目に一意のIDを付ける。
+- `veins`：鉱脈定義の配列。各項目に一意の `id` と空白以外の文字を含む文字列 `name` を必ず指定する。
 - `blocks`：1個以上の `{block, weight}` の配列。`weight` の既定値は1、0超の有限値とする。
 - `{rock}`、`{tier}`：母岩名・品位を置換するテンプレート。`tier` は品位から正の整数weightへの対応表とする。
 - `rocks`：置換対象の岩石またはブロック。Overworldでは必須、NetherではNetherrack、EndではEnd Stoneを既定にする。
@@ -868,7 +868,7 @@ config/tfcm/end.yaml
 
 参照先ブロック未登録、依存コンテンツ未導入、数値不正、type不正、ID重複などの入力は警告を出して該当エントリだけを無効とする。重複IDは先頭を採用する。古い設定パスや旧構文のための特別なfallbackは設けない。
 
-JEIが導入されていて `enableCustomVeinGeneration = true` のとき、サーバーが生成に使うYAML鉱脈をJEIの鉱脈カテゴリに表示する。各鉱脈は品位・母岩を含まない鉱石名を見出しにし、母岩、母岩ごとの鉱石とweightの割合、indicatorの地表・地下設定、ディメンション、type、Y範囲、rarity、density、typeに応じたsize・height・radiusを示す。YAMLはサーバーのものを同期し、無効時は表示しない。itemを持たないブロックは表示から除外するが、割合は全weightから計算する。itemを持たないindicatorは、そのブロックが落とすitemで表示する。晶洞は晶洞カテゴリに、内側に置くblockのうちClusterだけを鉱物名の見出しで示し、ディメンション、Y範囲、rarityを表示する。Clusterの無い晶洞は表示しない。
+JEIが導入されていて `enableCustomVeinGeneration = true` のとき、サーバーが生成に使うYAML鉱脈をJEIの鉱脈カテゴリに表示する。見出しには `name` を使い、クライアントに対応する翻訳キーがあれば翻訳する。母岩ブロック、品位に対応した鉱石アイテムとweightの割合、indicatorの地表・地下設定、ディメンション、type、Y範囲、rarity、density、typeに応じたsize・height・radiusを示す。各出力欄では母岩ごとに対応する鉱石アイテムを求め、同じアイテムは最初の1件だけを表示する。対応する鉱石アイテムがない場合は元のブロックを表示する。YAMLはサーバーのものを同期し、無効時は表示しない。鉱石アイテムもブロックアイテムもない出力は表示から除外するが、割合は全weightから計算する。itemを持たないindicatorは、そのブロックが落とすitemで表示する。晶洞は晶洞カテゴリに、内側に置くblockのうちClusterだけを鉱物名の見出しで示し、ディメンション、Y範囲、rarityを表示する。Clusterの無い晶洞は表示しない。
 
 #### Acceptance Criteria
 ##### AC-F024-001: 3ディメンションの読込み
@@ -889,7 +889,7 @@ Expected Result: 無効エントリを警告で除外し、Overworldでは規定
 ##### AC-F024-004: JEIの鉱脈・晶洞表示
 Preconditions: JEIを導入し、`enableCustomVeinGeneration = true` でrocks・tier・indicatorのある鉱脈と晶洞を定義する。  
 Action: サーバーへ接続し、JEIの鉱脈・晶洞カテゴリを開く。  
-Expected Result: サーバーのYAML値が表示され、母岩と鉱石が対応し、割合が全weightに対する比になり、晶洞はClusterだけを示す。無効時は鉱脈・晶洞を表示しない。
+Expected Result: サーバーのYAMLで指定した `name` が見出しに表示され、母岩ブロックと品位ごとの鉱石アイテムが対応し、割合が全weightに対する比になり、晶洞はClusterだけを示す。無効時は鉱脈・晶洞を表示しない。
 
 ### F-025: TFC鉱石・FirmaLife Chromiteの異世界ブロック
 #### Description

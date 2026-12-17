@@ -28,7 +28,7 @@ public final class VeinDisplaySync {
     }
 
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToClient(Payload.TYPE, Payload.STREAM_CODEC, (payload, context) -> {
+        event.registrar("2").playToClient(Payload.TYPE, Payload.STREAM_CODEC, (payload, context) -> {
             received = payload.veins();
             receivedGeodes = payload.geodes();
             listener.run();

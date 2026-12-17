@@ -4,6 +4,7 @@ veins:
 
   # TFC (with indicator)
   - id: tfc:vein/surface_native_copper
+    name: tfcm.ore_name.native_copper
     blocks:
       - block: tfc:ore/{tier}_native_copper/{rock}
     type: tfc:cluster_vein
@@ -30,6 +31,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/surface_malachite
+    name: tfcm.ore_name.malachite
     blocks:
       - block: tfc:ore/{tier}_malachite/{rock}
     type: tfc:cluster_vein
@@ -56,6 +58,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/surface_tetrahedrite
+    name: tfcm.ore_name.tetrahedrite
     blocks:
       - block: tfc:ore/{tier}_tetrahedrite/{rock}
     type: tfc:cluster_vein
@@ -84,6 +87,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/normal_malachite
+    name: tfcm.ore_name.malachite
     blocks:
       - block: tfc:ore/{tier}_malachite/{rock}
     type: tfc:cluster_vein
@@ -110,6 +114,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/normal_tetrahedrite
+    name: tfcm.ore_name.tetrahedrite
     blocks:
       - block: tfc:ore/{tier}_tetrahedrite/{rock}
     type: tfc:cluster_vein
@@ -138,6 +143,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/normal_native_gold
+    name: tfcm.ore_name.native_gold
     blocks:
       - block: tfc:ore/{tier}_native_gold/{rock}
     type: tfc:cluster_vein
@@ -167,6 +173,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/rich_native_gold
+    name: tfcm.ore_name.native_gold
     blocks:
       - block: tfc:ore/{tier}_native_gold/{rock}
     type: tfc:cluster_vein
@@ -192,6 +199,7 @@ veins:
       underground_count: 4
 
   - id: tfc:vein/surface_native_silver
+    name: tfcm.ore_name.native_silver
     blocks:
       - block: tfc:ore/{tier}_native_silver/{rock}
     type: tfc:cluster_vein
@@ -216,6 +224,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/normal_native_silver
+    name: tfcm.ore_name.native_silver
     blocks:
       - block: tfc:ore/{tier}_native_silver/{rock}
     type: tfc:cluster_vein
@@ -242,6 +251,7 @@ veins:
       underground_count: 9
 
   - id: tfc:vein/surface_cassiterite
+    name: tfcm.ore_name.cassiterite
     blocks:
       - block: tfc:ore/{tier}_cassiterite/{rock}
     type: tfc:cluster_vein
@@ -267,6 +277,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/surface_bismuthinite
+    name: tfcm.ore_name.bismuthinite
     blocks:
       - block: tfc:ore/{tier}_bismuthinite/{rock}
     type: tfc:cluster_vein
@@ -297,6 +308,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/normal_bismuthinite
+    name: tfcm.ore_name.bismuthinite
     blocks:
       - block: tfc:ore/{tier}_bismuthinite/{rock}
     type: tfc:cluster_vein
@@ -322,6 +334,7 @@ veins:
       underground_count: 4
 
   - id: tfc:vein/surface_sphalerite
+    name: tfcm.ore_name.sphalerite
     blocks:
       - block: tfc:ore/{tier}_sphalerite/{rock}
     type: tfc:cluster_vein
@@ -348,6 +361,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/normal_sphalerite
+    name: tfcm.ore_name.sphalerite
     blocks:
       - block: tfc:ore/{tier}_sphalerite/{rock}
     type: tfc:cluster_vein
@@ -373,6 +387,7 @@ veins:
       underground_count: 5
 
   - id: tfc:vein/surface_hematite
+    name: tfcm.ore_name.hematite
     blocks:
       - block: tfc:ore/{tier}_hematite/{rock}
     type: tfc:cluster_vein
@@ -399,6 +414,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/surface_magnetite
+    name: tfcm.ore_name.magnetite
     blocks:
       - block: tfc:ore/{tier}_magnetite/{rock}
     type: tfc:cluster_vein
@@ -429,6 +445,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/surface_limonite
+    name: tfcm.ore_name.limonite
     blocks:
       - block: tfc:ore/{tier}_limonite/{rock}
     type: tfc:cluster_vein
@@ -459,6 +476,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/normal_garnierite
+    name: tfcm.ore_name.garnierite
     blocks:
       - block: tfc:ore/{tier}_garnierite/{rock}
     type: tfc:cluster_vein
@@ -484,6 +502,7 @@ veins:
       underground_count: 0
 
   - id: tfc:vein/gabbro_garnierite
+    name: tfcm.ore_name.garnierite
     blocks:
       - block: tfc:ore/{tier}_garnierite/{rock}
     type: tfc:cluster_vein
@@ -508,6 +527,7 @@ veins:
 
   # TFC (no indicator, not gems)
   - id: tfc:vein/fake_native_gold
+    name: tfcm.ore_name.pyrite.prospected
     blocks:
       - block: tfc:ore/pyrite/{rock}
     type: tfc:cluster_vein
@@ -527,6 +547,7 @@ veins:
       - gabbro
 
   - id: tfc:vein/graphite
+    name: tfcm.ore_name.graphite
     blocks:
       - block: tfc:ore/graphite/{rock}
     type: tfc:cluster_vein
@@ -543,6 +564,7 @@ veins:
       - schist
 
   - id: tfc:vein/lignite
+    name: block.tfc.lignite
     blocks:
       - block: tfc:lignite
     type: tfc:disc_vein
@@ -566,6 +588,7 @@ veins:
       - tuff
 
   - id: tfc:vein/bituminous_coal
+    name: block.tfc.bituminous_coal
     blocks:
       - block: tfc:bituminous_coal
     type: tfc:disc_vein
@@ -589,6 +612,7 @@ veins:
       - tuff
 
   - id: tfc:vein/sulfur
+    name: tfcm.ore_name.sulfur
     blocks:
       - block: tfc:ore/sulfur/{rock}
     type: tfc:disc_vein
@@ -612,6 +636,7 @@ veins:
       - marble
 
   - id: tfc:vein/tuff_sulfur
+    name: tfcm.ore_name.sulfur
     blocks:
       - block: tfc:ore/sulfur/{rock}
     type: tfc:disc_vein
@@ -626,6 +651,7 @@ veins:
       - tuff
 
   - id: tfc:vein/cryolite
+    name: tfcm.ore_name.cryolite
     blocks:
       - block: tfc:ore/cryolite/{rock}
     type: tfc:cluster_vein
@@ -640,6 +666,7 @@ veins:
       - diorite
 
   - id: tfc:vein/cinnabar
+    name: tfcm.ore_name.cinnabar
     blocks:
       - block: tfc:ore/cinnabar/{rock}
     type: tfc:cluster_vein
@@ -656,6 +683,7 @@ veins:
       - schist
 
   - id: tfc:vein/saltpeter
+    name: tfcm.ore_name.saltpeter
     blocks:
       - block: tfc:ore/saltpeter/{rock}
     type: tfc:disc_vein
@@ -677,6 +705,7 @@ veins:
       - tuff
 
   - id: tfc:vein/sylvite
+    name: tfcm.ore_name.sylvite
     blocks:
       - block: tfc:ore/sylvite/{rock}
     type: tfc:disc_vein
@@ -693,6 +722,7 @@ veins:
       - chert
 
   - id: tfc:vein/borax
+    name: tfcm.ore_name.borax
     blocks:
       - block: tfc:ore/borax/{rock}
     type: tfc:disc_vein
@@ -709,6 +739,7 @@ veins:
       - shale
 
   - id: tfc:vein/gypsum
+    name: tfcm.ore_name.gypsum
     blocks:
       - block: tfc:ore/gypsum/{rock}
     type: tfc:disc_vein
@@ -730,6 +761,7 @@ veins:
       - tuff
 
   - id: tfc:vein/halite
+    name: block.tfc.halite
     blocks:
       - block: tfc:halite
     type: tfc:disc_vein
@@ -754,6 +786,7 @@ veins:
 
   # TFC (gems)
   - id: tfc:vein/lapis_lazuli
+    name: tfcm.ore_name.lapis_lazuli
     blocks:
       - block: tfc:ore/lapis_lazuli/{rock}
     type: tfc:cluster_vein
@@ -768,6 +801,7 @@ veins:
       - marble
 
   - id: tfc:vein/diamond
+    name: tfcm.ore_name.diamond
     blocks:
       - block: tfc:ore/diamond/{rock}
     type: tfc:pipe_vein
@@ -787,6 +821,7 @@ veins:
       - gabbro
 
   - id: tfc:vein/emerald
+    name: tfcm.ore_name.emerald
     blocks:
       - block: tfc:ore/emerald/{rock}
     type: tfc:pipe_vein
@@ -808,6 +843,7 @@ veins:
       - gabbro
 
   - id: tfc:vein/ruby
+    name: tfcm.ore_name.ruby
     blocks:
       - block: tfc:ore/ruby/{rock}
     type: tfc:cluster_vein
@@ -822,6 +858,7 @@ veins:
       - gneiss
 
   - id: tfc:vein/amethyst
+    name: tfcm.ore_name.amethyst
     blocks:
       - block: tfc:ore/amethyst/{rock}
     type: tfc:disc_vein
@@ -849,6 +886,7 @@ veins:
       - marble
 
   - id: tfc:vein/opal
+    name: tfcm.ore_name.opal
     blocks:
       - block: tfc:ore/opal/{rock}
     type: tfc:disc_vein
@@ -875,6 +913,7 @@ veins:
 
   # Firmalife
   - id: firmalife:vein/normal_chromite
+    name: tfcm.ore_name.chromite
     blocks:
       - block: firmalife:ore/{tier}_chromite/{rock}
     type: tfc:cluster_vein
@@ -907,6 +946,7 @@ veins:
       underground_count: 0
 
   - id: firmalife:vein/deep_chromite
+    name: tfcm.ore_name.chromite
     blocks:
       - block: firmalife:ore/{tier}_chromite/{rock}
     type: tfc:cluster_vein
@@ -939,6 +979,7 @@ veins:
 
   # TFCM IE-derived ores
   - id: tfcm:vein/surface_bauxite
+    name: tfcm.ore_name.bauxite
     blocks:
       - block: tfcm:ore/{tier}_bauxite/{rock}
     type: tfc:cluster_vein
@@ -975,6 +1016,7 @@ veins:
       underground_count: 0
 
   - id: tfcm:vein/normal_bauxite
+    name: tfcm.ore_name.bauxite
     blocks:
       - block: tfcm:ore/{tier}_bauxite/{rock}
     type: tfc:cluster_vein
@@ -1011,6 +1053,7 @@ veins:
       underground_count: 4
 
   - id: tfcm:vein/surface_galena
+    name: tfcm.ore_name.galena
     blocks:
       - block: tfcm:ore/{tier}_galena/{rock}
     type: tfc:cluster_vein
@@ -1046,6 +1089,7 @@ veins:
       underground_count: 0
 
   - id: tfcm:vein/normal_galena
+    name: tfcm.ore_name.galena
     blocks:
       - block: tfcm:ore/{tier}_galena/{rock}
     type: tfc:cluster_vein
@@ -1081,6 +1125,7 @@ veins:
       underground_count: 4
 
   - id: tfcm:vein/normal_uraninite
+    name: tfcm.ore_name.uraninite
     blocks:
       - block: tfcm:ore/{tier}_uraninite/{rock}
     type: tfc:cluster_vein

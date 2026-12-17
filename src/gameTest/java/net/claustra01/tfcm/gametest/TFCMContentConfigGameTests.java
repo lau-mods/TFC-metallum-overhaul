@@ -192,6 +192,7 @@ public final class TFCMContentConfigGameTests {
             String galena = """
                     veins:
                       - id: disabled_galena
+                        name: Test vein
                         type: tfc:cluster_vein
                         ymin: 0
                         ymax: 1

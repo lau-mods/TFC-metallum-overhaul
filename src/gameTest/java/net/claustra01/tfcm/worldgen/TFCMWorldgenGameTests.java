@@ -118,6 +118,7 @@ public final class TFCMWorldgenGameTests {
             String yaml = """
                     veins:
                       - id: graded
+                        name: Platinum Vein
                         type: tfc:cluster_vein
                         ymin: -32
                         ymax: 48
@@ -136,6 +137,7 @@ public final class TFCMWorldgenGameTests {
                           underground_rarity: 2
                           underground_count: 3
                       - id: disc
+                        name: disc
                         type: tfc:disc_vein
                         ymin: 1
                         ymax: 20
@@ -144,6 +146,7 @@ public final class TFCMWorldgenGameTests {
                         size: 9
                         height: 4
                       - id: kaolin
+                        name: kaolin
                         type: tfc:kaolin_disc_vein
                         ymin: 2
                         ymax: 21
@@ -152,6 +155,7 @@ public final class TFCMWorldgenGameTests {
                         size: 8
                         height: 3
                       - id: pipe
+                        name: pipe
                         type: tfc:pipe_vein
                         ymin: 3
                         ymax: 22
@@ -212,11 +216,12 @@ public final class TFCMWorldgenGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void veinDisplaysAlignRocksOresWeightsAndIndicators(GameTestHelper helper) {
+    public static void veinDisplaysDeduplicateItemsAndPreserveHostsWeightsAndIndicators(GameTestHelper helper) {
         try {
             String overworldYaml = """
                     veins:
                       - id: graded
+                        name: Platinum Vein
                         type: tfc:cluster_vein
                         ymin: -32
                         ymax: 48
@@ -239,6 +244,7 @@ public final class TFCMWorldgenGameTests {
                       - minecraft:netherrack
                     veins:
                       - id: itemless
+                        name: itemless
                         type: tfc:pipe_vein
                         ymin: 3
                         ymax: 22
@@ -256,18 +262,16 @@ public final class TFCMWorldgenGameTests {
             require(veins.size() == 2, "Each valid YAML vein did not become one display");
 
             VeinDisplay graded = veins.get(0);
-            require(graded.dimension().equals("minecraft:overworld") && graded.id().equals("graded")
+            require(graded.dimension().equals("minecraft:overworld") && graded.name().equals("Platinum Vein")
                     && graded.type().equals("tfc:cluster_vein") && graded.minY() == -32 && graded.maxY() == 48
                     && graded.rarity() == 20 && graded.density() == 0.4F && graded.size() == 12,
                     "Vein values were not taken from the YAML");
             require(items(graded.rocks()).equals(List.of("tfc:rock/raw/basalt", "tfc:rock/raw/granite")),
                     "Rocks were not shown in YAML order");
             require(graded.ores().size() == 2
-                    && items(graded.ores().get(0).stacks()).equals(List.of(
-                            "tfcm:ore/poor_native_platinum/basalt", "tfcm:ore/poor_native_platinum/granite"))
-                    && items(graded.ores().get(1).stacks()).equals(List.of(
-                            "tfcm:ore/normal_native_platinum/basalt", "tfcm:ore/normal_native_platinum/granite")),
-                    "Ores were not aligned with the rocks they replace");
+                    && items(graded.ores().get(0).stacks()).equals(List.of("tfcm:ore/poor_native_platinum"))
+                    && items(graded.ores().get(1).stacks()).equals(List.of("tfcm:ore/normal_native_platinum")),
+                    "Each grade should have one ore item across both hosts");
             require(Math.abs(graded.ores().get(0).chance() - .7F) < 1e-6
                     && Math.abs(graded.ores().get(1).chance() - .3F) < 1e-6, "Tier weights were not normalized");
             require(graded.indicator().isPresent()
@@ -275,6 +279,15 @@ public final class TFCMWorldgenGameTests {
                     && graded.indicator().get().rarity() == 14 && graded.indicator().get().depth() == 35
                     && graded.indicator().get().undergroundRarity() == 2
                     && graded.indicator().get().undergroundCount() == 3, "Indicator values were not kept");
+
+            // Synthetic hosts have no BlockItem, but their ore variants have registered items.
+            var variants = List.of(
+                    List.of(new WorldgenDefinition.WeightedBlock("tfcm:ore/normal_galena/test_host", 1)),
+                    List.of(new WorldgenDefinition.WeightedBlock("minecraft:water", 1)),
+                    List.of(new WorldgenDefinition.WeightedBlock("tfcm:ore/normal_bauxite/test_host", 1)),
+                    List.of(new WorldgenDefinition.WeightedBlock("tfcm:ore/normal_galena/other_host", 1)));
+            require(items(VeinDisplay.oreStacks(variants, 0)).equals(List.of("tfcm:ore/normal_galena", "tfcm:ore/normal_bauxite")),
+                    "Ore items must be resolved before filtering and kept once in first-seen order");
 
             VeinDisplay itemless = veins.get(1);
             require(itemless.dimension().equals("minecraft:the_nether")
@@ -291,7 +304,7 @@ public final class TFCMWorldgenGameTests {
                     helper.getLevel().registryAccess(), ConnectionType.NEOFORGE);
             VeinDisplaySync.Payload.STREAM_CODEC.encode(buffer, new VeinDisplaySync.Payload(veins, List.of()));
             List<VeinDisplay> decoded = VeinDisplaySync.Payload.STREAM_CODEC.decode(buffer).veins();
-            require(decoded.size() == 2 && decoded.get(0).id().equals("graded") && decoded.get(1).minY() == 3
+            require(decoded.size() == 2 && decoded.get(0).name().equals("Platinum Vein") && decoded.get(1).minY() == 3
                     && items(decoded.get(0).ores().get(1).stacks()).equals(items(graded.ores().get(1).stacks()))
                     && decoded.get(0).ores().get(0).chance() == graded.ores().get(0).chance()
                     && decoded.get(0).indicator().orElseThrow().undergroundCount() == 3
@@ -393,12 +406,14 @@ public final class TFCMWorldgenGameTests {
             String invalid = """
                     veins:
                       - id: duplicate
+                        name: duplicate
                         type: tfc:cluster_vein
                         ymin: 0
                         ymax: 20
                         rocks: [minecraft:stone]
                         blocks: [{block: minecraft:iron_ore}]
                       - id: duplicate
+                        name: duplicate
                         type: tfc:cluster_vein
                         ymin: 0
                         ymax: 20
@@ -406,6 +421,7 @@ public final class TFCMWorldgenGameTests {
                         blocks: [{block: minecraft:gold_ore}]
                       - malformed
                       - id: missing_block
+                        name: missing_block
                         type: tfc:cluster_vein
                         ymin: 0
                         ymax: 20
@@ -414,6 +430,8 @@ public final class TFCMWorldgenGameTests {
                     geodes: invalid_section
                     """;
             var parsed = YamlWorldgenLoader.parse("minecraft:overworld", invalid, warnings::add);
+            require(YamlWorldgenLoader.parse("minecraft:overworld", invalid.replace("name: duplicate", "name: '  '"))
+                    .veins().isEmpty(), "A blank vein name was accepted");
             require(parsed.veins().size() == 1 && parsed.veins().getFirst().id().equals("duplicate"),
                     "The first valid duplicate entry did not win");
             require(parsed.veins().getFirst().blocksByRock().values().iterator().next().getFirst().block()
@@ -470,6 +488,11 @@ public final class TFCMWorldgenGameTests {
                 require(overworld.veins().stream().anyMatch(vein -> vein.id().equals("tfcm:vein/normal_uraninite")
                         && vein.indicator().rarity() == 0), "An indicator rarity of 0 was rejected");
                 overworld.veins().forEach(CustomWorldgenBiomeModifier::placedVein);
+                var displays = VeinDisplay.build(Map.of("minecraft:overworld", overworld), helper.getLevel().getServer());
+                require(displays.size() == overworld.veins().size() && displays.stream()
+                        .flatMap(vein -> vein.ores().stream()).flatMap(ore -> ore.stacks().stream())
+                        .noneMatch(stack -> stack.getItem() instanceof net.minecraft.world.item.BlockItem),
+                        "A bundled vein is missing or shows an ore block");
                 var nether = YamlWorldgenLoader.parse("minecraft:the_nether", bundled("minecraft/the_nether.yaml"));
                 var end = YamlWorldgenLoader.parse("minecraft:the_end", bundled("minecraft/the_end.yaml"));
                 require(nether.veins().isEmpty() && nether.geodes().isEmpty()
@@ -528,7 +551,7 @@ public final class TFCMWorldgenGameTests {
 
     private static String yaml(String id, String type, String rock, String block) {
         String rocks = rock == null ? "" : "    rocks: [" + rock + "]\n";
-        return "veins:\n  - id: " + id + "\n    type: " + type + "\n    ymin: 0\n"
+        return "veins:\n  - id: " + id + "\n    name: Example\n    type: " + type + "\n    ymin: 0\n"
                 + "    ymax: 20\n    rarity: 10\n    density: 0.5\n    size: 8\n    height: 8\n"
                 + "    radius: 3\n" + rocks + "    blocks:\n      - block: " + block + "\n";
     }

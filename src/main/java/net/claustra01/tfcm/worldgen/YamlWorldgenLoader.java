@@ -163,6 +163,8 @@ public final class YamlWorldgenLoader {
     }
 
     private static Vein vein(List<String> hostrocks, String id, Map<String, Object> entry) {
+        String name = string(entry, "name", "").strip();
+        require(!name.isEmpty(), "name is required");
         String type = string(entry, "type", "");
         require(VEIN_TYPES.contains(type), "unsupported vein type " + type);
         List<WeightedBlock> blocks = weightedBlocks(entry.get("blocks"));
@@ -197,7 +199,7 @@ public final class YamlWorldgenLoader {
         Indicator indicator = indicator(entry.get("indicator"), rocks, tiers);
         String randomName = string(entry, "random_name", id);
         long seed = entry.containsKey("seed") ? longValue(entry, "seed", 0) : hash(randomName);
-        return new Vein(id, type, Collections.unmodifiableMap(blocksByRock), minY, maxY, rarity, density, size,
+        return new Vein(id, name, type, Collections.unmodifiableMap(blocksByRock), minY, maxY, rarity, density, size,
                 height, radius, minSkew, maxSkew, minSlant, maxSlant, sign, seed,
                 bool(entry, "project", false), bool(entry, "project_offset", false),
                 bool(entry, "near_lava", false), indicator);
