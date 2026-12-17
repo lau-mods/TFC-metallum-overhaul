@@ -184,6 +184,7 @@ public final class MetalDataProvider implements DataProvider {
     }
 
     private void addSpecialRecipes(CachedOutput output, List<CompletableFuture<?>> files) {
+        files.add(save(output, "tfcm/recipe/lychee/item_exploding/compressed_iron", compressedIron()));
         files.add(save(output, "tfcm/recipe/anvil/metal/ingot/tungsten_steel", highCarbonAnvil()));
         files.add(save(output, "tfcm/recipe/welding/metal/ingot/high_carbon_tungsten_steel", highCarbonWelding()));
         files.add(save(output, "tfcm/recipe/welding/metal/ingot/netherite", netheriteWelding()));
@@ -414,11 +415,22 @@ public final class MetalDataProvider implements DataProvider {
         return not;
     }
 
+    private static JsonObject compressedIron() {
+        JsonObject json = conditioned(Metal.COMPRESSED_IRON);
+        json.addProperty("type", "lychee:item_exploding");
+        json.addProperty("item_in", "tfc:metal/double_ingot/wrought_iron");
+        JsonObject drop = item(MetalForm.INGOT.item(Metal.COMPRESSED_IRON), 1);
+        drop.addProperty("type", "drop_item");
+        json.add("post", drop);
+        return json;
+    }
+
     private static JsonObject heating(Metal metal, MetalForm form) {
         JsonObject json = conditioned(metal);
         json.addProperty("type", "tfc:heating");
         json.add("ingredient", itemIngredient(form.item(metal)));
-        json.add("result_fluid", fluid("id", "tfcm:metal/" + metal.id(), form.amount));
+        String output = metal == Metal.COMPRESSED_IRON ? TfcMetal.WROUGHT_IRON.fluid() : "tfcm:metal/" + metal.id();
+        json.add("result_fluid", fluid("id", output, form.amount));
         json.addProperty("temperature", metal.meltingPoint());
         return json;
     }

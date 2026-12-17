@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "compressed_iron"
+    }
+  ],
+  "type": "lychee:item_exploding",
+  "item_in": "tfc:metal/double_ingot/wrought_iron",
+  "post": {
+    "type": "drop_item",
+    "count": 1,
+    "id": "tfcm:metal/ingot/compressed_iron"
+  }
+}

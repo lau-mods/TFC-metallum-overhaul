@@ -32,6 +32,9 @@ import net.dries007.tfc.util.data.FluidHeat;
 import net.dries007.tfc.common.fluids.MoltenFluid;
 import net.dries007.tfc.common.blocks.MoltenFluidBlock;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.sounds.SoundEvents;
@@ -119,7 +122,7 @@ public final class TFCMMetalGameTests {
                     HeatingRecipe heat = (HeatingRecipe) recipe(helper, "heating/metal/" + form + "/" + metal.id());
                     int amount = metalForm.amount;
                     require(heat.matches(stack) && heat.getTemperature() == metal.meltingPoint()
-                            && heat.assembleFluid(stack).getFluid() == TFCMFluids.METALS.get(metal).source().get()
+                            && heat.assembleFluid(stack).getFluid() == expectedMelt(metal)
                             && heat.assembleFluid(stack).getAmount() == amount,
                             "Missing melting route for " + form + " " + metal.id());
                     require(HeatCapability.getDefinition(stack) != null, "Missing heat for " + form + " " + metal.id());
@@ -151,7 +154,7 @@ public final class TFCMMetalGameTests {
                 require(!plate.is(itemValue("metal/sheet/" + metal.id())), "Plate aliases sheet " + metal.id());
                 HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/metal/plate/" + metal.id());
                 require(heating.matches(plate) && heating.getTemperature() == metal.meltingPoint()
-                        && heating.assembleFluid(plate).getFluid() == TFCMFluids.METALS.get(metal).source().get()
+                        && heating.assembleFluid(plate).getFluid() == expectedMelt(metal)
                         && heating.assembleFluid(plate).getAmount() == 100, "Plate melt route is wrong " + metal.id());
                 require(HeatCapability.getDefinition(plate) != null, "Plate heat is missing " + metal.id());
             }
@@ -178,7 +181,7 @@ public final class TFCMMetalGameTests {
                         "Wrong nugget join output " + metal.id());
                 HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/metal/nugget/" + metal.id());
                 require(heating.matches(nugget)
-                        && heating.assembleFluid(nugget).getFluid() == TFCMFluids.METALS.get(metal).source().get()
+                        && heating.assembleFluid(nugget).getFluid() == expectedMelt(metal)
                         && heating.assembleFluid(nugget).getAmount() == 10, "Nugget melt route is wrong " + metal.id());
                 int melted = 0;
                 for (ItemStack input : Collections.nCopies(9, nugget)) melted += heating.assembleFluid(input).getAmount();
@@ -199,7 +202,7 @@ public final class TFCMMetalGameTests {
                         "Quern does not produce one metal dust " + metal.id());
                 HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/metal/dust/" + metal.id());
                 require(heating.matches(dust)
-                        && heating.assembleFluid(dust).getFluid() == TFCMFluids.METALS.get(metal).source().get()
+                        && heating.assembleFluid(dust).getFluid() == expectedMelt(metal)
                         && heating.assembleFluid(dust).getAmount() == 100, "Dust melt route is wrong " + metal.id());
                 require(!dust.is(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "powders"))),
                         "Metal dust entered ore powder tag " + metal.id());
@@ -237,7 +240,7 @@ public final class TFCMMetalGameTests {
                     String form = metalForm.id;
                     ItemStack stack = itemValue("metal/" + form + "/" + metal.id()).getDefaultInstance();
                     HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/metal/" + form + "/" + metal.id());
-                    require(heating.matches(stack) && heating.assembleFluid(stack).getFluid() == TFCMFluids.METALS.get(metal).source().get(),
+                    require(heating.matches(stack) && heating.assembleFluid(stack).getFluid() == expectedMelt(metal),
                             "Missing form heating " + form + " " + metal.id());
                     require(HeatCapability.getDefinition(stack) != null, "Missing heat for " + form + " " + metal.id());
                     require(ItemSizeManager.getDefinition(stack) != null, "Missing size for " + form + " " + metal.id());
@@ -343,6 +346,25 @@ public final class TFCMMetalGameTests {
                     "Awakened Draconium temperatures are not fixed");
             require(Metal.ALUMINUM.forgingTemperature() == 396 && Metal.ALUMINUM.weldingTemperature() == 528,
                     "Aluminum working temperatures do not follow its 660 C melting point");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
+    public static void compressedIronFromExplosion(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(1, 1, 1)).getCenter();
+        var input = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tfc:metal/double_ingot/wrought_iron"));
+        var entity = new ItemEntity(level, pos.x, pos.y, pos.z, input.getDefaultInstance());
+        level.addFreshEntity(entity);
+        level.explode(null, pos.x, pos.y, pos.z, 1f, Level.ExplosionInteraction.NONE);
+        helper.succeedWhen(() -> {
+            var drops = level.getEntitiesOfClass(ItemEntity.class, entity.getBoundingBox().inflate(2));
+            require(drops.size() == 1 && drops.getFirst().getItem().is(itemValue("metal/ingot/compressed_iron"))
+                    && drops.getFirst().getItem().getCount() == 1, "Expected one compressed iron ingot after explosion");
+            HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/metal/ingot/compressed_iron");
+            var melt = heating.assembleFluid(drops.getFirst().getItem());
+            require(melt.getFluid() == expectedMelt(Metal.COMPRESSED_IRON) && melt.getAmount() == 100,
+                    "Compressed iron should melt into 100 mB of wrought iron");
         });
     }
 
@@ -474,6 +496,12 @@ public final class TFCMMetalGameTests {
             require(HeatCapability.getDefinition(BuiltInRegistries.ITEM.get(ResourceLocation.parse("tfc:rock/loose/andesite"))
                     .getDefaultInstance()) != null, "Loose andesite has no loaded heat data");
         });
+    }
+
+    private static Fluid expectedMelt(Metal metal) {
+        return metal == Metal.COMPRESSED_IRON
+                ? BuiltInRegistries.FLUID.get(ResourceLocation.parse("tfc:metal/wrought_iron"))
+                : TFCMFluids.METALS.get(metal).source().get();
     }
 
     private static void assertMoltenFluid(GameTestHelper helper, FlowingFluid fluid) {
