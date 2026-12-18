@@ -35,6 +35,12 @@ public final class MaterialDataProvider implements DataProvider {
                 "tfc/recipe/crafting/arrow")) {
             files.add(save(output, data, recipe, ProcessingDataProvider.disabledRecipe()));
         }
+        files.add(save(output, data, "tfcm/recipe/lychee/material/plant_fiber_use_hand",
+                plantFiberRecipe(false)));
+        files.add(save(output, data, "tfcm/recipe/lychee/material/plant_fiber_use_knife",
+                plantFiberRecipe(true)));
+        files.add(save(output, data, "tfcm/recipe/lychee/material/thatch_from_plant_block",
+                plantBlockDryingRecipe()));
         files.add(save(output, data, "tfcm/tfc/item_size/material/plant_block", size("tfcm:plant_block", "large", "medium")));
         files.add(save(output, assets, "tfcm/models/item/plant_block", blockItemModel()));
         files.add(save(output, assets, "tfcm/blockstates/plant_block", blockState()));
@@ -114,6 +120,81 @@ public final class MaterialDataProvider implements DataProvider {
         model.addProperty("model", "tfcm:block/plant_block");
         variants.add("", model);
         json.add("variants", variants);
+        return json;
+    }
+
+    private static JsonObject plantFiberRecipe(boolean knife) {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "lychee:block_interacting");
+        JsonObject itemIn = new JsonObject();
+        if (knife) itemIn.addProperty("tag", "c:tools/knife");
+        json.add("item_in", itemIn);
+        JsonObject blockIn = new JsonObject();
+        blockIn.addProperty("blocks", "#c:plant/grass");
+        json.add("block_in", blockIn);
+        JsonArray post = new JsonArray();
+        JsonObject cooldown = new JsonObject();
+        cooldown.addProperty("type", "add_item_cooldown");
+        cooldown.addProperty("s", 1);
+        post.add(cooldown);
+        post.add(execute("particle minecraft:ash ~ ~0.2 ~ 0.1 0.1 0.1 0 30"));
+        post.add(execute("playsound minecraft:item.crop.plant"));
+        post.add(dropPlantFiber(knife ? 3 : 1, knife ? .9f : .8f));
+        post.add(dropPlantFiber(knife ? 2 : 1, knife ? .5f : .3f));
+        JsonObject place = place("minecraft:air");
+        place.addProperty("hide", true);
+        place.add("if", chance(.4f));
+        post.add(place);
+        JsonObject damage = new JsonObject();
+        damage.addProperty("type", "damage_item");
+        post.add(damage);
+        json.add("post", post);
+        return json;
+    }
+
+    private static JsonObject plantBlockDryingRecipe() {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "lychee:random_block_ticking");
+        JsonObject blockIn = new JsonObject();
+        blockIn.addProperty("blocks", "tfcm:plant_block");
+        json.add("block_in", blockIn);
+        JsonArray conditions = new JsonArray();
+        conditions.add(chance(.1f));
+        json.add("if", conditions);
+        JsonArray post = new JsonArray();
+        post.add(place("tfc:thatch"));
+        json.add("post", post);
+        return json;
+    }
+
+    private static JsonObject execute(String command) {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "execute");
+        json.addProperty("command", command);
+        json.addProperty("hide", true);
+        return json;
+    }
+
+    private static JsonObject dropPlantFiber(int count, float chance) {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "drop_item");
+        if (count != 1) json.addProperty("count", count);
+        json.addProperty("id", "tfcm:plant_fiber");
+        json.add("if", chance(chance));
+        return json;
+    }
+
+    private static JsonObject place(String block) {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "place");
+        json.addProperty("block", block);
+        return json;
+    }
+
+    private static JsonObject chance(float value) {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "chance");
+        json.addProperty("chance", value);
         return json;
     }
 

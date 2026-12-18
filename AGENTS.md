@@ -39,8 +39,10 @@
 
 - Bow、Crossbow、Arrowは部品組立だけで作り、TFCの`minecraft:bow`、`minecraft:crossbow`、`tfc:crafting/arrow`とVanillaの火打石の`minecraft:arrow`は同一IDで無効化する。Iron Arrow Headの代わりにObsidian Shardを使う`tfcm:crafting/material/arrow_obsidian`を追加する。Plant String、Bamboo String、Leather Stringは`c:string`に加えてTFCの`c:strings`へ登録し、Leather Strapは入れない。
 - 革、植物、竹、弓・弩、矢、工具組立用の部品は部品名のflat item IDを使用する。Plant Blockだけは`tfcm:plant_block`のblock/itemとして登録する。
-- `c:plant/grass`（TFC More Items準拠でVanillaの草とTFCの草13種）を右クリックするとPlant Fiberを落とす。空の主手は1個を80%と追加1個を30%、Knifeは3個を90%と追加2個を50%の独立抽選とする。1回ごとに1秒のcooldown、灰のparticle、植付音を出し、40%で草を除去し、Knifeは耐久を1消費する。破壊時のdropはない。Knifeを使う加工はTFC Advanced Shapeless Craftingの`damage_crafting_remainder`で1耐久を消費する。
-- Plant Blockはrandom tickごとに10%で`tfc:thatch`へ置換する。itemの三人称表示はTFC More Itemsの値を`thirdperson_righthand`へ適用する。独自tierや効果は持たせない。
+- `c:plant/grass`（TFC More Items準拠でVanillaの草とTFCの草13種）へのPlant Fiber採取と、Plant BlockからThatchへの乾燥はLycheeのレシピで行う。独自の右クリックイベント・ブロックrandomTick実装は持たない。
+  - `tfcm:recipe/lychee/material/plant_fiber_use_hand`は空の主手で発動し、1個を80%と追加1個を30%の独立抽選で落とす。`tfcm:recipe/lychee/material/plant_fiber_use_knife`は`#c:tools/knife`で発動し、3個を90%と追加2個を50%で落とし、`damage_item`で耐久を1消費する。両レシピとも1回ごとに1秒の`add_item_cooldown`、灰のparticle、`minecraft:item.crop.plant`音、40%で`minecraft:air`へ置換する処理を持つ。破壊時のdropはない。
+  - `tfcm:recipe/lychee/material/thatch_from_plant_block`は`tfcm:plant_block`の`lychee:random_block_ticking`レシピで、参照どおりトップレベル`if`に10%の`chance`を付けて`tfc:thatch`へ置換する（Lychee 6.7.4での実効は1 random tickあたり約1%）。itemの三人称表示はTFC More Itemsの値を`thirdperson_righthand`へ適用する。独自tierや効果は持たせない。
+- Knifeを使う加工はTFC Advanced Shapeless Craftingの`damage_crafting_remainder`で1耐久を消費する。
 - 完成Bow、Crossbow、Arrowは独自完成品を登録せず、各中間部品からVanillaの完成品へ組み立てる。全素材部品とPlant BlockにTFC item size/weightを定義する。
 - `MaterialDataProvider`がrecipe、grass/block loot、item size、model、blockstateを`src/generated/resources`へ生成する。M04 GameTestは登録と属性、植物・竹加工と乾燥、完成品組立とKnife損耗を検証し、`tests/e2e/material-parts.mjs`は全素材モデルを一画面で検証する。
 
