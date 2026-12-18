@@ -104,7 +104,7 @@ public final class GeodeDataProvider implements DataProvider {
                     blockLoot("tfcm:mineral/" + name, 1)));
         }
         files.add(save(output, data, "tfcm/loot_table/blocks/mineral/" + id + "_cluster",
-                blockLoot(mineral.clusterDrop(), 2)));
+                blockLoot(mineral.clusterDrop(), GeodeMineral.CLUSTER_DROP_COUNT)));
     }
 
     private CompletableFuture<?> save(CachedOutput output, Path root, String location, JsonObject json) {

@@ -5,6 +5,8 @@ public enum GeodeMineral {
     AMETHYST("amethyst", "tfc:gem/amethyst"),
     CERTUS_QUARTZ("certus_quartz", "tfcm:gem/certus_quartz");
 
+    public static final int CLUSTER_DROP_COUNT = 2;
+
     private final String id;
     private final String clusterDrop;
 

@@ -11,6 +11,7 @@ import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.common.block.geode.GeodeMineral;
 import net.claustra01.tfcm.common.block.geode.MineralBuddingBlock;
 import net.claustra01.tfcm.registry.TFCMBlocks;
+import net.claustra01.tfcm.worldgen.GeodeDisplay;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -82,6 +83,10 @@ public final class TFCMGeodeGameTests {
                             ? BuiltInRegistries.ITEM.get(ResourceLocation.parse(mineral.clusterDrop())) : block.asItem();
                     int count = block == TFCMBlocks.CLUSTERS.get(mineral).get() ? 2 : 1;
                     require(drop.is(expected) && drop.getCount() == count, "Geode block has the wrong drop: " + id);
+                    if (block == TFCMBlocks.CLUSTERS.get(mineral).get()) {
+                        require(ItemStack.matches(drop, GeodeDisplay.cutGem(new ItemStack(block))),
+                                "Displayed gem does not match the cluster drop: " + id);
+                    }
                 }
             }
         });

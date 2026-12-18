@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import net.claustra01.tfcm.common.block.geode.GeodeMineral;
+import net.claustra01.tfcm.registry.TFCMBlocks;
 import net.claustra01.tfcm.worldgen.WorldgenDefinition.Dimension;
 import net.claustra01.tfcm.worldgen.WorldgenDefinition.Geode;
 import net.claustra01.tfcm.worldgen.WorldgenDefinition.WeightedBlock;
@@ -52,6 +54,17 @@ public record GeodeDisplay(String dimension, int minY, int maxY, int rarity, Lis
             }
         }));
         return List.copyOf(result);
+    }
+
+    /** Use the same drop as the generated loot table. Other mods' clusters may not drop a cut gem. */
+    public static ItemStack cutGem(ItemStack cluster) {
+        for (GeodeMineral mineral : GeodeMineral.values()) {
+            if (cluster.is(TFCMBlocks.CLUSTERS.get(mineral).get().asItem())) {
+                return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(mineral.clusterDrop())),
+                        GeodeMineral.CLUSTER_DROP_COUNT);
+            }
+        }
+        return ItemStack.EMPTY;
     }
 
     /** The inner placements named as clusters, such as tfcm:mineral/amethyst_cluster; buds are not shown. */
