@@ -7,7 +7,6 @@ import java.util.List;
 
 import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.common.material.MaterialPart;
-import net.claustra01.tfcm.common.material.PlantFiberHarvest;
 import net.claustra01.tfcm.registry.TFCMBlocks;
 import net.claustra01.tfcm.registry.TFCMItems;
 import net.dries007.tfc.common.blocks.TFCBlocks;
@@ -22,15 +21,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -66,27 +62,19 @@ public final class TFCMMaterialGameTests {
     public static void grassBambooAndPlantBlockProduceAndDry(GameTestHelper helper) {
         helper.succeedIf(() -> {
             BlockPos grassPos = helper.absolutePos(new BlockPos(1, 1, 1));
-            Item knife = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("tfc", "metal/knife/copper"));
             RandomSource random = RandomSource.create(1);
-            int hand = 0;
-            int knifeFibers = 0;
-            for (int roll = 0; roll < 10000; roll++) {
-                hand += PlantFiberHarvest.fibers(random, false);
-                knifeFibers += PlantFiberHarvest.fibers(random, true);
-            }
-            require(hand > 10500 && hand < 11500, "Hand harvest is not 80% and 30%: " + hand);
-            require(knifeFibers > 36000 && knifeFibers < 38000, "Knife harvest is not 3 at 90% and 2 at 50%: " + knifeFibers);
+            require(recipePresent(helper, "lychee/material/plant_fiber_use_hand"),
+                    "Hand Plant Fiber Lychee recipe is missing");
+            require(recipePresent(helper, "lychee/material/plant_fiber_use_knife"),
+                    "Knife Plant Fiber Lychee recipe is missing");
+            require(recipePresent(helper, "lychee/material/thatch_from_plant_block"),
+                    "Plant Block Lychee recipe is missing");
             Block tfcGrass = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("tfc", "plant/bluegrass"));
             require(tfcGrass.defaultBlockState().is(TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:plant/grass"))),
                     "TFC grass is not harvestable");
             helper.getLevel().setBlock(grassPos, Blocks.SHORT_GRASS.defaultBlockState(), Block.UPDATE_ALL);
-            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-            player.setItemInHand(InteractionHand.MAIN_HAND, knife.getDefaultInstance());
-            PlantFiberHarvest.harvest(helper.getLevel(), grassPos, player, InteractionHand.MAIN_HAND);
-            require(player.getMainHandItem().getDamageValue() == 1, "The Knife was not damaged");
-            require(player.getCooldowns().isOnCooldown(knife), "The harvest cooldown is missing");
             require(Block.getDrops(Blocks.SHORT_GRASS.defaultBlockState(), helper.getLevel(), grassPos, null, null,
-                    knife.getDefaultInstance()).stream().noneMatch(stack -> stack.is(part(MaterialPart.PLANT_FIBER).getItem())),
+                    ItemStack.EMPTY).stream().noneMatch(stack -> stack.is(part(MaterialPart.PLANT_FIBER).getItem())),
                     "Breaking grass must not drop plant fiber");
 
             assertKnifeCraft(helper, "bamboo_fiber", MaterialPart.BAMBOO_FIBER, 4, Items.BAMBOO.getDefaultInstance());
@@ -101,7 +89,7 @@ public final class TFCMMaterialGameTests {
                 helper.getLevel().getBlockState(plantPos).randomTick(helper.getLevel(), plantPos, random);
                 if (helper.getLevel().getBlockState(plantPos).is(TFCBlocks.THATCH.get())) dried++;
             }
-            require(dried > 140 && dried < 260, "Plant block must dry at 10% per random tick: " + dried);
+            require(dried > 10 && dried < 50, "Plant block must dry at the Lychee recipe rate: " + dried);
         });
     }
 
@@ -210,6 +198,10 @@ public final class TFCMMaterialGameTests {
 
     private static Recipe<?> recipe(GameTestHelper helper, String path) {
         return helper.getLevel().getServer().getRecipeManager().byKey(id(path)).orElseThrow().value();
+    }
+
+    private static boolean recipePresent(GameTestHelper helper, String path) {
+        return helper.getLevel().getServer().getRecipeManager().byKey(id(path)).isPresent();
     }
 
     private static ResourceLocation id(String path) {

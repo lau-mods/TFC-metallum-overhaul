@@ -1,0 +1,51 @@
+{
+  "type": "lychee:block_interacting",
+  "block_in": {
+    "blocks": "#c:plant/grass"
+  },
+  "item_in": {},
+  "post": [
+    {
+      "type": "add_item_cooldown",
+      "s": 1
+    },
+    {
+      "type": "execute",
+      "command": "particle minecraft:ash ~ ~0.2 ~ 0.1 0.1 0.1 0 30",
+      "hide": true
+    },
+    {
+      "type": "execute",
+      "command": "playsound minecraft:item.crop.plant",
+      "hide": true
+    },
+    {
+      "type": "drop_item",
+      "id": "tfcm:plant_fiber",
+      "if": {
+        "type": "chance",
+        "chance": 0.8
+      }
+    },
+    {
+      "type": "drop_item",
+      "id": "tfcm:plant_fiber",
+      "if": {
+        "type": "chance",
+        "chance": 0.3
+      }
+    },
+    {
+      "type": "place",
+      "block": "minecraft:air",
+      "hide": true,
+      "if": {
+        "type": "chance",
+        "chance": 0.4
+      }
+    },
+    {
+      "type": "damage_item"
+    }
+  ]
+}

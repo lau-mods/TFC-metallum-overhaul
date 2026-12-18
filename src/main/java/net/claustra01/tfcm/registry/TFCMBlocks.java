@@ -6,7 +6,6 @@ import java.util.Map;
 
 import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.common.block.HostOreBlock;
-import net.claustra01.tfcm.common.block.PlantBlock;
 import net.claustra01.tfcm.common.block.geode.GeodeMineral;
 import net.claustra01.tfcm.common.block.geode.MineralBuddingBlock;
 import net.claustra01.tfcm.common.metal.Metal;
@@ -59,8 +58,8 @@ public final class TFCMBlocks {
             new EnumMap<>(GeodeMineral.class);
     public static final DeferredBlock<GroundcoverBlock> CERTUS_QUARTZ_GROUNDCOVER =
             registerGroundcover("certus_quartz");
-    public static final DeferredBlock<PlantBlock> PLANT_BLOCK = BLOCKS.register("plant_block",
-            () -> new PlantBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(.5f)));
+    public static final DeferredBlock<Block> PLANT_BLOCK = BLOCKS.register("plant_block",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(.5f).randomTicks()));
     public static final DeferredBlock<LiquidBlock> MOLTEN_ANDESITE = BLOCKS.register("molten_andesite",
             () -> new MoltenFluidBlock(TFCMFluids.MOLTEN_ANDESITE.source(),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()));

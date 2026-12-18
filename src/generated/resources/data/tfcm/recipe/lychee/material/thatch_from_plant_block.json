@@ -1,0 +1,18 @@
+{
+  "type": "lychee:random_block_ticking",
+  "block_in": {
+    "blocks": "tfcm:plant_block"
+  },
+  "if": [
+    {
+      "type": "chance",
+      "chance": 0.1
+    }
+  ],
+  "post": [
+    {
+      "type": "place",
+      "block": "tfc:thatch"
+    }
+  ]
+}
