@@ -121,9 +121,9 @@ PROSPECTING_SHAPES = dict(invar='wrought_iron', titanium='red_steel',
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
 PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
-# TFC's ranges wash out this near-black material, even with Cast Iron.
-# Preserve its original dark values while retaining Black Steel's geometry.
-SOURCE_RANGE = {'naquadah', 'neutronium'}
+# TFC's ranges wash out these dark materials and their source identity.
+# Preserve their original values while retaining the reference geometry.
+SOURCE_RANGE = {'compressed_iron', 'naquadah', 'neutronium'}
 
 # Raw items and block overlays are maintained directly in the assets.
 AD_ASTRA_ORES = {'desh', 'ostrum', 'calorite'}
