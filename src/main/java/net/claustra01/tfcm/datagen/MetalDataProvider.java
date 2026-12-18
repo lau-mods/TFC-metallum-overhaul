@@ -18,8 +18,8 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 
 public final class MetalDataProvider implements DataProvider {
-    // IE 12.4.2 already has tag-based ingot crusher recipes for these supported metals.
-    private static final Set<String> IE_INGOT_RECIPES = Set.of("aluminum", "brass", "bronze", "cobalt",
+    // IE 12.4.2 already has tag-based ingot crushing and dust smelting recipes for these supported metals.
+    private static final Set<String> IE_DUST_METALS = Set.of("aluminum", "brass", "bronze", "cobalt",
             "constantan", "copper", "electrum", "gold", "invar", "lead", "nickel", "osmium", "platinum",
             "rose_gold", "silver", "steel", "tin", "tungsten", "uranium", "zinc");
     private final Path data;
@@ -46,7 +46,7 @@ public final class MetalDataProvider implements DataProvider {
             }
             files.add(save(output, "tfcm/recipe/anvil/metal/plate/" + metal.id(),
                     anvil(metal, "plate", "ingots", 1, forgeRules())));
-            addDustRecipes(output, files, metal.id(), conditioned(metal));
+            addDustRecipes(output, files, metal.id(), MetalForm.INGOT.item(metal), conditioned(metal));
             for (MetalForm form : MetalForm.values()) {
                 files.add(save(output, "tfcm/recipe/heating/metal/" + form.id + "/" + metal.id(), heating(metal, form)));
                 files.add(save(output, "tfcm/tfc/item_heat/" + metal.id() + "/" + form.id, itemHeat(metal, form)));
@@ -94,7 +94,7 @@ public final class MetalDataProvider implements DataProvider {
         welding.add("result", item(metal.item(MetalForm.HEAVY_SHEET), 1));
         if (metal.weldingTier() > 0) welding.addProperty("tier", metal.weldingTier());
         files.add(save(output, recipe + "welding/metal/heavy_sheet/" + metal.id(), welding));
-        addDustRecipes(output, files, metal.id(), tfcConditioned(metal));
+        addDustRecipes(output, files, metal.id(), metal.ingot(), tfcConditioned(metal));
 
         for (MetalForm form : MetalForm.values()) {
             if (!form.isAddedForm()) continue;
@@ -311,50 +311,75 @@ public final class MetalDataProvider implements DataProvider {
         return json;
     }
 
-    private void addDustRecipes(CachedOutput output, List<CompletableFuture<?>> files, String metal, JsonObject conditions) {
-        JsonObject input = tagIngredient("c:ingots/" + metal);
-        JsonObject result = item("tfcm:metal/dust/" + metal, 1);
+    private void addDustRecipes(CachedOutput output, List<CompletableFuture<?>> files, String metal,
+                                String ingot, JsonObject conditions) {
+        JsonObject ingotTag = tagIngredient("c:ingots/" + metal);
+        JsonObject dust = item("tfcm:metal/dust/" + metal, 1);
         JsonObject quern = conditions.deepCopy();
         quern.addProperty("type", "tfc:quern");
-        quern.add("ingredient", input);
-        quern.add("result", result);
+        quern.add("ingredient", ingotTag);
+        quern.add("result", dust);
         files.add(save(output, "tfcm/recipe/quern/metal/dust/" + metal, quern));
 
         JsonObject milling = machineRecipe(conditions, "create", "milling");
         JsonArray ingredients = new JsonArray();
-        ingredients.add(input);
+        ingredients.add(ingotTag);
         milling.add("ingredients", ingredients);
         JsonArray results = new JsonArray();
-        results.add(result);
+        results.add(dust);
         milling.add("results", results);
         milling.addProperty("processing_time", 200);
         files.add(save(output, "tfcm/recipe/compat/create/milling/metal/dust/" + metal, milling));
 
-        JsonObject crusher = machineRecipe(conditions, "immersiveengineering", "crusher");
-        crusher.addProperty("energy", 3000);
-        crusher.add("input", input);
-        crusher.add("result", result);
-        String compat = "tfcm/recipe/compat/immersiveengineering/crusher/metal/dust/" + metal;
-        if (IE_INGOT_RECIPES.contains(metal)) {
+        JsonObject dustTag = tagIngredient("c:dusts/" + metal);
+        JsonObject crusher = crusher(conditions, ingotTag, dust);
+        JsonObject furnace = arcFurnace(conditions, dustTag, item(ingot, 1));
+        String compat = "tfcm/recipe/compat/immersiveengineering/";
+        String crushPath = compat + "crusher/metal/dust/" + metal;
+        String smeltPath = compat + "arcfurnace/metal/dust/" + metal;
+        if (IE_DUST_METALS.contains(metal)) {
             files.add(save(output, "immersiveengineering/recipe/crusher/ingot_" + metal, crusher));
-            // Preserve IE's tag-based output for other mods when TFCM disables this metal.
+            files.add(save(output, "immersiveengineering/recipe/arcfurnace/dust_" + metal, furnace));
+            // Preserve IE's tag-based outputs for other mods when TFCM disables this metal.
             if (conditions.has("neoforge:conditions")) {
-                JsonObject fallback = machineRecipe(new JsonObject(), "immersiveengineering", "crusher");
-                JsonArray when = fallback.getAsJsonArray("neoforge:conditions");
+                JsonObject fallbackCrusher = crusher(new JsonObject(), ingotTag, dustTag);
+                JsonObject fallbackFurnace = arcFurnace(new JsonObject(), dustTag, ingotTag);
+                JsonArray when = new JsonArray();
                 when.add(negate(ContentConditions.metal(metal)));
                 for (String form : List.of("ingots", "dusts")) {
                     JsonObject empty = tagIngredient("c:" + form + "/" + metal);
                     empty.addProperty("type", "neoforge:tag_empty");
                     when.add(negate(empty));
                 }
-                fallback.addProperty("energy", 3000);
-                fallback.add("input", input);
-                fallback.add("result", tagIngredient("c:dusts/" + metal));
-                files.add(save(output, compat + "_fallback", fallback));
+                fallbackCrusher.getAsJsonArray("neoforge:conditions").addAll(when);
+                fallbackFurnace.getAsJsonArray("neoforge:conditions").addAll(when);
+                files.add(save(output, crushPath + "_fallback", fallbackCrusher));
+                files.add(save(output, smeltPath + "_fallback", fallbackFurnace));
             }
         } else {
-            files.add(save(output, compat, crusher));
+            files.add(save(output, crushPath, crusher));
+            files.add(save(output, smeltPath, furnace));
         }
+    }
+
+    private static JsonObject crusher(JsonObject conditions, JsonObject input, JsonObject result) {
+        JsonObject recipe = machineRecipe(conditions, "immersiveengineering", "crusher");
+        recipe.addProperty("energy", 3000);
+        recipe.add("input", input);
+        recipe.add("result", result);
+        return recipe;
+    }
+
+    private static JsonObject arcFurnace(JsonObject conditions, JsonObject input, JsonObject result) {
+        JsonObject recipe = machineRecipe(conditions, "immersiveengineering", "arc_furnace");
+        recipe.addProperty("energy", 51200);
+        recipe.addProperty("time", 100);
+        recipe.add("input", input);
+        recipe.add("additives", new JsonArray());
+        JsonArray results = new JsonArray();
+        results.add(result);
+        recipe.add("results", results);
+        return recipe;
     }
 
     private static JsonObject machineRecipe(JsonObject conditions, String mod, String type) {

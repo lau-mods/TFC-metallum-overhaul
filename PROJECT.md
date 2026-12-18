@@ -205,7 +205,7 @@ Expected Result: 加工方法が形状ごとに定義され、熱・量・タグ
 | Nugget | `tfcm:metal/nugget/<metal>` | Rod ×1、TFC Anvil | Nugget ×5 | 1個10 mB |
 | Dust | `tfcm:metal/dust/<metal>` | Ingot ×1、TFC Quern・Create Millstone・IE Crusherのいずれか | Dust ×1 | 100 mB |
 
-Plateの金床tierは対象金属の鍛造tierに一致させる。金床操作はTFCの通常の金属成形規則を用いる。Dustは金属インゴットを粉砕した粉であり、鉱石由来のDirty Dust・Powderとは識別する。
+Plateの金床tierは対象金属の鍛造tierに一致させる。金床操作はTFCの通常の金属成形規則を用いる。Dustは金属インゴットを粉砕した粉であり、鉱石由来のDirty Dust・Powderとは識別する。IE導入時はArc Furnaceで金属Dust（`#c:dusts/<metal>`）1個を添加物なしで同金属のIngot 1個に戻せる。加工時間は100 tick、消費電力は51,200 FEとする。
 
 Nuggetは対象金属の鍛造tierで同じ金属のRod 1本を加工し、最後の3手は打撃（`hit_last`、`hit_second_last`、`hit_third_last`）とする。Ingotとの相互クラフトは行わない。NuggetからIngotに戻すには溶解して再成形する。
 
@@ -224,8 +224,8 @@ Expected Result: 同金属のNugget 5個を得る。1個10 mB、5個50 mBで、I
 
 ##### AC-F005-003: Dust
 Preconditions: 対象金属のIngotとTFC Quernがある。Create導入時はMillstone、IE導入時はCrusherでも同じ加工を確認する。\
-Action: Ingotを粉砕し、生成物を溶融する。  
-Expected Result: Dustが1個生成され、同金属100 mBへ溶融する。鉱石のPowderへ混同・変換されない。
+Action: Ingotを粉砕し、生成物を溶融する。IE導入時は別のDust 1個をArc Furnaceで精錬する。  
+Expected Result: Dustが1個生成され、同金属100 mBへ溶融する。Arc Furnaceでは元の金属のIngot 1個に戻る。鉱石のPowderへ混同・変換されない。
 
 ##### AC-F005-004: 全金属への適用
 Preconditions: 54金属を有効にした環境がある。

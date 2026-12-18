@@ -12,6 +12,7 @@ import com.google.gson.JsonParser;
 import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.common.metal.Metal;
 import net.claustra01.tfcm.common.metal.MetalForm;
+import net.claustra01.tfcm.common.metal.TfcMetal;
 import net.claustra01.tfcm.registry.TFCMBlocks;
 import net.claustra01.tfcm.registry.TFCMFluids;
 import net.claustra01.tfcm.registry.TFCMItems;
@@ -210,6 +211,81 @@ public final class TFCMMetalGameTests {
                         "Dust is missing its separate common tag " + metal.id());
             }
         });
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
+    public static void metalDustsSmeltToIngotsInArcFurnace(GameTestHelper helper) {
+        helper.succeedIf(() -> {
+            Set<String> ieDustMetals = Set.of("aluminum", "brass", "bronze", "cobalt", "constantan", "copper",
+                    "electrum", "gold", "invar", "lead", "nickel", "osmium", "platinum", "rose_gold", "silver",
+                    "steel", "tin", "tungsten", "uranium", "zinc");
+            for (Metal metal : Metal.values()) {
+                checkArcFurnaceDust(metal.id(), MetalForm.INGOT.item(metal), ieDustMetals.contains(metal.id()),
+                        true, false);
+            }
+            for (TfcMetal metal : TfcMetal.values()) {
+                checkArcFurnaceDust(metal.id(), metal.ingot(), ieDustMetals.contains(metal.id()),
+                        false, metal.isFirmaLife());
+            }
+        });
+    }
+
+    private static void checkArcFurnaceDust(String metal, String ingot, boolean ieOverride,
+            boolean tfcmMetal, boolean firmaLife) {
+        String path = ieOverride
+                ? "/data/immersiveengineering/recipe/arcfurnace/dust_" + metal + ".json"
+                : "/data/tfcm/recipe/compat/immersiveengineering/arcfurnace/metal/dust/" + metal + ".json";
+        var json = readJson(path);
+        require(json.get("type").getAsString().equals("immersiveengineering:arc_furnace")
+                && json.get("energy").getAsInt() == 51200 && json.get("time").getAsInt() == 100
+                && json.getAsJsonArray("additives").isEmpty()
+                && json.getAsJsonObject("input").get("tag").getAsString().equals("c:dusts/" + metal),
+                "Arc furnace recipe header or input is wrong " + path);
+        var results = json.getAsJsonArray("results");
+        require(results.size() == 1
+                && results.get(0).getAsJsonObject().get("id").getAsString().equals(ingot)
+                && results.get(0).getAsJsonObject().get("count").getAsInt() == 1,
+                "Arc furnace recipe output is wrong " + path);
+        var conditions = json.getAsJsonArray("neoforge:conditions");
+        require(hasCondition(conditions, "neoforge:mod_loaded", "modid", "immersiveengineering"),
+                "Arc furnace recipe lacks IE mod_loaded condition " + path);
+        if (tfcmMetal) {
+            require(hasCondition(conditions, "tfcm:metal_enabled", "metal", metal),
+                    "Arc furnace recipe lacks metal_enabled condition " + path);
+        }
+        if (firmaLife) {
+            require(hasCondition(conditions, "neoforge:mod_loaded", "modid", "firmalife"),
+                    "Arc furnace recipe lacks FirmaLife mod_loaded condition " + path);
+        }
+        if (ieOverride && tfcmMetal) {
+            String fallbackPath = "/data/tfcm/recipe/compat/immersiveengineering/arcfurnace/metal/dust/"
+                    + metal + "_fallback.json";
+            var fallback = readJson(fallbackPath);
+            require(fallback.get("type").getAsString().equals("immersiveengineering:arc_furnace")
+                    && fallback.getAsJsonObject("input").get("tag").getAsString().equals("c:dusts/" + metal)
+                    && fallback.getAsJsonArray("results").get(0).getAsJsonObject().get("tag").getAsString()
+                            .equals("c:ingots/" + metal),
+                    "Arc furnace fallback recipe is wrong " + fallbackPath);
+        }
+    }
+
+    private static com.google.gson.JsonObject readJson(String path) {
+        try (var stream = TFCM.class.getResourceAsStream(path)) {
+            require(stream != null, "Missing resource " + path);
+            return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (IOException error) {
+            throw new GameTestAssertException("Cannot read resource " + path);
+        }
+    }
+
+    private static boolean hasCondition(com.google.gson.JsonArray conditions, String type, String field, String value) {
+        for (var element : conditions) {
+            var object = element.getAsJsonObject();
+            if (type.equals(object.get("type").getAsString()) && value.equals(object.get(field).getAsString())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @GameTest(template = "empty", batch = BATCH)

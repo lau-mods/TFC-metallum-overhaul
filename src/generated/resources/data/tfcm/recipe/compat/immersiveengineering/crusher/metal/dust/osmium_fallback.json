@@ -1,10 +1,6 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "immersiveengineering"
-    },
-    {
       "type": "neoforge:not",
       "value": {
         "type": "tfcm:metal_enabled",
@@ -24,6 +20,10 @@
         "type": "neoforge:tag_empty",
         "tag": "c:dusts/osmium"
       }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
     }
   ],
   "type": "immersiveengineering:crusher",
