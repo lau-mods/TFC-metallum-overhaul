@@ -31,7 +31,7 @@ public enum MetalForm {
     }
 
     public boolean isAnvilForm() {
-        return isAddedForm() && this != HEAVY_SHEET && this != NUGGET && this != DUST;
+        return isAddedForm() && this != HEAVY_SHEET && this != DUST;
     }
 
     public boolean isItem() {
@@ -51,7 +51,7 @@ public enum MetalForm {
             case FOIL -> SHEET;
             case GEAR -> DOUBLE_SHEET;
             case NAIL, RING, RIVET, SCREW -> STAMEN;
-            case STAMEN, WIRE -> ROD;
+            case STAMEN, WIRE, NUGGET -> ROD;
             default -> INGOT;
         };
     }
@@ -59,7 +59,7 @@ public enum MetalForm {
     public int anvilCount() {
         return switch (this) {
             case FOIL, RING, STAMEN, WIRE -> 2;
-            case NAIL, RIVET, SCREW -> 5;
+            case NAIL, RIVET, SCREW, NUGGET -> 5;
             default -> 1;
         };
     }

@@ -46,8 +46,6 @@ public final class MetalDataProvider implements DataProvider {
             }
             files.add(save(output, "tfcm/recipe/anvil/metal/plate/" + metal.id(),
                     anvil(metal, "plate", "ingots", 1, forgeRules())));
-            files.add(save(output, "tfcm/recipe/crafting/metal/nugget/" + metal.id(), nuggetCraft(metal, false)));
-            files.add(save(output, "tfcm/recipe/crafting/metal/ingot_from_nuggets/" + metal.id(), nuggetCraft(metal, true)));
             addDustRecipes(output, files, metal.id(), conditioned(metal));
             for (MetalForm form : MetalForm.values()) {
                 files.add(save(output, "tfcm/recipe/heating/metal/" + form.id + "/" + metal.id(), heating(metal, form)));
@@ -96,23 +94,6 @@ public final class MetalDataProvider implements DataProvider {
         welding.add("result", item(metal.item(MetalForm.HEAVY_SHEET), 1));
         if (metal.weldingTier() > 0) welding.addProperty("tier", metal.weldingTier());
         files.add(save(output, recipe + "welding/metal/heavy_sheet/" + metal.id(), welding));
-        JsonObject nugget = tfcConditioned(metal);
-        nugget.addProperty("type", "minecraft:crafting_shapeless");
-        JsonArray ingredients = new JsonArray();
-        ingredients.add(tagIngredient("c:ingots/" + metal.id()));
-        nugget.add("ingredients", ingredients);
-        nugget.add("result", item(metal.item(MetalForm.NUGGET), 9));
-        files.add(save(output, recipe + "crafting/metal/nugget/" + metal.id(), nugget));
-        JsonObject ingot = tfcConditioned(metal);
-        ingot.addProperty("type", "minecraft:crafting_shaped");
-        JsonArray pattern = new JsonArray();
-        for (int row = 0; row < 3; row++) pattern.add("NNN");
-        ingot.add("pattern", pattern);
-        JsonObject key = new JsonObject();
-        key.add("N", tagIngredient("c:nuggets/" + metal.id()));
-        ingot.add("key", key);
-        ingot.add("result", item(metal.ingot(), 1));
-        files.add(save(output, recipe + "crafting/metal/ingot_from_nuggets/" + metal.id(), ingot));
         addDustRecipes(output, files, metal.id(), tfcConditioned(metal));
 
         for (MetalForm form : MetalForm.values()) {
@@ -286,27 +267,6 @@ public final class MetalDataProvider implements DataProvider {
     private static JsonObject extendedAnvil(Metal metal, MetalForm form) {
         return anvil(metal, form.id, form.anvilInput().tag(), form.anvilCount(),
                 forgeRules(form.anvilRules().toArray(String[]::new)));
-    }
-
-    private static JsonObject nuggetCraft(Metal metal, boolean reverse) {
-        JsonObject json = conditioned(metal);
-        json.addProperty("type", reverse ? "minecraft:crafting_shaped" : "minecraft:crafting_shapeless");
-        if (reverse) {
-            JsonArray pattern = new JsonArray();
-            pattern.add("NNN");
-            pattern.add("NNN");
-            pattern.add("NNN");
-            json.add("pattern", pattern);
-            JsonObject key = new JsonObject();
-            key.add("N", tagIngredient("c:nuggets/" + metal.id()));
-            json.add("key", key);
-        } else {
-            JsonArray ingredients = new JsonArray();
-            ingredients.add(tagIngredient("c:ingots/" + metal.id()));
-            json.add("ingredients", ingredients);
-        }
-        json.add("result", item(itemId(metal, reverse ? "ingot" : "nugget"), reverse ? 1 : 9));
-        return json;
     }
 
     // the same recipes TFC gives its own metal blocks

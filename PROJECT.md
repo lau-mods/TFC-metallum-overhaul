@@ -153,7 +153,7 @@ TFC標準のCrucible、鋳型、Anvil、Welding、Heatingを用いる。各金�
 
 Molten Andesiteを独立流体として登録し、TFCのLoose Andesite 1個を1300℃で90 mBに溶融する。これをZincまたはTin 10 mBと混合してAndesite Alloy 100 mBを得る。表に合金配合のない特殊金属について、独自の合成レシピは追加しない。NuclearCraft: Neotericとの連携には共通タグを用いる。Neutroniumは `c:ingots/neutronium` を共有し、Extreme AlloyとHigh CarbonのIngot、Dust、Plate、溶融流体は、それぞれNeotericの `extreme`、`hard_carbon` 名の共通タグにも含める。
 
-金属固有のHeatingは、インゴット、ダブルインゴット、sheet、double sheet、rod、metal blockおよびF-004・F-005で追加する金属形状を対象とする。流体量は投入アイテムに含まれる金属量と整合させる。ただしF-005のNuggetクラフトは明示的な数量例外とする。
+金属固有のHeatingは、インゴット、ダブルインゴット、sheet、double sheet、rod、metal blockおよびF-004・F-005で追加する金属形状を対象とする。流体量は投入アイテムに含まれる金属量と整合させる。
 
 #### Acceptance Criteria
 ##### AC-F003-001: 鋳造
@@ -202,13 +202,12 @@ Expected Result: 加工方法が形状ごとに定義され、熱・量・タグ
 | 形状 | アイテムID | 入力と加工 | 出力 | 溶融量 |
 |---|---|---|---|---:|
 | Plate | `tfcm:metal/plate/<metal>` | Ingot ×1、TFC Anvil | Plate ×1 | 100 mB |
-| Nugget | `tfcm:metal/nugget/<metal>` | Ingot ×1、Crafting Grid | Nugget ×9 | 1個10 mB |
-| Nugget逆変換 | 同上 | Nugget ×9、Crafting Grid | Ingot ×1 | Ingotは100 mB |
+| Nugget | `tfcm:metal/nugget/<metal>` | Rod ×1、TFC Anvil | Nugget ×5 | 1個10 mB |
 | Dust | `tfcm:metal/dust/<metal>` | Ingot ×1、TFC Quern・Create Millstone・IE Crusherのいずれか | Dust ×1 | 100 mB |
 
 Plateの金床tierは対象金属の鍛造tierに一致させる。金床操作はTFCの通常の金属成形規則を用いる。Dustは金属インゴットを粉砕した粉であり、鉱石由来のDirty Dust・Powderとは識別する。
 
-Nuggetの「9個でIngot 1個」と「Nugget 1個の溶融量10 mB」は**併存する確定仕様**である。Nuggetを9個溶かした場合は90 mBとなる。これを自動的に100 mBへ補正しない。
+Nuggetは対象金属の鍛造tierで同じ金属のRod 1本を加工し、最後の3手は打撃（`hit_last`、`hit_second_last`、`hit_third_last`）とする。Ingotとの相互クラフトは行わない。NuggetからIngotに戻すには溶解して再成形する。
 
 #### Acceptance Criteria
 ##### AC-F005-001: Plate
@@ -216,10 +215,12 @@ Preconditions: 対象金属のIngot、適正tierのTFC Anvilがある。
 Action: Ingot 1個をPlateへ加工し、加熱・溶融する。  
 Expected Result: Plate 1個が生成され、同金属100 mBへ溶融する。Sheetとは異なるIDである。
 
-##### AC-F005-002: Nugget相互クラフト
-Preconditions: 対象金属のIngotとCrafting Gridがある。  
-Action: Ingotを9個のNuggetに変換し、9個をIngotへ戻す。  
-Expected Result: 9個単位で相互クラフトできる。Nugget 1個を溶かしたときは10 mB、9個なら90 mBとなる。
+##### AC-F005-002: Nuggetの鍛造と溶解
+Preconditions: 対象金属のRodと適正tierのTFC Anvilがある。
+
+Action: Rod 1本を最後の3手が打撃になるように鍛造し、生成物の溶融量と旧クラフトレシピの有無を確認する。
+
+Expected Result: 同金属のNugget 5個を得る。1個10 mB、5個50 mBで、Ingotとの相互クラフトはできない。
 
 ##### AC-F005-003: Dust
 Preconditions: 対象金属のIngotとTFC Quernがある。Create導入時はMillstone、IE導入時はCrusherでも同じ加工を確認する。\
@@ -1191,7 +1192,7 @@ Expected Result: Titanium製探鉱工具・工具頭6種類とGalenaの関連参
 5. **機能の完全性**：すべての金属・鉱石・派生形状に、必要な登録、加工レシピ、Heat、Size、Tag、Model、Localization、Lootが存在すること。
 6. **確率の正確性**：本書の確率出力は各loot poolによる独立抽選であり、確率の総和を100%へ正規化しない。
 7. **Dirty Pileの全面廃止**：生成・素材・レシピ・loot・タグ・翻訳・モデルにDirty Pileを残さない。Sand Pileは別素材として保持する。
-8. **金属量の例外**：Nuggetのクラフト個数9と溶融量10 mBは両立する仕様として扱う。通常の金属量保存規則はこの個別例外を上書きしない。
+8. **Nuggetの金属量**：Rod 1本（50 mB）とNugget 5個（各10 mB）の金属量を一致させる。
 9. **既存アセットの利用**：現行公開版から正当に再利用できるアセットを用いる。ソースコードの実装詳細を前提とせず、出典と再配布条件を記録する。
 10. **名前空間**：追加コンテンツ、生成レシピ、独自lootの名前空間は原則 `tfcm` とする。TFC/FirmaLifeの既存IDを参照するときは対象版の正式IDを使用する。
 11. **後方互換性なし**：旧ワールド、設定、レシピ、registryに対する移行・alias・fallbackを要求しない。

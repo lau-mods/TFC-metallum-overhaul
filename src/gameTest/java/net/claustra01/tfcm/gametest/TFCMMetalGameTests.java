@@ -3,7 +3,6 @@ package net.claustra01.tfcm.gametest;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -54,8 +53,6 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
@@ -162,30 +159,29 @@ public final class TFCMMetalGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void nuggetsCraftBothWaysAndMeltAtTen(GameTestHelper helper) {
+    public static void nuggetsForgeFromRodsAndMeltAtTen(GameTestHelper helper) {
         helper.succeedIf(() -> {
+            var recipes = helper.getLevel().getRecipeManager();
             for (Metal metal : Metal.values()) {
-                ItemStack ingot = itemValue("metal/ingot/" + metal.id()).getDefaultInstance();
-                ItemStack nugget = itemValue("metal/nugget/" + metal.id()).getDefaultInstance();
-                CraftingRecipe split = (CraftingRecipe) recipe(helper, "crafting/metal/nugget/" + metal.id());
-                CraftingRecipe join = (CraftingRecipe) recipe(helper, "crafting/metal/ingot_from_nuggets/" + metal.id());
-                require(split.matches(CraftingInput.of(1, 1, List.of(ingot)), helper.getLevel()),
-                        "Ingot does not split into nuggets " + metal.id());
-                require(split.getResultItem(helper.getLevel().registryAccess()).is(nugget.getItem())
-                        && split.getResultItem(helper.getLevel().registryAccess()).getCount() == 9,
-                        "Wrong nugget split count " + metal.id());
-                require(join.matches(CraftingInput.of(3, 3, Collections.nCopies(9, nugget)), helper.getLevel()),
-                        "Nine nuggets do not rejoin " + metal.id());
-                require(join.getResultItem(helper.getLevel().registryAccess()).is(ingot.getItem())
-                        && join.getResultItem(helper.getLevel().registryAccess()).getCount() == 1,
-                        "Wrong nugget join output " + metal.id());
+                ItemStack rod = itemValue("metal/rod/" + metal.id()).getDefaultInstance();
+                AnvilRecipe anvil = (AnvilRecipe) recipe(helper, "anvil/metal/nugget/" + metal.id());
+                require(anvil.getMinTier() == metal.forgingTier()
+                        && anvil.matches(anvilInput(rod, metal.forgingTier()), helper.getLevel()),
+                        "Wrong nugget input or tier " + metal.id());
+                require(anvil.getRules().stream().map(rule -> rule.getSerializedName()).toList()
+                        .equals(List.of("hit_last", "hit_second_last", "hit_third_last")),
+                        "Wrong nugget forging rules " + metal.id());
+                ItemStack nugget = anvil.getResultItem(helper.getLevel().registryAccess());
+                require(nugget.is(itemValue("metal/nugget/" + metal.id())) && nugget.getCount() == 5,
+                        "A rod must yield five nuggets " + metal.id());
+                for (String path : List.of("nugget/", "ingot_from_nuggets/")) {
+                    require(recipes.byKey(ResourceLocation.fromNamespaceAndPath(TFCM.MOD_ID,
+                            "crafting/metal/" + path + metal.id())).isEmpty(), "Old nugget recipe " + path + metal.id());
+                }
                 HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/metal/nugget/" + metal.id());
                 require(heating.matches(nugget)
                         && heating.assembleFluid(nugget).getFluid() == expectedMelt(metal)
                         && heating.assembleFluid(nugget).getAmount() == 10, "Nugget melt route is wrong " + metal.id());
-                int melted = 0;
-                for (ItemStack input : Collections.nCopies(9, nugget)) melted += heating.assembleFluid(input).getAmount();
-                require(melted == 90, "Nine nuggets must melt to 90 " + metal.id());
             }
         });
     }
@@ -225,14 +221,8 @@ public final class TFCMMetalGameTests {
                 require(plateRecipe.matches(anvilInput(ingot, metal.forgingTier()), helper.getLevel())
                         && plateRecipe.getResultItem(helper.getLevel().registryAccess()).is(itemValue("metal/plate/" + metal.id())),
                         "Missing plate recipe " + metal.id());
-                CraftingRecipe split = (CraftingRecipe) recipe(helper, "crafting/metal/nugget/" + metal.id());
-                ItemStack nugget = itemValue("metal/nugget/" + metal.id()).getDefaultInstance();
-                CraftingRecipe join = (CraftingRecipe) recipe(helper, "crafting/metal/ingot_from_nuggets/" + metal.id());
-                require(split.matches(CraftingInput.of(1, 1, List.of(ingot)), helper.getLevel())
-                        && split.getResultItem(helper.getLevel().registryAccess()).is(nugget.getItem())
-                        && join.matches(CraftingInput.of(3, 3, Collections.nCopies(9, nugget)), helper.getLevel())
-                        && join.getResultItem(helper.getLevel().registryAccess()).is(ingot.getItem()),
-                        "Missing nugget recipes " + metal.id());
+                require(recipe(helper, "anvil/metal/nugget/" + metal.id()) instanceof AnvilRecipe,
+                        "Missing nugget anvil recipe " + metal.id());
                 QuernRecipe quern = (QuernRecipe) recipe(helper, "quern/metal/dust/" + metal.id());
                 require(quern.matches(ingot) && quern.assemble(ingot).is(itemValue("metal/dust/" + metal.id())),
                         "Missing dust recipe " + metal.id());

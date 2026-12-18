@@ -381,7 +381,6 @@ public final class TFCMAssetIntegrityGameTests {
                             "FirmaLife form registration " + item);
                     String path = switch (form) {
                         case HEAVY_SHEET -> "welding/metal/heavy_sheet/" + metal.id();
-                        case NUGGET -> "crafting/metal/nugget/" + metal.id();
                         case DUST -> "quern/metal/dust/" + metal.id();
                         default -> "anvil/metal/" + form.id + "/" + metal.id();
                     };
