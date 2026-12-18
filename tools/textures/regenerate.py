@@ -40,7 +40,7 @@ METAL_BASES = {'compressed_iron': 'wrought_iron',
  'invar': 'wrought_iron',
  'electrum': 'gold',
  'lead': 'bismuth',
- 'uranium': 'nickel',
+ 'uranium': 'black_steel',
  'tungsten': 'steel',
  'solder': 'tin',
  'tungsten_steel': 'black_steel',
@@ -51,13 +51,13 @@ METAL_BASES = {'compressed_iron': 'wrought_iron',
  'draconium': 'black_steel',
  'awakened_draconium': 'red_steel',
  'boron': 'steel',
- 'thorium': 'cast_iron',
+ 'thorium': 'brass',
  'magnesium': 'tin',
  'beryllium': 'tin',
  'zirconium': 'wrought_iron',
  'manganese': 'wrought_iron',
- 'molybdenum': 'steel',
- 'neodymium': 'silver',
+ 'molybdenum': 'silver',
+ 'neodymium': 'copper',
  'vanadium': 'wrought_iron',
  'hastelloy': 'nickel',
  'high_speed_steel': 'steel',
@@ -121,9 +121,10 @@ PROSPECTING_SHAPES = dict(invar='wrought_iron', titanium='red_steel',
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
 PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
-# TFC's ranges wash out these dark materials and their source identity.
-# Preserve their original values while retaining the reference geometry.
-SOURCE_RANGE = {'compressed_iron', 'naquadah', 'neutronium'}
+# TFC's ranges wash out these dark, bright, or high-chroma materials and
+# their source identity. Preserve the original values with the base geometry.
+SOURCE_RANGE = {'compressed_iron', 'ferroboron', 'awakened_draconium',
+                'naquadah', 'neutronium'}
 
 # Raw items and block overlays are maintained directly in the assets.
 AD_ASTRA_ORES = {'desh', 'ostrum', 'calorite'}
