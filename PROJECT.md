@@ -131,7 +131,7 @@ Expected Result: 通常の54金属とは別の中間アイテムとして存在�
 
 TFC標準のCrucible、鋳型、Anvil、Welding、Heatingを用いる。各金属に通常のIngot MoldとFire Ingot Moldによる鋳造を実装し、鋳型破損率はそれぞれ10%、1%とする。金床加工でsheet・rod、溶接でdouble ingot・double sheetを製造する。一般金属は融点の60%を鍛造可能、80%を溶接可能の基準温度とし、TFCの熱・鍛冶判定を用いる。Draconium系は鍛造1200℃、溶接1600℃とする。
 
-地面に落としたWrought Iron Double Ingot 1個をLycheeの爆発加工（`lychee:item_exploding`）でCompressed Iron Ingot 1個にする。Compressed Ironの全形状は1535℃で溶融Wrought Iron（`tfc:metal/wrought_iron`）になり、溶融量は各形状の規定量とする。
+地面に落としたWrought Iron Double Ingot 1個をLycheeの爆発加工（`lychee:item_exploding`）でCompressed Iron Ingot 1個にする。Wrought Ironの全形状はTFC本体と同じく1535℃で溶融Cast Iron（`tfc:metal/cast_iron`）になる。Compressed Ironの全形状は1535℃で溶融Wrought Iron（`tfc:metal/wrought_iron`）になり、溶融量は各形状の規定量とする。
 
 合金配合は次のとおりとする。パーセンテージは溶融金属の割合であり、示された範囲内で合金化する。
 

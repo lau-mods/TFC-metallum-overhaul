@@ -122,7 +122,9 @@ public final class MetalDataProvider implements DataProvider {
         JsonObject json = tfcConditioned(metal);
         json.addProperty("type", "tfc:heating");
         json.add("ingredient", itemIngredient(item));
-        json.add("result_fluid", fluid("id", metal.fluid(), amount));
+        // TFC remelts wrought iron into cast iron, including forged parts.
+        TfcMetal output = metal == TfcMetal.WROUGHT_IRON ? TfcMetal.CAST_IRON : metal;
+        json.add("result_fluid", fluid("id", output.fluid(), amount));
         json.addProperty("temperature", metal.meltingPoint());
         return json;
     }

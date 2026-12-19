@@ -416,6 +416,27 @@ public final class TFCMMetalGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
+    public static void ironFormsMeltIntoCorrectFluids(GameTestHelper helper) {
+        helper.succeedIf(() -> {
+            for (var entry : Map.of("wrought_iron", "cast_iron", "compressed_iron", "wrought_iron").entrySet()) {
+                String suffix = "/" + entry.getKey();
+                ResourceLocation expected = ResourceLocation.parse("tfc:metal/" + entry.getValue());
+                int checked = 0;
+                for (var holder : helper.getLevel().getRecipeManager().getRecipes()) {
+                    ResourceLocation id = holder.id();
+                    if (!id.getNamespace().equals("tfcm") || !id.getPath().startsWith("heating/metal/")
+                            || !id.getPath().endsWith(suffix)) continue;
+                    require(holder.value() instanceof HeatingRecipe heating && heating.getTemperature() == 1535
+                            && BuiltInRegistries.FLUID.getKey(heating.getDisplayOutputFluid().getFluid()).equals(expected),
+                            id + " should melt into " + expected + " at 1535 C");
+                    checked++;
+                }
+                require(checked >= 20, "Missing iron forms for " + entry.getKey());
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
     public static void compressedIronFromExplosion(GameTestHelper helper) {
         var level = helper.getLevel();
         var pos = helper.absolutePos(new BlockPos(1, 1, 1)).getCenter();
