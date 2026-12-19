@@ -5,8 +5,7 @@ public enum ProcessingForm {
     CHUNKS("chunks"),
     DIRTY_DUST("dirty_dust"),
     POWDER("powder"),
-    PELLET("pellet"),
-    BRIQUET("briquet");
+    PELLET("pellet");
 
     private final String id;
 

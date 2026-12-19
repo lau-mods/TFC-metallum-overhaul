@@ -14,7 +14,7 @@
     "item": "tfcm:ore_processing/pellet/pyrolusite"
   },
   "result_fluid": {
-    "amount": 20,
+    "amount": 100,
     "id": "tfcm:metal/manganese"
   },
   "temperature": 1246

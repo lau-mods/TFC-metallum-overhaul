@@ -1,0 +1,81 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "native_platinum"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    },
+    {
+      "item": "tfcm:ore_processing/powder/native_platinum"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "tfcm:ore_processing/pellet/native_platinum"
+    }
+  ]
+}

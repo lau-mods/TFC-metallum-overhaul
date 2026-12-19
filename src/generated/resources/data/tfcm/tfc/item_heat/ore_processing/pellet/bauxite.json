@@ -9,7 +9,7 @@
       "metal": "aluminum"
     }
   ],
-  "heat_capacity": 0.28571433,
+  "heat_capacity": 1.4285716,
   "ingredient": {
     "item": "tfcm:ore_processing/pellet/bauxite"
   }

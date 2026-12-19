@@ -14,7 +14,7 @@
     "item": "tfcm:ore_processing/pellet/carobbiite"
   },
   "result_fluid": {
-    "amount": 20,
+    "amount": 100,
     "id": "tfcm:metal/beryllium"
   },
   "temperature": 1287

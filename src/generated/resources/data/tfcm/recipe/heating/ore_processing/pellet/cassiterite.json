@@ -10,7 +10,7 @@
     "item": "tfcm:ore_processing/pellet/cassiterite"
   },
   "result_fluid": {
-    "amount": 20,
+    "amount": 100,
     "id": "tfc:metal/tin"
   },
   "temperature": 230

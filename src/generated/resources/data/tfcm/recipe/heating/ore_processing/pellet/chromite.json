@@ -14,7 +14,7 @@
     "item": "tfcm:ore_processing/pellet/chromite"
   },
   "result_fluid": {
-    "amount": 20,
+    "amount": 100,
     "id": "firmalife:metal/chromium"
   },
   "temperature": 1250

@@ -69,11 +69,12 @@ await scenario(async ({ clients }) => {
   command(client, 'execute if entity @e[type=minecraft:item_frame] run kill @e[type=minecraft:item_frame]');
   command(client, 'fill 30 0 -8 42 0 6 minecraft:smooth_stone');
   command(client, 'fill 30 1 5 42 7 5 minecraft:smooth_stone');
-  const forms = ['rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet', 'briquet'];
+  const forms = ['rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet'];
   for (const [row, series] of ['native_copper', 'native_platinum', 'borax'].entries()) {
-    const stages = series === 'borax' ? forms.slice(0, 4) : forms;
-    for (const [column, form] of stages.entries()) {
-      command(client, `summon minecraft:item_frame ${31 + column * 2} ${6 - row * 2} 4.49 {Facing:2b,Fixed:1b,Item:{id:"tfcm:ore_processing/${form}/${series}",count:1}}`);
+    for (const [column, form] of forms.entries()) {
+      const item = series === 'native_copper' && form === 'powder'
+        ? 'tfc:powder/native_copper' : `tfcm:ore_processing/${form}/${series}`;
+      command(client, `summon minecraft:item_frame ${32 + column * 2} ${6 - row * 2} 4.49 {Facing:2b,Fixed:1b,Item:{id:"${item}",count:1}}`);
     }
   }
   await camera(client, { x: 36.5, y: 4, z: -6, yaw: 0, pitch: 0 });

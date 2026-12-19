@@ -125,8 +125,8 @@ public final class ProcessingDataProvider implements DataProvider {
         files.add(save(output, data, "tfcm/loot_table/ore_processing/dirty_dust/" + series.id(),
                 conditional(series, secondaryWash(series))));
         if (series.recoveryFluid() != null) {
-            addCompression(output, files, series);
-            addHeating(output, files, series);
+            addHeating(output, files, series, ProcessingForm.POWDER, 5);
+            addHeating(output, files, series, ProcessingForm.PELLET, 100);
         }
     }
 
@@ -135,27 +135,6 @@ public final class ProcessingDataProvider implements DataProvider {
         String suffix = grade == null ? series.id() : grade + "_" + series.id();
         files.add(save(output, data, "tfcm/recipe/lychee/ore_processing/crushing/" + suffix,
                 conditional(series, crushing(oreItem(series, grade), item(series, ProcessingForm.ROCKY_CHUNKS), count))));
-    }
-
-    private void addCompression(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series) {
-        files.add(save(output, data, "tfcm/recipe/crafting/ore_processing/pellet/" + series.id(),
-                conditional(series, shapeless(item(series, ProcessingForm.POWDER), 4,
-                        item(series, ProcessingForm.PELLET), 1))));
-        files.add(save(output, data, "tfcm/recipe/crafting/ore_processing/briquet/" + series.id(),
-                conditional(series, shapeless(item(series, ProcessingForm.PELLET), 5,
-                        item(series, ProcessingForm.BRIQUET), 1))));
-        files.add(save(output, data, "tfcm/recipe/crafting/ore_processing/unpack_pellet/" + series.id(),
-                conditional(series, shapeless(item(series, ProcessingForm.PELLET), 1,
-                        item(series, ProcessingForm.POWDER), 4))));
-        files.add(save(output, data, "tfcm/recipe/crafting/ore_processing/unpack_briquet/" + series.id(),
-                conditional(series, shapeless(item(series, ProcessingForm.BRIQUET), 1,
-                        item(series, ProcessingForm.PELLET), 5))));
-    }
-
-    private void addHeating(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series) {
-        addHeating(output, files, series, ProcessingForm.POWDER, 5);
-        addHeating(output, files, series, ProcessingForm.PELLET, 20);
-        addHeating(output, files, series, ProcessingForm.BRIQUET, 100);
     }
 
     private void addHeating(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series,

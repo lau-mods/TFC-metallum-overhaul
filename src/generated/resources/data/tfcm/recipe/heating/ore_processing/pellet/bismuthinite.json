@@ -10,7 +10,7 @@
     "item": "tfcm:ore_processing/pellet/bismuthinite"
   },
   "result_fluid": {
-    "amount": 20,
+    "amount": 100,
     "id": "tfc:metal/bismuth"
   },
   "temperature": 270

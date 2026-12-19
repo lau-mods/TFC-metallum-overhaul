@@ -195,10 +195,9 @@ public final class TFCMAssetIntegrityGameTests {
                         "Small ore heat " + id);
         }
         for (ProcessingSeries series : ProcessingSeries.values()) for (ProcessingForm form : ProcessingForm.values()) {
-            if (form != ProcessingForm.POWDER && form != ProcessingForm.PELLET && form != ProcessingForm.BRIQUET) continue;
+            if (form != ProcessingForm.POWDER && form != ProcessingForm.PELLET) continue;
             ResourceLocation id = ResourceLocation.parse("tfcm:ore_processing/" + form.id() + "/" + series.id());
-            if (BuiltInRegistries.ITEM.containsKey(id) && series.recoveryFluid() != null
-                    && (form == ProcessingForm.POWDER || !series.nonMetal()))
+            if (BuiltInRegistries.ITEM.containsKey(id) && series.recoveryFluid() != null)
                 require(HeatCapability.getDefinition(BuiltInRegistries.ITEM.get(id).getDefaultInstance()) != null,
                         "Processing heat " + id);
         }
@@ -426,14 +425,12 @@ public final class TFCMAssetIntegrityGameTests {
                 require(metal.color() >>> 24 == 0xFF, "Molten " + metal.id() + " tint is not opaque");
                 requireDifferent(items + "metal/plate/" + metal.id() + ".png", items + "metal/sheet/" + metal.id() + ".png");
             }
-            for (String form : new String[] {"pellet", "briquet"}) {
-                require(readJson("assets/tfcm/models/item/ore_processing/" + form + "/borax.json")
-                        .getAsJsonObject("textures").get("layer0").getAsString()
-                        .equals("tfcm:item/ore_processing/" + form + "/borax"), "Model of Borax " + form);
-                for (String series : new String[] {"cinnabar", "cryolite", "graphite", "sulfur"}) {
-                    require(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(
-                            "tfcm:ore_processing/" + form + "/" + series)), "No melting recipe, no " + form + ": " + series);
-                }
+            require(readJson("assets/tfcm/models/item/ore_processing/pellet/borax.json")
+                    .getAsJsonObject("textures").get("layer0").getAsString()
+                    .equals("tfcm:item/ore_processing/pellet/borax"), "Model of Borax pellet");
+            for (String series : new String[] {"cinnabar", "cryolite", "graphite", "sulfur"}) {
+                require(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(
+                        "tfcm:ore_processing/pellet/" + series)), "No melting recipe, no pellet: " + series);
             }
             require(readJson("assets/tfcm/models/item/ore_processing/rock_powder.json").getAsJsonObject("textures")
                     .get("layer0").getAsString().equals("tfcm:item/ore_processing/rock_powder"), "Rock Powder sprite");

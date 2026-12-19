@@ -7,6 +7,7 @@ import java.util.concurrent.CompletableFuture;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import net.claustra01.tfcm.common.processing.ProcessingForm;
 import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -81,6 +82,13 @@ public final class MachineProcessingDataProvider implements DataProvider {
             String byproductB = series == ProcessingSeries.MITHRIL_MATRIX ? "native_silver" : series.byproduct();
             addByproductVariants(output, files, series, "create", "splashing/dirty_dust/" + series.id(),
                     create("splashing", item("dirty_dust", series), powder), byproductB, .005f);
+
+            if (series.hasForm(ProcessingForm.PELLET)) {
+                JsonArray pellet = new JsonArray();
+                pellet.add(stack(item("pellet", series), 1, 1));
+                files.add(save(output, series, "create", "compacting/pellet/" + series.id(),
+                        create("compacting", series.powderItem(), 20, pellet)));
+            }
         }
         for (GemPowder gem : GEM_POWDERS) addGemPowder(output, files, gem);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
@@ -171,10 +179,15 @@ public final class MachineProcessingDataProvider implements DataProvider {
     }
 
     private static JsonObject create(String type, String input, JsonArray results) {
+        return create(type, input, 1, results);
+    }
+
+    private static JsonObject create(String type, String input, int count, JsonArray results) {
         JsonObject recipe = new JsonObject();
         recipe.addProperty("type", "create:" + type);
         JsonArray ingredients = new JsonArray();
-        ingredients.add(ingredient(input));
+        // Create consumes one item per ingredient entry, including repeated inputs in a basin.
+        for (int i = 0; i < count; i++) ingredients.add(ingredient(input));
         recipe.add("ingredients", ingredients);
         recipe.add("results", results);
         // Create 6.0.10: raw-ore crushing and granite milling baseline values.

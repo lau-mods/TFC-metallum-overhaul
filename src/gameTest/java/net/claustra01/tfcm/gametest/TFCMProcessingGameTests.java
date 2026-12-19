@@ -3,7 +3,6 @@ package net.claustra01.tfcm.gametest;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -28,8 +27,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -112,8 +109,8 @@ public final class TFCMProcessingGameTests {
                             "Chromite items must only exist with FirmaLife");
                     if (!firmaLife) continue;
                 }
-                require(TFCMItems.ORE_PROCESSING.get(actual).size() == (expected.nonMetal() && !expected.id().equals("borax") ? 3
-                        : actual.powderItem().startsWith("tfcm:") ? ProcessingForm.values().length : 5),
+                require(TFCMItems.ORE_PROCESSING.get(actual).size() == (expected.recoveryFluid() == null ? 3
+                        : actual.powderItem().startsWith("tfcm:") ? 5 : 4),
                         "Missing processing form for " + expected.id());
             }
         });
@@ -220,18 +217,41 @@ public final class TFCMProcessingGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void pelletAndBriquetCompressionPreservesAmounts(GameTestHelper helper) {
+    public static void pelletCompactingPreservesAmounts(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            ProcessingSeries series = ProcessingSeries.NATIVE_COPPER;
-            checkCraft(helper, "pellet", series, ProcessingForm.POWDER, 4, ProcessingForm.PELLET, 1);
-            checkCraft(helper, "briquet", series, ProcessingForm.PELLET, 5, ProcessingForm.BRIQUET, 1);
-            checkCraft(helper, "unpack_pellet", series, ProcessingForm.PELLET, 1, ProcessingForm.POWDER, 4);
-            checkCraft(helper, "unpack_briquet", series, ProcessingForm.BRIQUET, 1, ProcessingForm.PELLET, 5);
-            checkHeating(helper, series, ProcessingForm.PELLET, 20, "tfc:metal/copper");
-            checkHeating(helper, series, ProcessingForm.BRIQUET, 100, "tfc:metal/copper");
+            boolean create = ModList.get().isLoaded("create");
+            boolean firmaLife = ModList.get().isLoaded("firmalife");
+            for (ExpectedSeries expected : EXPECTED) {
+                String name = expected.id();
+                for (String old : List.of("pellet", "unpack_pellet", "briquet", "unpack_briquet")) {
+                    require(!recipePresent(helper, "crafting/ore_processing/" + old + "/" + name),
+                            "Obsolete crafting recipe for " + old + "/" + name);
+                }
+                require(!BuiltInRegistries.ITEM.containsKey(id("ore_processing/briquet/" + name))
+                        && !recipePresent(helper, "heating/ore_processing/briquet/" + name),
+                        "Obsolete briquet for " + name);
+                String path = "compat/create/compacting/pellet/" + name;
+                boolean enabled = expected.recoveryFluid() != null && (!name.equals("chromite") || firmaLife);
+                require(recipePresent(helper, path) == (create && enabled), "Wrong compacting availability for " + name);
+                if (!enabled) continue;
+                JsonObject compacting = resource("data/tfcm/recipe/" + path + ".json");
+                JsonArray inputs = compacting.getAsJsonArray("ingredients");
+                require(compacting.get("type").getAsString().equals("create:compacting") && inputs.size() == 20,
+                        "Expected 20 inputs for compacting " + name);
+                for (var input : inputs) {
+                    require(input.getAsJsonObject().get("item").getAsString().equals(processingItem("powder", name)),
+                            "Wrong powder for " + name);
+                }
+                JsonArray results = compacting.getAsJsonArray("results");
+                require(results.size() == 1 && results.get(0).getAsJsonObject().get("count").getAsInt() == 1
+                        && results.get(0).getAsJsonObject().get("id").getAsString().equals(processingItem("pellet", name)),
+                        "Expected one pellet for " + name);
+                checkHeating(helper, ProcessingSeries.valueOf(name.toUpperCase()), ProcessingForm.PELLET, 100,
+                        expected.recoveryFluid());
+            }
             require(ProcessingSeries.BAUXITE.recoveryTemperature() == 660,
                     "Bauxite recovery temperature differs from aluminum's melting point");
-            for (ProcessingForm form : List.of(ProcessingForm.POWDER, ProcessingForm.PELLET, ProcessingForm.BRIQUET)) {
+            for (ProcessingForm form : List.of(ProcessingForm.POWDER, ProcessingForm.PELLET)) {
                 HeatingRecipe aluminum = (HeatingRecipe) recipe(helper,
                         "heating/ore_processing/" + form.id() + "/bauxite");
                 require(aluminum.getTemperature() == 660, "Wrong bauxite heating temperature for " + form.id());
@@ -254,8 +274,6 @@ public final class TFCMProcessingGameTests {
                 require(BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(processingItem("powder", expected.id()))),
                         "Non-metal Powder item is missing: " + expected.id());
                 require(recipePresent(helper, "heating/ore_processing/pellet/" + expected.id())
-                        == expected.id().equals("borax")
-                        && recipePresent(helper, "heating/ore_processing/briquet/" + expected.id())
                         == expected.id().equals("borax"),
                         "Non-metal compressed form heating is wrong: " + expected.id());
                 require(recipePresent(helper, "heating/ore_processing/powder/" + expected.id())
@@ -264,8 +282,7 @@ public final class TFCMProcessingGameTests {
             require(BuiltInRegistries.FLUID.containsKey(ResourceLocation.parse("tfcm:metal/boron")),
                     "Borax recovery fluid tfcm:metal/boron is not registered");
             checkHeating(helper, ProcessingSeries.BORAX, ProcessingForm.POWDER, 5, "tfcm:metal/boron");
-            checkHeating(helper, ProcessingSeries.BORAX, ProcessingForm.PELLET, 20, "tfcm:metal/boron");
-            checkHeating(helper, ProcessingSeries.BORAX, ProcessingForm.BRIQUET, 100, "tfcm:metal/boron");
+            checkHeating(helper, ProcessingSeries.BORAX, ProcessingForm.PELLET, 100, "tfcm:metal/boron");
         });
     }
 
@@ -327,19 +344,10 @@ public final class TFCMProcessingGameTests {
                 }
                 if (expected.recoveryFluid() != null) {
                     checkHeating(helper, series, ProcessingForm.POWDER, 5, expected.recoveryFluid());
-                }
-                if (expected.recoveryFluid() == null) {
-                    require(!recipePresent(helper, "crafting/ore_processing/pellet/" + expected.id())
-                            && !recipePresent(helper, "heating/ore_processing/pellet/" + expected.id())
-                            && !recipePresent(helper, "heating/ore_processing/briquet/" + expected.id()),
-                            "Series without a melt has compressed forms: " + expected.id());
+                    checkHeating(helper, series, ProcessingForm.PELLET, 100, expected.recoveryFluid());
                 } else {
-                    checkCraft(helper, "pellet", series, ProcessingForm.POWDER, 4, ProcessingForm.PELLET, 1);
-                    checkCraft(helper, "briquet", series, ProcessingForm.PELLET, 5, ProcessingForm.BRIQUET, 1);
-                    checkCraft(helper, "unpack_pellet", series, ProcessingForm.PELLET, 1, ProcessingForm.POWDER, 4);
-                    checkCraft(helper, "unpack_briquet", series, ProcessingForm.BRIQUET, 1, ProcessingForm.PELLET, 5);
-                    checkHeating(helper, series, ProcessingForm.PELLET, 20, expected.recoveryFluid());
-                    checkHeating(helper, series, ProcessingForm.BRIQUET, 100, expected.recoveryFluid());
+                    require(!recipePresent(helper, "heating/ore_processing/pellet/" + expected.id()),
+                            "Series without a melt has pellet heating: " + expected.id());
                 }
             }
             checkDirtyPile(helper);
@@ -463,21 +471,6 @@ public final class TFCMProcessingGameTests {
         require(result.getCount() == count && result.is(BuiltInRegistries.ITEM.get(
                 id("ore_processing/rocky_chunks/" + series))), "Wrong Rocky Chunk output for " + suffix);
         drops.getFirst().discard();
-    }
-
-    private static void checkCraft(GameTestHelper helper, String recipeName, ProcessingSeries series,
-            ProcessingForm inputForm, int inputCount, ProcessingForm outputForm, int outputCount) {
-        CraftingRecipe recipe = (CraftingRecipe) recipe(helper,
-                "crafting/ore_processing/" + recipeName + "/" + series.id());
-        List<ItemStack> items = new ArrayList<>();
-        for (int i = 0; i < inputCount; i++) items.add(stack(series, inputForm));
-        int width = inputCount > 4 ? 3 : inputCount > 1 ? 2 : 1;
-        while (items.size() < width * width) items.add(ItemStack.EMPTY);
-        CraftingInput input = CraftingInput.of(width, width, items);
-        require(recipe.matches(input, helper.getLevel()), "Compression recipe does not match: " + recipeName);
-        ItemStack result = recipe.assemble(input, helper.getLevel().registryAccess());
-        require(result.is(stack(series, outputForm).getItem()) && result.getCount() == outputCount,
-                "Compression recipe has the wrong amount: " + recipeName);
     }
 
     private static void checkHeating(GameTestHelper helper, ProcessingSeries series, ProcessingForm form,

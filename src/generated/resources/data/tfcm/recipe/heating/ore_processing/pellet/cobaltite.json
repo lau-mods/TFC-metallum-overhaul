@@ -14,7 +14,7 @@
     "item": "tfcm:ore_processing/pellet/cobaltite"
   },
   "result_fluid": {
-    "amount": 20,
+    "amount": 100,
     "id": "tfcm:metal/cobalt"
   },
   "temperature": 1700

@@ -123,7 +123,7 @@ public enum ProcessingSeries {
         return nonMetal;
     }
 
-    /** Powder, Pellet and Briquet only exist for series that melt into a metal. */
+    /** Only series with a recovery fluid have metal powder and pellet forms. */
     public boolean hasForm(ProcessingForm form) {
         return recoveryFluid != null || form == ProcessingForm.ROCKY_CHUNKS || form == ProcessingForm.CHUNKS
                 || form == ProcessingForm.DIRTY_DUST;

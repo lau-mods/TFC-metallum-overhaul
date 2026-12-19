@@ -132,7 +132,7 @@ AD_ASTRA_METALS = {*AD_ASTRA_ORES, 'etrium'}
 NEOTERIC_METALS = {'ferroboron', 'tough_alloy', 'zircaloy', 'hsla_steel', 'super_alloy',
                    'neutronium', 'extreme_alloy', 'high_carbon'}
 MATERIAL_FORMS = STANDARD | EXTENDED | {'plate', 'dust', 'nugget'}
-PROCESSING_FORMS = ('rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet', 'briquet')
+PROCESSING_FORMS = ('rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet')
 
 
 def animate_metal(shape, source, smooth_ingot, rotate):
@@ -383,7 +383,7 @@ def build_recipes(image):
             shape=ref(f'washing/sand_pile/{name}.png');colors=ref(f'tfc/sand/{name}.png')
         else:
             colors=ores[name]
-            shape=ref('tfc/powder/graphite.png') if form=='powder' else ref(f'washing/{form}_{"chromium" if form in ("pellet","briquet") else "graphite"}.png')
+            shape=ref('tfc/powder/graphite.png') if form=='powder' else ref(f'washing/{form}_{"chromium" if form=="pellet" else "graphite"}.png')
             if form=='rocky_chunks':
                 overlay=image(project(processing/'rocky_chunks/rock_overlay.png'))
                 options['fixed']=[i for i,p in enumerate(pixels(overlay)) if p[3]]

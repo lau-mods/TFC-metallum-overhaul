@@ -10,7 +10,7 @@
     "item": "tfcm:ore_processing/pellet/sphalerite"
   },
   "result_fluid": {
-    "amount": 20,
+    "amount": 100,
     "id": "tfc:metal/zinc"
   },
   "temperature": 420

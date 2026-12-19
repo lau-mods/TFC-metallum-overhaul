@@ -304,7 +304,7 @@
       "acId": "AC-F015-002",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "pelletandbriquetcompressionpreservesamounts"
+      "name": "pelletcompactingpreservesamounts"
     },
     {
       "acId": "AC-F015-003",
