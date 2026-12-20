@@ -100,6 +100,11 @@ public enum ToolMetal implements RegistryMetal {
     private record ToolTier(int level, int uses, float speed, float attackDamageBonus, int enchantmentValue,
             Metal metal) implements LevelTier {
         @Override
+        public String toString() {
+            return Integer.toString(level);
+        }
+
+        @Override
         public int getUses() {
             return uses;
         }
