@@ -77,7 +77,7 @@ public final class MetalDataProvider implements DataProvider {
         for (TfcMetal metal : TfcMetal.values()) addTfcMetalForms(output, files, metal);
         addCollectionTags(output, files);
         addNeotericTags(output, files, Metal.EXTREME_ALLOY, "extreme");
-        addNeotericTags(output, files, Metal.HIGH_CARBON, "hard_carbon");
+        addNeotericTags(output, files, Metal.HARD_CARBON, Metal.HARD_CARBON.id());
         addSpecialRecipes(output, files);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
@@ -682,9 +682,11 @@ public final class MetalDataProvider implements DataProvider {
     }
 
     private void addNeotericTags(CachedOutput output, List<CompletableFuture<?>> files, Metal metal, String alias) {
-        for (MetalForm form : List.of(MetalForm.INGOT, MetalForm.DUST, MetalForm.PLATE)) {
-            files.add(save(output, "c/tags/item/" + form.tag() + "/" + alias,
-                    optionalMetalItemTag(metal, form)));
+        if (!alias.equals(metal.id())) {
+            for (MetalForm form : List.of(MetalForm.INGOT, MetalForm.DUST, MetalForm.PLATE)) {
+                files.add(save(output, "c/tags/item/" + form.tag() + "/" + alias,
+                        optionalMetalItemTag(metal, form)));
+            }
         }
         JsonObject molten = conditioned(metal);
         JsonArray values = new JsonArray();
@@ -692,7 +694,7 @@ public final class MetalDataProvider implements DataProvider {
         values.add(ContentConditions.optional("tfcm:metal/flowing_" + metal.id()));
         molten.add("values", values);
         files.add(save(output, "c/tags/fluid/" + alias, molten));
-        files.add(save(output, "c/tags/fluid/molten_" + alias, molten));
+        if (!alias.equals(metal.id())) files.add(save(output, "c/tags/fluid/molten_" + alias, molten));
     }
 
     // Tag loading ignores resource conditions. Keep other mods' ingots and dusts

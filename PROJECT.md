@@ -102,11 +102,11 @@ Expected Result: 依存関係の不一致として明確に拒否される。旧
 | `super_alloy` | 5 | 1800 | — |
 | `neutronium` | 7 | 3000 | — |
 | `extreme_alloy` | 6 | 2000 | — |
-| `high_carbon` | 5 | 1600 | — |
+| `hard_carbon` | 5 | 1600 | — |
 
 Desh、Ostrum、Calorite、EtriumはAd Astra由来の架空金属として常設する。比熱は4種とも `0.008571429` とし、レア度は順にUncommon、Rare、Rare、Epicとする。Ad AstraのIngotから採ったRGB色見本を既存のTFC明度補正に使う。登録と加工はTFCM内で行う。
 
-Ferroboron、Tough Alloy、Zircaloy、HSLA Steel、Super Alloy、Neutroniumの鍛造tierと融点はTFCM 1.5.1に従う。Extreme AlloyとHigh Carbonも含め、比熱は各 `0.008571429` とする。
+Ferroboron、Tough Alloy、Zircaloy、HSLA Steel、Super Alloy、Neutroniumの鍛造tierと融点はTFCM 1.5.1に従う。Extreme AlloyとHard Carbonも含め、比熱は各 `0.008571429` とする。
 
 全金属の基本形状は `ingot`、`double_ingot`、`sheet`、`double_sheet`、`rod`、metal block、block slab、block stairsの8種とする。通常のアイテムIDは `tfcm:metal/<form>/<metal>`、ブロックIDは `tfcm:metal/block/<metal>`、スラブと階段は `<metal>_slab` と `<metal>_stairs` を使用する。高炭素中間素材 `tfcm:metal/ingot/high_carbon_tungsten_steel` を別途登録する。
 
@@ -151,7 +151,7 @@ TFC標準のCrucible、鋳型、Anvil、Welding、Heatingを用いる。各金�
 | Solder | Antimony 40–60%、Bismuth 20–40%、Tin 20–40% |
 | Andesite Alloy | Molten Andesite 89–91%、Zinc 9–11%、またはTin 9–11% |
 
-Molten Andesiteを独立流体として登録し、TFCのLoose Andesite 1個を1300℃で90 mBに溶融する。これをZincまたはTin 10 mBと混合してAndesite Alloy 100 mBを得る。表に合金配合のない特殊金属について、独自の合成レシピは追加しない。NuclearCraft: Neotericとの連携には共通タグを用いる。Neutroniumは `c:ingots/neutronium` を共有し、Extreme AlloyとHigh CarbonのIngot、Dust、Plate、溶融流体は、それぞれNeotericの `extreme`、`hard_carbon` 名の共通タグにも含める。
+Molten Andesiteを独立流体として登録し、TFCのLoose Andesite 1個を1300℃で90 mBに溶融する。これをZincまたはTin 10 mBと混合してAndesite Alloy 100 mBを得る。表に合金配合のない特殊金属について、独自の合成レシピは追加しない。NuclearCraft: Neotericとの連携には共通タグを用いる。Neutroniumは `c:ingots/neutronium` を共有し、Hard Carbonは `hard_carbon`、Extreme Alloyは `extreme` の共通タグでIngot、Dust、Plate、溶融流体を共有する。
 
 金属固有のHeatingは、インゴット、ダブルインゴット、sheet、double sheet、rod、metal blockおよびF-004・F-005で追加する金属形状を対象とする。流体量は投入アイテムに含まれる金属量と整合させる。
 
@@ -973,7 +973,7 @@ Signalum、Lumium、Enderiumの金属値はTFC Metallum U 1.0.8に従う。比�
 
 54金属の溶融流体とバケツのtintは元Ingotの不透明画素の平均RGBとする。IGは保存済みの色見本を等重みで平均する。
 
-Ferroboron、Tough Alloy、Zircaloy、HSLA Steel、Super Alloy、Neutronium、Extreme Alloy、High CarbonはNuclearCraft: Neoteric 1.3.14のIngotを色見本とする。Neutroniumの17アイテム形状、メッキブロック、TFCのSmooth表示は、Ingotの4フレームを各2 tickで再生する。
+Ferroboron、Tough Alloy、Zircaloy、HSLA Steel、Super Alloy、Neutronium、Extreme Alloy、Hard CarbonはNuclearCraft: Neoteric 1.3.14のIngotを色見本とする。Neutroniumの17アイテム形状、メッキブロック、TFCのSmooth表示は、Ingotの4フレームを各2 tickで再生する。
 
 金属ごとの色は既存アセットの金属色を利用し、TFCの道具・形状では木柄や革部品等の非金属部分を保つ。Plate、Nugget、Dust、Mining Hammer、Quarry Hammerに不足するアセットは、使用可能な既存素材の再構成または新規制作によって用意する。アセットの存在を理由にゲーム上の新機能を創作しない。
 

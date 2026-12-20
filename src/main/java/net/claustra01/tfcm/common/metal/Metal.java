@@ -58,7 +58,7 @@ public enum Metal {
     SUPER_ALLOY(5, 1800, false, 0xFF62595C, 0.008571429f, Rarity.EPIC),
     NEUTRONIUM(7, 3000, false, 0xFF120E1A, 0.008571429f, Rarity.EPIC),
     EXTREME_ALLOY(6, 2000, false, 0xFF531D38, 0.008571429f, Rarity.EPIC),
-    HIGH_CARBON(5, 1600, false, 0xFF0E3051, 0.008571429f, Rarity.RARE);
+    HARD_CARBON(5, 1600, false, 0xFF0E3051, 0.008571429f, Rarity.RARE);
 
     private final String id;
     private final int forgingTier;

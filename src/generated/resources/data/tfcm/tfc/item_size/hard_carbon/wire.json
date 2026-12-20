@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "hard_carbon"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:metal/wire/hard_carbon"
+  },
+  "size": "small",
+  "weight": "light"
+}

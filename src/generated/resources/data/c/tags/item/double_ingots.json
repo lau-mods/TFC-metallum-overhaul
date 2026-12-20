@@ -213,7 +213,7 @@
       "required": false
     },
     {
-      "id": "#c:double_ingots/high_carbon",
+      "id": "#c:double_ingots/hard_carbon",
       "required": false
     }
   ]

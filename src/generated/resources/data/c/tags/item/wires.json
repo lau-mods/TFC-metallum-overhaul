@@ -213,7 +213,7 @@
       "required": false
     },
     {
-      "id": "#c:wires/high_carbon",
+      "id": "#c:wires/hard_carbon",
       "required": false
     },
     "#c:wires/bismuth",

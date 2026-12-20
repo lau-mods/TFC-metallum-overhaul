@@ -200,4 +200,4 @@
 
 - Desh、Ostrum、Calorite、EtriumはAd Astra 1.21.1のIngotから抽出したRGB色見本を使用する。Desh、Ostrum、Caloriteの鉱石ブロック用overlayと原石itemのPNGは手動管理し、再生成しない。加工品の色は手動管理の鉱石ブロック用overlay `src/main/resources/assets/tfcm/textures/block/ore/<ore>.png` から採る。Etriumは金属素材として登録する。
 
-- NuclearCraft: Neoteric 1.3.14のIngotをFerroboron、Tough Alloy、Zircaloy、HSLA Steel、Super Alloy、Neutronium、Extreme Alloy、High Carbonの色見本とする。Extreme Alloyは `extreme.png`、High Carbonは `hard_carbon.png` を使う。NeutroniumはBlack Steel形状と原色の明度を使い、17アイテム形状、メッキブロック、TFC Smoothを4フレーム・各2 tickでアニメーションさせる。Nuggetはフレームごとに回転する。
+- NuclearCraft: Neoteric 1.3.14のIngotをFerroboron、Tough Alloy、Zircaloy、HSLA Steel、Super Alloy、Neutronium、Extreme Alloy、Hard Carbonの色見本とする。Extreme Alloyは `extreme.png`、Hard Carbonは `hard_carbon.png` を使う。NeutroniumはBlack Steel形状と原色の明度を使い、17アイテム形状、メッキブロック、TFC Smoothを4フレーム・各2 tickでアニメーションさせる。Nuggetはフレームごとに回転する。

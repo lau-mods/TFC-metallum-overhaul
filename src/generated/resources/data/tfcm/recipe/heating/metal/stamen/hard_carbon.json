@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "hard_carbon"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:metal/stamen/hard_carbon"
+  },
+  "result_fluid": {
+    "amount": 25,
+    "id": "tfcm:metal/hard_carbon"
+  },
+  "temperature": 1600
+}

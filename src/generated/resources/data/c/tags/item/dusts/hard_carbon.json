@@ -2,12 +2,12 @@
   "neoforge:conditions": [
     {
       "type": "tfcm:metal_enabled",
-      "metal": "high_carbon"
+      "metal": "hard_carbon"
     }
   ],
   "values": [
     {
-      "id": "tfcm:metal/dust/high_carbon",
+      "id": "tfcm:metal/dust/hard_carbon",
       "required": false
     }
   ]

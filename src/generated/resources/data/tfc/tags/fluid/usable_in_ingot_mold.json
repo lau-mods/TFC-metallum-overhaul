@@ -213,7 +213,7 @@
       "required": false
     },
     {
-      "id": "tfcm:metal/high_carbon",
+      "id": "tfcm:metal/hard_carbon",
       "required": false
     }
   ]

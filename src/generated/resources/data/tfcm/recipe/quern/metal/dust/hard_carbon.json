@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "hard_carbon"
+    }
+  ],
+  "type": "tfc:quern",
+  "ingredient": {
+    "tag": "c:ingots/hard_carbon"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfcm:metal/dust/hard_carbon"
+  }
+}

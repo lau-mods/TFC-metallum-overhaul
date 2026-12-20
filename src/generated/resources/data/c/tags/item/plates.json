@@ -213,7 +213,7 @@
       "required": false
     },
     {
-      "id": "#c:plates/high_carbon",
+      "id": "#c:plates/hard_carbon",
       "required": false
     },
     "#c:plates/bismuth",

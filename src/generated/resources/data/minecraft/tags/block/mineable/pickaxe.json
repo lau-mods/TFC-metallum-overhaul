@@ -637,15 +637,15 @@
       "required": false
     },
     {
-      "id": "tfcm:metal/block/high_carbon",
+      "id": "tfcm:metal/block/hard_carbon",
       "required": false
     },
     {
-      "id": "tfcm:metal/block/high_carbon_slab",
+      "id": "tfcm:metal/block/hard_carbon_slab",
       "required": false
     },
     {
-      "id": "tfcm:metal/block/high_carbon_stairs",
+      "id": "tfcm:metal/block/hard_carbon_stairs",
       "required": false
     },
     {

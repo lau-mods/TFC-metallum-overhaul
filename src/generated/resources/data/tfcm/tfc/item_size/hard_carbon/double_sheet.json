@@ -1,0 +1,13 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "hard_carbon"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:metal/double_sheet/hard_carbon"
+  },
+  "size": "large",
+  "weight": "heavy"
+}

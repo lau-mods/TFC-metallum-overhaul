@@ -75,7 +75,7 @@ METAL_BASES = {'compressed_iron': 'wrought_iron',
  'super_alloy': 'steel',
  'neutronium': 'black_steel',
  'extreme_alloy': 'black_steel',
- 'high_carbon': 'black_steel',
+ 'hard_carbon': 'black_steel',
  'chromium': 'steel',
  'stainless_steel': 'steel',
  'bismuth_bronze': 'bismuth_bronze',
@@ -130,7 +130,7 @@ SOURCE_RANGE = {'compressed_iron', 'ferroboron', 'awakened_draconium',
 AD_ASTRA_ORES = {'desh', 'ostrum', 'calorite'}
 AD_ASTRA_METALS = {*AD_ASTRA_ORES, 'etrium'}
 NEOTERIC_METALS = {'ferroboron', 'tough_alloy', 'zircaloy', 'hsla_steel', 'super_alloy',
-                   'neutronium', 'extreme_alloy', 'high_carbon'}
+                   'neutronium', 'extreme_alloy', 'hard_carbon'}
 MATERIAL_FORMS = STANDARD | EXTENDED | {'plate', 'dust', 'nugget'}
 PROCESSING_FORMS = ('rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet')
 

@@ -213,7 +213,7 @@
       "required": false
     },
     {
-      "id": "tfcm:metal/block/high_carbon_stairs",
+      "id": "tfcm:metal/block/hard_carbon_stairs",
       "required": false
     }
   ]
