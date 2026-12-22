@@ -126,10 +126,12 @@ public final class TFCMWorldgenGameTests {
                         density: 0.4
                         size: 12
                         rocks: [basalt, granite]
-                        tier: {poor: 7, normal: 3}
+                        tier: {poor: 3, normal: 1}
                         blocks:
                           - block: tfcm:ore/{tier}_native_platinum/{rock}
-                            weight: 2
+                            weight: 0.5
+                          - block: minecraft:iron_ore
+                            weight: 0.5
                         indicator:
                           block: tfcm:ore/small_native_platinum
                           rarity: 14
@@ -185,8 +187,8 @@ public final class TFCMWorldgenGameTests {
                     weights.add(output.getSecond() - previous);
                     previous = output.getSecond();
                 }
-                require(weights.equals(List.of(14.0, 6.0)),
-                        "Block and tier weights were not multiplied");
+                require(weights.equals(List.of(0.375, 0.125, 0.5)),
+                        "Tier expansion changed the relative weight of a fixed block");
             }
             require(cluster.config().indicator().isPresent()
                     && cluster.config().indicator().get().rarity() == 14
@@ -232,6 +234,7 @@ public final class TFCMWorldgenGameTests {
                         tier: {poor: 7, normal: 3}
                         blocks:
                           - block: tfcm:ore/{tier}_native_platinum/{rock}
+                          - block: minecraft:iron_ore
                         indicator:
                           block: tfcm:ore/small_native_platinum
                           rarity: 14
@@ -268,12 +271,14 @@ public final class TFCMWorldgenGameTests {
                     "Vein values were not taken from the YAML");
             require(items(graded.rocks()).equals(List.of("tfc:rock/raw/basalt", "tfc:rock/raw/granite")),
                     "Rocks were not shown in YAML order");
-            require(graded.ores().size() == 2
+            require(graded.ores().size() == 3
                     && items(graded.ores().get(0).stacks()).equals(List.of("tfcm:ore/poor_native_platinum"))
                     && items(graded.ores().get(1).stacks()).equals(List.of("tfcm:ore/normal_native_platinum")),
                     "Each grade should have one ore item across both hosts");
-            require(Math.abs(graded.ores().get(0).chance() - .7F) < 1e-6
-                    && Math.abs(graded.ores().get(1).chance() - .3F) < 1e-6, "Tier weights were not normalized");
+            require(Math.abs(graded.ores().get(0).chance() - .35F) < 1e-6
+                    && Math.abs(graded.ores().get(1).chance() - .15F) < 1e-6
+                    && Math.abs(graded.ores().get(2).chance() - .5F) < 1e-6,
+                    "Displayed tier chances did not preserve the configured block weights");
             require(graded.indicator().isPresent()
                     && items(graded.indicator().get().stacks()).equals(List.of("tfcm:ore/small_native_platinum"))
                     && graded.indicator().get().rarity() == 14 && graded.indicator().get().depth() == 35

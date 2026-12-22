@@ -860,7 +860,7 @@ config/tfcm/end.yaml
 
 - `veins`：鉱脈定義の配列。各項目に一意の `id` と空白以外の文字を含む文字列 `name` を必ず指定する。
 - `blocks`：1個以上の `{block, weight}` の配列。`weight` の既定値は1、0超の有限値とする。
-- `{rock}`、`{tier}`：母岩名・品位を置換するテンプレート。`tier` は品位から正の整数weightへの対応表とする。
+- `{rock}`、`{tier}`：母岩名・品位を置換するテンプレート。`tier` は品位から正の整数weightへの対応表とする。品位の比率に応じて各blockのweightを分配し、展開前後で合計を維持する。
 - `rocks`：置換対象の岩石またはブロック。Overworldでは必須、NetherではNetherrack、EndではEnd Stoneを既定にする。
 - `type`：`tfc:cluster_vein`、`tfc:disc_vein`、`tfc:kaolin_disc_vein`、`tfc:pipe_vein`。
 - `ymin`、`ymax`、`rarity`、`density`、`size`、`height`、`radius`、`min_skew`、`max_skew`、`min_slant`、`max_slant`、`sign`、`random_name`、`seed`、`project`、`project_offset`、`near_lava`。

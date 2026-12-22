@@ -255,12 +255,13 @@ public final class YamlWorldgenLoader {
         String rockName = ResourceLocation.parse(rock).getPath();
         rockName = rockName.substring(rockName.lastIndexOf('/') + 1);
         List<WeightedBlock> result = new ArrayList<>();
+        double tierTotal = tiers.values().stream().mapToDouble(Integer::doubleValue).sum();
         for (WeightedBlock weighted : blocks) {
             String withRock = weighted.block().replace("{rock}", rockName);
             if (withRock.contains("{tier}")) {
                 require(!tiers.isEmpty(), "{tier} used without tier weights");
                 tiers.forEach((tier, weight) -> result.add(new WeightedBlock(
-                        withRock.replace("{tier}", tier), weighted.weight() * weight)));
+                        withRock.replace("{tier}", tier), weighted.weight() * (weight / tierTotal))));
             } else {
                 result.add(new WeightedBlock(withRock, weighted.weight()));
             }
