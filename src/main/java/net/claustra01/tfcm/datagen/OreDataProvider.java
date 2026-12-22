@@ -111,8 +111,10 @@ public final class OreDataProvider implements DataProvider {
             String small = "small_" + ore.id();
             files.add(save(output, assets, "tfcm/models/item/ore/" + small,
                     generatedModel("tfcm:item/ore/" + small)));
-            files.add(save(output, assets, "tfcm/models/block/groundcover/" + ore.id(),
-                    indicators.model(ore.id(), "tfcm:item/ore/normal_" + ore.id())));
+            if (!IndicatorModels.BUNDLED_MODELS.contains(ore.id())) {
+                files.add(save(output, assets, "tfcm/models/block/groundcover/" + ore.id(),
+                        indicators.model(ore.id(), "tfcm:item/ore/normal_" + ore.id())));
+            }
             files.add(save(output, assets, "tfcm/blockstates/ore/" + small, smallBlockState(ore.id())));
             files.add(save(output, data, "tfcm/loot_table/blocks/ore/" + small,
                     blockLoot("tfcm:ore/" + small, ore.id(), false)));

@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import javax.imageio.ImageIO;
 
@@ -36,37 +37,32 @@ final class IndicatorModels {
         }
     }
 
+    // TFC-IE Crossover and Metallum U models are shipped directly in assets/tfcm/models/block/groundcover.
+    static final Set<String> BUNDLED_MODELS = Set.of("bauxite", "cobaltite", "galena", "monazite", "native_iridium",
+            "native_osmium", "native_platinum", "rutile", "stibnite", "uraninite", "wolframite");
+
     enum Shape {
-        NUGGETS_A(b(5, 0, 6, 8, 2, 9), b(6, 2, 7, 7, 3, 8), b(8, 0, 8, 10, 1, 10), b(9, 0, 5, 11, 2, 7),
-                b(6, 0, 10, 7, 1, 11), b(4, 0, 4, 5, 1, 5)),
-        NUGGETS_B(b(6, 0, 6, 10, 1, 9), b(7, 1, 7, 9, 2, 8), r(7, 0, 9, 9, 1, 12, 'y', 22.5f),
-                b(10, 0, 5, 12, 2, 7), b(4, 0, 8, 6, 1, 9), b(8, 0, 4, 9, 1, 6)),
-        CHUNK_A(b(5, 0, 5, 10, 2, 10), b(6, 2, 6, 9, 3, 8), b(10, 0, 7, 12, 1, 9), b(4, 0, 9, 6, 1, 11)),
-        CHUNK_B(b(4, 0, 6, 8, 2, 10), b(5, 2, 7, 7, 3, 9), b(9, 0, 5, 12, 2, 8), b(9, 0, 9, 11, 1, 11)),
-        BLADES_A(b(6, 0, 7, 9, 2, 10), r(3, 0, 7, 11, 1, 8, 'y', 22.5f), r(5, 0, 9, 12, 1, 10, 'y', -22.5f),
-                r(7, 2, 5, 8, 3, 12, 'y', 22.5f), r(8, 2, 8, 9, 5, 9, 'x', 22.5f)),
-        BLADES_B(b(4, 0, 7, 10, 3, 8), b(6, 0, 8, 12, 2, 10), b(7, 0, 5, 9, 1, 7), b(5, 0, 9, 7, 1, 11)),
-        CUBES_A(b(5, 0, 5, 9, 4, 9), b(9, 0, 8, 12, 3, 11), b(5, 0, 10, 7, 2, 12), b(10, 0, 4, 11, 1, 5)),
-        CUBES_B(b(5, 0, 6, 8, 3, 9), r(7, 0, 7, 10, 3, 10, 'y', 45f), b(9, 0, 4, 11, 2, 6),
-                r(4, 0, 10, 6, 2, 12, 'y', 22.5f)),
-        CUBES_C(b(5, 0, 5, 10, 2, 10), b(6, 2, 6, 9, 4, 9), b(10, 0, 9, 12, 2, 11), b(4, 0, 9, 6, 1, 11)),
-        CRYSTALS_A(b(5, 0, 6, 10, 1, 10), b(6, 1, 7, 8, 6, 9), b(8, 1, 6, 9, 4, 7),
-                r(8, 1, 8, 10, 4, 10, 'x', 22.5f), r(5, 1, 7, 6, 3, 8, 'z', 22.5f), b(10, 0, 10, 11, 2, 11)),
-        CRYSTALS_B(b(6, 0, 6, 10, 1, 10), b(7, 1, 7, 9, 5, 9), r(7, 1, 9, 9, 4, 11, 'x', 22.5f),
-                r(7, 1, 5, 9, 4, 7, 'x', -22.5f), r(9, 1, 7, 11, 3, 9, 'z', -22.5f), r(5, 1, 7, 7, 3, 9, 'z', 22.5f)),
-        CRYSTALS_C(b(4, 0, 7, 10, 2, 9), b(8, 0, 9, 10, 4, 11), r(6, 0, 4, 8, 2, 7, 'y', 22.5f),
-                b(10, 0, 6, 11, 3, 7)),
-        GEM_A(b(7, 0, 7, 9, 1, 9), b(6, 1, 6, 10, 2, 10), b(7, 2, 7, 9, 3, 9), r(10, 0, 10, 12, 2, 12, 'y', 45f),
-                b(4, 0, 9, 5, 1, 10)),
-        GEM_B(b(6, 0, 7, 10, 3, 9), b(7, 0, 6, 9, 3, 10), r(10, 0, 10, 12, 2, 12, 'y', 45f), b(4, 0, 4, 6, 1, 6)),
-        PEBBLES(b(4, 0, 5, 6, 1, 7), b(7, 0, 4, 9, 2, 6), b(10, 0, 6, 12, 1, 8), b(5, 0, 9, 8, 2, 11),
-                b(9, 0, 10, 11, 1, 12), b(8, 0, 7, 10, 1, 9)),
-        CRUST_A(b(3, 0, 5, 9, 1, 10), b(7, 0, 8, 12, 1, 12), b(5, 1, 6, 8, 2, 9), b(10, 0, 4, 12, 1, 7)),
-        CRUST_B(b(4, 0, 6, 10, 1, 11), r(6, 1, 5, 7, 4, 10, 'y', 22.5f), r(8, 1, 7, 12, 4, 8, 'y', -22.5f),
-                b(5, 1, 9, 9, 3, 10)),
-        LUMPS_A(b(5, 0, 5, 9, 2, 9), b(6, 2, 6, 8, 3, 8), b(9, 0, 6, 11, 2, 9), b(5, 0, 9, 8, 1, 11),
-                b(4, 0, 6, 5, 1, 8)),
-        LUMPS_B(b(6, 0, 4, 10, 3, 8), b(4, 0, 8, 7, 2, 11), b(9, 0, 9, 12, 1, 11), b(7, 0, 8, 9, 1, 9));
+        NUGGETS_A(b(6, 0, 6, 8, 2, 8), b(8, 0, 8, 10, 1, 10), b(9, 0, 5, 10, 1, 6), b(5, 0, 9, 6, 1, 10)),
+        NUGGETS_B(b(6, 0, 6, 9, 1, 9), b(7, 1, 7, 9, 2, 8), b(10, 0, 6, 11, 1, 8), b(5, 0, 9, 7, 1, 10)),
+        CHUNK_A(b(6, 0, 6, 10, 1, 9), b(6, 1, 7, 9, 2, 9), b(10, 0, 7, 11, 1, 8), b(5, 0, 9, 7, 1, 10)),
+        CHUNK_B(b(5, 0, 7, 8, 2, 10), b(8, 0, 6, 10, 1, 9), b(10, 0, 9, 11, 1, 10)),
+        BLADES_A(b(5, 0, 7, 10, 1, 8), b(6, 0, 8, 11, 1, 9), r(6, 1, 7, 10, 2, 8, 'y', 22.5f), b(7, 0, 5, 8, 1, 7)),
+        CUBES_A(b(6, 0, 6, 8, 2, 8), b(8, 0, 8, 10, 2, 10), b(5, 0, 9, 6, 1, 10), b(10, 0, 6, 11, 1, 7)),
+        CUBES_B(b(6, 0, 6, 8, 2, 8), r(8, 0, 8, 10, 2, 10, 'y', 45f), b(9, 0, 5, 10, 1, 6)),
+        CUBES_C(b(6, 0, 6, 10, 1, 10), b(7, 1, 6, 9, 2, 8), b(5, 0, 8, 6, 1, 9)),
+        CRYSTALS_A(b(6, 0, 7, 10, 1, 9), b(6, 1, 7, 7, 3, 8), b(7, 1, 8, 10, 2, 9),
+                r(8, 0, 5, 9, 1, 7, 'y', 22.5f), b(5, 0, 9, 6, 1, 10)),
+        CRYSTALS_B(b(7, 0, 7, 9, 2, 9), b(7, 2, 7, 8, 3, 8), b(5, 0, 8, 7, 1, 9),
+                b(8, 0, 5, 9, 1, 7), b(9, 0, 7, 11, 1, 8), b(8, 0, 9, 9, 1, 10)),
+        CRYSTALS_C(b(5, 0, 7, 10, 1, 9), b(8, 1, 7, 10, 2, 8), b(6, 0, 5, 7, 1, 7), b(9, 0, 9, 10, 1, 10)),
+        GEM_A(b(6, 0, 6, 9, 1, 9), b(7, 1, 7, 8, 2, 8), r(9, 0, 9, 10, 1, 10, 'y', 45f), b(5, 0, 8, 6, 1, 9)),
+        GEM_B(b(6, 0, 7, 10, 2, 9), b(7, 0, 6, 9, 1, 7), b(7, 0, 9, 9, 1, 10), b(5, 0, 5, 6, 1, 6)),
+        PEBBLES(b(5, 0, 6, 6, 1, 7), b(7, 0, 5, 9, 1, 6), b(9, 0, 7, 11, 1, 8),
+                b(6, 0, 8, 8, 2, 10), b(9, 0, 9, 10, 1, 10)),
+        CRUST_A(b(5, 0, 6, 9, 1, 9), b(9, 0, 7, 11, 1, 10), b(6, 1, 7, 8, 2, 8), b(7, 0, 9, 9, 1, 10)),
+        CRUST_B(b(6, 0, 6, 10, 1, 10), b(6, 1, 6, 7, 2, 10), b(7, 1, 7, 10, 2, 8), b(5, 0, 7, 6, 1, 9)),
+        LUMPS_A(b(6, 0, 6, 9, 2, 9), b(9, 0, 7, 11, 1, 9), b(6, 0, 9, 8, 1, 10), b(5, 0, 6, 6, 1, 7)),
+        LUMPS_B(b(7, 0, 6, 10, 2, 8), b(5, 0, 8, 8, 1, 10), b(9, 0, 9, 11, 1, 10), b(8, 0, 8, 9, 1, 9));
 
         private final List<Box> boxes;
 
@@ -75,23 +71,20 @@ final class IndicatorModels {
         }
     }
 
-    /** Ore sample name to shape; every surface sample must be listed. */
+    /** Ore sample name to shape; excludes the bundled models. */
     static final Map<String, Shape> SHAPES = Map.ofEntries(
-            Map.entry("native_platinum", Shape.NUGGETS_A), Map.entry("native_osmium", Shape.NUGGETS_A),
-            Map.entry("native_iridium", Shape.NUGGETS_B), Map.entry("native_naquadah", Shape.NUGGETS_B),
+            Map.entry("native_naquadah", Shape.NUGGETS_B),
             Map.entry("mithril_matrix", Shape.CHUNK_A), Map.entry("magnesite", Shape.CHUNK_A),
             Map.entry("cinnabar", Shape.CHUNK_A),
-            Map.entry("uraninite", Shape.CHUNK_B), Map.entry("lapis_lazuli", Shape.CHUNK_B),
+            Map.entry("lapis_lazuli", Shape.CHUNK_B),
             Map.entry("cryolite", Shape.CHUNK_B),
-            Map.entry("rutile", Shape.BLADES_A), Map.entry("stibnite", Shape.BLADES_A),
-            Map.entry("wolframite", Shape.BLADES_B), Map.entry("pyrolusite", Shape.BLADES_A),
-            Map.entry("monazite", Shape.CRYSTALS_C),
+            Map.entry("pyrolusite", Shape.BLADES_A),
             Map.entry("desh", Shape.NUGGETS_A), Map.entry("ostrum", Shape.CUBES_A),
             Map.entry("calorite", Shape.BLADES_A),
-            Map.entry("galena", Shape.CUBES_A), Map.entry("pyrite", Shape.CUBES_A), Map.entry("sylvite", Shape.CUBES_A),
+            Map.entry("pyrite", Shape.CUBES_A), Map.entry("sylvite", Shape.CUBES_A),
             Map.entry("fluorite", Shape.CUBES_B), Map.entry("carobbiite", Shape.CUBES_B),
             Map.entry("thorianite", Shape.CUBES_B),
-            Map.entry("halite", Shape.CUBES_C), Map.entry("cobaltite", Shape.CUBES_C),
+            Map.entry("halite", Shape.CUBES_C),
             Map.entry("quartz", Shape.CRYSTALS_A), Map.entry("rose_quartz", Shape.CRYSTALS_A),
             Map.entry("certus_quartz", Shape.CRYSTALS_A),
             Map.entry("amethyst", Shape.CRYSTALS_B), Map.entry("nether_quartz", Shape.CRYSTALS_B),
@@ -99,7 +92,7 @@ final class IndicatorModels {
             Map.entry("emerald", Shape.CRYSTALS_C), Map.entry("topaz", Shape.CRYSTALS_C),
             Map.entry("diamond", Shape.GEM_A),
             Map.entry("ruby", Shape.GEM_B), Map.entry("sapphire", Shape.GEM_B),
-            Map.entry("bauxite", Shape.PEBBLES), Map.entry("opal", Shape.PEBBLES),
+            Map.entry("opal", Shape.PEBBLES),
             Map.entry("saltpeter", Shape.CRUST_A), Map.entry("sulfur", Shape.CRUST_A), Map.entry("borax", Shape.CRUST_A),
             Map.entry("gypsum", Shape.CRUST_B),
             Map.entry("bituminous_coal", Shape.LUMPS_A), Map.entry("graphite", Shape.LUMPS_A),
