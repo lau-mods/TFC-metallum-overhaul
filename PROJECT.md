@@ -50,39 +50,39 @@ Expected Result: 依存関係の不一致として明確に拒否される。旧
 | 金属ID | 鍛造tier | 融点 ℃ | 工具対象 |
 |---|---:|---:|:---:|
 | `compressed_iron` | 3 | 1535 | — |
-| `platinum` | 3 | 1730 | — |
+| `platinum` | 0 | 1730 | — |
 | `naquadah` | 7 | 2000 | — |
-| `iridium` | 3 | 1535 | — |
-| `osmium` | 3 | 1535 | — |
-| `osmiridium` | 3 | 1500 | — |
+| `iridium` | 4 | 1535 | — |
+| `osmium` | 4 | 1535 | — |
+| `osmiridium` | 4 | 1500 | — |
 | `mithril` | 2 | 940 | — |
 | `arcane` | 2 | 940 | — |
 | `refined_glowstone` | 2 | 940 | — |
 | `refined_obsidian` | 2 | 940 | — |
-| `antimony` | 1 | 630 | — |
+| `antimony` | 0 | 630 | — |
 | `titanium` | 5 | 1700 | ○ |
 | `cobalt` | 3 | 1700 | — |
-| `lithium` | 3 | 181 | — |
+| `lithium` | 0 | 181 | — |
 | `aluminum` | 3 | 660 | — |
-| `constantan` | 1 | 1250 | — |
+| `constantan` | 0 | 1250 | — |
 | `invar` | 3 | 1250 | ○ |
-| `electrum` | 1 | 1000 | — |
-| `lead` | 1 | 330 | — |
-| `uranium` | 3 | 1130 | — |
+| `electrum` | 0 | 1000 | — |
+| `lead` | 0 | 330 | — |
+| `uranium` | 0 | 1130 | — |
 | `tungsten` | 3 | 1535 | — |
-| `solder` | 3 | 400 | — |
+| `solder` | 0 | 400 | — |
 | `tungsten_steel` | 7 | 1535 | ○ |
 | `netherite` | 6 | 1535 | ○ |
-| `dawnstone` | 1 | 1000 | — |
+| `dawnstone` | 0 | 1000 | — |
 | `andesite_alloy` | 2 | 520 | — |
 | `draconium` | 7 | 2000 | — |
 | `awakened_draconium` | 7 | 2000 | — |
-| `boron` | 3 | 2076 | — |
-| `thorium` | 3 | 1750 | — |
-| `magnesium` | 2 | 650 | — |
-| `beryllium` | 3 | 1287 | — |
-| `zirconium` | 2 | 1855 | — |
-| `manganese` | 3 | 1246 | — |
+| `boron` | 0 | 2076 | — |
+| `thorium` | 0 | 1750 | — |
+| `magnesium` | 0 | 650 | — |
+| `beryllium` | 0 | 1287 | — |
+| `zirconium` | 0 | 1855 | — |
+| `manganese` | 0 | 1246 | — |
 | `molybdenum` | 3 | 1535 | — |
 | `neodymium` | 3 | 1024 | — |
 | `vanadium` | 3 | 1700 | — |
@@ -101,7 +101,7 @@ Expected Result: 依存関係の不一致として明確に拒否される。旧
 | `hsla_steel` | 5 | 1450 | — |
 | `super_alloy` | 5 | 1800 | — |
 | `neutronium` | 7 | 3000 | — |
-| `extreme_alloy` | 6 | 2000 | — |
+| `extreme_alloy` | 5 | 2000 | — |
 | `hard_carbon` | 5 | 1600 | — |
 
 Desh、Ostrum、Calorite、EtriumはAd Astra由来の架空金属として常設する。比熱は4種とも `0.008571429` とし、レア度は順にUncommon、Rare、Rare、Epicとする。Ad AstraのIngotから採ったRGB色見本を既存のTFC明度補正に使う。登録と加工はTFCM内で行う。
