@@ -21,7 +21,7 @@ TerraFirmaCraft（以下「TFC」）の冶金・鉱山・工具製作・資源�
 ### F-001: 対応環境と依存関係
 #### Description
 
-Minecraft 1.21.1 / NeoForge / Java 21専用とする。2026-10-28時点の実装・検証基準は、NeoForge 21.1.265、TFC 4.2.12、FirmaLife 3.0.15、Patchouli 1.21.1-93-NEOFORGEである。TFCは必須、FirmaLifeは追加鉱石・金属との連携時のみ必要とする。PatchouliはTFCの必須依存として環境に含める。鉱石の右クリック粉砕にはLychee 6.7.4（NeoForge）を必須とし、Lycheeが要求するKiwiも導入する。Tongsの登録のみ、対応機能を提供するModが導入されている場合に限る。
+Minecraft 1.21.1 / NeoForge / Java 21専用とする。2026-10-28時点の実装・検証基準は、NeoForge 21.1.265、TFC 4.2.12、FirmaLife 3.0.15、Patchouli 1.21.1-93-NEOFORGEである。TFC、FirmaLife、Patchouliはいずれも必須依存とする。鉱石の右クリック粉砕にはLychee 6.7.4（NeoForge）を必須とし、Lycheeが要求するKiwiも導入する。TongsおよびSurvivor's Butchery工具の登録は、対応機能を提供する各Modが導入されている場合に限る。
 
 TFCMはクライアント・専用サーバー双方で動作し、共通処理からクライアント専用クラスを参照しない。対象Minecraft版以外のビルド、旧版のデータ変換、旧IDへのalias、ワールド移行機能は実装しない。
 
@@ -32,10 +32,10 @@ Preconditions: Minecraft 1.21.1、対応NeoForge、TFC 4.2.12、Patchouli、Lych
 Action: TFCMを追加し、クライアントと専用サーバーを起動する。  
 Expected Result: 必要な登録、レシピ読込、ワールド作成が正常に完了する。任意の追加Modを導入しなくても本書の基本機能が動作する。
 
-##### AC-F001-002: FirmaLife対応
+##### AC-F001-002: FirmaLife必須導入
 Preconditions: 上記環境にFirmaLife 3.0.15を追加した環境と、追加しない環境を用意する。  
 Action: 両環境を起動し、鉱石登録と関連レシピを確認する。  
-Expected Result: 導入時のみ対応するChromite・金属処理が有効になり、未導入時もTFCM単体の機能がすべて正常に動作する。
+Expected Result: FirmaLife 3.0.15導入時にChromite・Chromium・Stainless Steel連携が常時有効になり、未導入時は必須依存の欠落として起動が拒否される。
 
 ##### AC-F001-003: 対応版限定
 Preconditions: Minecraft 1.21.1以外の環境、または必須依存が欠けた環境を用意する。  
@@ -900,7 +900,7 @@ TFC既存鉱石にもNetherrack・End Stone版を追加する。対象は以下�
 - 品位あり12系列：Bismuthinite、Cassiterite、Garnierite、Hematite、Limonite、Magnetite、Malachite、Native Copper、Native Gold、Native Silver、Sphalerite、Tetrahedrite。
 - 品位なし17種類：Amethyst、Borax、Cinnabar、Cryolite、Diamond、Emerald、Graphite、Gypsum、Lapis Lazuli、Opal、Pyrite、Ruby、Saltpeter、Sapphire、Sulfur、Sylvite、Topaz。
 
-FirmaLife導入時にはPoor・Normal・Rich ChromiteのNetherrack・End Stone版を追加する。各ブロックは元の鉱石を採掘したときと同等の鉱石アイテムを落とし、TFCのProspecting Pickと鉱石採掘tool判定に対応する。追加ブロックを登録しただけで、Nether・Endへ自動生成するものではない。
+FirmaLifeは必須依存のため、Poor・Normal・Rich ChromiteのNetherrack・End Stone版も常時登録する。各ブロックは元の鉱石を採掘したときと同等の鉱石アイテムを落とし、TFCのProspecting Pickと鉱石採掘tool判定に対応する。追加ブロックを登録しただけで、Nether・Endへ自動生成するものではない。
 
 #### Acceptance Criteria
 ##### AC-F025-001: TFC互換鉱石
@@ -909,9 +909,9 @@ Action: 12×3品位と17種の鉱石についてNetherrack・End Stone版を列�
 Expected Result: 53種類のTFC鉱石名にそれぞれ2バリアントが存在する。
 
 ##### AC-F025-002: Chromite
-Preconditions: FirmaLife導入時と未導入時の環境がある。  
+Preconditions: 必須依存のFirmaLifeが導入された環境がある。  
 Action: Chromiteの3品位×2バリアントを確認する。  
-Expected Result: 導入時は6ブロックと適正dropが存在し、未導入時は無効参照でクラッシュしない。
+Expected Result: 6ブロックと適正dropが常時存在する。
 
 ##### AC-F025-003: 探鉱と採掘
 Preconditions: 追加鉱石ブロックを設置する。  
@@ -991,7 +991,7 @@ Expected Result: 金属形状が正しいサイズで表示され、アセット
 ### F-029: 統合検証とリリース品質
 #### Description
 
-新規実装として以下を必須とする。専用サーバー/クライアントでの起動、Data Generation、レシピJSONの解析、全登録IDの照合、(54金属+TFC金属)×基本・追加形状の網羅、(40鉱石+TFC構成)系列のレシピ確認、TFC設備での手動実行、3ディメンションの生成、3種の範囲採掘工具の保護・loot・耐久・方向試験、FirmaLife導入時と未導入時の両試験を行う。
+新規実装として以下を必須とする。専用サーバー/クライアントでの起動、Data Generation、レシピJSONの解析、全登録IDの照合、(54金属+TFC金属)×基本・追加形状の網羅、(40鉱石+TFC構成)系列のレシピ確認、TFC設備での手動実行、3ディメンションの生成、3種の範囲採掘工具の保護・loot・耐久・方向試験を行う（FirmaLifeは必須依存として常時導入）。
 
 ゲーム内の数値は本書に列挙したものを使用する。新しい仕組みに必要な値が本書にない場合は実装側で値を作らず、Open Questionsへ記録して仕様決定後に実装する。
 
@@ -1156,7 +1156,7 @@ Expected Result: 期待通りのマス数が削られ耐久 4 を消費し、WAX
 ## Global Requirements
 
 1. **仕様の独立性**：このファイルの機能・数量・確率・対象系列を実装上の正本とする。現行版の非公開実装、過去のID一覧、内部クラス名、条件分岐に依存しない。
-2. **依存の最小化**：必須ModはTFCとTFCが要求するPatchouliだけとする。FirmaLifeは導入時に限り追加連携が有効になる。実行時に別Modの機械、加工台、道具、レシピserializerを要求しない。
+2. **依存の最小化**：必須ModはTFC、Patchouli、FirmaLife、Lychee（およびLycheeが要求するKiwi）とする。実行時に別Modの機械、加工台、道具、レシピserializerを要求しない。
 3. **対象版の更新**：Minecraftは1.21.1に固定し、NeoForge/TFC/Patchouli/FirmaLifeの1.21.1向け新しい安定版が公開された場合は、互換性テストのうえで依存版を更新する。異なるMinecraft向けの「最新版」を誤って採用しない。
 4. **クライアント・サーバー境界**：レシピ、loot、鉱脈、採掘、工具消耗はサーバー側で決定する。クライアントは表示と入力のみを担当する。
 5. **機能の完全性**：すべての金属・鉱石・派生形状に、必要な登録、加工レシピ、Heat、Size、Tag、Model、Localization、Lootが存在すること。

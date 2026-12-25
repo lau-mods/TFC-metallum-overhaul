@@ -128,14 +128,6 @@ public final class MachineProcessingDataProvider implements DataProvider {
     private void addByproductVariants(CachedOutput output, List<CompletableFuture<?>> files,
             ProcessingSeries series, String mod, String path, JsonObject base, String byproduct, float chance) {
         JsonObject available = ContentConditions.ore(byproduct);
-        if (byproduct.equals("chromite")) {
-            JsonArray all = new JsonArray();
-            all.add(available);
-            all.add(ContentConditions.firmaLife());
-            available = new JsonObject();
-            available.addProperty("type", "neoforge:and");
-            available.add("values", all);
-        }
         JsonObject with = base.deepCopy();
         if (mod.equals("create")) {
             with.getAsJsonArray("results").add(stack("tfcm:ore_processing/dirty_dust/" + byproduct, 1, chance));
@@ -173,7 +165,6 @@ public final class MachineProcessingDataProvider implements DataProvider {
         loaded.addProperty("modid", mod);
         conditions.add(loaded);
         conditions.add(ContentConditions.ore(series.id()));
-        if (series.firmaLifeOnly()) conditions.add(ContentConditions.firmaLife());
         recipe.add("neoforge:conditions", conditions);
         return DataProvider.saveStable(output, recipe, recipes.resolve(mod + "/" + path + ".json"));
     }

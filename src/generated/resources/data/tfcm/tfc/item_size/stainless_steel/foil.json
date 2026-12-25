@@ -1,12 +1,6 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "firmalife"
-    }
-  ],
   "ingredient": {
-    "tag": "c:foils/stainless_steel"
+    "item": "tfcm:metal/foil/stainless_steel"
   },
   "size": "large",
   "weight": "medium"

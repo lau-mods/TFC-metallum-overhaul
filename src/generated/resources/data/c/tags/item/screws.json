@@ -235,13 +235,7 @@
     "#c:screws/tin",
     "#c:screws/wrought_iron",
     "#c:screws/zinc",
-    {
-      "id": "#c:screws/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:screws/stainless_steel",
-      "required": false
-    }
+    "#c:screws/chromium",
+    "#c:screws/stainless_steel"
   ]
 }

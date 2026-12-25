@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "tfcm:metal/foil/chromium",
-      "required": false
-    }
+    "tfcm:metal/foil/chromium"
   ]
 }

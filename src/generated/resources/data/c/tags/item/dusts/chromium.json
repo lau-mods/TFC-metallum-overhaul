@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "tfcm:metal/dust/chromium",
-      "required": false
-    }
+    "tfcm:metal/dust/chromium"
   ]
 }

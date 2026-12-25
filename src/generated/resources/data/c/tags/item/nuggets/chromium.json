@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "tfcm:metal/nugget/chromium",
-      "required": false
-    }
+    "tfcm:metal/nugget/chromium"
   ]
 }

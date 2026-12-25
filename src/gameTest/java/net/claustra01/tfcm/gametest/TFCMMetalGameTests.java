@@ -38,7 +38,6 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.sounds.SoundEvents;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.SoundActions;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.minecraft.core.BlockPos;
@@ -221,17 +220,17 @@ public final class TFCMMetalGameTests {
                     "steel", "tin", "tungsten", "uranium", "zinc");
             for (Metal metal : Metal.values()) {
                 checkArcFurnaceDust(metal.id(), MetalForm.INGOT.item(metal), ieDustMetals.contains(metal.id()),
-                        true, false);
+                        true);
             }
             for (TfcMetal metal : TfcMetal.values()) {
                 checkArcFurnaceDust(metal.id(), metal.ingot(), ieDustMetals.contains(metal.id()),
-                        false, metal.isFirmaLife());
+                        false);
             }
         });
     }
 
     private static void checkArcFurnaceDust(String metal, String ingot, boolean ieOverride,
-            boolean tfcmMetal, boolean firmaLife) {
+            boolean tfcmMetal) {
         String path = ieOverride
                 ? "/data/immersiveengineering/recipe/arcfurnace/dust_" + metal + ".json"
                 : "/data/tfcm/recipe/compat/immersiveengineering/arcfurnace/metal/dust/" + metal + ".json";
@@ -252,10 +251,6 @@ public final class TFCMMetalGameTests {
         if (tfcmMetal) {
             require(hasCondition(conditions, "tfcm:metal_enabled", "metal", metal),
                     "Arc furnace recipe lacks metal_enabled condition " + path);
-        }
-        if (firmaLife) {
-            require(hasCondition(conditions, "neoforge:mod_loaded", "modid", "firmalife"),
-                    "Arc furnace recipe lacks FirmaLife mod_loaded condition " + path);
         }
         if (ieOverride && tfcmMetal) {
             String fallbackPath = "/data/tfcm/recipe/compat/immersiveengineering/arcfurnace/metal/dust/"
@@ -545,18 +540,15 @@ public final class TFCMMetalGameTests {
             checkAlloy(helper, Metal.HSLA_STEEL, false, Map.of("tfc:metal/wrought_iron", 94, "tfc:metal/steel", 6));
             checkAlloy(helper, Metal.SUPER_ALLOY, true, Map.of("tfcm:metal/tough_alloy", 90, "tfcm:metal/titanium", 110));
             checkAlloy(helper, Metal.SUPER_ALLOY, false, Map.of("tfcm:metal/tough_alloy", 89, "tfcm:metal/titanium", 111));
-            boolean firmaLife = ModList.get().isLoaded("firmalife");
-            if (firmaLife) {
-                checkAlloy(helper, Metal.HASTELLOY, true, Map.of("tfc:metal/nickel", 80, "firmalife:metal/chromium", 40,
-                        "tfcm:metal/molybdenum", 20, "tfc:metal/wrought_iron", 10, "tfcm:metal/tungsten", 10));
-                checkAlloy(helper, Metal.HASTELLOY, true, Map.of("tfc:metal/nickel", 45, "firmalife:metal/chromium", 30,
-                        "tfcm:metal/molybdenum", 10, "tfc:metal/wrought_iron", 7, "tfcm:metal/tungsten", 8));
-                checkAlloy(helper, Metal.HASTELLOY, false, Map.of("tfc:metal/nickel", 45, "firmalife:metal/chromium", 31,
-                        "tfcm:metal/molybdenum", 10, "tfc:metal/wrought_iron", 7, "tfcm:metal/tungsten", 7));
-            }
-            require(helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("tfcm:alloy/hastelloy")).isPresent()
-                    == firmaLife, "Hastelloy needs FirmaLife chromium");
-            require(count == alloys.length + (firmaLife ? 1 : 0), "An undefined special-metal alloy recipe was loaded");
+            checkAlloy(helper, Metal.HASTELLOY, true, Map.of("tfc:metal/nickel", 80, "firmalife:metal/chromium", 40,
+                    "tfcm:metal/molybdenum", 20, "tfc:metal/wrought_iron", 10, "tfcm:metal/tungsten", 10));
+            checkAlloy(helper, Metal.HASTELLOY, true, Map.of("tfc:metal/nickel", 45, "firmalife:metal/chromium", 30,
+                    "tfcm:metal/molybdenum", 10, "tfc:metal/wrought_iron", 7, "tfcm:metal/tungsten", 8));
+            checkAlloy(helper, Metal.HASTELLOY, false, Map.of("tfc:metal/nickel", 45, "firmalife:metal/chromium", 31,
+                    "tfcm:metal/molybdenum", 10, "tfc:metal/wrought_iron", 7, "tfcm:metal/tungsten", 7));
+            require(helper.getLevel().getRecipeManager().byKey(ResourceLocation.parse("tfcm:alloy/hastelloy")).isPresent(),
+                    "Hastelloy alloy recipe is missing");
+            require(count == alloys.length + 1, "An undefined special-metal alloy recipe was loaded");
         });
     }
 

@@ -14,7 +14,7 @@
     },
     {
       "acId": "AC-F001-002",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml",
       "classname": "tfcm:empty",
       "name": "firmalifeenvironmentmatchesrun"
     },
@@ -206,7 +206,7 @@
     },
     {
       "acId": "AC-F025-002",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml",
       "classname": "tfcm:empty",
       "name": "chromiteexistsonlywithfirmalife"
     },
@@ -224,7 +224,7 @@
     },
     {
       "acId": "AC-F010-001",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
       "name": "processingtablehasthirtyfivemetalandfivenonmetalseries"
     },
@@ -296,7 +296,7 @@
     },
     {
       "acId": "AC-F015-001",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
       "name": "metalpowderheatingreturnsfivemillibuckets"
     },
@@ -320,7 +320,7 @@
     },
     {
       "acId": "AC-F015-004",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
       "name": "onlysmallraworemeltsdirectly"
     },
@@ -542,13 +542,13 @@
     },
     {
       "acId": "AC-F027-001",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml",
       "classname": "tfcm:empty",
       "name": "registeredcontenthasmodelstranslationsandblockloot"
     },
     {
       "acId": "AC-F028-001",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml",
       "classname": "tfcm:empty",
       "name": "registeredcontenthasmodelstranslationsandblockloot"
     },
@@ -560,7 +560,7 @@
     },
     {
       "acId": "AC-F029-001",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml",
       "classname": "tfcm:empty",
       "name": "firmalifeenvironmentmatchesrun"
     },
@@ -572,7 +572,7 @@
     },
     {
       "acId": "AC-F029-002",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
       "name": "everyseriescompletesfiveprocessingsteps"
     },
@@ -680,7 +680,7 @@
     },
     {
       "acId": "AC-F029-003",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml",
       "classname": "tfcm:empty",
       "name": "chromiteexistsonlywithfirmalife"
     },
@@ -764,7 +764,7 @@
     },
     {
       "acId": "AC-F001-002",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml",
       "classname": "tfcm:empty",
       "name": "firmalifeformsfollowthemod"
     },
@@ -884,7 +884,7 @@
     },
     {
       "acId": "AC-F031-003",
-      "report": "build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
+      "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml",
       "classname": "tfcm_m16:empty",
       "name": "allcustomdimensionandoptionaloresaggregatebyseries"
     }

@@ -235,13 +235,7 @@
     "#c:nuggets/tin",
     "#c:nuggets/wrought_iron",
     "#c:nuggets/zinc",
-    {
-      "id": "#c:nuggets/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:nuggets/stainless_steel",
-      "required": false
-    }
+    "#c:nuggets/chromium",
+    "#c:nuggets/stainless_steel"
   ]
 }

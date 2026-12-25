@@ -338,8 +338,7 @@ public final class TFCMProspectingGameTests {
                         "Dimension variant maps to wrong canonical TFC ore for " + entry.getKey());
             }
 
-            boolean firmaLife = Boolean.getBoolean("tfcm.gametest.firmalife");
-            require(TFCMBlocks.CHROMITE_ORES.isEmpty() != firmaLife, "Chromite registration differs from FirmaLife");
+            require(!TFCMBlocks.CHROMITE_ORES.isEmpty(), "Chromite ores must be registered with required FirmaLife");
             Block chromiteRep = BuiltInRegistries.BLOCK.get(id("firmalife", "ore/normal_chromite/gabbro"));
             for (var block : TFCMBlocks.CHROMITE_ORES.values()) {
                 require(block.get().defaultBlockState().is(prospectable), "Chromite is not prospectable");

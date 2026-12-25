@@ -38,7 +38,6 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.GeodeConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo.BiomeInfo;
 import net.neoforged.neoforge.common.world.ModifiableBiomeInfo.BiomeInfo.Builder;
@@ -485,10 +484,9 @@ public final class TFCMWorldgenGameTests {
             try {
                 List<String> warnings = new ArrayList<>();
                 var overworld = YamlWorldgenLoader.parse("minecraft:overworld", bundled("overworld.yaml"), warnings::add);
-                boolean firmaLife = ModList.get().isLoaded("firmalife");
-                require(warnings.stream().allMatch(warning -> !firmaLife && warning.contains("firmalife")),
+                require(warnings.isEmpty(),
                         "Bundled overworld.yaml has invalid entries: " + warnings);
-                require(overworld.veins().size() == (firmaLife ? 45 : 43) && overworld.geodes().size() == 2,
+                require(overworld.veins().size() == 45 && overworld.geodes().size() == 2,
                         "Bundled overworld.yaml lost entries");
                 require(overworld.veins().stream().anyMatch(vein -> vein.id().equals("tfcm:vein/normal_uraninite")
                         && vein.indicator().rarity() == 0), "An indicator rarity of 0 was rejected");
@@ -536,10 +534,8 @@ public final class TFCMWorldgenGameTests {
             }
             require(CustomWorldgenBiomeModifier.isTFCVein(placed(helper, "tfc", "vein/normal_malachite")),
                     "An ore vein was kept");
-            if (ModList.get().isLoaded("firmalife")) {
-                require(CustomWorldgenBiomeModifier.isTFCVein(placed(helper, "firmalife", "vein/normal_chromite")),
-                        "FirmaLife's vein would generate twice");
-            }
+            require(CustomWorldgenBiomeModifier.isTFCVein(placed(helper, "firmalife", "vein/normal_chromite")),
+                    "FirmaLife's vein would generate twice");
             var quartz = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
                     .get(ResourceLocation.withDefaultNamespace("ore_quartz"));
             require(quartz != null && quartz.feature() == Feature.NO_OP,

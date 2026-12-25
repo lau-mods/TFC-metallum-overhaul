@@ -4,13 +4,13 @@
 
 - 新規実装の要求仕様は `PROJECT.md`。JavaコードとGradle設定にはM01の対応環境・依存関係基盤を実装済みであり、後続機能の実装済みを意味しない。
 - GradleはNeoForge `21.1.265`、Mod IDは `tfcm`、基本パッケージは `net.claustra01.tfcm` を使用する。
-- Minecraftは `[1.21.1]` に限定する。TFC `[4.2.12,)` とPatchouli `[1.21.1-93-NEOFORGE,)` は必須、FirmaLife `[3.0.15,)` は任意で、すべてTFCMより先に読み込む。鉱石粉砕にはLychee `[6.7.4+neoforge,)` が必須で、Lycheeが要求するKiwiも実行環境に含める。
+- Minecraftは `[1.21.1]` に限定する。TFC `[4.2.12,)`、Patchouli `[1.21.1-93-NEOFORGE,)`、FirmaLife `[3.0.15,)` はすべて必須で、TFCMより先に読み込む。鉱石粉砕にはLychee `[6.7.4+neoforge,)` が必須で、Lycheeが要求するKiwiも実行環境に含める。
 
 ## M01 verification
 
-- `gameTest` source setを使用し、`runGameTestServer` はTFC・Patchouli・Lychee・Kiwiを使い、続けて`runGameTestServerFirmaLife` はFirmaLife 3.0.15を追加して実行する。
-- 各runは`tfcm.gametest.report`と`tfcm.gametest.structures`を設定する。JUnit XMLはそれぞれ`build/test-results/gametest/`と`build/test-results/gametest-firmalife/`に出力する。
-- `./gradlew classes build runGameTestServer`でcompile、build、両GameTest環境を検証する。`tests/e2e/foundation-boot.mjs`は必須Modを導入した専用サーバーとclient `tfcm-a`の接続を検証する。
+- `gameTest` source setを使用し、`runGameTestServer` はTFC・Patchouli・FirmaLife 3.0.15・Lychee・Kiwiを含めて実行し、続けて`runGameTestServerHotOrNot`、`ContentConfig`、`FreshConfig`、`SurvivorsButchery`、`SurvivorsButcheryDisabled`を連結実行する。
+- 各runは`tfcm.gametest.report`と`tfcm.gametest.structures`を設定する。標準JUnit XMLは`build/test-results/gametest/`に出力する。
+- `./gradlew classes build runGameTestServer`でcompile、build、全GameTest環境を検証する。`tests/e2e/foundation-boot.mjs`は必須Modを導入した専用サーバーとclient `tfcm-a`の接続を検証する。
 
 ## M02 metals
 
@@ -20,7 +20,7 @@
 - Double IngotとDouble SheetのWelding tierはTFCと同じく金属tierの1つ下（最小0）とし、同金属の金床を作る前に製作できるようにする。Metal Block、Slab、Stairsの表示名はTFCと同じ`<Metal> Plated Block/Slab/Stairs`とする。
 - 合金の範囲はConstantan、Electrumが各40–60%、InvarがWrought Iron 60–70%とNickel 30–40%、Osmiridiumが60–80%と20–40%、SolderがAntimony 40–60%とBismuth・Tin各20–40%、Andesite Alloyが89–91%と9–11%とする。
 - Metal BlockはTFCと同じくHammer損耗、Sheet 4個、`#minecraft:planks`から8個、Slabは3個から6個、Stairsは6個から8個を作る。High Carbon Tungsten SteelはTungsten IngotとBlack Steel Ingotのtier 6 Welding、Netherite IngotはNetherite ScrapとBlack Steel Ingotのtier 6 Weldingでも作り、Netherite ScrapにはNetherite Ingotと同じheatを定義する。
-- M02のGameTestは登録参照、仕様値とheat、鋳造、金床・溶接、合金、Andesite Alloyを検証する。`./gradlew classes build runGameTestServer`でTFC単独とFirmaLife追加の両runを実行する。
+- M02のGameTestは登録参照、仕様値とheat、鋳造、金床・溶接、合金、Andesite Alloyを検証する。`./gradlew classes build runGameTestServer`で全GameTest runを実行する。
 
 - Manganese、Molybdenum、Neodymium、Vanadium、Hastelloy、High Speed Steelと既存のCobalt、Magnesium、Osmium、Platinum、Thorium、Titanium、Tungsten、Zirconiumのアイテム・ブロック・溶融流体のパレットはIG 0.9.1-b5526のIngotから採る。合金2種の比率はPROJECT.mdに従う。
 
@@ -32,8 +32,8 @@
 - Nuggetは金属tierのAnvilで`#c:rods/<metal>` 1本から5個を作る。最後の3手は打撃（`hit_last,hit_second_last,hit_third_last`）とする。Ingotとの相互クラフトは廃止し、Ingotに戻すには1個10 mBで溶解して100 mBを再成形する。DustはIngot 1→Dust 1のTFC Quern加工で、Create導入時はMillstone（200 tick）、IE導入時はCrusher（3,000 FE）でも同じ加工ができる。IEのArc Furnaceは`#c:dusts/<metal>` 1個を同金属のIngot 1個へ戻す（添加物なし、100 tick、51,200 FE）。CrusherとArc FurnaceはIE本体に同じ加工がある場合は同一IDを置換し、金属無効時は共通タグ経由の加工を残す。Nuggetの画像は元の横向きの輪郭を時計回りに90度回転し、Vanilla Gold Nuggetと同じ向きにする。PlateとDustの溶融量は各100 mB。Dustは鉱石Powderと別アイテム・別タグにする。
 - 金属別common item tagは`c:<form>s/<metal>`（Heavy Sheetは`c:heavy_sheets/<metal>`）を用い、集合タグ`c:<form>s`にも含める。各形状のHeating、item heat、size/weight、翻訳、modelとtextureを生成・登録する。
 - TFC More Items・TFC Metal Tools相当として、SheetとRodを持つTFC 4.2.12の19金属（`TfcMetal`: Bismuth、Bismuth Bronze、Black Bronze、Black Steel、Blue Steel、Brass、Bronze、Cast Iron、Copper、Gold、Nickel、Red Steel、Rose Gold、Silver、Steel、Sterling Silver、Tin、Wrought Iron、Zinc）にもF-004・F-005の12形状を`tfcm:metal/<form>/<metal>`で常設する。加工規則、個数、溶融量、size/weightは上記の同形状と同じとし、Anvil・Welding tierはTFC本体の同金属Rod/Sheetレシピに合わせる（TFCがtierを持たない金属は省略）。熱特性はTFCの同金属Ingot item heatとfluid heat、溶融先は`tfc:metal/<metal>`。Wrought Ironは部品・範囲工具を含む全形状で`tfc:metal/cast_iron`、Compressed Ironは全形状で`tfc:metal/wrought_iron`へ溶融する。`c:<form>s/<metal>`と集合タグへ含め、textureはTFC More Itemsの同金属形状へ同金属IngotパレットをL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
-- FirmaLife 3.0.15のChromium、Stainless Steel（`TfcMetal`内）はFirmaLife導入時だけ上記12形状を登録する。tierは4、溶融先は`firmalife:metal/<metal>`、熱特性はFirmaLifeの値で、recipeには`neoforge:mod_loaded`条件を付ける。TFCのitem heat/sizeとtagは読込条件を見ないため、heat/sizeは`c:<form>s/<metal>`経由、tagは任意entryとする。textureはFirmaLifeのIngotパレットをSteel系の明度幅へL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
-- `./gradlew runData`で生成物を同期し、`./gradlew classes build runGameTestServer`でTFC単独とFirmaLife追加の両GameTest runを検証する。M03 GameTestは9拡張形状の登録・加工・熱、Plate、Nugget、Dust、54金属への適用を確認する。
+- FirmaLife 3.0.15（必須）のChromium、Stainless Steel（`TfcMetal`内）も上記12形状を常設登録する。tierは4、溶融先は`firmalife:metal/<metal>`、熱特性はFirmaLifeの値で、FirmaLife読込条件や任意tagの回避策は付けない。textureはFirmaLifeのIngotパレットをSteel系の明度幅へL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
+- `./gradlew runData`で生成物を同期し、`./gradlew classes build runGameTestServer`で全GameTest runを検証する。M03 GameTestは9拡張形状の登録・加工・熱、Plate、Nugget、Dust、54金属への適用を確認する。
 
 ## M04 material parts
 
@@ -63,7 +63,7 @@
 ## M06 ores and gems
 
 - 独自鉱石は品位あり18種と品位なし7種を`Ore`で定義する。各TFC母岩、Netherrack、End Stone版は`tfcm:ore/<ore item name>/<host>`、Small Oreと地表sampleは`tfcm:ore/small_<ore>`を使用する。
-- TFCの12×3品位鉱石と17品位なし鉱石にはNetherrack・End Stone版を追加し、元のTFC鉱石itemをdropする。FirmaLife Chromite 3品位×2版はFirmaLife導入時だけ登録し、生成データはmod-loaded conditionを付ける。
+- TFCの12×3品位鉱石と17品位なし鉱石にはNetherrack・End Stone版を追加し、元のTFC鉱石itemをdropする。FirmaLife（必須）Chromite 3品位×2版も常設登録し、FirmaLife mod-loaded conditionは付けない。
 - Nether鉱石は硬度3・耐爆10、End鉱石は硬度3・耐爆9、TFC母岩版はTFCの母岩category hardnessを使用する。全鉱石blockを`c:ores`、`minecraft:mineable/pickaxe`、`tfc:prospectable`、`tfc:mineable/propick`へ追加する。探鉱表示は標準block translation key末尾の`.prospected`を使用する。
 - 鉱石blockの英語名はTFCと同じ`<Grade> <Host> <Ore>`（品位なしは`<Host> <Ore>`）、`.prospected`は品位と母岩を含まない鉱石名とする。Desh、Ostrum、Caloriteの表示名は`Raw Desh`、`Raw Ostrum`、`Raw Calorite`とし、既存の`<Host> <Ore>`・`Small <Ore>`・`.prospected`規則をそのまま適用する。ja_jpは`デッシュの原石`等、ru_ruは`Необработанный деш`等を用いる。
 - Small OreのitemはTFCと同じく`tfcm:item/ore/small_<ore>`を貼った平面modelとし、地表の立体modelはblockだけに使う。地表modelのうちBauxite、Galena、UraniniteはTFC-IE Crossover 2.1.3、Cobaltite、Monazite、Native Iridium、Native Osmium、Native Platinum、Rutile、Stibnite、WolframiteはTFC Metallum U 1.0.8の形状とUVをそのまま使い、参照先だけ現行の同名textureに変えて`src/main/resources/assets/tfcm/models/block/groundcover/`に置く。残り36種は`IndicatorModels`の18形状から生成し、高さは原則2px、結晶の一部は3pxとする。生成モデルのUVは同寸の不透明矩形（輪郭を除く内部画素を優先）から選ぶ。当たり判定はTFC `GroundcoverBlock.looseOre`のまま変えない。
@@ -76,7 +76,7 @@
 ## M07 ore processing
 
 - 40系列の中間item IDは`tfcm:ore_processing/<form>/<series>`（`rocky_chunks`、`chunks`、`dirty_dust`、`powder`、`pellet`）、7色の砂は`tfcm:ore_processing/sand_pile/<color>`を用いる。Dirty Pileはitem、recipe、loot、tag、lang、modelのいずれにも生成しない。
-- TFC単独経路は`ProcessingSeries`を定義の正本とし、各行を`砂/主岩/副岩/Gem/副産物B/回収先`で表す。Native Copper=`red/basalt/andesite/opal/hematite/copper`、Native Gold=`yellow/quartzite/granite/quartz/native_silver/gold`、Hematite=`red/quartzite/shale/なし/sulfur/cast_iron`、Native Silver=`white/gneiss/granite/amethyst/galena/silver`、Cassiterite=`white/granite/gneiss/topaz/monazite/tin`、Bismuthinite=`black/granite/schist/pyrite/galena/bismuth`、Garnierite=`green/gabbro/basalt/opal/limonite/nickel`、Malachite=`green/limestone/dolomite/opal/limonite/copper`、Magnetite=`black/gabbro/basalt/なし/hematite/cast_iron`、Limonite=`brown/claystone/shale/opal/pyrolusite/cast_iron`、Sphalerite=`brown/dolomite/limestone/amethyst/galena/zinc`、Tetrahedrite=`black/schist/dolomite/pyrite/sphalerite/copper`、Galena=`black/limestone/dolomite/amethyst/sphalerite/lead`、Magnesite=`white/dolomite/gabbro/opal/limonite/magnesium`、Bauxite=`red/claystone/shale/sapphire/hematite/aluminum`、Uraninite=`black/granite/gneiss/なし/galena/uranium`、Chromite=`black/gabbro/basalt/ruby/cobaltite/chromium`、Rutile=`red/gneiss/schist/sapphire/hematite/titanium`、Zircon=`brown/granite/gneiss/topaz/monazite/zirconium`、Cobaltite=`black/gabbro/schist/pyrite/sulfur/cobalt`、Stibnite=`black/shale/slate/amethyst/galena/antimony`、Native Platinum=`black/gabbro/basalt/なし/chromite/platinum`、Wolframite=`black/granite/gneiss/quartz/cassiterite/tungsten`、Pyrolusite=`brown/limestone/shale/なし/limonite/manganese`、Monazite=`white/granite/gneiss/quartz/zircon/neodymium`、Thorianite=`black/granite/gneiss/なし/galena/thorium`、Native Iridium=`black/gabbro/basalt/なし/native_platinum/iridium`、Native Osmium=`black/gabbro/basalt/なし/native_platinum/osmium`、Spodumene=`white/granite/gneiss/topaz/cassiterite/lithium`、Carobbiite=`white/granite/gneiss/emerald/native_platinum/beryllium`、Native Naquadah=`black/gabbro/basalt/なし/native_osmium/naquadah`、Mithril Matrix=`white/gneiss/granite/amethyst/native_platinum/mithril`、Cinnabar=`red/quartzite/schist/ruby/sulfur/redstone_dust`、Cryolite=`white/granite/gneiss/topaz/spodumene/redstone_dust`、Graphite=`black/schist/phyllite/diamond/hematite/graphite_powder`、Sulfur=`yellow/tuff/basalt/pyrite/hematite/sulfur_powder`、Borax=`white/granite/gneiss/topaz/graphite/borax_powder`とする。Chromiteの加工itemとdataはFirmaLife導入時だけ有効にする。TFCのitem heatとDepositは読込条件を見ないため、heatは`c:metal/<form>/chromite`経由で参照し、DepositはFirmaLife導入時に`TFCM`のreload listenerで追加し、Native Platinumの副産物poolにも導入条件を付ける。
+- TFC単独経路は`ProcessingSeries`を定義の正本とし、各行を`砂/主岩/副岩/Gem/副産物B/回収先`で表す。Native Copper=`red/basalt/andesite/opal/hematite/copper`、Native Gold=`yellow/quartzite/granite/quartz/native_silver/gold`、Hematite=`red/quartzite/shale/なし/sulfur/cast_iron`、Native Silver=`white/gneiss/granite/amethyst/galena/silver`、Cassiterite=`white/granite/gneiss/topaz/monazite/tin`、Bismuthinite=`black/granite/schist/pyrite/galena/bismuth`、Garnierite=`green/gabbro/basalt/opal/limonite/nickel`、Malachite=`green/limestone/dolomite/opal/limonite/copper`、Magnetite=`black/gabbro/basalt/なし/hematite/cast_iron`、Limonite=`brown/claystone/shale/opal/pyrolusite/cast_iron`、Sphalerite=`brown/dolomite/limestone/amethyst/galena/zinc`、Tetrahedrite=`black/schist/dolomite/pyrite/sphalerite/copper`、Galena=`black/limestone/dolomite/amethyst/sphalerite/lead`、Magnesite=`white/dolomite/gabbro/opal/limonite/magnesium`、Bauxite=`red/claystone/shale/sapphire/hematite/aluminum`、Uraninite=`black/granite/gneiss/なし/galena/uranium`、Chromite=`black/gabbro/basalt/ruby/cobaltite/chromium`、Rutile=`red/gneiss/schist/sapphire/hematite/titanium`、Zircon=`brown/granite/gneiss/topaz/monazite/zirconium`、Cobaltite=`black/gabbro/schist/pyrite/sulfur/cobalt`、Stibnite=`black/shale/slate/amethyst/galena/antimony`、Native Platinum=`black/gabbro/basalt/なし/chromite/platinum`、Wolframite=`black/granite/gneiss/quartz/cassiterite/tungsten`、Pyrolusite=`brown/limestone/shale/なし/limonite/manganese`、Monazite=`white/granite/gneiss/quartz/zircon/neodymium`、Thorianite=`black/granite/gneiss/なし/galena/thorium`、Native Iridium=`black/gabbro/basalt/なし/native_platinum/iridium`、Native Osmium=`black/gabbro/basalt/なし/native_platinum/osmium`、Spodumene=`white/granite/gneiss/topaz/cassiterite/lithium`、Carobbiite=`white/granite/gneiss/emerald/native_platinum/beryllium`、Native Naquadah=`black/gabbro/basalt/なし/native_osmium/naquadah`、Mithril Matrix=`white/gneiss/granite/amethyst/native_platinum/mithril`、Cinnabar=`red/quartzite/schist/ruby/sulfur/redstone_dust`、Cryolite=`white/granite/gneiss/topaz/spodumene/redstone_dust`、Graphite=`black/schist/phyllite/diamond/hematite/graphite_powder`、Sulfur=`yellow/tuff/basalt/pyrite/hematite/sulfur_powder`、Borax=`white/granite/gneiss/topaz/graphite/borax_powder`とする。Chromiteの加工itemとdataはFirmaLife必須化に伴い常設有効とし、Depositは`ProcessingDataProvider`で静的生成する。
 - 鉱石を手に持って`#c:stones/hardened`を右クリックすると、Lycheeの`block_interacting`レシピが鉱石を1個消費し、Small/Poor/Normal/Richを`2/3/5/7`個、品位なし金属を5個、非金属を7個のRocky Chunkへ加工してその場に落とす。一次SluiceはChunk 100%、主岩30%、副岩15%、定義済みGemだけ0.02%の独立pool、QuernはChunk 1→同系列Dirty Dust 1とする。
 - 二次SluiceはPowder 100%、Sand Pile 15%、同系列Dirty Dust 5%、副産物BのDirty Dust 1%を独立poolで出す。金属系列とBorax（Boron回収）のHeatingはPowder 5 mB、Pellet 100 mBとする。Create導入時のみ`create:compacting`で同系列のPowder 20個からPellet 1個を作る。圧縮・解体のクラフトレシピは生成しない。溶融レシピのないCinnabar、Cryolite、Graphite、Sulfurは流体を定義せず、Pelletも登録しない。
 - TFC 4.2.12の12系列とFirmaLife 3.0.15のChromiteについて、Poor/Normal/Richの既存Heating IDを同名のfalse conditionで無効化する。Small Oreの直接溶融は維持し、TFCM鉱石には元からPoor/Normal/Rich直接溶融を生成しない。
@@ -85,7 +85,7 @@
 - 処理itemのmodelはM06の鉱石ごとの`textureSource`とTFC powderを意図的に再利用する。Rocky/Chunkおよび粉体の工程差は形状別modelで表し、新しい第三者textureは追加しない。
 - 変更後は`./gradlew runData`で生成物を同期し、`./gradlew classes build runGameTestServer`でTFC単独とFirmaLife追加の両runを検証する。GameTestは独立した40行の期待表と生成loot JSONを照合する。
 - Create・IEの追加経路はF-010の表に従い、`MachineProcessingDataProvider`から`data/tfcm/recipe/compat/`へ生成する。共通の中間素材を使い、TFC単独経路は維持する。副産物Aは追加経路のStep 3のみ。CreateのMithril Matrixの副産物BはNative Silver、既存TFC SluiceはNative Platinumとする。
-- 実装はDataGeneratorと通常のレシピJSONに限定する。`neoforge:mod_loaded`と`tfcm:ore_enabled`、ChromiteにはFirmaLife条件を付ける。副産物が利用不能でも主処理を残すため、副産物あり・なしの排他的なレシピを生成する。独自serializer・Mixinは使用しない。
+- 実装はDataGeneratorと通常のレシピJSONに限定する。`neoforge:mod_loaded`（Create/IE等）と`tfcm:ore_enabled`を付ける。副産物が利用不能でも主処理を残すため、副産物あり・なしの排他的なレシピを生成する。独自serializer・Mixinは使用しない。
 - 処理値はCreate 6.0.10本体のRaw Ore Crushing 400・Granite Milling 200、IE 12.4.2本体のOre/Raw Ore Crusher 6,000 FEを基準にする。Splashingは時間を指定せずCreateのFan設定に従う。IEの洗浄レシピは追加しない。
 
 ## M08 surface resources
@@ -123,7 +123,7 @@
 ## M11 YAML worldgen
 
 - Common Configの`enableCustomVeinGeneration`（既定値`true`）が有効な場合、`config/tfcm/overworld.yaml`、`nether.yaml`、`end.yaml`を正規パスとして読み込む。旧パス・旧構文は扱わない。
-- 起動時に、存在しないファイルだけを同梱の`src/main/resources/tfcm/worldgen/*.yaml`からコピーし、既存ファイルは上書きしない。同梱Overworldは旧実装の鉱脈45件（FirmaLife未導入時は該当2件を警告で除外）とQuartz・Amethystの標準晶洞2種、Nether/Endは空定義とする。既定で鉱脈がある独自鉱石はBauxite、Galena、Uraniniteだけで、他の独自鉱石は既定では生成しない。
+- 起動時に、存在しないファイルだけを同梱の`src/main/resources/tfcm/worldgen/*.yaml`からコピーし、既存ファイルは上書きしない。同梱Overworldは旧実装の鉱脈45件（FirmaLife必須のため警告なし）とQuartz・Amethystの標準晶洞2種、Nether/Endは空定義とする。既定で鉱脈がある独自鉱石はBauxite、Galena、Uraniniteだけで、他の独自鉱石は既定では生成しない。
 - 各YAMLは`veins`と`geodes`の配列を持つ。Veinは`id`、`type`、`ymin`、`ymax`、`blocks`が必須で、`type`は`tfc:cluster_vein`、`tfc:disc_vein`、`tfc:kaolin_disc_vein`、`tfc:pipe_vein`のいずれかとする。`blocks`は`block`と省略時1の正有限`weight`を持ち、`rocks`はOverworldで必須、Nether/Endでは省略時にそれぞれ`minecraft:netherrack`/`minecraft:end_stone`を使う。
 - Veinの既定値は`rarity=1`、`density=1`、`size=1`、`height=1`、`radius=1`、`min_skew=max_skew=min_slant=max_slant=0`、`sign=0`、`project=false`、`project_offset=false`、`near_lava=false`。`tier`は品位名から正整数weightへのmapで、`{rock}`と`{tier}`を展開し、最終weightはblock weight×（tier weight÷全tier weightの合計）とする。`seed`指定を優先し、未指定時は`random_name`（既定は`id`）のMinecraft hash seedの上下64 bitをXORした値を使う。
 - `indicator`は`block`が必須で、`rarity`は0を許容し、既定値は`rarity=1`、`depth=0`、`underground_rarity=1`、`underground_count=0`。Veinの`ymin`/`ymax`は必須で、type別の`density`、`size`、`height`、`radius`、`min_skew`、`max_skew`、`min_slant`、`max_slant`、`sign`と投影・溶岩条件をTFC configへ渡す。
@@ -187,7 +187,7 @@
 - `OreProspecting.registerRepresentatives()` runs unconditionally in `FMLCommonSetupEvent` so all grades and host variants of TFCM ores, TFC dimension variants, and FirmaLife Chromite aggregate by ore series for both TFC's Propick and TFCM's Prospector's Drill.
 - Drill heads are forged from same-metal Tuyere (`punch_last`, `hit_any`, `hit_any`, metal tier, `apply_bonus: true`) or cast for Copper, Bismuth Bronze, Black Bronze, and Bronze using the 400 mB mold. All 13 finished drills use the M05 Propick component assembly layout with `tfc:copy_forging_bonus` and remelt to 400 mB with `use_durability`.
 - Legacy `tfcm:prospecting/*` shim tags are removed; cross-cutting equipment and mold tags (`tfc:unfired_molds`, `tfc:fired_molds`, `c:tools`, `tfc:tools/<metal>`, `tfc:metal_item/<metal>`, `tfc:usable_on_tool_rack`) are centralized in `EquipmentDataProvider`.
-- Textures retain the Precision Prospecting 2.1 EUPL-1.2 sprites for TFC's 9 metals and ceramic molds, and regenerate Invar, Titanium, Netherite, and Tungsten Steel via `tools/textures/regenerate.py --check`. Verification runs in `runGameTestServer` and `runGameTestServerFirmaLife` via `TFCMProspectingGameTests`, with disabled-metal drill cleanup verified by M12 `TFCMContentConfigGameTests`.
+- Textures retain the Precision Prospecting 2.1 EUPL-1.2 sprites for TFC's 9 metals and ceramic molds, and regenerate Invar, Titanium, Netherite, and Tungsten Steel via `tools/textures/regenerate.py --check`. Verification runs in `runGameTestServer` via `TFCMProspectingGameTests`, with disabled-metal drill cleanup verified by M12 `TFCMContentConfigGameTests`.
 
 ## M17 Scraping Knives
 

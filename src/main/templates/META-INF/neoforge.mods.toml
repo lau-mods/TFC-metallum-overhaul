@@ -100,7 +100,7 @@ Metallurgy and mining extensions for TerraFirmaCraft.
 
 [[dependencies.${mod_id}]]
     modId="firmalife"
-    type="optional"
+    type="required"
     versionRange="[3.0.15,)"
     ordering="AFTER"
     side="BOTH"

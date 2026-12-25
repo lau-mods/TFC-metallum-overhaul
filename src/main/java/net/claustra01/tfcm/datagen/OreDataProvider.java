@@ -117,7 +117,7 @@ public final class OreDataProvider implements DataProvider {
             }
             files.add(save(output, assets, "tfcm/blockstates/ore/" + small, smallBlockState(ore.id())));
             files.add(save(output, data, "tfcm/loot_table/blocks/ore/" + small,
-                    blockLoot("tfcm:ore/" + small, ore.id(), false)));
+                    blockLoot("tfcm:ore/" + small, ore.id())));
             Metal metal = ORE_METALS.get(ore);
             files.add(save(output, data, "tfcm/recipe/heating/ore/" + small,
                     conditioned(ore.id(), metal, smallOreHeating(ore, metal))));
@@ -144,7 +144,7 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, assets, "tfcm/models/block/groundcover/" + ore, indicators.model(ore, texture)));
         files.add(save(output, assets, "tfcm/blockstates/ore/small_" + ore, smallBlockState(ore)));
         files.add(save(output, data, "tfcm/loot_table/blocks/ore/small_" + ore,
-                blockLoot(drop, conditioned ? ore : null, false)));
+                blockLoot(drop, conditioned ? ore : null)));
     }
 
     private void addItemTags(CachedOutput output, List<CompletableFuture<?>> files) {
@@ -198,16 +198,15 @@ public final class OreDataProvider implements DataProvider {
             List<String> pickaxes, String name, String host, String base, String overlay, String drop,
             String oreId, boolean conditional) {
         String id = "tfcm:ore/" + name + "/" + host;
-        String tagEntry = conditional ? "#tfcm:firmalife_ores" : id;
-        if (!ores.contains(tagEntry)) ores.add(tagEntry);
-        if (!pickaxes.contains(tagEntry)) pickaxes.add(tagEntry);
+        if (!ores.contains(id)) ores.add(id);
+        if (!pickaxes.contains(id)) pickaxes.add(id);
         files.add(save(output, assets, "tfcm/models/block/ore/" + name + "/" + host, oreModel(base, overlay)));
         files.add(save(output, assets, "tfcm/models/item/ore/" + name + "/" + host,
                 parentModel("tfcm:block/ore/" + name + "/" + host)));
         files.add(save(output, assets, "tfcm/blockstates/ore/" + name + "/" + host,
                 blockState("tfcm:block/ore/" + name + "/" + host)));
         files.add(save(output, data, "tfcm/loot_table/blocks/ore/" + name + "/" + host,
-                blockLoot(drop, oreId, conditional)));
+                blockLoot(drop, oreId)));
     }
 
     private CompletableFuture<?> save(CachedOutput output, Path root, String location, JsonObject json) {
@@ -265,10 +264,10 @@ public final class OreDataProvider implements DataProvider {
         return json;
     }
 
-    private static JsonObject blockLoot(String drop, String ore, boolean conditional) {
+    private static JsonObject blockLoot(String drop, String ore) {
         JsonObject json = new JsonObject();
         json.addProperty("type", "minecraft:block");
-        if (ore != null) json.add("neoforge:conditions", conditions(ore, conditional));
+        if (ore != null) json.add("neoforge:conditions", conditions(ore));
         JsonObject entry = new JsonObject();
         entry.addProperty("type", "minecraft:item");
         entry.addProperty("name", drop);
@@ -299,20 +298,14 @@ public final class OreDataProvider implements DataProvider {
         return json;
     }
 
-    private static JsonArray conditions(String ore, boolean modLoaded) {
+    private static JsonArray conditions(String ore) {
         JsonArray conditions = new JsonArray();
         conditions.add(ContentConditions.ore(ore));
-        if (modLoaded) {
-            JsonObject condition = new JsonObject();
-            condition.addProperty("type", "neoforge:mod_loaded");
-            condition.addProperty("modid", "firmalife");
-            conditions.add(condition);
-        }
         return conditions;
     }
 
     private static JsonObject conditioned(String ore, Metal metal, JsonObject json) {
-        JsonArray conditions = conditions(ore, false);
+        JsonArray conditions = conditions(ore);
         if (metal != null) {
             conditions.add(ContentConditions.metal(metal.id()));
         }

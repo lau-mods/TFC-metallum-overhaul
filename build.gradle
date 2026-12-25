@@ -104,27 +104,6 @@ neoForge {
             systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
-            systemProperty 'tfcm.gametest.firmalife', 'false'
-            systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
-        }
-
-        gameTestServerFirmaLife {
-            type = "gameTestServer"
-            gameDirectory = layout.buildDirectory.dir('run-gametest-firmalife')
-            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id + ',tfcm_m15,tfcm_m16'
-            systemProperty 'tfcm.gametest.report', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMFoundationGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.equipmentReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMEquipmentGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.oreReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.processingReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.surfaceResourceReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMSurfaceResourceGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.areaToolReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMAreaToolGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.geodeReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMGeodeGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.worldgenReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.worldgen.TFCMWorldgenGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.assetReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMAssetIntegrityGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest-firmalife/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
-            systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
-            systemProperty 'tfcm.gametest.firmalife', 'true'
             systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
         }
 
@@ -145,7 +124,6 @@ neoForge {
             systemProperty 'tfcm.gametest.butcheryReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMButcheryGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.prospectingReport', file('build/test-results/gametest-hotornot/TEST-net.claustra01.tfcm.gametest.TFCMProspectingGameTests.xml').getAbsolutePath()
             systemProperty 'tfcm.gametest.structures', file('src/gameTest/resources/gameteststructures').getAbsolutePath()
-            systemProperty 'tfcm.gametest.firmalife', 'false'
             systemProperty 'tfcm.gametest.survivorsbutchercraft', 'false'
         }
 
@@ -233,7 +211,6 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
     oreCrushingRuntime
     runtimeOnly.extendsFrom oreCrushingRuntime
-    firmaLifeGameTestRuntime
     hotOrNotGameTestRuntime
     survivorsButcheryGameTestRuntime
     e2eCommonRuntime.extendsFrom oreCrushingRuntime
@@ -265,6 +242,7 @@ dependencies {
 
     implementation "maven.modrinth:terrafirmacraft:4.2.12"
     implementation "maven.modrinth:patchouli:1.21.1-93-neoforge"
+    implementation "curse.maven:firmalife-453394:8994973"
     oreCrushingRuntime "maven.modrinth:TdN6LxjM:2BJCZeon" // Lychee 6.7.4 NeoForge
     oreCrushingRuntime "maven.modrinth:ufdDoWPd:YOY80nwg" // Kiwi 15.8.9 NeoForge, required by Lychee
     implementation(jarJar("org.yaml:snakeyaml:2.2"))
@@ -282,7 +260,6 @@ dependencies {
     compileOnly("curse.maven:butchercraft-265715:7777338") {
         transitive = false
     }
-    firmaLifeGameTestRuntime "curse.maven:firmalife-453394:8994973"
     hotOrNotGameTestRuntime "maven.modrinth:6fOyWxrE:YtVlCFtf"
     hotOrNotGameTestRuntime "maven.modrinth:mrSESjNK:qh51dOax"
     survivorsButcheryGameTestRuntime "curse.maven:survivors-butchery-tfc-x-butchercraft-1415827:9480854"
@@ -295,19 +272,6 @@ dependencies {
     // For more info:
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
-}
-
-var stageFirmaLifeGameTestMod = tasks.register('stageFirmaLifeGameTestMod', Sync) {
-    from configurations.firmaLifeGameTestRuntime
-    into layout.buildDirectory.dir('run-gametest-firmalife/mods')
-}
-
-tasks.named('runGameTestServerFirmaLife').configure {
-    dependsOn stageFirmaLifeGameTestMod
-}
-
-tasks.named('runGameTestServer').configure {
-    finalizedBy tasks.named('runGameTestServerFirmaLife')
 }
 
 var gameTestModJar = tasks.register('gameTestModJar', Jar) {
@@ -328,7 +292,7 @@ tasks.named('runGameTestServerHotOrNot').configure {
     dependsOn stageHotOrNotGameTestMods
 }
 
-tasks.named('runGameTestServerFirmaLife').configure {
+tasks.named('runGameTestServer').configure {
     finalizedBy tasks.named('runGameTestServerHotOrNot')
 }
 

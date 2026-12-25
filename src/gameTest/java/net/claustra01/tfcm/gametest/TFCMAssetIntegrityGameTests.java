@@ -60,7 +60,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -159,7 +158,7 @@ public final class TFCMAssetIntegrityGameTests {
             }
         }
         for (TfcMetal metal : TfcMetal.values()) for (MetalForm form : MetalForm.values()) {
-            if (!form.isAddedForm() || metal.isFirmaLife() && !ModList.get().isLoaded("firmalife")) continue;
+            if (!form.isAddedForm()) continue;
             require(metalShapes.add(metal.item(form)), "Duplicate metal shape " + metal.item(form));
             ItemStack stack = BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.item(form))).getDefaultInstance();
             require(!stack.isEmpty(), "TFC metal form " + metal.item(form));
@@ -431,12 +430,11 @@ public final class TFCMAssetIntegrityGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void firmaLifeFormsFollowTheMod(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            boolean loaded = ModList.get().isLoaded("firmalife");
             for (TfcMetal metal : new TfcMetal[] {TfcMetal.CHROMIUM, TfcMetal.STAINLESS_STEEL}) {
                 for (MetalForm form : MetalForm.values()) {
                     if (!form.isAddedForm()) continue;
                     String item = metal.item(form);
-                    require(BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item)) == loaded,
+                    require(BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item)),
                             "FirmaLife form registration " + item);
                     String path = switch (form) {
                         case HEAVY_SHEET -> "welding/metal/heavy_sheet/" + metal.id();
@@ -444,7 +442,7 @@ public final class TFCMAssetIntegrityGameTests {
                         default -> "anvil/metal/" + form.id + "/" + metal.id();
                     };
                     require(helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("tfcm", path))
-                            .isPresent() == loaded, "FirmaLife form recipe " + path);
+                            .isPresent(), "FirmaLife form recipe " + path);
                 }
             }
         });

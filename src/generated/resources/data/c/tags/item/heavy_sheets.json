@@ -235,13 +235,7 @@
     "#c:heavy_sheets/tin",
     "#c:heavy_sheets/wrought_iron",
     "#c:heavy_sheets/zinc",
-    {
-      "id": "#c:heavy_sheets/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:heavy_sheets/stainless_steel",
-      "required": false
-    }
+    "#c:heavy_sheets/chromium",
+    "#c:heavy_sheets/stainless_steel"
   ]
 }

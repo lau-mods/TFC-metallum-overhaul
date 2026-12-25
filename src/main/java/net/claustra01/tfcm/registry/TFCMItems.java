@@ -121,7 +121,6 @@ public final class TFCMItems {
                     new Item.Properties().rarity(metal.rarity())));
         }
         for (TfcMetal metal : TfcMetal.values()) {
-            if (metal.isFirmaLife() && !ModList.get().isLoaded("firmalife")) continue;
             for (MetalForm form : MetalForm.values()) {
                 if (form.isAddedForm()) ITEMS.registerSimpleItem("metal/" + form.id + "/" + metal.id());
             }
@@ -184,8 +183,7 @@ public final class TFCMItems {
             SAND_PILES.put(sand, ITEMS.registerSimpleItem("ore_processing/sand_pile/" + sand.id()));
         }
         for (ProcessingSeries series : ProcessingSeries.values()) {
-            if (!TFCMConfig.isOreEnabled(series.id())
-                    || series.firmaLifeOnly() && !ModList.get().isLoaded("firmalife")) continue;
+            if (!TFCMConfig.isOreEnabled(series.id())) continue;
             Map<ProcessingForm, DeferredItem<Item>> forms = new EnumMap<>(ProcessingForm.class);
             for (ProcessingForm form : ProcessingForm.values()) {
                 if (!series.hasForm(form) || form == ProcessingForm.POWDER && !series.powderItem().startsWith("tfcm:")) continue;

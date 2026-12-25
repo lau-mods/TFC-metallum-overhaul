@@ -3,47 +3,47 @@ package net.claustra01.tfcm.common.processing;
 import java.util.Locale;
 
 public enum ProcessingSeries {
-    NATIVE_COPPER(SandPile.RED, "basalt", "andesite", "opal", "hematite", "tfc:metal/copper", 1080, true, false),
-    NATIVE_GOLD(SandPile.YELLOW, "quartzite", "granite", "quartz", "native_silver", "tfc:metal/gold", 1060, true, false),
-    HEMATITE(SandPile.RED, "quartzite", "shale", null, "sulfur", "tfc:metal/cast_iron", 1535, true, false),
-    NATIVE_SILVER(SandPile.WHITE, "gneiss", "granite", "amethyst", "galena", "tfc:metal/silver", 961, true, false),
-    CASSITERITE(SandPile.WHITE, "granite", "gneiss", "topaz", "monazite", "tfc:metal/tin", 230, true, false),
-    BISMUTHINITE(SandPile.BLACK, "granite", "schist", "pyrite", "galena", "tfc:metal/bismuth", 270, true, false),
-    GARNIERITE(SandPile.GREEN, "gabbro", "basalt", "opal", "limonite", "tfc:metal/nickel", 1453, true, false),
-    MALACHITE(SandPile.GREEN, "limestone", "dolomite", "opal", "limonite", "tfc:metal/copper", 1080, true, false),
-    MAGNETITE(SandPile.BLACK, "gabbro", "basalt", null, "hematite", "tfc:metal/cast_iron", 1535, true, false),
-    LIMONITE(SandPile.BROWN, "claystone", "shale", "opal", "pyrolusite", "tfc:metal/cast_iron", 1535, true, false),
-    SPHALERITE(SandPile.BROWN, "dolomite", "limestone", "amethyst", "galena", "tfc:metal/zinc", 420, true, false),
-    TETRAHEDRITE(SandPile.BLACK, "schist", "dolomite", "pyrite", "sphalerite", "tfc:metal/copper", 1080, true, false),
-    GALENA(SandPile.BLACK, "limestone", "dolomite", "amethyst", "sphalerite", "tfcm:metal/lead", 330, true, false),
-    MAGNESITE(SandPile.WHITE, "dolomite", "gabbro", "opal", "limonite", "tfcm:metal/magnesium", 650, true, false),
-    BAUXITE(SandPile.RED, "claystone", "shale", "sapphire", "hematite", "tfcm:metal/aluminum", 660, true, false),
-    URANINITE(SandPile.BLACK, "granite", "gneiss", null, "galena", "tfcm:metal/uranium", 1130, true, false),
-    CHROMITE(SandPile.BLACK, "gabbro", "basalt", "ruby", "cobaltite", "firmalife:metal/chromium", 1250, true, true),
-    RUTILE(SandPile.RED, "gneiss", "schist", "sapphire", "hematite", "tfcm:metal/titanium", 1700, true, false),
-    ZIRCON(SandPile.BROWN, "granite", "gneiss", "topaz", "monazite", "tfcm:metal/zirconium", 1855, true, false),
-    COBALTITE(SandPile.BLACK, "gabbro", "schist", "pyrite", "sulfur", "tfcm:metal/cobalt", 1700, true, false),
-    STIBNITE(SandPile.BLACK, "shale", "slate", "amethyst", "galena", "tfcm:metal/antimony", 630, true, false),
-    NATIVE_PLATINUM(SandPile.BLACK, "gabbro", "basalt", null, "chromite", "tfcm:metal/platinum", 1730, true, false),
-    WOLFRAMITE(SandPile.BLACK, "granite", "gneiss", "quartz", "cassiterite", "tfcm:metal/tungsten", 1535, true, false),
-    PYROLUSITE(SandPile.BROWN, "limestone", "shale", null, "limonite", "tfcm:metal/manganese", 1246, true, false),
-    MONAZITE(SandPile.WHITE, "granite", "gneiss", "quartz", "zircon", "tfcm:metal/neodymium", 1024, true, false),
-    THORIANITE(SandPile.BLACK, "granite", "gneiss", null, "galena", "tfcm:metal/thorium", 1750, true, false),
-    NATIVE_IRIDIUM(SandPile.BLACK, "gabbro", "basalt", null, "native_platinum", "tfcm:metal/iridium", 1535, true, false),
-    NATIVE_OSMIUM(SandPile.BLACK, "gabbro", "basalt", null, "native_platinum", "tfcm:metal/osmium", 1535, true, false),
-    SPODUMENE(SandPile.WHITE, "granite", "gneiss", "topaz", "cassiterite", "tfcm:metal/lithium", 181, true, false),
-    CAROBBIITE(SandPile.WHITE, "granite", "gneiss", "emerald", "native_platinum", "tfcm:metal/beryllium", 1287, false, false),
-    NATIVE_NAQUADAH(SandPile.BLACK, "gabbro", "basalt", null, "native_osmium", "tfcm:metal/naquadah", 2000, true, false),
-    MITHRIL_MATRIX(SandPile.WHITE, "gneiss", "granite", "amethyst", "native_platinum", "tfcm:metal/mithril", 940, true, false),
-    CINNABAR(SandPile.RED, "quartzite", "schist", "ruby", "sulfur", null, null, false, true, false),
-    CRYOLITE(SandPile.WHITE, "granite", "gneiss", "topaz", "spodumene", null, null, false, true, false),
-    GRAPHITE(SandPile.BLACK, "schist", "phyllite", "diamond", "hematite", null, null, false, true, false),
-    SULFUR(SandPile.YELLOW, "tuff", "basalt", "pyrite", "hematite", null, null, false, true, false),
+    NATIVE_COPPER(SandPile.RED, "basalt", "andesite", "opal", "hematite", "tfc:metal/copper", 1080, true),
+    NATIVE_GOLD(SandPile.YELLOW, "quartzite", "granite", "quartz", "native_silver", "tfc:metal/gold", 1060, true),
+    HEMATITE(SandPile.RED, "quartzite", "shale", null, "sulfur", "tfc:metal/cast_iron", 1535, true),
+    NATIVE_SILVER(SandPile.WHITE, "gneiss", "granite", "amethyst", "galena", "tfc:metal/silver", 961, true),
+    CASSITERITE(SandPile.WHITE, "granite", "gneiss", "topaz", "monazite", "tfc:metal/tin", 230, true),
+    BISMUTHINITE(SandPile.BLACK, "granite", "schist", "pyrite", "galena", "tfc:metal/bismuth", 270, true),
+    GARNIERITE(SandPile.GREEN, "gabbro", "basalt", "opal", "limonite", "tfc:metal/nickel", 1453, true),
+    MALACHITE(SandPile.GREEN, "limestone", "dolomite", "opal", "limonite", "tfc:metal/copper", 1080, true),
+    MAGNETITE(SandPile.BLACK, "gabbro", "basalt", null, "hematite", "tfc:metal/cast_iron", 1535, true),
+    LIMONITE(SandPile.BROWN, "claystone", "shale", "opal", "pyrolusite", "tfc:metal/cast_iron", 1535, true),
+    SPHALERITE(SandPile.BROWN, "dolomite", "limestone", "amethyst", "galena", "tfc:metal/zinc", 420, true),
+    TETRAHEDRITE(SandPile.BLACK, "schist", "dolomite", "pyrite", "sphalerite", "tfc:metal/copper", 1080, true),
+    GALENA(SandPile.BLACK, "limestone", "dolomite", "amethyst", "sphalerite", "tfcm:metal/lead", 330, true),
+    MAGNESITE(SandPile.WHITE, "dolomite", "gabbro", "opal", "limonite", "tfcm:metal/magnesium", 650, true),
+    BAUXITE(SandPile.RED, "claystone", "shale", "sapphire", "hematite", "tfcm:metal/aluminum", 660, true),
+    URANINITE(SandPile.BLACK, "granite", "gneiss", null, "galena", "tfcm:metal/uranium", 1130, true),
+    CHROMITE(SandPile.BLACK, "gabbro", "basalt", "ruby", "cobaltite", "firmalife:metal/chromium", 1250, true),
+    RUTILE(SandPile.RED, "gneiss", "schist", "sapphire", "hematite", "tfcm:metal/titanium", 1700, true),
+    ZIRCON(SandPile.BROWN, "granite", "gneiss", "topaz", "monazite", "tfcm:metal/zirconium", 1855, true),
+    COBALTITE(SandPile.BLACK, "gabbro", "schist", "pyrite", "sulfur", "tfcm:metal/cobalt", 1700, true),
+    STIBNITE(SandPile.BLACK, "shale", "slate", "amethyst", "galena", "tfcm:metal/antimony", 630, true),
+    NATIVE_PLATINUM(SandPile.BLACK, "gabbro", "basalt", null, "chromite", "tfcm:metal/platinum", 1730, true),
+    WOLFRAMITE(SandPile.BLACK, "granite", "gneiss", "quartz", "cassiterite", "tfcm:metal/tungsten", 1535, true),
+    PYROLUSITE(SandPile.BROWN, "limestone", "shale", null, "limonite", "tfcm:metal/manganese", 1246, true),
+    MONAZITE(SandPile.WHITE, "granite", "gneiss", "quartz", "zircon", "tfcm:metal/neodymium", 1024, true),
+    THORIANITE(SandPile.BLACK, "granite", "gneiss", null, "galena", "tfcm:metal/thorium", 1750, true),
+    NATIVE_IRIDIUM(SandPile.BLACK, "gabbro", "basalt", null, "native_platinum", "tfcm:metal/iridium", 1535, true),
+    NATIVE_OSMIUM(SandPile.BLACK, "gabbro", "basalt", null, "native_platinum", "tfcm:metal/osmium", 1535, true),
+    SPODUMENE(SandPile.WHITE, "granite", "gneiss", "topaz", "cassiterite", "tfcm:metal/lithium", 181, true),
+    CAROBBIITE(SandPile.WHITE, "granite", "gneiss", "emerald", "native_platinum", "tfcm:metal/beryllium", 1287, false),
+    NATIVE_NAQUADAH(SandPile.BLACK, "gabbro", "basalt", null, "native_osmium", "tfcm:metal/naquadah", 2000, true),
+    MITHRIL_MATRIX(SandPile.WHITE, "gneiss", "granite", "amethyst", "native_platinum", "tfcm:metal/mithril", 940, true),
+    CINNABAR(SandPile.RED, "quartzite", "schist", "ruby", "sulfur", null, null, false, true),
+    CRYOLITE(SandPile.WHITE, "granite", "gneiss", "topaz", "spodumene", null, null, false, true),
+    GRAPHITE(SandPile.BLACK, "schist", "phyllite", "diamond", "hematite", null, null, false, true),
+    SULFUR(SandPile.YELLOW, "tuff", "basalt", "pyrite", "hematite", null, null, false, true),
     BORAX(SandPile.WHITE, "granite", "gneiss", "topaz", "graphite", "tfcm:metal/boron", 2076,
-            false, true, false),
-    DESH(SandPile.BROWN, "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", 1100, false, false),
-    OSTRUM(SandPile.RED, "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", 1250, false, false),
-    CALORITE(SandPile.RED, "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", 1450, false, false);
+            false, true),
+    DESH(SandPile.BROWN, "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", 1100, false),
+    OSTRUM(SandPile.RED, "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", 1250, false),
+    CALORITE(SandPile.RED, "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", 1450, false);
 
     private final SandPile sand;
     private final String primaryRock;
@@ -54,18 +54,16 @@ public enum ProcessingSeries {
     private final Integer recoveryTemperature;
     private final boolean graded;
     private final boolean nonMetal;
-    private final boolean firmaLifeOnly;
 
     ProcessingSeries(SandPile sand, String primaryRock, String secondaryRock, String gem,
-            String byproduct, String recoveryFluid, int recoveryTemperature, boolean graded,
-            boolean firmaLifeOnly) {
+            String byproduct, String recoveryFluid, int recoveryTemperature, boolean graded) {
         this(sand, primaryRock, secondaryRock, gem, byproduct, recoveryFluid, recoveryTemperature,
-                graded, false, firmaLifeOnly);
+                graded, false);
     }
 
     ProcessingSeries(SandPile sand, String primaryRock, String secondaryRock, String gem,
             String byproduct, String recoveryFluid, Integer recoveryTemperature, boolean graded,
-            boolean nonMetal, boolean firmaLifeOnly) {
+            boolean nonMetal) {
         this.sand = sand;
         this.primaryRock = primaryRock;
         this.secondaryRock = secondaryRock;
@@ -75,7 +73,6 @@ public enum ProcessingSeries {
         this.recoveryTemperature = recoveryTemperature;
         this.graded = graded;
         this.nonMetal = nonMetal;
-        this.firmaLifeOnly = firmaLifeOnly;
     }
 
     public String powderItem() {
@@ -113,10 +110,6 @@ public enum ProcessingSeries {
 
     public boolean graded() {
         return graded;
-    }
-
-    public boolean firmaLifeOnly() {
-        return firmaLifeOnly;
     }
 
     public boolean nonMetal() {

@@ -197,7 +197,7 @@ public final class DynamicOreHostPack extends AbstractPackResources {
             if (!TFCMConfig.isOreEnabled(ore)) continue;
             variants.add(new Variant(ore, ore, "tfc:block/ore/" + ore, "tfc:ore/" + ore, true));
         }
-        if (ModList.get().isLoaded("firmalife") && TFCMConfig.isOreEnabled("chromite")) {
+        if (TFCMConfig.isOreEnabled("chromite")) {
             for (OreGrade grade : OreGrade.values()) {
                 String name = grade.id() + "_chromite";
                 variants.add(new Variant(name, "chromite",

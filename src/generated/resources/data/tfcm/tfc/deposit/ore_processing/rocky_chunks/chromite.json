@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "chromite"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:ore_processing/rocky_chunks/chromite"
+  },
+  "loot_table": "tfcm:ore_processing/rocky_chunks/chromite",
+  "model_stages": [
+    "tfcm:item/pan/rocky_chunks/chromite_full",
+    "tfcm:item/pan/rocky_chunks/chromite_half",
+    "tfcm:item/pan/empty"
+  ]
+}

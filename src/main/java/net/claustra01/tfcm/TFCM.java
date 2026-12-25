@@ -9,10 +9,8 @@ import net.claustra01.tfcm.common.condition.OreEnabledCondition;
 import net.claustra01.tfcm.common.ore.DynamicOreHostPack;
 import net.claustra01.tfcm.common.ore.OreProspecting;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
-import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.claustra01.tfcm.common.processing.SluiceRecipeSync;
 import net.claustra01.tfcm.config.TFCMConfig;
-import net.claustra01.tfcm.compat.firmalife.FirmaLifeCompat;
 import net.claustra01.tfcm.compat.hotornot.HotOrNotCompat;
 import net.claustra01.tfcm.compat.survivorsbutchercraft.SurvivorsButchercraftCompat;
 import net.claustra01.tfcm.datagen.TFCMDataGenerators;
@@ -35,7 +33,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -61,9 +58,6 @@ public final class TFCM {
         TFCMBiomeModifiers.SERIALIZERS.register(modBus);
         TFCMFeatures.FEATURES.register(modBus);
         TFCMArmorMaterials.ARMOR_MATERIALS.register(modBus);
-        if (ModList.get().isLoaded("firmalife")) {
-            FirmaLifeCompat.register();
-        }
         if (ModList.get().isLoaded("tfchotornot")) {
             HotOrNotCompat.register(modBus);
         }
@@ -120,18 +114,6 @@ public final class TFCM {
     private static void addReloadListeners(AddReloadListenerEvent event) {
         event.addListener((ResourceManagerReloadListener) resourceManager -> {
             var deposits = new HashMap<>(Deposit.MANAGER.getElements());
-            // Chromite's items only exist with FirmaLife, and TFC's Deposit data ignores load conditions
-            if (ModList.get().isLoaded("firmalife") && TFCMConfig.isOreEnabled("chromite")) {
-                for (ProcessingForm form : List.of(ProcessingForm.ROCKY_CHUNKS, ProcessingForm.DIRTY_DUST)) {
-                    String name = form.id() + "/chromite";
-                    deposits.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "ore_processing/" + name), new Deposit(
-                            Ingredient.of(TFCMItems.ORE_PROCESSING.get(ProcessingSeries.CHROMITE).get(form).get()),
-                            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "ore_processing/" + name)),
-                            List.of(ResourceLocation.fromNamespaceAndPath(MOD_ID, "item/pan/" + name + "_full"),
-                                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "item/pan/" + name + "_half"),
-                                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "item/pan/empty"))));
-                }
-            }
             for (String ore : TFCMConfig.oreIds()) {
                 if (TFCMConfig.isOreEnabled(ore)) continue;
                 deposits.remove(ResourceLocation.fromNamespaceAndPath(MOD_ID,

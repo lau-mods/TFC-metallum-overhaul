@@ -9,7 +9,6 @@ import net.dries007.tfc.common.items.PropickItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.fml.ModList;
 
 public final class OreProspecting {
     private OreProspecting() {
@@ -30,7 +29,7 @@ public final class OreProspecting {
         for (String ore : TfcOre.UNGRADED) {
             registerDimensionSeries(ore, ore + "/granite");
         }
-        if (ModList.get().isLoaded("firmalife") && TFCMConfig.isOreEnabled("chromite")) {
+        if (TFCMConfig.isOreEnabled("chromite")) {
             registerForeignSeries("chromite", "firmalife", "normal_chromite/gabbro", TFCMBlocks.CHROMITE_ORES);
         }
     }

@@ -143,7 +143,7 @@ public final class ProcessingDataProvider implements DataProvider {
                 conditionalRecovery(series, heating(item(series, form), series.recoveryFluid(), amount,
                         series.recoveryTemperature()))));
         files.add(save(output, data, "tfcm/tfc/item_heat/ore_processing/" + form.id() + "/" + series.id(),
-                conditionalRecovery(series, itemHeat(foreignIngredient(series, form), amount, specificHeat(series)))));
+                conditionalRecovery(series, itemHeat(ingredient(item(series, form)), amount, specificHeat(series)))));
     }
 
     private static JsonObject primaryWash(ProcessingSeries series) {
@@ -165,8 +165,6 @@ public final class ProcessingDataProvider implements DataProvider {
         JsonObject byproduct = pool("byproduct_dirty_dust_1_percent",
                 "tfcm:ore_processing/dirty_dust/" + series.byproduct(), 0.01f,
                 ContentConditions.ore(series.byproduct()));
-        if (series.byproduct().equals(ProcessingSeries.CHROMITE.id()))
-            byproduct.getAsJsonArray("neoforge:conditions").add(ContentConditions.firmaLife());
         pools.add(byproduct);
         return json;
     }
@@ -216,18 +214,11 @@ public final class ProcessingDataProvider implements DataProvider {
         JsonArray stages = SurfaceResourceDataProvider.panStages(output, files, assets, name,
                 form == ProcessingForm.ROCKY_CHUNKS ? "tfc:block/rock/gravel/" + series.primaryRock()
                         : "tfc:block/sand/" + series.sand().id());
-        if (series.firmaLifeOnly()) return;
         JsonObject json = new JsonObject();
         json.add("ingredient", ingredient(item(series, form)));
         json.addProperty("loot_table", "tfcm:ore_processing/" + name);
         json.add("model_stages", stages);
         files.add(save(output, data, "tfcm/tfc/deposit/ore_processing/" + name, conditional(series, json)));
-    }
-
-    // TFC's item heat ignores load conditions, so Chromite's items are only reached through their optional tag
-    private static JsonObject foreignIngredient(ProcessingSeries series, ProcessingForm form) {
-        return series.firmaLifeOnly() ? tagIngredient("c:metal/" + form.id() + "/" + series.id())
-                : ingredient(item(series, form));
     }
 
     private static JsonObject crushing(String input, String output, int count) {
@@ -304,7 +295,6 @@ public final class ProcessingDataProvider implements DataProvider {
         JsonArray conditions = json.has("neoforge:conditions")
                 ? json.getAsJsonArray("neoforge:conditions") : new JsonArray();
         conditions.add(ContentConditions.ore(series.id()));
-        if (series.firmaLifeOnly()) conditions.add(ContentConditions.firmaLife());
         json.add("neoforge:conditions", conditions);
         return json;
     }
@@ -346,7 +336,7 @@ public final class ProcessingDataProvider implements DataProvider {
     }
 
     private static String oreNamespace(ProcessingSeries series) {
-        if (series.firmaLifeOnly()) return "firmalife";
+        if (series == ProcessingSeries.CHROMITE) return "firmalife";
         for (Ore ore : Ore.values()) if (ore.name().equals(series.name())) return "tfcm";
         return "tfc";
     }

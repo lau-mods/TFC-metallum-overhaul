@@ -87,14 +87,14 @@ public final class MetalDataProvider implements DataProvider {
         String recipe = "tfcm/recipe/";
         files.add(save(output, recipe + "anvil/metal/plate/" + metal.id(), tfcAnvil(metal, MetalForm.PLATE, "ingots",
                 1, forgeRules())));
-        JsonObject welding = tfcConditioned(metal);
+        JsonObject welding = new JsonObject();
         welding.addProperty("type", "tfc:welding");
         welding.add("first_input", tagIngredient("c:double_sheets/" + metal.id()));
         welding.add("second_input", tagIngredient("c:sheets/" + metal.id()));
         welding.add("result", item(metal.item(MetalForm.HEAVY_SHEET), 1));
         if (metal.weldingTier() > 0) welding.addProperty("tier", metal.weldingTier());
         files.add(save(output, recipe + "welding/metal/heavy_sheet/" + metal.id(), welding));
-        addDustRecipes(output, files, metal.id(), metal.ingot(), tfcConditioned(metal));
+        addDustRecipes(output, files, metal.id(), metal.ingot(), new JsonObject());
 
         for (MetalForm form : MetalForm.values()) {
             if (!form.isAddedForm()) continue;
@@ -104,22 +104,19 @@ public final class MetalDataProvider implements DataProvider {
                         form.anvilInput().tag(), form.anvilCount(), forgeRules(form.anvilRules().toArray(String[]::new)))));
             files.add(save(output, recipe + "heating/metal/" + form.id + "/" + metal.id(),
                     tfcHeating(metal, item, form.amount)));
-            // TFC's item data and tags ignore load conditions, so FirmaLife's forms stay valid through an optional tag
-            JsonObject ingredient = metal.isFirmaLife()
-                    ? tagIngredient("c:" + form.tag() + "/" + metal.id()) : itemIngredient(item);
+            JsonObject ingredient = itemIngredient(item);
             files.add(save(output, "tfcm/tfc/item_heat/" + metal.id() + "/" + form.id, tfcItemHeat(metal, ingredient, form.amount)));
             files.add(save(output, "tfcm/tfc/item_size/" + metal.id() + "/" + form.id, tfcItemSize(metal, ingredient, form.size, form.weight)));
             JsonObject tag = new JsonObject();
             JsonArray values = new JsonArray();
-            if (metal.isFirmaLife()) values.add(ContentConditions.optional(item));
-            else values.add(item);
+            values.add(item);
             tag.add("values", values);
             files.add(save(output, "c/tags/item/" + form.tag() + "/" + metal.id(), tag));
         }
     }
 
     static JsonObject tfcHeating(TfcMetal metal, String item, int amount) {
-        JsonObject json = tfcConditioned(metal);
+        JsonObject json = new JsonObject();
         json.addProperty("type", "tfc:heating");
         json.add("ingredient", itemIngredient(item));
         // TFC remelts wrought iron into cast iron, including forged parts.
@@ -130,7 +127,7 @@ public final class MetalDataProvider implements DataProvider {
     }
 
     static JsonObject tfcItemHeat(TfcMetal metal, JsonObject ingredient, int amount) {
-        JsonObject json = tfcConditioned(metal);
+        JsonObject json = new JsonObject();
         json.add("ingredient", ingredient);
         json.addProperty("heat_capacity", metal.heatCapacity() * amount / 100f);
         json.addProperty("forging_temperature", metal.forgingTemperature());
@@ -139,25 +136,15 @@ public final class MetalDataProvider implements DataProvider {
     }
 
     static JsonObject tfcItemSize(TfcMetal metal, JsonObject ingredient, String size, String weight) {
-        JsonObject json = tfcConditioned(metal);
+        JsonObject json = new JsonObject();
         json.add("ingredient", ingredient);
         json.addProperty("size", size);
         json.addProperty("weight", weight);
         return json;
     }
 
-    private static JsonObject tfcConditioned(TfcMetal metal) {
-        JsonObject json = new JsonObject();
-        if (metal.isFirmaLife()) {
-            JsonArray conditions = new JsonArray();
-            conditions.add(ContentConditions.firmaLife());
-            json.add("neoforge:conditions", conditions);
-        }
-        return json;
-    }
-
     private static JsonObject tfcAnvil(TfcMetal metal, MetalForm result, String input, int count, JsonArray rules) {
-        JsonObject json = tfcConditioned(metal);
+        JsonObject json = new JsonObject();
         json.addProperty("type", "tfc:anvil");
         json.add("ingredient", tagIngredient("c:" + input + "/" + metal.id()));
         json.add("result", item(metal.item(result), count));
@@ -205,7 +192,6 @@ public final class MetalDataProvider implements DataProvider {
                 range("tfc:metal/nickel", .45, .55), range("firmalife:metal/chromium", .2, .3),
                 range("tfcm:metal/molybdenum", .1, .15), range("tfc:metal/wrought_iron", .05, .08),
                 range("tfcm:metal/tungsten", .05, .08));
-        hastelloy.getAsJsonArray("neoforge:conditions").add(ContentConditions.firmaLife());
         files.add(save(output, "tfcm/recipe/alloy/hastelloy", hastelloy));
         files.add(save(output, "tfcm/recipe/alloy/high_speed_steel", alloy(Metal.HIGH_SPEED_STEEL,
                 range("tfc:metal/steel", .7, .8), range("tfcm:metal/tungsten", .05, .08),
@@ -588,8 +574,7 @@ public final class MetalDataProvider implements DataProvider {
         for (MetalForm metalForm : MetalForm.values()) added |= metalForm.isAddedForm() && metalForm.tag().equals(form);
         if (added) {
             for (TfcMetal metal : TfcMetal.values()) {
-                if (metal.isFirmaLife()) values.add(ContentConditions.optional("#c:" + form + "/" + metal.id()));
-                else values.add("#c:" + form + "/" + metal.id());
+                values.add("#c:" + form + "/" + metal.id());
             }
         }
         json.add("values", values);

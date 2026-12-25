@@ -24,14 +24,10 @@ final class ContentConditions {
         return condition;
     }
 
-    static JsonObject firmaLife() {
-        return modLoaded("firmalife");
-    }
-
-    static JsonObject modLoaded(String modId) {
+    static JsonObject modLoaded(String id) {
         JsonObject condition = new JsonObject();
         condition.addProperty("type", "neoforge:mod_loaded");
-        condition.addProperty("modid", modId);
+        condition.addProperty("modid", id);
         return condition;
     }
 

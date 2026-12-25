@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "firmalife"
-    }
-  ],
   "forging_temperature": 750.0,
   "heat_capacity": 0.14285715,
   "ingredient": {
-    "tag": "c:rivets/chromium"
+    "item": "tfcm:metal/rivet/chromium"
   },
   "welding_temperature": 1000.0
 }

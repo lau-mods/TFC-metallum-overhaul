@@ -235,13 +235,7 @@
     "#c:rings/tin",
     "#c:rings/wrought_iron",
     "#c:rings/zinc",
-    {
-      "id": "#c:rings/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:rings/stainless_steel",
-      "required": false
-    }
+    "#c:rings/chromium",
+    "#c:rings/stainless_steel"
   ]
 }
