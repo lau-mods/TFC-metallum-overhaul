@@ -16,13 +16,15 @@ import net.claustra01.tfcm.common.ore.OreGrade;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
 import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.claustra01.tfcm.common.processing.SandPile;
+import net.claustra01.tfcm.common.tool.EquipmentMetal;
 import net.claustra01.tfcm.common.tool.ToolMetal;
 import net.claustra01.tfcm.common.tool.ToolPart;
 import net.claustra01.tfcm.common.tool.area.AreaMiningTool;
-import net.claustra01.tfcm.common.tool.area.AreaToolMetal;
 import net.claustra01.tfcm.common.tool.area.AreaToolType;
+import net.claustra01.tfcm.common.tool.prospecting.ProspectorDrillItem;
 import net.claustra01.tfcm.config.TFCMConfig;
 import net.dries007.tfc.common.items.MoldItem;
+import net.dries007.tfc.common.items.ToolItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -43,14 +45,20 @@ public final class TFCMItems {
     public static final Map<Metal, DeferredItem<BucketItem>> METAL_BUCKETS = new EnumMap<>(Metal.class);
     public static final Map<MaterialPart, DeferredItem<Item>> MATERIAL_PARTS = new EnumMap<>(MaterialPart.class);
     public static final Map<ToolMetal, Map<ToolPart, DeferredItem<Item>>> METAL_ITEMS = new EnumMap<>(ToolMetal.class);
-    public static final Map<AreaToolMetal, Map<AreaToolType, DeferredItem<AreaMiningTool>>> AREA_TOOLS =
-            new EnumMap<>(AreaToolMetal.class);
-    public static final Map<AreaToolMetal, Map<AreaToolType, DeferredItem<Item>>> AREA_TOOL_HEADS =
-            new EnumMap<>(AreaToolMetal.class);
+    public static final Map<EquipmentMetal, Map<AreaToolType, DeferredItem<AreaMiningTool>>> AREA_TOOLS =
+            new EnumMap<>(EquipmentMetal.class);
+    public static final Map<EquipmentMetal, Map<AreaToolType, DeferredItem<Item>>> AREA_TOOL_HEADS =
+            new EnumMap<>(EquipmentMetal.class);
     public static final Map<AreaToolType, DeferredItem<Item>> UNFIRED_AREA_TOOL_MOLDS =
             new EnumMap<>(AreaToolType.class);
     public static final Map<AreaToolType, DeferredItem<MoldItem>> AREA_TOOL_MOLDS =
             new EnumMap<>(AreaToolType.class);
+    public static final Map<EquipmentMetal, DeferredItem<ProspectorDrillItem>> PROSPECTOR_DRILLS =
+            new EnumMap<>(EquipmentMetal.class);
+    public static final Map<EquipmentMetal, DeferredItem<Item>> PROSPECTOR_DRILL_HEADS =
+            new EnumMap<>(EquipmentMetal.class);
+    public static final DeferredItem<Item> UNFIRED_PROSPECTOR_DRILL_HEAD_MOLD;
+    public static final DeferredItem<MoldItem> PROSPECTOR_DRILL_HEAD_MOLD;
     public static final Map<Ore, Map<OreGrade, DeferredItem<Item>>> GRADED_ORES = new EnumMap<>(Ore.class);
     public static final Map<Ore, DeferredItem<Item>> ORES = new EnumMap<>(Ore.class);
     public static final Map<Ore, DeferredItem<BlockItem>> SMALL_ORES = new EnumMap<>(Ore.class);
@@ -79,8 +87,11 @@ public final class TFCMItems {
             AREA_TOOL_MOLDS.put(type, ITEMS.register("ceramic/" + type.id() + "_head_mold",
                     () -> new MoldItem(type::headAmount, moldFluids, new Item.Properties())));
         }
-        for (AreaToolMetal metal : AreaToolMetal.values()) {
-            if (metal.isTFCM() && !TFCMConfig.isMetalEnabled(Metal.valueOf(metal.name()))) continue;
+        UNFIRED_PROSPECTOR_DRILL_HEAD_MOLD = ITEMS.registerSimpleItem("ceramic/unfired_prospector_drill_head_mold");
+        PROSPECTOR_DRILL_HEAD_MOLD = ITEMS.register("ceramic/prospector_drill_head_mold",
+                () -> new MoldItem(() -> ProspectorDrillItem.METAL_AMOUNT, moldFluids, new Item.Properties()));
+        for (EquipmentMetal metal : EquipmentMetal.values()) {
+            if (!metal.isEnabled()) continue;
             Map<AreaToolType, DeferredItem<AreaMiningTool>> tools = new EnumMap<>(AreaToolType.class);
             Map<AreaToolType, DeferredItem<Item>> heads = new EnumMap<>(AreaToolType.class);
             for (AreaToolType type : AreaToolType.values()) {
@@ -91,6 +102,12 @@ public final class TFCMItems {
             }
             AREA_TOOLS.put(metal, tools);
             AREA_TOOL_HEADS.put(metal, heads);
+            PROSPECTOR_DRILLS.put(metal, ITEMS.register("metal/prospector_drill/" + metal.id(),
+                    () -> new ProspectorDrillItem(metal.tier(), metal.tierLevel(), new Item.Properties()
+                            .rarity(metal.rarity())
+                            .attributes(ToolItem.productAttributes(metal.tier(), 0.5f, -2.8f)))));
+            PROSPECTOR_DRILL_HEADS.put(metal, ITEMS.registerSimpleItem("metal/prospector_drill_head/" + metal.id(),
+                    new Item.Properties().rarity(metal.rarity())));
         }
         for (TfcMetal metal : TfcMetal.values()) {
             if (metal.isFirmaLife() && !ModList.get().isLoaded("firmalife")) continue;

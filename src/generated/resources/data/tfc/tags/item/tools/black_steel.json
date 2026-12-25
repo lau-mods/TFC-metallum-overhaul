@@ -12,6 +12,10 @@
     {
       "id": "tfcm:metal/excavator/black_steel",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/black_steel",
+      "required": false
     }
   ]
 }

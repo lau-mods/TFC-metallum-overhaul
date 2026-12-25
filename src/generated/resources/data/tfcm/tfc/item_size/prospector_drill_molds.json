@@ -1,0 +1,12 @@
+{
+  "ingredient": [
+    {
+      "item": "tfcm:ceramic/unfired_prospector_drill_head_mold"
+    },
+    {
+      "item": "tfcm:ceramic/prospector_drill_head_mold"
+    }
+  ],
+  "size": "small",
+  "weight": "light"
+}

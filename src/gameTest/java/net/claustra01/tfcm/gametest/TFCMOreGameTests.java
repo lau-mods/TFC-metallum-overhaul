@@ -306,7 +306,8 @@ public final class TFCMOreGameTests {
         BlockPos position = helper.absolutePos(new BlockPos(5, 1, 1));
         helper.getLevel().setBlock(position, block.defaultBlockState(), Block.UPDATE_ALL);
         require(PropickItem.scanAreaFor(helper.getLevel(), position, 0, TFCTags.Blocks.PROSPECTABLE)
-                .getInt(block) == 1, "Prospector Pick scan did not detect " + BuiltInRegistries.BLOCK.getKey(block));
+                .getInt(PropickItem.getRepresentative(block)) == 1,
+                "Prospector Pick scan did not detect " + BuiltInRegistries.BLOCK.getKey(block));
         require(singleDrop(helper, block).is(expectedDrop.getItem()),
                 "Dimension ore has the wrong loot: " + BuiltInRegistries.BLOCK.getKey(block));
     }

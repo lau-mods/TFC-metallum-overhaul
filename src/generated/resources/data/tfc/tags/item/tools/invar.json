@@ -70,10 +70,6 @@
       "required": false
     },
     {
-      "id": "#tfcm:prospecting/tools/invar",
-      "required": false
-    },
-    {
       "id": "tfcm:metal/mining_hammer/invar",
       "required": false
     },
@@ -83,6 +79,10 @@
     },
     {
       "id": "tfcm:metal/excavator/invar",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/invar",
       "required": false
     }
   ]

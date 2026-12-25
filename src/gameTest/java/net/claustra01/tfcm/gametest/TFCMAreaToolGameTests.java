@@ -10,7 +10,7 @@ import com.mojang.authlib.GameProfile;
 import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.common.tool.area.AreaBreakHandler;
 import net.claustra01.tfcm.common.tool.area.AreaMiningTool;
-import net.claustra01.tfcm.common.tool.area.AreaToolMetal;
+import net.claustra01.tfcm.common.tool.EquipmentMetal;
 import net.claustra01.tfcm.common.tool.area.AreaToolType;
 import net.claustra01.tfcm.registry.TFCMItems;
 import net.dries007.tfc.common.component.heat.HeatCapability;
@@ -85,7 +85,7 @@ public final class TFCMAreaToolGameTests {
             }
 
             ServerPlayer player = survivalPlayer(helper);
-            ItemStack hammer = tool(AreaToolMetal.COPPER, AreaToolType.MINING_HAMMER);
+            ItemStack hammer = tool(EquipmentMetal.COPPER, AreaToolType.MINING_HAMMER);
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, hammer);
             List<BlockPos> positions = AreaBreakHandler.positions(origin, Direction.NORTH, AreaToolType.MINING_HAMMER);
             positions.forEach(pos -> helper.getLevel().setBlock(pos, Blocks.STONE.defaultBlockState(), 3));
@@ -106,7 +106,7 @@ public final class TFCMAreaToolGameTests {
     public static void normalPlayerBreakTriggersCenteredAreaMining(GameTestHelper helper) {
         helper.succeedIf(() -> {
             ServerPlayer player = survivalPlayer(helper);
-            ItemStack hammer = tool(AreaToolMetal.COPPER, AreaToolType.MINING_HAMMER);
+            ItemStack hammer = tool(EquipmentMetal.COPPER, AreaToolType.MINING_HAMMER);
             player.setItemInHand(InteractionHand.MAIN_HAND, hammer);
             BlockPos origin = helper.absolutePos(new BlockPos(5, 4, 5));
             helper.getLevel().setBlock(origin, Blocks.STONE.defaultBlockState(), 3);
@@ -123,7 +123,7 @@ public final class TFCMAreaToolGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void allMetalsRegisterMatchingToolsHeadsAndTiers(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            for (AreaToolMetal metal : AreaToolMetal.values()) {
+            for (EquipmentMetal metal : EquipmentMetal.values()) {
                 ItemStack repair = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(
                         metal.namespace(), "metal/ingot/" + metal.id())).getDefaultInstance();
                 for (AreaToolType type : AreaToolType.values()) {
@@ -168,7 +168,7 @@ public final class TFCMAreaToolGameTests {
                 }
                 require(all.stream().allMatch(pos -> planeDistance(origin, pos, face) == 0),
                         "Quarry Hammer escaped the hit plane");
-                ItemStack quarry = tool(AreaToolMetal.COPPER, AreaToolType.QUARRY_HAMMER);
+                ItemStack quarry = tool(EquipmentMetal.COPPER, AreaToolType.QUARRY_HAMMER);
                 ServerPlayer player = survivalPlayer(helper);
                 player.setItemInHand(InteractionHand.MAIN_HAND, quarry);
                 positions.forEach(pos -> helper.getLevel().setBlock(pos, Blocks.STONE.defaultBlockState(), 3));
@@ -187,7 +187,7 @@ public final class TFCMAreaToolGameTests {
             int x = 3;
             for (AreaToolType type : AreaToolType.values()) {
                 BlockPos origin = helper.absolutePos(new BlockPos(x, 4, 5));
-                ItemStack stack = tool(AreaToolMetal.COPPER, type);
+                ItemStack stack = tool(EquipmentMetal.COPPER, type);
                 player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
                 List<BlockPos> candidates = AreaBreakHandler.positions(origin, Direction.NORTH, type);
                 candidates.forEach(pos -> helper.getLevel().setBlock(pos,
@@ -202,7 +202,7 @@ public final class TFCMAreaToolGameTests {
             }
             for (Direction face : List.of(Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST)) {
                 BlockPos origin = helper.absolutePos(new BlockPos(20, 6, 20));
-                ItemStack quarry = tool(AreaToolMetal.COPPER, AreaToolType.QUARRY_HAMMER);
+                ItemStack quarry = tool(EquipmentMetal.COPPER, AreaToolType.QUARRY_HAMMER);
                 player.setItemInHand(InteractionHand.MAIN_HAND, quarry);
                 List<BlockPos> candidates = AreaBreakHandler.positions(origin, face, AreaToolType.QUARRY_HAMMER);
                 candidates.forEach(pos -> helper.getLevel().setBlock(pos, Blocks.STONE.defaultBlockState(), 3));
@@ -235,7 +235,7 @@ public final class TFCMAreaToolGameTests {
     public static void excavatorOnlyBreaksShovelCandidates(GameTestHelper helper) {
         helper.succeedIf(() -> {
             ServerPlayer player = survivalPlayer(helper);
-            ItemStack excavator = tool(AreaToolMetal.COPPER, AreaToolType.EXCAVATOR);
+            ItemStack excavator = tool(EquipmentMetal.COPPER, AreaToolType.EXCAVATOR);
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, excavator);
             BlockPos origin = helper.absolutePos(new BlockPos(5, 4, 5));
             List<BlockPos> positions = AreaBreakHandler.positions(origin, Direction.UP, AreaToolType.EXCAVATOR);
@@ -254,7 +254,7 @@ public final class TFCMAreaToolGameTests {
     public static void areaBreakPreservesLootAndBlockEntities(GameTestHelper helper) {
         helper.succeedIf(() -> {
             ServerPlayer player = survivalPlayer(helper);
-            ItemStack hammer = tool(AreaToolMetal.COPPER, AreaToolType.MINING_HAMMER);
+            ItemStack hammer = tool(EquipmentMetal.COPPER, AreaToolType.MINING_HAMMER);
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, hammer);
             BlockPos origin = helper.absolutePos(new BlockPos(5, 4, 5));
             BlockPos chestPos = AreaBreakHandler.positions(origin, Direction.NORTH,
@@ -276,7 +276,7 @@ public final class TFCMAreaToolGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void durabilityStopsAndCreativeHasNoCostOrDrops(GameTestHelper helper) {
             ServerPlayer player = survivalPlayer(helper);
-            ItemStack hammer = tool(AreaToolMetal.COPPER, AreaToolType.MINING_HAMMER);
+            ItemStack hammer = tool(EquipmentMetal.COPPER, AreaToolType.MINING_HAMMER);
             hammer.setDamageValue(hammer.getMaxDamage() - 2);
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, hammer);
             BlockPos origin = helper.absolutePos(new BlockPos(5, 24, 5));
@@ -289,7 +289,7 @@ public final class TFCMAreaToolGameTests {
                     "Area mining did not stop when the tool broke");
 
             player.gameMode.changeGameModeForPlayer(GameType.CREATIVE);
-            ItemStack creativeHammer = tool(AreaToolMetal.COPPER, AreaToolType.MINING_HAMMER);
+            ItemStack creativeHammer = tool(EquipmentMetal.COPPER, AreaToolType.MINING_HAMMER);
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, creativeHammer);
             positions.forEach(pos -> helper.getLevel().setBlock(pos, Blocks.STONE.defaultBlockState(), 3));
             helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(origin).inflate(5)).forEach(ItemEntity::discard);
@@ -313,7 +313,7 @@ public final class TFCMAreaToolGameTests {
             BlockPos layerPos = AreaBreakHandler.positions(origin, Direction.UP, AreaToolType.EXCAVATOR).get(0);
             helper.getLevel().setBlock(layerPos,
                     Blocks.SNOW.defaultBlockState().setValue(BlockStateProperties.LAYERS, 8), 3);
-            ItemStack excavator = tool(AreaToolMetal.COPPER, AreaToolType.EXCAVATOR);
+            ItemStack excavator = tool(EquipmentMetal.COPPER, AreaToolType.EXCAVATOR);
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, excavator);
             AreaBreakHandler.breakArea(helper.getLevel(), player, excavator, origin, Direction.UP,
                     AreaToolType.EXCAVATOR);
@@ -330,7 +330,7 @@ public final class TFCMAreaToolGameTests {
             require(observedLayers == 8, "Protection saw a modified layer count");
             protectedPosition = null;
 
-            ItemStack hammer = tool(AreaToolMetal.COPPER, AreaToolType.MINING_HAMMER);
+            ItemStack hammer = tool(EquipmentMetal.COPPER, AreaToolType.MINING_HAMMER);
             player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, hammer);
             for (int x = -2; x <= 2; x++) for (int y = -2; y <= 2; y++) {
                 BlockPos pos = origin.offset(x, y, 0);
@@ -365,7 +365,7 @@ public final class TFCMAreaToolGameTests {
                     if (other != type) require(!knapping.getPattern().matches(knappingPattern(other)),
                             "Two molds share a knapping recipe");
                 }
-                for (AreaToolMetal metal : AreaToolMetal.values()) {
+                for (EquipmentMetal metal : EquipmentMetal.values()) {
                     boolean castingMatchesTfc = recipeExists(helper,
                             "casting/" + metal.id() + "_" + type.id() + "_head") == metal.isCastable();
                     require(recipeExists(helper, (type == AreaToolType.QUARRY_HAMMER ? "welding" : "anvil")
@@ -437,7 +437,7 @@ public final class TFCMAreaToolGameTests {
         return player;
     }
 
-    private static ItemStack tool(AreaToolMetal metal, AreaToolType type) {
+    private static ItemStack tool(EquipmentMetal metal, AreaToolType type) {
         return TFCMItems.AREA_TOOLS.get(metal).get(type).toStack();
     }
 

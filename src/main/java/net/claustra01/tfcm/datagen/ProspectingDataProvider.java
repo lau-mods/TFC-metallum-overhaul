@@ -10,17 +10,16 @@ import java.util.concurrent.CompletableFuture;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
-import net.claustra01.tfcm.common.ore.Ore;
-import net.claustra01.tfcm.common.tool.ToolMetal;
-import net.claustra01.tfcm.common.tool.prospecting.ProspectingMetal;
-import net.claustra01.tfcm.common.tool.prospecting.ProspectingToolType;
-import net.dries007.tfc.common.blocks.rock.Rock;
+import net.claustra01.tfcm.common.tool.EquipmentMetal;
+import net.claustra01.tfcm.common.tool.prospecting.ProspectorDrillItem;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 
 public final class ProspectingDataProvider implements DataProvider {
-    private static final String MOD_ID = "precisionprospecting";
+    private static final String TOOL = "prospector_drill";
+    private static final String HEAD = "prospector_drill_head";
+    private static final List<String> FORGING_RULES = List.of("punch_last", "hit_any", "hit_any");
 
     private final Path data;
     private final Path assets;
@@ -33,93 +32,157 @@ public final class ProspectingDataProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
         List<CompletableFuture<?>> files = new ArrayList<>();
-        for (ProspectingMetal metal : ProspectingMetal.values()) {
-            for (ProspectingToolType type : ProspectingToolType.values()) {
-                if (metal.isTFCM()) {
-                    files.add(save(output, data, "tfcm/recipe/anvil/metal/" + type.head() + "/" + metal.id(),
-                            anvil(metal, type)));
-                    files.add(save(output, data, "tfcm/recipe/crafting/metal/" + type.tool() + "/" + metal.id(),
-                            assembly(metal, type)));
-                    addItemData(output, files, metal.toolMetal(), type, false);
-                    addItemData(output, files, metal.toolMetal(), type, true);
-                } else {
-                    files.add(save(output, data, MOD_ID + "/recipe/crafting/metal/" + type.tool() + "/" + metal.id(),
-                            assembly(metal, type)));
-                }
+        files.add(save(output, data, "tfcm/recipe/knapping/ceramic/unfired_" + HEAD + "_mold", knapping()));
+        files.add(save(output, data, "tfcm/recipe/heating/ceramic/" + HEAD + "_mold", moldHeating()));
+        files.add(save(output, data, "tfcm/tfc/item_size/prospector_drill_molds", moldSize()));
+        files.add(save(output, assets, "tfcm/models/item/ceramic/unfired_" + HEAD + "_mold", unfiredMoldModel()));
+        files.add(save(output, assets, "tfcm/models/item/ceramic/" + HEAD + "_mold", firedMoldModel()));
+        files.add(save(output, assets, "tfcm/models/block/mold/ceramic/" + HEAD + "_mold", blockMoldModel()));
+
+        for (EquipmentMetal metal : EquipmentMetal.values()) {
+            files.add(save(output, data, "tfcm/recipe/anvil/metal/" + HEAD + "/" + metal.id(), anvil(metal)));
+            if (metal.isCastable()) {
+                files.add(save(output, data, "tfcm/recipe/casting/" + metal.id() + "_" + HEAD, casting(metal)));
             }
-            if (metal.isTFCM()) addMetalTags(output, files, metal.toolMetal());
+            files.add(save(output, data, "tfcm/recipe/crafting/metal/" + TOOL + "/" + metal.id(), assembly(metal)));
+            addItemData(output, files, metal, false);
+            addItemData(output, files, metal, true);
         }
-        for (ProspectingToolType type : ProspectingToolType.values()) {
-            files.add(save(output, data, MOD_ID + "/tags/item/tools/" + type.tool(), toolCategory(type)));
-        }
-        files.add(save(output, data, MOD_ID + "/tags/block/prospectable_mineral", mineralTag()));
-        files.add(save(output, data, "tfcm/tags/item/prospecting/tool_rack", toolRackTag()));
+        files.add(save(output, data, "c/tags/item/tools/" + TOOL, drillToolTag()));
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
 
     @Override
     public String getName() {
-        return "TFCM Precision Prospecting integration";
+        return "TFCM Prospector's Drill";
     }
 
-    private void addItemData(CachedOutput output, List<CompletableFuture<?>> files, ToolMetal metal,
-            ProspectingToolType type, boolean head) {
-        String part = head ? type.head() : type.tool();
-        String metalId = metal.getSerializedName();
-        files.add(save(output, data, "tfcm/recipe/heating/metal/" + part + "/" + metalId,
-                heating(metal, type, !head)));
-        files.add(save(output, data, "tfcm/tfc/item_heat/" + metalId + "/" + part,
-                itemHeat(metal, type, part)));
-        files.add(save(output, data, "tfcm/tfc/item_size/" + metalId + "/" + part,
-                itemSize(metal, part, head)));
-        files.add(save(output, data, "tfcm/tags/item/prospecting/" + part + "/" + metalId,
-                conditionalTag(metal, itemId(metalId, part))));
+    private void addItemData(CachedOutput output, List<CompletableFuture<?>> files, EquipmentMetal metal,
+            boolean head) {
+        String part = head ? HEAD : TOOL;
+        String metalId = metal.id();
+        files.add(save(output, data, "tfcm/recipe/heating/metal/" + part + "/" + metalId, heating(metal, !head)));
+        files.add(save(output, data, "tfcm/tfc/item_heat/" + metalId + "/" + part, itemHeat(metal, part)));
+        files.add(save(output, data, "tfcm/tfc/item_size/" + metalId + "/" + part, itemSize(metal, part, head)));
         files.add(save(output, assets, "tfcm/models/item/metal/" + part + "/" + metalId,
                 model(part, metalId, !head)));
     }
 
-    private void addMetalTags(CachedOutput output, List<CompletableFuture<?>> files, ToolMetal metal) {
-        String metalId = metal.getSerializedName();
-        JsonObject tools = conditioned(metal);
-        JsonArray toolValues = values(tools);
-        JsonObject metalItems = conditioned(metal);
-        JsonArray metalValues = values(metalItems);
-        for (ProspectingToolType type : ProspectingToolType.values()) {
-            toolValues.add(ContentConditions.optional(itemId(metalId, type.tool())));
-            metalValues.add(ContentConditions.optional(itemId(metalId, type.tool())));
-            metalValues.add(ContentConditions.optional(itemId(metalId, type.head())));
-        }
-        files.add(save(output, data, "tfcm/tags/item/prospecting/tools/" + metalId, tools));
-        files.add(save(output, data, "tfcm/tags/item/prospecting/metal_items/" + metalId, metalItems));
+    private static JsonObject knapping() {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "tfc:knapping");
+        json.addProperty("knapping_type", "tfc:clay");
+        JsonArray pattern = new JsonArray();
+        List.of("#### ", "### #", "## ##", "# ###", " ####").forEach(pattern::add);
+        json.add("pattern", pattern);
+        json.add("result", result("tfcm:ceramic/unfired_" + HEAD + "_mold"));
+        return json;
     }
 
-    private static JsonObject anvil(ProspectingMetal metal, ProspectingToolType type) {
-        JsonObject json = conditioned(metal.toolMetal());
+    private static JsonObject moldHeating() {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "tfc:heating");
+        json.add("ingredient", item("tfcm:ceramic/unfired_" + HEAD + "_mold"));
+        json.add("result_item", result("tfcm:ceramic/" + HEAD + "_mold"));
+        json.addProperty("temperature", 1399);
+        return json;
+    }
+
+    private static JsonObject moldSize() {
+        JsonObject json = new JsonObject();
+        JsonArray ingredients = new JsonArray();
+        ingredients.add(item("tfcm:ceramic/unfired_" + HEAD + "_mold"));
+        ingredients.add(item("tfcm:ceramic/" + HEAD + "_mold"));
+        json.add("ingredient", ingredients);
+        json.addProperty("size", "small");
+        json.addProperty("weight", "light");
+        return json;
+    }
+
+    private static JsonObject unfiredMoldModel() {
+        JsonObject json = new JsonObject();
+        json.addProperty("parent", "minecraft:item/generated");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("layer0", "tfcm:item/ceramic/unfired_" + HEAD + "_mold");
+        json.add("textures", textures);
+        return json;
+    }
+
+    private static JsonObject firedMoldModel() {
+        JsonObject json = new JsonObject();
+        json.addProperty("loader", "tfc:fluid_container");
+        json.addProperty("parent", "neoforge:item/default");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("base", "tfcm:item/ceramic/" + HEAD + "_empty");
+        textures.addProperty("fluid", "tfcm:item/ceramic/" + HEAD + "_overlay");
+        json.add("textures", textures);
+        return json;
+    }
+
+    private static JsonObject blockMoldModel() {
+        JsonObject json = new JsonObject();
+        json.addProperty("loader", "tfc:mold");
+        JsonArray pattern = new JsonArray();
+        List.of(
+                "XXXXXXXXXXXXXX",
+                "XXXXXXXXXXXXXX",
+                "XXXXXXXXXXXXXX",
+                "XX   XXXXXXXXX",
+                "X      XXXXXXX",
+                "XX       XXXXX",
+                "XXXX       XXX",
+                "XXXXXX       X",
+                "XXXXXXXX     X",
+                "XXXXXXXXX    X",
+                "XXXXXXXXXXXXXX",
+                "XXXXXXXXXXXXXX",
+                "XXXXXXXXXXXXXX",
+                "XXXXXXXXXXXXXX"
+        ).forEach(pattern::add);
+        json.add("pattern", pattern);
+        JsonObject textures = new JsonObject();
+        textures.addProperty("0", "tfc:block/mold");
+        textures.addProperty("particle", "tfc:block/mold");
+        json.add("textures", textures);
+        return json;
+    }
+
+    private static JsonObject anvil(EquipmentMetal metal) {
+        JsonObject json = conditioned(metal);
         json.addProperty("type", "tfc:anvil");
-        json.add("ingredient", type.anvilInput().equals("tuyeres")
-                ? item("tfcm:metal/tuyere/" + metal.id())
-                : tag("c:double_ingots/" + metal.id()));
-        json.add("result", result(itemId(metal.id(), type.head())));
-        json.addProperty("tier", metal.tier());
+        json.add("ingredient", item(metal.namespace() + ":metal/tuyere/" + metal.id()));
+        json.add("result", result(itemId(metal.id(), HEAD)));
+        json.addProperty("tier", metal.tierLevel());
         JsonArray rules = new JsonArray();
-        type.forgingRules().forEach(rules::add);
+        FORGING_RULES.forEach(rules::add);
         json.add("rules", rules);
         json.addProperty("apply_bonus", true);
         return json;
     }
 
-    private static JsonObject assembly(ProspectingMetal metal, ProspectingToolType type) {
-        JsonObject json = metal.isTFCM() ? conditioned(metal.toolMetal()) : modConditioned();
+    private static JsonObject casting(EquipmentMetal metal) {
+        JsonObject json = conditioned(metal);
+        json.addProperty("type", "tfc:casting");
+        JsonObject fluid = new JsonObject();
+        fluid.addProperty("amount", ProspectorDrillItem.METAL_AMOUNT);
+        fluid.addProperty("fluid", metal.namespace() + ":metal/" + metal.id());
+        json.add("fluid", fluid);
+        json.add("mold", item("tfcm:ceramic/" + HEAD + "_mold"));
+        json.add("result", result(itemId(metal.id(), HEAD)));
+        return json;
+    }
+
+    private static JsonObject assembly(EquipmentMetal metal) {
+        JsonObject json = conditioned(metal);
         json.addProperty("type", "tfc:advanced_shaped_crafting");
-        String namespace = metal.isTFCM() ? "tfcm" : MOD_ID;
         Map<String, JsonObject> keys = new LinkedHashMap<>();
-        keys.put("X", item(namespace + ":metal/" + type.head() + "/" + metal.id()));
+        keys.put("X", item(itemId(metal.id(), HEAD)));
         keys.put("H", tag("c:handle/medium"));
         String[] pattern;
-        if (metal == ProspectingMetal.COPPER) {
+        if (metal == EquipmentMetal.COPPER) {
             keys.put("N", tag("c:string/plant"));
             pattern = new String[] {"NX", "HN"};
-        } else if (metal.tier() == 2) {
+        } else if (metal.tierLevel() == 2) {
             keys.put("N", tag("c:rivets/" + metal.id()));
             keys.put("G", tag("c:glue"));
             pattern = new String[] {"NX", "HG"};
@@ -138,89 +201,57 @@ public final class ProspectingDataProvider implements DataProvider {
         json.add("key", key);
         json.addProperty("input_row", 0);
         json.addProperty("input_column", pattern[0].indexOf('X'));
-        json.add("result", TfcToolAssemblyDataProvider.bonusResult(
-                namespace + ":metal/" + type.tool() + "/" + metal.id()));
+        json.add("result", TfcToolAssemblyDataProvider.bonusResult(itemId(metal.id(), TOOL)));
         return json;
     }
 
-    private static JsonObject heating(ToolMetal metal, ProspectingToolType type, boolean finished) {
+    private static JsonObject heating(EquipmentMetal metal, boolean finished) {
         JsonObject json = conditioned(metal);
         json.addProperty("type", "tfc:heating");
-        String part = finished ? type.tool() : type.head();
-        json.add("ingredient", item(itemId(metal.getSerializedName(), part)));
+        String part = finished ? TOOL : HEAD;
+        json.add("ingredient", item(itemId(metal.id(), part)));
         JsonObject fluid = new JsonObject();
-        fluid.addProperty("id", "tfcm:metal/" + metal.getSerializedName());
-        fluid.addProperty("amount", type.metalAmount());
+        fluid.addProperty("id", metal.namespace() + ":metal/" + metal.meltMetal());
+        fluid.addProperty("amount", ProspectorDrillItem.METAL_AMOUNT);
         json.add("result_fluid", fluid);
-        json.addProperty("temperature", metal.metal().meltingPoint());
+        json.addProperty("temperature", metal.meltingPoint());
         if (finished) json.addProperty("use_durability", true);
         return json;
     }
 
-    private static JsonObject itemHeat(ToolMetal metal, ProspectingToolType type, String part) {
+    private static JsonObject itemHeat(EquipmentMetal metal, String part) {
         JsonObject json = conditioned(metal);
-        json.add("ingredient", tag("tfcm:prospecting/" + part + "/" + metal.getSerializedName()));
-        json.addProperty("heat_capacity", metal.metal().itemHeatCapacity(type.metalAmount()));
-        json.addProperty("forging_temperature", metal.metal().forgingTemperature());
-        json.addProperty("welding_temperature", metal.metal().weldingTemperature());
+        json.add("ingredient", item(itemId(metal.id(), part)));
+        json.addProperty("heat_capacity", metal.itemHeatCapacity(ProspectorDrillItem.METAL_AMOUNT));
+        json.addProperty("forging_temperature", metal.forgingTemperature());
+        json.addProperty("welding_temperature", metal.weldingTemperature());
         return json;
     }
 
-    private static JsonObject itemSize(ToolMetal metal, String part, boolean head) {
+    private static JsonObject itemSize(EquipmentMetal metal, String part, boolean head) {
         JsonObject json = conditioned(metal);
-        json.add("ingredient", tag("tfcm:prospecting/" + part + "/" + metal.getSerializedName()));
+        json.add("ingredient", item(itemId(metal.id(), part)));
         json.addProperty("size", "large");
         json.addProperty("weight", head ? "medium" : "heavy");
         return json;
     }
 
-    private static JsonObject toolCategory(ProspectingToolType type) {
-        JsonObject json = modConditioned();
-        JsonArray values = values(json);
-        for (ToolMetal metal : ToolMetal.values()) {
-            values.add(ContentConditions.optional(itemId(metal.getSerializedName(), type.tool())));
-        }
-        return json;
-    }
-
-    private static JsonObject toolRackTag() {
-        JsonObject json = modConditioned();
-        JsonArray values = values(json);
-        for (ToolMetal metal : ToolMetal.values()) {
-            for (ProspectingToolType type : ProspectingToolType.values()) {
-                values.add(ContentConditions.optional(itemId(metal.getSerializedName(), type.tool())));
-            }
-        }
-        return json;
-    }
-
-    private static JsonObject mineralTag() {
-        JsonObject json = modConditioned();
-        JsonArray values = values(json);
-        for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE)) {
-            for (Rock rock : Rock.values()) values.add(ContentConditions.optional(
-                    "tfcm:ore/" + ore.id() + "/" + rock.getSerializedName()));
-        }
-        return json;
-    }
-
-    private static JsonObject conditionalTag(ToolMetal metal, String id) {
-        JsonObject json = conditioned(metal);
-        values(json).add(ContentConditions.optional(id));
-        return json;
-    }
-
-    private static JsonObject conditioned(ToolMetal metal) {
-        JsonObject json = modConditioned();
-        json.getAsJsonArray("neoforge:conditions").add(ContentConditions.metal(metal.getSerializedName()));
-        return json;
-    }
-
-    private static JsonObject modConditioned() {
+    private static JsonObject drillToolTag() {
         JsonObject json = new JsonObject();
-        JsonArray conditions = new JsonArray();
-        conditions.add(ContentConditions.modLoaded(MOD_ID));
-        json.add("neoforge:conditions", conditions);
+        JsonArray values = values(json);
+        for (EquipmentMetal metal : EquipmentMetal.values()) {
+            values.add(ContentConditions.optional(itemId(metal.id(), TOOL)));
+        }
+        return json;
+    }
+
+    private static JsonObject conditioned(EquipmentMetal metal) {
+        JsonObject json = new JsonObject();
+        if (metal.isTFCM()) {
+            JsonArray conditions = new JsonArray();
+            conditions.add(ContentConditions.metal(metal.id()));
+            json.add("neoforge:conditions", conditions);
+        }
         return json;
     }
 

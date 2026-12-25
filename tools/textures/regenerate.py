@@ -112,7 +112,7 @@ BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',
              'skinning_knife': 'knife', 'skinning_knife_head': 'knife_blade',
              'bonesaw': 'saw', 'bonesaw_head': 'saw_blade',
              'gut_knife': 'knife', 'gut_knife_head': 'knife_blade'}
-PROSPECTING_TOOLS = ('prospector_hammer', 'prospector_drill', 'mineral_prospector')
+PROSPECTING_TOOLS = ('prospector_drill',)
 PROSPECTING = {*PROSPECTING_TOOLS, *(tool+'_head' for tool in PROSPECTING_TOOLS)}
 # Precision Prospecting uses a larger metal fitting on tier 5 tools than on
 # tier 3 tools. Keep the highest existing tier's design for tiers 6 and 7.
@@ -120,7 +120,7 @@ PROSPECTING_SHAPES = dict(invar='wrought_iron', titanium='red_steel',
                           netherite='red_steel', tungsten_steel='red_steel')
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
-PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
+PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA),*PROSPECTING}
 # TFC's ranges wash out these dark, bright, or high-chroma materials and
 # their source identity. Preserve the original values with the base geometry.
 SOURCE_RANGE = {'compressed_iron', 'ferroboron', 'awakened_draconium',
@@ -310,6 +310,9 @@ def build_recipes(image):
     for form in sorted(PROSPECTING):
         head = form.endswith('_head')
         head_form = form if head else form+'_head'
+        for metal in TOOL_METALS:
+            path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
+            add(path, ref(f'precisionprospecting/{form}/{metal}.png'))
         for metal,shape_base in PROSPECTING_SHAPES.items():
             path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
             base = METAL_BASES[metal]

@@ -18,11 +18,15 @@
       "required": false
     },
     {
-      "id": "#tfcm:butchery/metal_items/netherite",
+      "id": "tfcm:metal/prospector_drill/netherite",
       "required": false
     },
     {
-      "id": "#tfcm:prospecting/metal_items/netherite",
+      "id": "tfcm:metal/prospector_drill_head/netherite",
+      "required": false
+    },
+    {
+      "id": "#tfcm:butchery/metal_items/netherite",
       "required": false
     }
   ]

@@ -12,6 +12,10 @@
     {
       "id": "tfcm:metal/excavator/wrought_iron",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/wrought_iron",
+      "required": false
     }
   ]
 }

@@ -10,12 +10,11 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.Consumer;
 
 import com.mojang.authlib.GameProfile;
-import net.claustra01.tfcm.common.block.geode.GeodeMineral;
 import net.claustra01.tfcm.common.ore.Ore;
 import net.claustra01.tfcm.common.ore.TfcOre;
-import net.claustra01.tfcm.common.tool.ToolMetal;
-import net.claustra01.tfcm.common.tool.prospecting.ProspectingMetal;
-import net.claustra01.tfcm.common.tool.prospecting.ProspectingToolType;
+import net.claustra01.tfcm.common.tool.EquipmentMetal;
+import net.claustra01.tfcm.common.tool.prospecting.ProspectorDrillItem;
+import net.claustra01.tfcm.config.TFCMConfig;
 import net.claustra01.tfcm.registry.TFCMBlocks;
 import net.dries007.tfc.common.component.forge.ForgeRule;
 import net.dries007.tfc.common.component.forge.ForgingBonus;
@@ -28,7 +27,9 @@ import net.dries007.tfc.common.items.PropickItem;
 import net.dries007.tfc.common.items.ProspectResult;
 import net.dries007.tfc.common.recipes.AdvancedShapedRecipe;
 import net.dries007.tfc.common.recipes.AnvilRecipe;
+import net.dries007.tfc.common.recipes.CastingRecipe;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
+import net.dries007.tfc.common.recipes.KnappingRecipe;
 import net.dries007.tfc.util.events.ProspectedEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -60,7 +61,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -70,8 +70,8 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class TFCMProspectingGameTests {
     private static final String BATCH = "tfcm_prospecting";
-    private static final String PRECISION = "precisionprospecting";
-    private static final int[] CONFIGURED_DISPLACEMENTS = {10, 25, 25};
+    private static final List<ForgeRule> DRILL_RULES = List.of(
+            ForgeRule.PUNCH_LAST, ForgeRule.HIT_ANY, ForgeRule.HIT_ANY);
     private static int playerSequence;
     private static boolean reportConfigured;
 
@@ -96,158 +96,224 @@ public final class TFCMProspectingGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void conditionalRegistrationHasExactlyTwentyFourItems(GameTestHelper helper) {
+    public static void allThirteenDrillsHeadsAndMoldsAreRegisteredWithData(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            boolean expectedMod = Boolean.getBoolean("tfcm.gametest.precisionprospecting");
-            require(loaded() == expectedMod, "Precision Prospecting presence differs from the GameTest run");
+            require(BuiltInRegistries.ITEM.containsKey(id("tfcm", "ceramic/unfired_prospector_drill_head_mold")),
+                    "Unfired drill head mold is missing");
+            require(BuiltInRegistries.ITEM.containsKey(id("tfcm", "ceramic/prospector_drill_head_mold")),
+                    "Fired drill head mold is missing");
+            require(recipe(helper, "tfcm", "knapping/ceramic/unfired_prospector_drill_head_mold") instanceof KnappingRecipe,
+                    "Drill head mold knapping recipe is missing");
+            require(recipe(helper, "tfcm", "heating/ceramic/prospector_drill_head_mold") instanceof HeatingRecipe,
+                    "Drill head mold heating recipe is missing");
+            require(item("tfcm", "ceramic/unfired_prospector_drill_head_mold").getDefaultInstance()
+                    .is(itemTag("tfc", "unfired_molds")), "Unfired mold tag missing");
+            require(item("tfcm", "ceramic/prospector_drill_head_mold").getDefaultInstance()
+                    .is(itemTag("tfc", "fired_molds")), "Fired mold tag missing");
+
             int count = 0;
-            for (ToolMetal metal : ToolMetal.values()) {
-                boolean enabled = expectedMod && !(metal == ToolMetal.TITANIUM && disabledTitanium());
-                for (ProspectingToolType type : ProspectingToolType.values()) {
-                    for (String part : List.of(type.tool(), type.head())) {
-                        ResourceLocation itemId = itemId("tfcm", part, metal.getSerializedName());
-                        boolean present = BuiltInRegistries.ITEM.containsKey(itemId);
-                        require(present == enabled, "Wrong conditional registration for " + part + " " + metal);
-                        require(hasRecipe(helper, "tfcm", "heating/metal/" + part + "/"
-                                + metal.getSerializedName()) == enabled, "Wrong conditional heating recipe state");
-                        require(tagContains(itemTag("tfcm", "prospecting/" + part + "/"
-                                + metal.getSerializedName()), itemId) == enabled,
-                                "Wrong conditional heat/size ingredient tag state");
-                        if (present) {
-                            ItemStack stack = BuiltInRegistries.ITEM.get(itemId).getDefaultInstance();
-                            require(HeatCapability.getDefinition(stack) != null,
-                                    "Conditional item heat definition is missing");
-                            require(ItemSizeManager.getDefinition(stack).size() == Size.LARGE,
-                                    "Conditional item size definition is missing");
-                            count++;
-                        }
-                    }
-                    require(hasRecipe(helper, "tfcm", "crafting/metal/" + type.tool() + "/"
-                            + metal.getSerializedName()) == enabled, "Wrong conditional assembly recipe state");
-                    require(hasRecipe(helper, "tfcm", "anvil/metal/" + type.head() + "/"
-                            + metal.getSerializedName()) == enabled, "Wrong conditional anvil recipe state");
-                    ResourceLocation toolId = itemId("tfcm", type.tool(), metal.getSerializedName());
-                    require(tagContains(itemTag(PRECISION, "tools/" + type.tool()), toolId) == enabled,
-                            "Wrong conditional Precision Prospecting tool tag state");
-                    require(tagContains(itemTag("tfcm", "prospecting/tool_rack"), toolId) == enabled,
-                            "Wrong conditional rack tag state");
+            for (EquipmentMetal metal : EquipmentMetal.values()) {
+                Item tool = item("tfcm", "metal/prospector_drill/" + metal.id());
+                Item head = item("tfcm", "metal/prospector_drill_head/" + metal.id());
+                require(tool instanceof ProspectorDrillItem, "Expected ProspectorDrillItem for " + metal.id());
+                ItemStack toolStack = tool.getDefaultInstance();
+                ItemStack headStack = head.getDefaultInstance();
+                require(HeatCapability.getDefinition(toolStack) != null
+                        && HeatCapability.getDefinition(headStack) != null,
+                        "Missing heat definition for " + metal.id());
+                require(ItemSizeManager.getDefinition(toolStack).size() == Size.LARGE
+                        && ItemSizeManager.getDefinition(toolStack).weight() == Weight.HEAVY
+                        && ItemSizeManager.getDefinition(headStack).size() == Size.LARGE
+                        && ItemSizeManager.getDefinition(headStack).weight() == Weight.MEDIUM,
+                        "Wrong size/weight for " + metal.id());
+                require(toolStack.is(itemTag("c", "tools/prospector_drill"))
+                        && toolStack.is(itemTag("c", "tools"))
+                        && toolStack.is(itemTag("tfc", "tools/" + metal.id()))
+                        && toolStack.is(itemTag("tfc", "usable_on_tool_rack")),
+                        "Missing tool or rack tags for " + metal.id());
+                count += 2;
+            }
+            require(count == 26, "Expected 26 drill tools and heads, found " + count);
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
+    public static void allThirteenHeadsUseTuyereRulesCastingAndRemelting(GameTestHelper helper) {
+        helper.succeedIf(() -> {
+            for (EquipmentMetal metal : EquipmentMetal.values()) {
+                AnvilRecipe anvil = (AnvilRecipe) recipe(helper, "tfcm",
+                        "anvil/metal/prospector_drill_head/" + metal.id());
+                require(anvil.getRules().equals(DRILL_RULES), "Wrong rules for " + metal.id());
+                require(anvil.getMinTier() == metal.tierLevel() && anvil.shouldApplyForgingBonus(),
+                        "Wrong tier or bonus for " + metal.id());
+                require(anvil.getInput().test(stack(metal.namespace(), "metal/tuyere/" + metal.id())),
+                        "Wrong tuyere input for " + metal.id());
+
+                boolean castable = metal.isCastable();
+                require(hasRecipe(helper, "tfcm", "casting/" + metal.id() + "_prospector_drill_head") == castable,
+                        "Wrong casting recipe presence for " + metal.id());
+                if (castable) {
+                    require(recipe(helper, "tfcm", "casting/" + metal.id() + "_prospector_drill_head")
+                            instanceof CastingRecipe, "Expected CastingRecipe for " + metal.id());
                 }
-            }
-            require(count == (disabledTitanium() ? 18 : expectedMod ? 24 : 0),
-                    "Wrong number of TFCM prospecting items: " + count);
-            Block quartz = TFCMBlocks.ORES.get(Ore.QUARTZ).values().iterator().next().get();
-            require(quartz.defaultBlockState().is(blockTag("tfc", "prospectable")),
-                    "Normal TFCM prospecting integration was disabled with Precision Prospecting");
-            if (expectedMod) {
-                require(quartz.defaultBlockState().is(blockTag(PRECISION, "prospectable_mineral")),
-                        "Precision Prospecting mineral integration is missing");
+
+                HeatingRecipe headHeat = (HeatingRecipe) recipe(helper, "tfcm",
+                        "heating/metal/prospector_drill_head/" + metal.id());
+                require(headHeat.assembleFluid(stack("tfcm", "metal/prospector_drill_head/" + metal.id()))
+                        .getAmount() == ProspectorDrillItem.METAL_AMOUNT, "Wrong head melt amount for " + metal.id());
+
+                HeatingRecipe toolHeat = (HeatingRecipe) recipe(helper, "tfcm",
+                        "heating/metal/prospector_drill/" + metal.id());
+                ItemStack damaged = stack("tfcm", "metal/prospector_drill/" + metal.id());
+                damaged.setDamageValue(damaged.getMaxDamage() / 2);
+                int expected = (int) (ProspectorDrillItem.METAL_AMOUNT
+                        * (damaged.getMaxDamage() - damaged.getDamageValue()) / (float) damaged.getMaxDamage());
+                require(toolHeat.assembleFluid(damaged).getAmount() == expected,
+                        "Durability-based remelting is wrong for " + metal.id());
             }
         });
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void twelveHeadsUseSpecifiedInputsRulesAmountsAndBonus(GameTestHelper helper) {
+    public static void allThirteenAssembliesCopyForgingBonus(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            if (!loaded() || disabledTitanium()) return;
-            for (ToolMetal metal : ToolMetal.values()) for (ProspectingToolType type : ProspectingToolType.values()) {
-                AnvilRecipe anvil = (AnvilRecipe) recipe(helper, "tfcm", "anvil/metal/" + type.head() + "/"
-                        + metal.getSerializedName());
-                List<ForgeRule> rules = type.forgingRules().stream().map(TFCMProspectingGameTests::forgeRule).toList();
-                require(anvil.getRules().equals(rules), "Wrong rules for " + type.head());
-                require(anvil.getMinTier() == metal.toolTier().level() && anvil.shouldApplyForgingBonus(),
-                        "Wrong tier or forging bonus for " + type.head());
-                String inputPart = type == ProspectingToolType.PROSPECTOR_DRILL ? "tuyere" : "double_ingot";
-                require(anvil.getInput().test(stack("tfcm", "metal/" + inputPart + "/"
-                        + metal.getSerializedName())), "Wrong same-metal head input");
-                HeatingRecipe heat = (HeatingRecipe) recipe(helper, "tfcm", "heating/metal/" + type.head() + "/"
-                        + metal.getSerializedName());
-                require(heat.assembleFluid(stack("tfcm", "metal/" + type.head() + "/"
-                        + metal.getSerializedName())).getAmount() == type.metalAmount(), "Wrong head metal amount");
-            }
-        });
-    }
-
-    @GameTest(template = "empty", batch = BATCH)
-    public static void allThirtyNineAssembliesReplaceHeadAndStickAndCopyBonus(GameTestHelper helper) {
-        helper.succeedIf(() -> {
-            if (!loaded() || disabledTitanium()) return;
-            int count = 0;
-            for (ProspectingMetal metal : ProspectingMetal.values()) for (ProspectingToolType type : ProspectingToolType.values()) {
-                String namespace = metal.isTFCM() ? "tfcm" : PRECISION;
-                Recipe<?> oldRecipeId = recipe(helper, namespace,
-                        "crafting/metal/" + type.tool() + "/" + metal.id());
-                require(oldRecipeId instanceof AdvancedShapedRecipe,
-                        "The original Precision Prospecting recipe ID was not replaced");
-                AdvancedShapedRecipe assembly = (AdvancedShapedRecipe) oldRecipeId;
-                CraftingInput input = expectedAssembly(namespace, metal, type);
+            for (EquipmentMetal metal : EquipmentMetal.values()) {
+                Recipe<?> raw = recipe(helper, "tfcm", "crafting/metal/prospector_drill/" + metal.id());
+                require(raw instanceof AdvancedShapedRecipe, "Expected AdvancedShapedRecipe for " + metal.id());
+                AdvancedShapedRecipe assembly = (AdvancedShapedRecipe) raw;
+                CraftingInput input = expectedAssembly(metal);
                 require(assembly.getWidth() == input.width() && assembly.getHeight() == input.height(),
-                        "Tiered assembly has the wrong dimensions for " + metal.id());
+                        "Wrong assembly dimensions for " + metal.id());
                 assertIngredients(assembly, input, metal.id());
-                ItemStack head = input.getItem(metal.tier() <= 2 ? 1 : 2);
+                ItemStack head = input.getItem(metal.tierLevel() <= 2 ? 1 : 2);
                 ForgingBonusComponent.set(head, ForgingBonus.PERFECT);
-                require(assembly.matches(input, helper.getLevel()), "Tiered assembly does not match " + metal.id());
+                require(assembly.matches(input, helper.getLevel()), "Assembly does not match for " + metal.id());
                 ItemStack result = assembly.assemble(input, helper.getLevel().registryAccess());
-                require(result.is(item(namespace, "metal/" + type.tool() + "/" + metal.id())),
-                        "Assembly returned the wrong tool");
+                require(result.is(item("tfcm", "metal/prospector_drill/" + metal.id())),
+                        "Assembly produced wrong item for " + metal.id());
                 require(ForgingBonusComponent.get(result) == ForgingBonus.PERFECT,
-                        "input_row/input_column or copy_forging_bonus did not select the head");
-                require(assembly.getWidth() != 1 || assembly.getHeight() != 2,
-                        "The old head-and-stick recipe remains at its original ID");
-                count++;
+                        "Forging bonus was not copied for " + metal.id());
             }
-            require(count == 39, "Wrong prospecting assembly count: " + count);
         });
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void toolsDelegateRangeOffsetFalseNegativeCooldownAndMaterialTier(GameTestHelper helper) {
+    public static void drillScansDirectionallyWithOffsetAccuracyCooldownAndDurability(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            if (!loaded() || disabledTitanium()) return;
             ServerPlayer player = survivalPlayer(helper);
-            BlockPos clicked = helper.absolutePos(new BlockPos(4, 40, 4));
+            BlockPos clicked = helper.absolutePos(new BlockPos(12, 30, 12));
             helper.getLevel().setBlock(clicked, Blocks.STONE.defaultBlockState(), 3);
-            int typeIndex = 0;
-            for (ProspectingToolType type : ProspectingToolType.values()) {
-                Item tfcmTool = item("tfcm", "metal/" + type.tool() + "/titanium");
-                Item originalTool = item(PRECISION, "metal/" + type.tool() + "/black_steel");
-                require(advancedAccuracy(tfcmTool, helper) == 100 && advancedAccuracy(originalTool, helper) == 100,
-                        "A tier 5 prospecting tool has a false-negative chance");
-                for (Direction face : List.of(Direction.NORTH, Direction.UP, Direction.DOWN)) {
-                    Block ore = type == ProspectingToolType.MINERAL_PROSPECTOR
-                            ? TFCMBlocks.ORES.get(Ore.QUARTZ).values().iterator().next().get()
-                            : TFCMBlocks.ORES.get(Ore.NATIVE_PLATINUM).values().iterator().next().get();
-                    BlockPos orePos = clicked.relative(face.getOpposite(), CONFIGURED_DISPLACEMENTS[typeIndex]);
-                    helper.getLevel().setBlock(orePos, ore.defaultBlockState(), 3);
-                    ProspectObservation tfcm = useProspector(player, tfcmTool, clicked, face);
-                    ProspectObservation original = useProspector(player, originalTool, clicked, face);
-                    require(tfcm.result() != ProspectResult.NOTHING && tfcm.result() == original.result(),
-                            "Changed range/displacement or tier 5 accuracy differs for " + type.tool() + " "
-                                    + face + ": TFCM=" + tfcm.result() + ", PP=" + original.result());
-                    require(tfcm.block() == original.block() && tfcm.block() == PropickItem.getRepresentative(ore),
-                            "Wall, floor, or ceiling prospecting selected the wrong ore series");
-                    require(tfcm.cooldownTicks() == original.cooldownTicks(),
-                            "Cooldown differs from the corresponding Precision Prospecting tool");
-                    require(tfcm.damage() == 1 && original.damage() == 1,
-                            "Prospecting did not consume durability through the original behavior");
-                    helper.getLevel().setBlock(orePos, Blocks.AIR.defaultBlockState(), 3);
+
+            int primary = TFCMConfig.PROSPECTOR_DRILL_PRIMARY_RADIUS.get();
+            int secondary = TFCMConfig.PROSPECTOR_DRILL_SECONDARY_RADIUS.get();
+            int displacement = TFCMConfig.PROSPECTOR_DRILL_DISPLACEMENT.get();
+            require(primary == 3 && secondary == 12 && displacement == 10,
+                    "Default drill scan parameters do not match Prospector's Drill");
+
+            Item titaniumDrill = item("tfcm", "metal/prospector_drill/titanium");
+            Item blackSteelDrill = item("tfcm", "metal/prospector_drill/black_steel");
+            Item copperDrill = item("tfcm", "metal/prospector_drill/copper");
+            require(advancedAccuracy(titaniumDrill, helper) == 100
+                    && advancedAccuracy(blackSteelDrill, helper) == 100,
+                    "Tier 5+ drill has a false-negative chance");
+            require(advancedAccuracy(copperDrill, helper) == 76,
+                    "Tier 1 drill accuracy does not match expected 76%");
+
+            Block ore = TFCMBlocks.ORES.get(Ore.NATIVE_PLATINUM).values().iterator().next().get();
+            Block representative = PropickItem.getRepresentative(ore);
+
+            // Direct hit returns FOUND
+            helper.getLevel().setBlock(clicked, ore.defaultBlockState(), 3);
+            ProspectObservation direct = useDrill(player, titaniumDrill, clicked, Direction.NORTH);
+            require(direct.result() == ProspectResult.FOUND && direct.block() == ore,
+                    "Direct click on ore did not return FOUND");
+            require(direct.cooldownTicks() == ProspectorDrillItem.COOLDOWN_TICKS && direct.damage() == 1,
+                    "Direct click did not apply 30-tick cooldown and 1 damage");
+            helper.getLevel().setBlock(clicked, Blocks.STONE.defaultBlockState(), 3);
+
+            // Wall (NORTH -> scans SOUTH), floor (UP -> scans DOWN), ceiling (DOWN -> scans UP)
+            for (Direction face : List.of(Direction.NORTH, Direction.UP, Direction.DOWN)) {
+                BlockPos inRange = clicked.relative(face.getOpposite(), displacement + secondary);
+                BlockPos outOfRange = clicked.relative(face.getOpposite(), displacement + secondary + 1);
+
+                helper.getLevel().setBlock(outOfRange, ore.defaultBlockState(), 3);
+                ProspectObservation miss = useDrill(player, titaniumDrill, clicked, face);
+                require(miss.result() == ProspectResult.NOTHING,
+                        "Drill detected ore beyond max depth on face " + face);
+                helper.getLevel().setBlock(outOfRange, Blocks.AIR.defaultBlockState(), 3);
+
+                helper.getLevel().setBlock(inRange, ore.defaultBlockState(), 3);
+                ProspectObservation hit = useDrill(player, titaniumDrill, clicked, face);
+                require(hit.result() == ProspectResult.TRACES && hit.block() == representative,
+                        "Drill failed to detect ore at max depth on face " + face);
+                require(hit.cooldownTicks() == ProspectorDrillItem.COOLDOWN_TICKS && hit.damage() == 1,
+                        "Drill did not apply cooldown or durability loss on face " + face);
+                helper.getLevel().setBlock(inRange, Blocks.AIR.defaultBlockState(), 3);
+            }
+
+            // Lateral boundary check (primaryRadius = 3)
+            BlockPos lateralIn = clicked.relative(Direction.SOUTH, displacement).relative(Direction.EAST, primary);
+            BlockPos lateralOut = clicked.relative(Direction.SOUTH, displacement).relative(Direction.EAST, primary + 1);
+            helper.getLevel().setBlock(lateralOut, ore.defaultBlockState(), 3);
+            require(useDrill(player, titaniumDrill, clicked, Direction.NORTH).result() == ProspectResult.NOTHING,
+                    "Drill detected ore beyond primary radius");
+            helper.getLevel().setBlock(lateralOut, Blocks.AIR.defaultBlockState(), 3);
+
+            helper.getLevel().setBlock(lateralIn, ore.defaultBlockState(), 3);
+            require(useDrill(player, titaniumDrill, clicked, Direction.NORTH).result() == ProspectResult.TRACES,
+                    "Drill missed ore at primary radius boundary");
+            helper.getLevel().setBlock(lateralIn, Blocks.AIR.defaultBlockState(), 3);
+
+            // Config responsiveness check (restore defaults in finally)
+            TFCMConfig.PROSPECTOR_DRILL_PRIMARY_RADIUS.set(1);
+            TFCMConfig.PROSPECTOR_DRILL_SECONDARY_RADIUS.set(2);
+            TFCMConfig.PROSPECTOR_DRILL_DISPLACEMENT.set(8);
+            try {
+                BlockPos cfgDepthIn = clicked.relative(Direction.SOUTH, 10);
+                BlockPos cfgDepthOut = clicked.relative(Direction.SOUTH, 11);
+                BlockPos cfgLatIn = clicked.relative(Direction.SOUTH, 8).relative(Direction.EAST, 1);
+                BlockPos cfgLatOut = clicked.relative(Direction.SOUTH, 8).relative(Direction.EAST, 2);
+
+                helper.getLevel().setBlock(cfgDepthOut, ore.defaultBlockState(), 3);
+                require(useDrill(player, titaniumDrill, clicked, Direction.NORTH).result() == ProspectResult.NOTHING,
+                        "Drill ignored configured secondary radius/displacement upper bound");
+                helper.getLevel().setBlock(cfgDepthOut, Blocks.AIR.defaultBlockState(), 3);
+
+                helper.getLevel().setBlock(cfgDepthIn, ore.defaultBlockState(), 3);
+                require(useDrill(player, titaniumDrill, clicked, Direction.NORTH).result() == ProspectResult.TRACES,
+                        "Drill ignored configured secondary radius/displacement boundary");
+                helper.getLevel().setBlock(cfgDepthIn, Blocks.AIR.defaultBlockState(), 3);
+
+                helper.getLevel().setBlock(cfgLatOut, ore.defaultBlockState(), 3);
+                require(useDrill(player, titaniumDrill, clicked, Direction.NORTH).result() == ProspectResult.NOTHING,
+                        "Drill ignored configured primary radius outer bound");
+                helper.getLevel().setBlock(cfgLatOut, Blocks.AIR.defaultBlockState(), 3);
+
+                helper.getLevel().setBlock(cfgLatIn, ore.defaultBlockState(), 3);
+                require(useDrill(player, titaniumDrill, clicked, Direction.NORTH).result() == ProspectResult.TRACES,
+                        "Drill ignored configured primary radius boundary");
+                helper.getLevel().setBlock(cfgLatIn, Blocks.AIR.defaultBlockState(), 3);
+            } finally {
+                TFCMConfig.PROSPECTOR_DRILL_PRIMARY_RADIUS.set(primary);
+                TFCMConfig.PROSPECTOR_DRILL_SECONDARY_RADIUS.set(secondary);
+                TFCMConfig.PROSPECTOR_DRILL_DISPLACEMENT.set(displacement);
+            }
+
+            for (EquipmentMetal metal : EquipmentMetal.values()) {
+                Item drill = item("tfcm", "metal/prospector_drill/" + metal.id());
+                require(drill.getMaxDamage(drill.getDefaultInstance()) == metal.tier().getUses(),
+                        "Drill durability does not match tier for " + metal.id());
+                if (metal.tierLevel() >= 5) {
+                    require(advancedAccuracy(drill, helper) == 100,
+                            "Tier 5+ drill has false negatives: " + metal.id());
                 }
-                for (ToolMetal metal : ToolMetal.values()) {
-                    Item tool = item("tfcm", "metal/" + type.tool() + "/" + metal.getSerializedName());
-                    require(tool.getMaxDamage(tool.getDefaultInstance()) == metal.toolTier().getUses(),
-                            "Tool durability does not use ToolMetal");
-                    if (metal.toolTier().level() >= 5)
-                        require(advancedAccuracy(tool, helper) == 100,
-                                "Tier 5+ prospecting tool has a false-negative chance");
-                }
-                typeIndex++;
             }
         });
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void allCustomOreVariantsAreProspectableAndAggregateBySeries(GameTestHelper helper) {
+    public static void allCustomDimensionAndOptionalOresAggregateBySeries(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            if (!loaded() || disabledGalena()) return;
             TagKey<Block> prospectable = blockTag("tfc", "prospectable");
             for (Ore ore : Ore.values()) {
                 Block representative = null;
@@ -255,134 +321,44 @@ public final class TFCMProspectingGameTests {
                     require(block.get().defaultBlockState().is(prospectable), "Custom ore is not prospectable: " + ore);
                     Block mapped = PropickItem.getRepresentative(block.get());
                     if (representative == null) representative = mapped;
-                    require(mapped == representative, "A grade or host split the " + ore.id() + " count");
+                    require(mapped == representative, "A grade or host split the " + ore.id() + " series");
                 }
             }
             require(PropickItem.getRepresentative(TFCMBlocks.ORES.get(Ore.NATIVE_PLATINUM).values().iterator()
                     .next().get()) != PropickItem.getRepresentative(TFCMBlocks.ORES.get(Ore.NATIVE_IRIDIUM).values()
-                    .iterator().next().get()), "Different ore series were merged by output metal");
-        });
-    }
+                    .iterator().next().get()), "Different ore series were merged");
 
-    @GameTest(template = "empty", batch = BATCH)
-    public static void mineralProspectorIncludesOnlySpecifiedAdditionalMinerals(GameTestHelper helper) {
-        helper.succeedIf(() -> {
-            if (!loaded() || disabledGalena()) return;
-            TagKey<Block> minerals = blockTag(PRECISION, "prospectable_mineral");
-            for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE))
-                for (var block : TFCMBlocks.ORES.get(ore).values())
-                    require(block.get().defaultBlockState().is(minerals), ore.id() + " is absent from mineral detection");
-            for (var block : TFCMBlocks.ORES.get(Ore.CAROBBIITE).values())
-                require(!block.get().defaultBlockState().is(minerals), "Carobbiite was added as a mineral");
-            for (Ore ore : Ore.values()) if (ore.graded()) for (var block : TFCMBlocks.ORES.get(ore).values())
-                require(!block.get().defaultBlockState().is(minerals), "A graded metal ore was added as a mineral");
-            for (GeodeMineral mineral : GeodeMineral.values()) {
-                require(!TFCMBlocks.MINERAL_BLOCKS.get(mineral).get().defaultBlockState().is(minerals)
-                        && !TFCMBlocks.CLUSTERS.get(mineral).get().defaultBlockState().is(minerals),
-                        "A geode block or cluster was added to mineral prospecting");
-            }
-        });
-    }
-
-    @GameTest(template = "empty", batch = BATCH)
-    public static void netherEndAndOptionalChromiteRemainDetectable(GameTestHelper helper) {
-        helper.succeedIf(() -> {
-            if (!loaded() || disabledGalena()) return;
-            TagKey<Block> prospectable = blockTag("tfc", "prospectable");
-            TagKey<Block> minerals = blockTag(PRECISION, "prospectable_mineral");
             for (var entry : TFCMBlocks.TFC_ORES.entrySet()) {
                 Block block = entry.getValue().get();
                 require(block.defaultBlockState().is(prospectable), "Dimension ore is not prospectable");
                 String series = entry.getKey().replaceFirst("^(poor|normal|rich)_", "").replaceFirst("/.*$", "");
-                require(block.defaultBlockState().is(minerals) == TfcOre.UNGRADED.contains(series),
-                        "Dimension mineral classification is wrong for " + entry.getKey());
                 String representativePath = TfcOre.UNGRADED.contains(series)
                         ? "ore/" + series + "/granite" : "ore/normal_" + series + "/granite";
                 require(PropickItem.getRepresentative(block) == BuiltInRegistries.BLOCK.get(id("tfc", representativePath)),
-                        "Dimension variant maps to the wrong canonical TFC ore for " + entry.getKey());
+                        "Dimension variant maps to wrong canonical TFC ore for " + entry.getKey());
             }
+
             boolean firmaLife = Boolean.getBoolean("tfcm.gametest.firmalife");
             require(TFCMBlocks.CHROMITE_ORES.isEmpty() != firmaLife, "Chromite registration differs from FirmaLife");
-            Block chromiteRepresentative = BuiltInRegistries.BLOCK.get(id("firmalife", "ore/normal_chromite/gabbro"));
+            Block chromiteRep = BuiltInRegistries.BLOCK.get(id("firmalife", "ore/normal_chromite/gabbro"));
             for (var block : TFCMBlocks.CHROMITE_ORES.values()) {
                 require(block.get().defaultBlockState().is(prospectable), "Chromite is not prospectable");
-                require(PropickItem.getRepresentative(block.get()) == chromiteRepresentative,
-                        "Chromite dimension variant maps to the wrong canonical ore");
+                require(PropickItem.getRepresentative(block.get()) == chromiteRep,
+                        "Chromite dimension variant maps to wrong canonical ore");
             }
         });
     }
 
-    @GameTest(template = "empty", batch = BATCH)
-    public static void disabledTitaniumAndGalenaLeaveNoBrokenProspectingReferences(GameTestHelper helper) {
-        helper.succeedIf(() -> {
-            if (!loaded() || !disabledTitanium() || !disabledGalena()) return;
-            require(!TFCMBlocks.ORES.containsKey(Ore.GALENA)
-                    && TFCMBlocks.TFC_ORES.keySet().stream().noneMatch(key -> key.contains("galena/")),
-                    "Disabled Galena blocks remain registered");
-            require(BuiltInRegistries.ITEM.keySet().stream().noneMatch(TFCMProspectingGameTests::isTFCMGalena)
-                    && BuiltInRegistries.BLOCK.keySet().stream().noneMatch(TFCMProspectingGameTests::isTFCMGalena),
-                    "Disabled Galena items or blocks remain registered");
-            require(helper.getLevel().getRecipeManager().getRecipes().stream()
-                    .noneMatch(holder -> holder.id().getNamespace().equals("tfcm")
-                            && holder.id().getPath().contains("galena")),
-                    "Disabled Galena recipes remain loaded");
-            require(blockTagEntries("tfc", "prospectable").stream().noneMatch(TFCMProspectingGameTests::isTFCMGalena),
-                    "Disabled Galena remains in the prospectable tag");
-            for (ToolMetal metal : ToolMetal.values()) for (ProspectingToolType type : ProspectingToolType.values()) {
-                boolean enabled = metal != ToolMetal.TITANIUM;
-                for (String part : List.of(type.tool(), type.head())) {
-                    ResourceLocation itemId = itemId("tfcm", part, metal.getSerializedName());
-                    require(BuiltInRegistries.ITEM.containsKey(itemId) == enabled,
-                            "Disabled Titanium affected the wrong tool or head");
-                    require(hasRecipe(helper, "tfcm", "heating/metal/" + part + "/"
-                            + metal.getSerializedName()) == enabled, "Wrong disabled-metal heat recipe state");
-                    require(tagContains(itemTag("tfcm", "prospecting/" + part + "/"
-                            + metal.getSerializedName()), itemId) == enabled,
-                            "Wrong disabled-metal heat/size tag state");
-                }
-                require(hasRecipe(helper, "tfcm", "anvil/metal/" + type.head() + "/"
-                        + metal.getSerializedName()) == enabled, "Wrong disabled-metal anvil recipe state");
-                require(hasRecipe(helper, "tfcm", "crafting/metal/" + type.tool() + "/"
-                        + metal.getSerializedName()) == enabled, "Wrong disabled-metal assembly recipe state");
-                ResourceLocation toolId = itemId("tfcm", type.tool(), metal.getSerializedName());
-                require(tagContains(itemTag(PRECISION, "tools/" + type.tool()), toolId) == enabled
-                        && tagContains(itemTag("tfcm", "prospecting/tool_rack"), toolId) == enabled,
-                        "Wrong disabled-metal tool category or rack tag state");
-                if (enabled) {
-                    ItemStack tool = BuiltInRegistries.ITEM.get(toolId).getDefaultInstance();
-                    ItemStack head = stack("tfcm", "metal/" + type.head() + "/" + metal.getSerializedName());
-                    require(HeatCapability.getDefinition(tool) != null && HeatCapability.getDefinition(head) != null,
-                            "Enabled prospecting item lost heat data");
-                    require(ItemSizeManager.getDefinition(tool).size() == Size.LARGE
-                            && ItemSizeManager.getDefinition(tool).weight() == Weight.HEAVY
-                            && ItemSizeManager.getDefinition(head).size() == Size.LARGE
-                            && ItemSizeManager.getDefinition(head).weight() == Weight.MEDIUM,
-                            "Prospecting size or weight data is wrong");
-                    require(tool.is(itemTag("tfc", "tools/" + metal.getSerializedName()))
-                            && tool.is(itemTag("tfc", "usable_on_tool_rack")), "Tool/rack integration is missing");
-                    HeatingRecipe heating = (HeatingRecipe) recipe(helper, "tfcm", "heating/metal/"
-                            + type.tool() + "/" + metal.getSerializedName());
-                    tool.setDamageValue(tool.getMaxDamage() / 2);
-                    int expected = (int) (type.metalAmount() * (tool.getMaxDamage() - tool.getDamageValue())
-                            / (float) tool.getMaxDamage());
-                    require(heating.assembleFluid(tool).getAmount() == expected,
-                            "Durability-based remelting correction is wrong");
-                }
-            }
-        });
-    }
-
-    private static CraftingInput expectedAssembly(String namespace, ProspectingMetal metal,
-            ProspectingToolType type) {
-        ItemStack head = stack(namespace, "metal/" + type.head() + "/" + metal.id());
+    private static CraftingInput expectedAssembly(EquipmentMetal metal) {
+        ItemStack head = stack("tfcm", "metal/prospector_drill_head/" + metal.id());
         ItemStack handle = tagStack("c", "handle/medium");
-        if (metal == ProspectingMetal.COPPER) {
+        if (metal == EquipmentMetal.COPPER) {
             ItemStack string = tagStack("c", "string/plant");
             return CraftingInput.of(2, 2, List.of(string.copy(), head, handle, string.copy()));
         }
         ItemStack rivet = tagStack("c", "rivets/" + metal.id());
         ItemStack glue = tagStack("c", "glue");
-        if (metal.tier() == 2) return CraftingInput.of(2, 2, List.of(rivet, head, handle, glue));
+        if (metal.tierLevel() == 2) return CraftingInput.of(2, 2, List.of(rivet, head, handle, glue));
         ItemStack ring = tagStack("c", "rings/" + metal.id());
         ItemStack leather = tagStack("c", "leather/string");
         return CraftingInput.of(3, 3, List.of(ItemStack.EMPTY, rivet, head, glue, handle, ring.copy(),
@@ -399,8 +375,7 @@ public final class TFCMProspectingGameTests {
         }
     }
 
-    private static ProspectObservation useProspector(ServerPlayer player, Item tool, BlockPos clicked,
-            Direction face) {
+    private static ProspectObservation useDrill(ServerPlayer player, Item tool, BlockPos clicked, Direction face) {
         ItemStack stack = tool.getDefaultInstance();
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
         player.getCooldowns().removeCooldown(tool);
@@ -416,7 +391,7 @@ public final class TFCMProspectingGameTests {
             NeoForge.EVENT_BUS.unregister(listener);
         }
         ProspectedEvent event = observed.get();
-        require(event != null, "Using the prospecting tool did not fire TFC's prospecting event");
+        require(event != null, "Using the drill did not fire TFC's ProspectedEvent");
         int cooldown = 0;
         while (player.getCooldowns().isOnCooldown(tool) && cooldown < 200) {
             player.getCooldowns().tick();
@@ -451,43 +426,6 @@ public final class TFCMProspectingGameTests {
                 .orElseThrow().value().getDefaultInstance();
     }
 
-    private static boolean tagContains(TagKey<Item> tag, ResourceLocation itemId) {
-        return BuiltInRegistries.ITEM.getTag(tag).stream().flatMap(named -> named.stream())
-                .anyMatch(holder -> holder.unwrapKey().orElseThrow().location().equals(itemId));
-    }
-
-    private static List<ResourceLocation> blockTagEntries(String namespace, String path) {
-        return BuiltInRegistries.BLOCK.getTag(blockTag(namespace, path)).stream().flatMap(named -> named.stream())
-                .map(holder -> holder.unwrapKey().orElseThrow().location()).toList();
-    }
-
-    private static boolean isTFCMGalena(ResourceLocation location) {
-        return location.getNamespace().equals("tfcm") && location.getPath().contains("galena");
-    }
-
-    private static ForgeRule forgeRule(String name) {
-        return switch (name) {
-            case "punch_last" -> ForgeRule.PUNCH_LAST;
-            case "shrink_not_last" -> ForgeRule.SHRINK_NOT_LAST;
-            case "hit_any" -> ForgeRule.HIT_ANY;
-            case "hit_last" -> ForgeRule.HIT_LAST;
-            case "draw_not_last" -> ForgeRule.DRAW_NOT_LAST;
-            default -> throw new GameTestAssertException("Unknown forge rule " + name);
-        };
-    }
-
-    private static boolean loaded() {
-        return ModList.get().isLoaded(PRECISION);
-    }
-
-    private static boolean disabledTitanium() {
-        return Boolean.getBoolean("tfcm.gametest.disabledTitanium");
-    }
-
-    private static boolean disabledGalena() {
-        return Boolean.getBoolean("tfcm.gametest.disabledGalena");
-    }
-
     private static boolean hasRecipe(GameTestHelper helper, String namespace, String path) {
         return helper.getLevel().getRecipeManager().byKey(id(namespace, path)).isPresent();
     }
@@ -502,10 +440,6 @@ public final class TFCMProspectingGameTests {
 
     private static ItemStack stack(String namespace, String path) {
         return item(namespace, path).getDefaultInstance();
-    }
-
-    private static ResourceLocation itemId(String namespace, String part, String metal) {
-        return id(namespace, "metal/" + part + "/" + metal);
     }
 
     private static TagKey<Item> itemTag(String namespace, String path) {

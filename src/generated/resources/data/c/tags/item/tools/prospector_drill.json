@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/prospector_drill/copper",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/bismuth_bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/black_bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/wrought_iron",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/black_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/blue_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/red_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/invar",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/tungsten_steel",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "type": "tfc:anvil",
+  "apply_bonus": true,
+  "ingredient": {
+    "item": "tfc:metal/tuyere/bismuth_bronze"
+  },
+  "result": {
+    "count": 1,
+    "id": "tfcm:metal/prospector_drill_head/bismuth_bronze"
+  },
+  "rules": [
+    "punch_last",
+    "hit_any",
+    "hit_any"
+  ],
+  "tier": 2
+}

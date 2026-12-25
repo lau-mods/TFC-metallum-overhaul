@@ -1,5 +1,5 @@
-Precision Prospecting 2.1 texture variants
+Precision Prospecting 2.1 Prospector's Drill texture assets and variants
 Original texture artwork: NotEnoughMail, https://github.com/Notenoughmail/precision-prospecting
 Source release: https://modrinth.com/mod/precision-prospecting/version/6byVqPH3
 Original artwork and recolored variants: EUPL-1.2 (https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
-Modifications: TFCM metal palette transfer; original geometry and tier-specific wooden grips preserved.
+Modifications: TFC 9-metal drill/head and ceramic mold sprites retained; TFCM 4-metal palette transfer preserving original geometry and wooden grips.

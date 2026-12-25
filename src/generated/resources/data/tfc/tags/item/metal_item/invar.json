@@ -18,11 +18,15 @@
       "required": false
     },
     {
-      "id": "#tfcm:butchery/metal_items/invar",
+      "id": "tfcm:metal/prospector_drill/invar",
       "required": false
     },
     {
-      "id": "#tfcm:prospecting/metal_items/invar",
+      "id": "tfcm:metal/prospector_drill_head/invar",
+      "required": false
+    },
+    {
+      "id": "#tfcm:butchery/metal_items/invar",
       "required": false
     }
   ]

@@ -1,8 +1,9 @@
 {
+  "replace": false,
   "values": [
     "tfcm:ceramic/unfired_mining_hammer_head_mold",
     "tfcm:ceramic/unfired_quarry_hammer_head_mold",
-    "tfcm:ceramic/unfired_excavator_head_mold"
-  ],
-  "replace": false
+    "tfcm:ceramic/unfired_excavator_head_mold",
+    "tfcm:ceramic/unfired_prospector_drill_head_mold"
+  ]
 }

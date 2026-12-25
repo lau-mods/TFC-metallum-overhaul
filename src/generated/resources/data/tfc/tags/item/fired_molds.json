@@ -1,8 +1,9 @@
 {
+  "replace": false,
   "values": [
     "tfcm:ceramic/mining_hammer_head_mold",
     "tfcm:ceramic/quarry_hammer_head_mold",
-    "tfcm:ceramic/excavator_head_mold"
-  ],
-  "replace": false
+    "tfcm:ceramic/excavator_head_mold",
+    "tfcm:ceramic/prospector_drill_head_mold"
+  ]
 }

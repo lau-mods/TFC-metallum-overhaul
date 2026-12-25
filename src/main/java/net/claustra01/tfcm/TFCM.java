@@ -7,13 +7,13 @@ import java.util.function.Supplier;
 import net.claustra01.tfcm.common.condition.MetalEnabledCondition;
 import net.claustra01.tfcm.common.condition.OreEnabledCondition;
 import net.claustra01.tfcm.common.ore.DynamicOreHostPack;
+import net.claustra01.tfcm.common.ore.OreProspecting;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
 import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.claustra01.tfcm.common.processing.SluiceRecipeSync;
 import net.claustra01.tfcm.config.TFCMConfig;
 import net.claustra01.tfcm.compat.firmalife.FirmaLifeCompat;
 import net.claustra01.tfcm.compat.hotornot.HotOrNotCompat;
-import net.claustra01.tfcm.compat.precisionprospecting.PrecisionProspectingCompat;
 import net.claustra01.tfcm.compat.survivorsbutchercraft.SurvivorsButchercraftCompat;
 import net.claustra01.tfcm.datagen.TFCMDataGenerators;
 import net.claustra01.tfcm.registry.TFCMArmorMaterials;
@@ -43,6 +43,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -69,9 +70,6 @@ public final class TFCM {
         if (ModList.get().isLoaded("survivorsbutchercraft")) {
             SurvivorsButchercraftCompat.register(modBus);
         }
-        if (ModList.get().isLoaded("precisionprospecting")) {
-            PrecisionProspectingCompat.register(modBus);
-        }
         TFCMItems.ITEMS.register(modBus);
         var creativeTabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
         creativeTabs.register("items", () -> CreativeModeTab.builder()
@@ -88,6 +86,7 @@ public final class TFCM {
         MetalEnabledCondition.CONDITIONS.register(modBus);
         OreEnabledCondition.CONDITIONS.register(modBus);
         modBus.addListener(TFCMConfig::onLoad);
+        modBus.addListener(TFCM::onCommonSetup);
         modBus.addListener(TFCMDataGenerators::gatherData);
         modBus.addListener(TFCM::addAnvilBlocks);
         modBus.addListener(TFCM::registerCapabilities);
@@ -104,12 +103,18 @@ public final class TFCM {
                 .map(Supplier::get).toArray(Block[]::new));
     }
 
+    private static void onCommonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(OreProspecting::registerRepresentatives);
+    }
+
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        var molds = TFCMItems.AREA_TOOL_MOLDS.values().stream()
-                .map(Supplier::get).toArray(ItemLike[]::new);
-        event.registerItem(ItemCapabilities.MOLD, ItemCapabilities::forMold, molds);
-        event.registerItem(ItemCapabilities.HEAT, ItemCapabilities::forMold, molds);
-        event.registerItem(ItemCapabilities.FLUID, ItemCapabilities::forMold, molds);
+        var molds = new java.util.ArrayList<ItemLike>();
+        TFCMItems.AREA_TOOL_MOLDS.values().stream().map(Supplier::get).forEach(molds::add);
+        molds.add(TFCMItems.PROSPECTOR_DRILL_HEAD_MOLD.get());
+        ItemLike[] moldArray = molds.toArray(ItemLike[]::new);
+        event.registerItem(ItemCapabilities.MOLD, ItemCapabilities::forMold, moldArray);
+        event.registerItem(ItemCapabilities.HEAT, ItemCapabilities::forMold, moldArray);
+        event.registerItem(ItemCapabilities.FLUID, ItemCapabilities::forMold, moldArray);
     }
 
     private static void addReloadListeners(AddReloadListenerEvent event) {

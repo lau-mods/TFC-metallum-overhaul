@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tfcm:item/ceramic/unfired_prospector_drill_head_mold"
+  }
+}

@@ -9,9 +9,9 @@ import java.util.concurrent.CompletableFuture;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
+import net.claustra01.tfcm.common.tool.EquipmentMetal;
 import net.claustra01.tfcm.common.tool.ToolMetal;
 import net.claustra01.tfcm.common.tool.ToolPart;
-import net.claustra01.tfcm.common.tool.area.AreaToolMetal;
 import net.claustra01.tfcm.common.tool.area.AreaToolType;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -74,17 +74,19 @@ public final class EquipmentDataProvider implements DataProvider {
         files.add(save(output, data, "tfc/tags/item/blast_furnace_tuyeres", toolTag(ToolPart.TUYERE)));
         files.add(save(output, data, "tfc/tags/item/trip_hammers", toolTag(ToolPart.HAMMER)));
         files.add(save(output, data, "tfc/tags/item/holds_large_fishing_bait", toolTag(ToolPart.FISHING_ROD)));
+        files.add(save(output, data, "tfc/tags/item/unfired_molds", moldTag(true)));
+        files.add(save(output, data, "tfc/tags/item/fired_molds", moldTag(false)));
         for (ToolMetal metal : ToolMetal.values()) {
             JsonObject tools = toolTagFor(metal, ToolPart.TUYERE, ToolPart.FISHING_ROD, ToolPart.PICKAXE, ToolPart.PROPICK,
                     ToolPart.AXE, ToolPart.SHOVEL, ToolPart.HOE, ToolPart.CHISEL, ToolPart.HAMMER, ToolPart.SAW,
                     ToolPart.JAVELIN, ToolPart.SWORD, ToolPart.MACE, ToolPart.KNIFE, ToolPart.SCYTHE, ToolPart.SHEARS);
-            addAreaTools(tools, metal.getSerializedName());
+            addSharedEquipmentTools(tools, metal.getSerializedName());
             files.add(save(output, data, "tfc/tags/item/tools/" + metal.getSerializedName(), tools));
         }
-        for (AreaToolMetal metal : AreaToolMetal.values()) {
+        for (EquipmentMetal metal : EquipmentMetal.values()) {
             if (metal.isTFCM()) continue;
             JsonObject tools = optionalValues();
-            addAreaTools(tools, metal.id());
+            addSharedEquipmentTools(tools, metal.id());
             files.add(save(output, data, "tfc/tags/item/tools/" + metal.id(), tools));
         }
         files.add(save(output, data, "tfc/tags/item/usable_on_tool_rack", toolRack()));
@@ -111,6 +113,8 @@ public final class EquipmentDataProvider implements DataProvider {
         files.add(save(output, data, "c/tags/item/tools/melee_weapon",
                 toolTag(ToolPart.SWORD, ToolPart.AXE, ToolPart.MACE)));
         files.add(save(output, data, "c/tags/item/tools/ranged_weapon", toolTag(ToolPart.JAVELIN)));
+        files.add(save(output, data, "c/tags/item/tools", tagOf("#c:tools/mining_hammer",
+                "#c:tools/quarry_hammer", "#c:tools/excavator", "#c:tools/prospector_drill")));
         files.add(save(output, data, "tfchotornot/tags/item/tongs", hotOrNotTongsTag()));
         for (ToolMetal metal : ToolMetal.values()) {
             files.add(save(output, data, "tfcm/tags/item/hotornot/tong_part/" + metal.getSerializedName(),
@@ -323,14 +327,14 @@ public final class EquipmentDataProvider implements DataProvider {
     }
 
     private static JsonObject metalItemTag(ToolMetal metal) {
-        JsonObject json = optionalValues("tfcm:metal/tongs/" + metal.getSerializedName(),
-                "tfcm:metal/tong_part/" + metal.getSerializedName(),
-                "tfcm:metal/crossguard/" + metal.getSerializedName(),
-                "tfcm:metal/pommel/" + metal.getSerializedName());
-        json.getAsJsonArray("values").add(ContentConditions.optional(
-                "#tfcm:butchery/metal_items/" + metal.getSerializedName()));
-        json.getAsJsonArray("values").add(ContentConditions.optional(
-                "#tfcm:prospecting/metal_items/" + metal.getSerializedName()));
+        String id = metal.getSerializedName();
+        JsonObject json = optionalValues("tfcm:metal/tongs/" + id,
+                "tfcm:metal/tong_part/" + id,
+                "tfcm:metal/crossguard/" + id,
+                "tfcm:metal/pommel/" + id,
+                "tfcm:metal/prospector_drill/" + id,
+                "tfcm:metal/prospector_drill_head/" + id);
+        json.getAsJsonArray("values").add(ContentConditions.optional("#tfcm:butchery/metal_items/" + id));
         return json;
     }
 
@@ -499,10 +503,12 @@ public final class EquipmentDataProvider implements DataProvider {
         JsonArray values = new JsonArray();
         for (ToolMetal metal : ToolMetal.values()) for (ToolPart part : ToolPart.values())
             if (part.isFinishedTool()) values.add(ContentConditions.optional(id(metal, part)));
-        for (AreaToolMetal metal : AreaToolMetal.values()) for (AreaToolType type : AreaToolType.values())
-            values.add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal.id()));
+        for (EquipmentMetal metal : EquipmentMetal.values()) {
+            for (AreaToolType type : AreaToolType.values())
+                values.add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal.id()));
+            values.add(ContentConditions.optional("tfcm:metal/prospector_drill/" + metal.id()));
+        }
         values.add(ContentConditions.optional("#tfcm:butchery/tool_rack"));
-        values.add(ContentConditions.optional("#tfcm:prospecting/tool_rack"));
         json.add("values", values);
         json.addProperty("replace", false);
         return json;
@@ -523,20 +529,42 @@ public final class EquipmentDataProvider implements DataProvider {
         JsonObject json = optionalValues(ids);
         json.getAsJsonArray("values").add(ContentConditions.optional(
                 "#tfcm:butchery/tools/" + metal.getSerializedName()));
-        json.getAsJsonArray("values").add(ContentConditions.optional(
-                "#tfcm:prospecting/tools/" + metal.getSerializedName()));
         return json;
     }
 
-    private static void addAreaTools(JsonObject tag, String metal) {
+    private static void addSharedEquipmentTools(JsonObject tag, String metal) {
+        JsonArray values = tag.getAsJsonArray("values");
         for (AreaToolType type : AreaToolType.values())
-            tag.getAsJsonArray("values").add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal));
+            values.add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal));
+        values.add(ContentConditions.optional("tfcm:metal/prospector_drill/" + metal));
+    }
+
+    private static JsonObject moldTag(boolean unfired) {
+        JsonObject json = new JsonObject();
+        JsonArray values = new JsonArray();
+        String prefix = unfired ? "tfcm:ceramic/unfired_" : "tfcm:ceramic/";
+        for (AreaToolType type : AreaToolType.values()) {
+            values.add(prefix + type.id() + "_head_mold");
+        }
+        values.add(prefix + "prospector_drill_head_mold");
+        json.add("values", values);
+        json.addProperty("replace", false);
+        return json;
+    }
+
+    private static JsonObject tagOf(String... entries) {
+        JsonObject json = new JsonObject();
+        JsonArray values = new JsonArray();
+        for (String entry : entries) values.add(entry);
+        json.add("values", values);
+        json.addProperty("replace", false);
+        return json;
     }
 
     private static JsonObject toolTagWithArea(ToolPart part, AreaToolType... types) {
         JsonObject json = toolTag(part);
         JsonArray values = json.getAsJsonArray("values");
-        for (AreaToolMetal metal : AreaToolMetal.values()) for (AreaToolType type : types)
+        for (EquipmentMetal metal : EquipmentMetal.values()) for (AreaToolType type : types)
             values.add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal.id()));
         return json;
     }

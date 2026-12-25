@@ -1,16 +1,12 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "precisionprospecting"
-    },
-    {
       "type": "tfcm:metal_enabled",
       "metal": "titanium"
     }
   ],
   "ingredient": {
-    "tag": "tfcm:prospecting/prospector_drill/titanium"
+    "item": "tfcm:metal/prospector_drill/titanium"
   },
   "size": "large",
   "weight": "heavy"

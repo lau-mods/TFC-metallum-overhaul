@@ -12,6 +12,10 @@
     {
       "id": "tfcm:metal/excavator/red_steel",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/red_steel",
+      "required": false
     }
   ]
 }

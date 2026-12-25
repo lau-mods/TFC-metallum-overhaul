@@ -167,9 +167,6 @@ public final class DynamicOreHostPack extends AbstractPackResources {
 
         putJson(files, "data/c/tags/block/ores.json", tag(allBlockIds));
         putJson(files, "data/tfcm/tags/block/ores.json", tag(allBlockIds));
-        if (ModList.get().isLoaded("precisionprospecting")) {
-            putJson(files, "data/precisionprospecting/tags/block/prospectable_mineral.json", tag(mineralBlockIds));
-        }
         cachedResources = Map.copyOf(files);
         return cachedResources;
     }

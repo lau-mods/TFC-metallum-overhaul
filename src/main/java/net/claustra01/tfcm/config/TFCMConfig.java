@@ -29,6 +29,9 @@ public final class TFCMConfig {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_METALS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_ORES;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ORE_HOSTS;
+    public static final ModConfigSpec.IntValue PROSPECTOR_DRILL_PRIMARY_RADIUS;
+    public static final ModConfigSpec.IntValue PROSPECTOR_DRILL_SECONDARY_RADIUS;
+    public static final ModConfigSpec.IntValue PROSPECTOR_DRILL_DISPLACEMENT;
     private static final List<String> DEFAULT_ORE_HOSTS = List.of(
             "netherrack=minecraft:block/netherrack",
             "end_stone=minecraft:block/end_stone");
@@ -53,6 +56,15 @@ public final class TFCMConfig {
                 "Extra host rocks for ores in <suffix>=<texture_id> format. Changes take effect after restart.",
                 "Example: blackstone=minecraft:block/blackstone")
                 .defineListAllowEmpty("oreHosts", () -> DEFAULT_ORE_HOSTS, value -> value instanceof String);
+        PROSPECTOR_DRILL_PRIMARY_RADIUS = builder
+                .comment("The primary (perpendicular) scan radius of Prospector's Drills")
+                .defineInRange("prospectorDrillPrimaryRadius", 3, 0, 25);
+        PROSPECTOR_DRILL_SECONDARY_RADIUS = builder
+                .comment("The secondary (depth) scan radius of Prospector's Drills")
+                .defineInRange("prospectorDrillSecondaryRadius", 12, 0, 25);
+        PROSPECTOR_DRILL_DISPLACEMENT = builder
+                .comment("The centre displacement of Prospector's Drills away from the clicked face")
+                .defineInRange("prospectorDrillDisplacement", 10, 0, 25);
         SPEC = builder.build();
     }
 

@@ -54,8 +54,11 @@ public final class TFCMFreshConfigGameTests {
                         "The complete grouped ore ID comment is missing");
                 require(config.contains("enableCustomVeinGeneration = true\n\n#Content is disabled")
                         && config.contains("disabledMetals = []\n\n#Unknown IDs are ignored.")
-                        && config.contains("disabledOres = []\n\n#Extra host rocks"),
-                        "Config entries are not separated by blank lines");
+                        && config.contains("disabledOres = []\n\n#Extra host rocks")
+                        && config.contains("prospectorDrillPrimaryRadius = 3\n\n#The secondary")
+                        && config.contains("prospectorDrillSecondaryRadius = 12\n\n#The centre")
+                        && config.contains("prospectorDrillDisplacement = 10"),
+                        "Config entries are not separated by blank lines or missing drill defaults");
                 require(config.contains("disabledMetals = []") && config.contains("disabledOres = []"),
                         "A generated comment changed the config values");
                 require(config.contains("netherrack=minecraft:block/netherrack")
