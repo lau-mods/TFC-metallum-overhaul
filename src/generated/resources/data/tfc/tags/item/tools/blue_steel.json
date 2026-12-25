@@ -16,6 +16,10 @@
     {
       "id": "tfcm:metal/prospector_drill/blue_steel",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/blue_steel",
+      "required": false
     }
   ]
 }

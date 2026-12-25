@@ -16,6 +16,10 @@
     {
       "id": "tfcm:metal/prospector_drill/copper",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/copper",
+      "required": false
     }
   ]
 }

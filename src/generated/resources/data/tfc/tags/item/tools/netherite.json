@@ -84,6 +84,10 @@
     {
       "id": "tfcm:metal/prospector_drill/netherite",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/netherite",
+      "required": false
     }
   ]
 }

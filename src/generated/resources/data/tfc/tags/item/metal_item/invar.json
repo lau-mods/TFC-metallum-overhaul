@@ -26,6 +26,14 @@
       "required": false
     },
     {
+      "id": "tfcm:metal/scraping_knife/invar",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife_blade/invar",
+      "required": false
+    },
+    {
       "id": "#tfcm:butchery/metal_items/invar",
       "required": false
     }

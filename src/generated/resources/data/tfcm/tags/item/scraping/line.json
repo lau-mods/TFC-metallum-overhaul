@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/scraping_knife/copper",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/bismuth_bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/black_bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/bronze",
+      "required": false
+    }
+  ]
+}

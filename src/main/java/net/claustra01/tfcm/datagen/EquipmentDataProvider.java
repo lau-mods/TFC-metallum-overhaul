@@ -114,7 +114,9 @@ public final class EquipmentDataProvider implements DataProvider {
                 toolTag(ToolPart.SWORD, ToolPart.AXE, ToolPart.MACE)));
         files.add(save(output, data, "c/tags/item/tools/ranged_weapon", toolTag(ToolPart.JAVELIN)));
         files.add(save(output, data, "c/tags/item/tools", tagOf("#c:tools/mining_hammer",
-                "#c:tools/quarry_hammer", "#c:tools/excavator", "#c:tools/prospector_drill")));
+                "#c:tools/quarry_hammer", "#c:tools/excavator", "#c:tools/prospector_drill",
+                "#c:tools/scraping_knife")));
+        files.add(save(output, data, "tfc/tags/item/sharp_tools", tagOf("#c:tools/scraping_knife")));
         files.add(save(output, data, "tfchotornot/tags/item/tongs", hotOrNotTongsTag()));
         for (ToolMetal metal : ToolMetal.values()) {
             files.add(save(output, data, "tfcm/tags/item/hotornot/tong_part/" + metal.getSerializedName(),
@@ -333,7 +335,9 @@ public final class EquipmentDataProvider implements DataProvider {
                 "tfcm:metal/crossguard/" + id,
                 "tfcm:metal/pommel/" + id,
                 "tfcm:metal/prospector_drill/" + id,
-                "tfcm:metal/prospector_drill_head/" + id);
+                "tfcm:metal/prospector_drill_head/" + id,
+                "tfcm:metal/scraping_knife/" + id,
+                "tfcm:metal/scraping_knife_blade/" + id);
         json.getAsJsonArray("values").add(ContentConditions.optional("#tfcm:butchery/metal_items/" + id));
         return json;
     }
@@ -507,6 +511,7 @@ public final class EquipmentDataProvider implements DataProvider {
             for (AreaToolType type : AreaToolType.values())
                 values.add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal.id()));
             values.add(ContentConditions.optional("tfcm:metal/prospector_drill/" + metal.id()));
+            values.add(ContentConditions.optional("tfcm:metal/scraping_knife/" + metal.id()));
         }
         values.add(ContentConditions.optional("#tfcm:butchery/tool_rack"));
         json.add("values", values);
@@ -537,6 +542,7 @@ public final class EquipmentDataProvider implements DataProvider {
         for (AreaToolType type : AreaToolType.values())
             values.add(ContentConditions.optional("tfcm:metal/" + type.id() + "/" + metal));
         values.add(ContentConditions.optional("tfcm:metal/prospector_drill/" + metal));
+        values.add(ContentConditions.optional("tfcm:metal/scraping_knife/" + metal));
     }
 
     private static JsonObject moldTag(boolean unfired) {

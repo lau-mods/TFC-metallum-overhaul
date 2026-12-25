@@ -22,6 +22,8 @@ import net.claustra01.tfcm.common.tool.ToolPart;
 import net.claustra01.tfcm.common.tool.area.AreaMiningTool;
 import net.claustra01.tfcm.common.tool.area.AreaToolType;
 import net.claustra01.tfcm.common.tool.prospecting.ProspectorDrillItem;
+import net.claustra01.tfcm.common.tool.scraping.ScrapingKnifeItem;
+import net.claustra01.tfcm.common.tool.scraping.ScrapingMode;
 import net.claustra01.tfcm.config.TFCMConfig;
 import net.dries007.tfc.common.items.MoldItem;
 import net.dries007.tfc.common.items.ToolItem;
@@ -56,6 +58,10 @@ public final class TFCMItems {
     public static final Map<EquipmentMetal, DeferredItem<ProspectorDrillItem>> PROSPECTOR_DRILLS =
             new EnumMap<>(EquipmentMetal.class);
     public static final Map<EquipmentMetal, DeferredItem<Item>> PROSPECTOR_DRILL_HEADS =
+            new EnumMap<>(EquipmentMetal.class);
+    public static final Map<EquipmentMetal, DeferredItem<ScrapingKnifeItem>> SCRAPING_KNIVES =
+            new EnumMap<>(EquipmentMetal.class);
+    public static final Map<EquipmentMetal, DeferredItem<Item>> SCRAPING_KNIFE_BLADES =
             new EnumMap<>(EquipmentMetal.class);
     public static final DeferredItem<Item> UNFIRED_PROSPECTOR_DRILL_HEAD_MOLD;
     public static final DeferredItem<MoldItem> PROSPECTOR_DRILL_HEAD_MOLD;
@@ -107,6 +113,11 @@ public final class TFCMItems {
                             .rarity(metal.rarity())
                             .attributes(ToolItem.productAttributes(metal.tier(), 0.5f, -2.8f)))));
             PROSPECTOR_DRILL_HEADS.put(metal, ITEMS.registerSimpleItem("metal/prospector_drill_head/" + metal.id(),
+                    new Item.Properties().rarity(metal.rarity())));
+            SCRAPING_KNIVES.put(metal, ITEMS.register("metal/scraping_knife/" + metal.id(),
+                    () -> new ScrapingKnifeItem(metal.tier(), ScrapingMode.fromTier(metal.tierLevel()),
+                            new Item.Properties().rarity(metal.rarity()))));
+            SCRAPING_KNIFE_BLADES.put(metal, ITEMS.registerSimpleItem("metal/scraping_knife_blade/" + metal.id(),
                     new Item.Properties().rarity(metal.rarity())));
         }
         for (TfcMetal metal : TfcMetal.values()) {

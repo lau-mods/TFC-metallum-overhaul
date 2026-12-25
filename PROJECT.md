@@ -1116,6 +1116,43 @@ Preconditions: Prospector's Drill と検査範囲の内外に配置した各種�
 Action: 壁、床、天井および直接クリックで探鉱する。  
 Expected Result: 既定範囲（3 / 12 / 10）・方向・偽陰性率（Tier 5 以上 0%）・30 tick クールダウン・耐久消費・代表鉱石合算が正しく動作する。
 
+### F-032: Scraping Knives（独自皮削ぎナイフ）
+#### Description
+
+TFC Scraping Knives 相当の金属製皮削ぎナイフ **Scraping Knife** を TFCM 独自実装として常設する。Ceramic 製の鋳型・鋳造経路は実装しない。
+
+対象金属は `EquipmentMetal` 全 13 金属（TFC 工具金属 9 種 + Invar、Titanium、Netherite、Tungsten Steel）とする。
+
+- 完成工具ID: `tfcm:metal/scraping_knife/<metal>`
+- 刃ID: `tfcm:metal/scraping_knife_blade/<metal>`
+
+皮削ぎ範囲は金属 tier ごとに 4 段階（`tfcm:scraping/line`, `quarter`, `half`, `full` タグ）とし、1 回あたり耐久を 4 消費する。WAXED 状態の `ScrapingBlock` や既に削り済みの範囲には反応せず、耐久も消費しない。
+
+| モード | 対象金属 | 範囲 |
+|---|---|---|
+| Line | Copper、Bismuth Bronze、Black Bronze、Bronze | プレイヤー向きに応じた 1×4 列（4 マス） |
+| Quarter | Wrought Iron、Invar | クリック位置の 2×2 区画（4 マス） |
+| Half | Steel、Black Steel、Titanium | プレイヤー向きに応じた半面 2×4（8 マス） |
+| Full | Blue Steel、Red Steel、Netherite、Tungsten Steel | 全面 4×4（16 マス） |
+
+刃は `#c:sheets/<metal>` から金床鍛造（`hit_last`, `draw_second_last`, `draw_third_last`、金属 tier、`apply_bonus: true`）で製造する。完成工具は Tier 1–2 が `HXH`/`NGN`（Short Handle / Blade / Leather String / Glue）、Tier 3 以上が `NRN`/`HXH`/` G `（Rivet / Ring / Short Handle / Blade / Glue）の部品組立（`copy_forging_bonus`）で製造し、刃・完成工具とも基準溶融量 200 mB（完成工具は `use_durability`、Wrought Iron は `tfc:metal/cast_iron`）で再溶融する。
+
+#### Acceptance Criteria
+##### AC-F032-001: 13 金属登録と Ceramic 非実装
+Preconditions: TFCM を導入した環境がある。  
+Action: 全 13 金属の Scraping Knife・刃、タグ、Heat、Size、鋳型の有無を確認する。  
+Expected Result: 計 26 アイテムが登録され、ceramic 鋳型・鋳造レシピは存在せず、`c:tools/scraping_knife`・`tfc:sharp_tools`・`tfc:usable_on_tool_rack` へ統合される（`c:tools/knife` には含めない）。
+
+##### AC-F032-002: 鍛造・組立・再溶融
+Preconditions: 13 金属の Sheet、組立部品がある。  
+Action: 刃の鍛造、完成工具の組立、再溶融を実行する。  
+Expected Result: 全 13 金属で鍛造ボーナスが継承され、200 mB で再溶融できる。
+
+##### AC-F032-003: 4 段階皮削ぎ挙動
+Preconditions: 濡れ皮を載せた `ScrapingBlock` と各 tier の Scraping Knife がある。  
+Action: Line / Quarter / Half / Full および WAXED・重複クリックを試す。  
+Expected Result: 期待通りのマス数が削られ耐久 4 を消費し、WAXED や重複クリックでは耐久を消費しない。
+
 ## Global Requirements
 
 1. **仕様の独立性**：このファイルの機能・数量・確率・対象系列を実装上の正本とする。現行版の非公開実装、過去のID一覧、内部クラス名、条件分岐に依存しない。

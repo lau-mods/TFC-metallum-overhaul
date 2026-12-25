@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "tungsten_steel"
+    }
+  ],
+  "type": "tfc:advanced_shaped_crafting",
+  "input_column": 1,
+  "input_row": 1,
+  "key": {
+    "G": {
+      "tag": "c:glue"
+    },
+    "H": {
+      "tag": "c:handle/short"
+    },
+    "N": {
+      "tag": "c:rivets/tungsten_steel"
+    },
+    "R": {
+      "tag": "c:rings/tungsten_steel"
+    },
+    "X": {
+      "item": "tfcm:metal/scraping_knife_blade/tungsten_steel"
+    }
+  },
+  "pattern": [
+    "NRN",
+    "HXH",
+    " G "
+  ],
+  "result": {
+    "modifiers": [
+      {
+        "type": "tfc:copy_forging_bonus"
+      }
+    ],
+    "stack": {
+      "count": 1,
+      "id": "tfcm:metal/scraping_knife/tungsten_steel"
+    }
+  }
+}

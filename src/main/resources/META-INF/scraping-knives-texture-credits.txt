@@ -1,0 +1,4 @@
+TFC Scraping Knives 2.0.0 texture variants
+Original texture artwork: dodo / redstoneguy10ls, https://github.com/redstoneguy10ls/tfc-scrapingknifes/tree/1.21.1
+License: MIT
+Modifications: TFCM OKLab metal palette transfer across 9 TFC tool metals and 4 TFCM equipment metals using TFC 4.2.12 knife/knife_blade lightness references; original geometry and wooden grips preserved.

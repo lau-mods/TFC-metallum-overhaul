@@ -16,6 +16,10 @@
     {
       "id": "tfcm:metal/prospector_drill/bismuth_bronze",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/bismuth_bronze",
+      "required": false
     }
   ]
 }

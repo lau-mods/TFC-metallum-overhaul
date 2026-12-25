@@ -189,6 +189,14 @@
 - Legacy `tfcm:prospecting/*` shim tags are removed; cross-cutting equipment and mold tags (`tfc:unfired_molds`, `tfc:fired_molds`, `c:tools`, `tfc:tools/<metal>`, `tfc:metal_item/<metal>`, `tfc:usable_on_tool_rack`) are centralized in `EquipmentDataProvider`.
 - Textures retain the Precision Prospecting 2.1 EUPL-1.2 sprites for TFC's 9 metals and ceramic molds, and regenerate Invar, Titanium, Netherite, and Tungsten Steel via `tools/textures/regenerate.py --check`. Verification runs in `runGameTestServer` and `runGameTestServerFirmaLife` via `TFCMProspectingGameTests`, with disabled-metal drill cleanup verified by M12 `TFCMContentConfigGameTests`.
 
+## M17 Scraping Knives
+
+- Standalone metal Scraping Knives equivalent to TFC Scraping Knives (1.21.1, MIT) are implemented across all 13 `EquipmentMetal` values as `tfcm:metal/scraping_knife/<metal>` and `tfcm:metal/scraping_knife_blade/<metal>`. No ceramic molds or casting recipes are registered.
+- Scraping modes are tiered and tagged under `tfcm:scraping/{line,quarter,half,full}`: `LINE` (tier ≤ 2, 1×4), `QUARTER` (tier 3, 2×2), `HALF` (tier 4–5, 2×4), `FULL` (tier ≥ 6, 4×4). Each successful scrape costs 4 durability; waxed blocks and already-scraped areas consume no durability.
+- Blades forge from `#c:sheets/<metal>` (`hit_last`, `draw_second_last`, `draw_third_last`, metal tier, `apply_bonus: true`). Finished knives assemble via `HXH`/`NGN` (tier ≤ 2) or `NRN`/`HXH`/` G ` (tier ≥ 3) with `tfc:copy_forging_bonus` and remelt to 200 mB (`use_durability` on finished tool, Wrought Iron → `tfc:metal/cast_iron`).
+- `ScrapingKnifeDataProvider` generates recipes, heat/size (`large`/`medium`), models, `c:tools/scraping_knife`, and `tfcm:scraping/*` tags; cross-cutting tags (`c:tools`, `tfc:sharp_tools`, `tfc:usable_on_tool_rack`, `tfc:tools/<metal>`, `tfc:metal_item/<metal>`) are centralized in `EquipmentDataProvider`. Scraping knives are intentionally excluded from `c:tools/knife`.
+- All 26 textures are generated via OKLab palette transfer in `tools/textures/regenerate.py` using MIT-licensed TFC Scraping Knives reference sprites (`tools/textures/reference/tfcscraping/`) and TFC 4.2.12 `knife`/`knife_blade` lightness references. Verification runs in `TFCMScrapingKnifeGameTests`, `TFCMAssetIntegrityGameTests`, and M12 `TFCMContentConfigGameTests`.
+
 ## Texture regeneration (L)
 
 - `python3 tools/textures/regenerate.py` stages all metal/processing PNGs in `.tmp/texture-L/generated/`; `--apply` installs and `--check` verifies them. Texture-only work needs no Gradle invocation. Add only production scripts and needed original PNGs under `tools/textures/reference/` (origins: `sources.txt`); trials/reports stay in `.tmp/`. Do not add hash lookup tables, per-output recipe dumps, input archives or duplicate reference images.

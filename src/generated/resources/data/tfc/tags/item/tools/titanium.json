@@ -84,6 +84,10 @@
     {
       "id": "tfcm:metal/prospector_drill/titanium",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/titanium",
+      "required": false
     }
   ]
 }

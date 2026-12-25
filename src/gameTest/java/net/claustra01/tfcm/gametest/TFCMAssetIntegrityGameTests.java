@@ -139,6 +139,7 @@ public final class TFCMAssetIntegrityGameTests {
         checkEquipment();
         checkAreaTools();
         checkProspectorDrills();
+        checkScrapingKnives();
         checkOreTags();
         helper.succeed();
     }
@@ -273,6 +274,31 @@ public final class TFCMAssetIntegrityGameTests {
             HeatCapability.setTemperature(stack, metal.forgingTemperature());
             require(Math.abs(HeatCapability.getTemperature(stack) - metal.forgingTemperature()) < 0.01f,
                     "Prospector drill heating " + metal.id());
+        }
+    }
+
+    private static void checkScrapingKnives() {
+        TagKey<Item> rack = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:usable_on_tool_rack"));
+        TagKey<Item> scrapingTag = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools/scraping_knife"));
+        TagKey<Item> toolsTag = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools"));
+        TagKey<Item> sharpTools = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:sharp_tools"));
+        for (EquipmentMetal metal : EquipmentMetal.values()) {
+            ItemStack stack = TFCMItems.SCRAPING_KNIVES.get(metal).toStack();
+            ItemStack blade = TFCMItems.SCRAPING_KNIFE_BLADES.get(metal).toStack();
+            TagKey<Item> metalTools = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:tools/" + metal.id()));
+            require(stack.is(rack) && stack.is(scrapingTag) && stack.is(toolsTag)
+                    && stack.is(sharpTools) && stack.is(metalTools),
+                    "Scraping knife tags " + metal.id());
+            require(HeatCapability.getDefinition(stack) != null && HeatCapability.getDefinition(blade) != null,
+                    "Scraping knife heat " + metal.id());
+            require(ItemSizeManager.getDefinition(stack).size() == Size.LARGE
+                    && ItemSizeManager.getDefinition(stack).weight() == Weight.MEDIUM
+                    && ItemSizeManager.getDefinition(blade).size() == Size.LARGE
+                    && ItemSizeManager.getDefinition(blade).weight() == Weight.MEDIUM,
+                    "Scraping knife storage " + metal.id());
+            HeatCapability.setTemperature(stack, metal.forgingTemperature());
+            require(Math.abs(HeatCapability.getTemperature(stack) - metal.forgingTemperature()) < 0.01f,
+                    "Scraping knife heating " + metal.id());
         }
     }
 

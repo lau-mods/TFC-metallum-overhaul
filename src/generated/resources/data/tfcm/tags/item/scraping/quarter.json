@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/scraping_knife/wrought_iron",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/invar",
+      "required": false
+    }
+  ]
+}

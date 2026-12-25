@@ -26,6 +26,14 @@
       "required": false
     },
     {
+      "id": "tfcm:metal/scraping_knife/tungsten_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife_blade/tungsten_steel",
+      "required": false
+    },
+    {
       "id": "#tfcm:butchery/metal_items/tungsten_steel",
       "required": false
     }
