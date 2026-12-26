@@ -629,7 +629,7 @@ JEIが導入されている場合は、Sluiceの入力・出力・確率をJEI�
 | Brown | Cassiterite Powder | Galena Powder |
 | Green | Malachite Powder | Garnierite Powder |
 | Pink | Bauxite Powder | Bismuthinite Powder |
-| Red | Hematite Powder | Redstone Dust |
+| Red | Redstone Dust | Hematite Powder |
 | White | Quartz Powder | Native Silver Powder |
 | Yellow | Limonite Powder | Native Gold Powder |
 

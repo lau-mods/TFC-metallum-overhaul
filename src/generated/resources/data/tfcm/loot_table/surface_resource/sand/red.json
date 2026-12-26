@@ -44,12 +44,6 @@
       "rolls": 1
     },
     {
-      "neoforge:conditions": [
-        {
-          "type": "tfcm:ore_enabled",
-          "ore": "hematite"
-        }
-      ],
       "conditions": [
         {
           "chance": 0.05,
@@ -59,13 +53,19 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfc:powder/hematite"
+          "name": "minecraft:redstone"
         }
       ],
       "name": "output_3",
       "rolls": 1
     },
     {
+      "neoforge:conditions": [
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "hematite"
+        }
+      ],
       "conditions": [
         {
           "chance": 0.02,
@@ -75,7 +75,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone"
+          "name": "tfc:powder/hematite"
         }
       ],
       "name": "output_4",

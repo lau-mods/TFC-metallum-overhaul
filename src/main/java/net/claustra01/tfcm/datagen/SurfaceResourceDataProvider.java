@@ -19,7 +19,7 @@ public final class SurfaceResourceDataProvider implements DataProvider {
             new SandOutput("brown", "tfc:powder/cassiterite", "tfcm:ore_processing/powder/galena"),
             new SandOutput("green", "tfc:powder/malachite", "tfc:powder/garnierite"),
             new SandOutput("pink", "tfcm:ore_processing/powder/bauxite", "tfc:powder/bismuthinite"),
-            new SandOutput("red", "tfc:powder/hematite", "minecraft:redstone"),
+            new SandOutput("red", "minecraft:redstone", "tfc:powder/hematite"),
             new SandOutput("white", "tfcm:powder/quartz", "tfc:powder/native_silver"),
             new SandOutput("yellow", "tfc:powder/limonite", "tfc:powder/native_gold"));
 

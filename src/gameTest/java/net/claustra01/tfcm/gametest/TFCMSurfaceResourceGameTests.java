@@ -106,7 +106,7 @@ public final class TFCMSurfaceResourceGameTests {
             checkSand(helper, "brown", "tfc:powder/cassiterite", "tfcm:ore_processing/powder/galena");
             checkSand(helper, "green", "tfc:powder/malachite", "tfc:powder/garnierite");
             checkSand(helper, "pink", "tfcm:ore_processing/powder/bauxite", "tfc:powder/bismuthinite");
-            checkSand(helper, "red", "tfc:powder/hematite", "minecraft:redstone");
+            checkSand(helper, "red", "minecraft:redstone", "tfc:powder/hematite");
             checkSand(helper, "white", "tfcm:powder/quartz", "tfc:powder/native_silver");
             checkSand(helper, "yellow", "tfc:powder/limonite", "tfc:powder/native_gold");
             for (String color : List.of("black", "brown", "green", "pink", "red", "white", "yellow")) {
