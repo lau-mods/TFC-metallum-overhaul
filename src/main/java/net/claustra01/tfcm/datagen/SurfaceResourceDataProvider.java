@@ -15,43 +15,13 @@ import net.minecraft.data.PackOutput;
 
 public final class SurfaceResourceDataProvider implements DataProvider {
     private static final List<SandOutput> SANDS = List.of(
-            new SandOutput("black", new Output("tfcm:ore_processing/sand_pile/white", 1f),
-                    new Output("tfcm:ore_processing/sand_pile/black", 0.30f),
-                    new Output("tfcm:ore_processing/dirty_dust/galena", 0.05f),
-                    new Output("tfc:powder/charcoal", 0.05f), new Output("minecraft:bone", 0.03f),
-                    new Output("tfc:powder/sulfur", 0.01f),
-                    new Output("tfc:gem/sapphire", 0.001f)),
-            new SandOutput("brown", new Output("tfcm:ore_processing/sand_pile/white", 1f),
-                    new Output("tfcm:ore_processing/sand_pile/brown", 0.30f),
-                    new Output("tfc:ore/gypsum", 0.05f), new Output("tfc:ore/sylvite", 0.05f),
-                    new Output("minecraft:bone", 0.03f), new Output("tfc:gem/topaz", 0.001f)),
-            new SandOutput("green", new Output("tfcm:ore_processing/sand_pile/white", 1f),
-                    new Output("tfcm:ore_processing/sand_pile/green", 0.30f),
-                    new Output("tfc:powder/malachite", 0.05f),
-                    new Output("tfc:powder/bismuthinite", 0.05f),
-                    new Output("tfc:powder/garnierite", 0.02f),
-                    new Output("minecraft:bone", 0.03f), new Output("tfc:gem/emerald", 0.001f)),
-            new SandOutput("pink", new Output("tfcm:ore_processing/sand_pile/white", 1f),
-                    new Output("tfcm:ore_processing/sand_pile/pink", 0.30f),
-                    new Output("minecraft:redstone", 0.04f),
-                    new Output("tfcm:ore_processing/powder/bauxite", 0.04f),
-                    new Output("minecraft:bone", 0.03f), new Output("tfc:gem/ruby", 0.001f)),
-            new SandOutput("red", new Output("tfcm:ore_processing/sand_pile/white", 1f),
-                    new Output("tfcm:ore_processing/sand_pile/red", 0.30f),
-                    new Output("minecraft:redstone", 0.04f),
-                    new Output("tfc:powder/hematite", 0.04f),
-                    new Output("minecraft:bone", 0.03f), new Output("tfc:gem/ruby", 0.001f)),
-            new SandOutput("white", new Output("tfcm:ore_processing/sand_pile/white", 1f),
-                    new Output("minecraft:bone_meal", 0.15f),
-                    new Output("tfc:powder/sphalerite", 0.015f),
-                    new Output("tfc:powder/native_silver", 0.01f),
-                    new Output("tfcm:ore/quartz", 0.01f), new Output("minecraft:bone", 0.025f),
-                    new Output("tfc:gem/opal", 0.0005f)),
-            new SandOutput("yellow", new Output("tfcm:ore_processing/sand_pile/white", 1f),
-                    new Output("tfcm:ore_processing/sand_pile/yellow", 0.30f),
-                    new Output("tfc:powder/limonite", 0.08f),
-                    new Output("tfc:powder/native_gold", 0.03f),
-                    new Output("minecraft:bone", 0.03f), new Output("tfc:ore/pyrite", 0.001f)));
+            new SandOutput("black", "tfc:powder/magnetite", "tfc:powder/sulfur"),
+            new SandOutput("brown", "tfc:powder/cassiterite", "tfcm:ore_processing/powder/galena"),
+            new SandOutput("green", "tfc:powder/malachite", "tfc:powder/garnierite"),
+            new SandOutput("pink", "tfcm:ore_processing/powder/bauxite", "tfc:powder/bismuthinite"),
+            new SandOutput("red", "tfc:powder/hematite", "minecraft:redstone"),
+            new SandOutput("white", "tfcm:powder/quartz", "tfc:powder/native_silver"),
+            new SandOutput("yellow", "tfc:powder/limonite", "tfc:powder/native_gold"));
 
     private final Path data;
     private final Path assets;
@@ -86,10 +56,11 @@ public final class SurfaceResourceDataProvider implements DataProvider {
                             "sand/" + sand.id(), "tfc:block/sand/" + sand.id()))));
             JsonObject loot = loot();
             JsonArray pools = loot.getAsJsonArray("pools");
-            for (int index = 0; index < sand.outputs().size(); index++) {
-                Output value = sand.outputs().get(index);
-                pools.add(pool("output_" + index, value.item(), value.chance()));
-            }
+            pools.add(pool("output_0", "tfcm:ore_processing/sand_pile/white", 1f));
+            pools.add(pool("output_1", "tfcm:ore_processing/sand_pile/" + sand.id(), 0.30f));
+            pools.add(pool("output_2", "minecraft:bone", 0.05f));
+            pools.add(pool("output_3", sand.primary(), 0.05f));
+            pools.add(pool("output_4", sand.secondary(), 0.02f));
             files.add(save(output, data, "tfcm/loot_table/surface_resource/sand/" + sand.id(), loot));
         }
 
@@ -139,12 +110,10 @@ public final class SurfaceResourceDataProvider implements DataProvider {
 
     private static String referencedOre(String item) {
         if (item.equals("tfc:ore/small_native_copper")) return "native_copper";
-        if (item.startsWith("tfc:powder/")) return item.substring("tfc:powder/".length());
-        if (item.startsWith("tfcm:ore_processing/powder/")
-                || item.startsWith("tfcm:ore_processing/dirty_dust/")) {
+        if (item.startsWith("tfc:powder/") || item.startsWith("tfcm:powder/")
+                || item.startsWith("tfcm:ore_processing/powder/")) {
             return item.substring(item.lastIndexOf('/') + 1);
         }
-        if (item.equals("tfcm:ore/quartz")) return "quartz";
         return null;
     }
 
@@ -186,12 +155,6 @@ public final class SurfaceResourceDataProvider implements DataProvider {
         return DataProvider.saveStable(output, json, root.resolve(location + ".json"));
     }
 
-    private record SandOutput(String id, List<Output> outputs) {
-        private SandOutput(String id, Output... outputs) {
-            this(id, List.of(outputs));
-        }
-    }
-
-    private record Output(String item, float chance) {
+    private record SandOutput(String id, String primary, String secondary) {
     }
 }

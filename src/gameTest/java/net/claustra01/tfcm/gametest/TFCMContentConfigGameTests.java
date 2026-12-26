@@ -210,17 +210,17 @@ public final class TFCMContentConfigGameTests {
             require(pools.get(3).getAsJsonObject().getAsJsonArray("neoforge:conditions").get(0)
                     .getAsJsonObject().get("ore").getAsString().equals("galena"),
                     "Sphalerite's Galena byproduct lacks its load condition");
-            var sandPools = resource(helper, "tfcm:loot_table/surface_resource/sand/black.json")
+            var sandPools = resource(helper, "tfcm:loot_table/surface_resource/sand/brown.json")
                     .getAsJsonArray("pools");
-            require(sandPools.get(2).getAsJsonObject().getAsJsonArray("neoforge:conditions").get(0)
+            require(sandPools.get(4).getAsJsonObject().getAsJsonArray("neoforge:conditions").get(0)
                     .getAsJsonObject().get("ore").getAsString().equals("galena"),
-                    "Black sand's Galena pool lacks its load condition");
+                    "Brown sand's Galena pool lacks its load condition");
             var lootData = helper.getLevel().getServer().reloadableRegistries();
             LootParams lootParams = new LootParams.Builder(helper.getLevel()).create(LootContextParamSets.EMPTY);
             LootTable sphaleriteWash = lootData.getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
                     id("ore_processing/dirty_dust/sphalerite")));
-            LootTable blackSand = lootData.getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
-                    id("surface_resource/sand/black")));
+            LootTable brownSand = lootData.getLootTable(ResourceKey.create(Registries.LOOT_TABLE,
+                    id("surface_resource/sand/brown")));
             for (int seed = 0; seed < 512; seed++) {
                 var washDrops = sphaleriteWash.getRandomItems(lootParams, seed);
                 require(washDrops.stream().anyMatch(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem())
@@ -229,9 +229,9 @@ public final class TFCMContentConfigGameTests {
                 require(washDrops.stream().noneMatch(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem())
                         .equals(id("ore_processing/dirty_dust/galena"))),
                         "Loaded Sphalerite loot still drops disabled Galena");
-                require(blackSand.getRandomItems(lootParams, seed).stream().noneMatch(stack ->
+                require(brownSand.getRandomItems(lootParams, seed).stream().noneMatch(stack ->
                         BuiltInRegistries.ITEM.getKey(stack.getItem())
-                                .equals(id("ore_processing/dirty_dust/galena"))),
+                                .equals(id("ore_processing/powder/galena"))),
                         "Loaded sand loot still drops disabled Galena");
             }
             require(helper.getLevel().getServer().getRecipeManager().getRecipes().stream()

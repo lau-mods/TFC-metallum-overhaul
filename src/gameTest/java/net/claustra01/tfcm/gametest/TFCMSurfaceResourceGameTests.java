@@ -102,30 +102,13 @@ public final class TFCMSurfaceResourceGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void sandUsesSpecifiedPoolsWithoutDirtyPile(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            checkSand(helper, "black", items("tfcm:ore_processing/sand_pile/white", "tfcm:ore_processing/sand_pile/black",
-                    "tfcm:ore_processing/dirty_dust/galena", "tfc:powder/charcoal", "minecraft:bone",
-                    "tfc:powder/sulfur", "tfc:gem/sapphire"),
-                    chances(1f, 0.30f, 0.05f, 0.05f, 0.03f, 0.01f, 0.001f));
-            checkSand(helper, "brown", items("tfcm:ore_processing/sand_pile/white", "tfcm:ore_processing/sand_pile/brown",
-                    "tfc:ore/gypsum", "tfc:ore/sylvite", "minecraft:bone", "tfc:gem/topaz"),
-                    chances(1f, 0.30f, 0.05f, 0.05f, 0.03f, 0.001f));
-            checkSand(helper, "green", items("tfcm:ore_processing/sand_pile/white", "tfcm:ore_processing/sand_pile/green",
-                    "tfc:powder/malachite", "tfc:powder/bismuthinite",
-                    "tfc:powder/garnierite", "minecraft:bone", "tfc:gem/emerald"),
-                    chances(1f, 0.30f, 0.05f, 0.05f, 0.02f, 0.03f, 0.001f));
-            checkSand(helper, "pink", items("tfcm:ore_processing/sand_pile/white", "tfcm:ore_processing/sand_pile/pink",
-                    "minecraft:redstone", "tfcm:ore_processing/powder/bauxite", "minecraft:bone", "tfc:gem/ruby"),
-                    chances(1f, 0.30f, 0.04f, 0.04f, 0.03f, 0.001f));
-            checkSand(helper, "red", items("tfcm:ore_processing/sand_pile/white", "tfcm:ore_processing/sand_pile/red",
-                    "minecraft:redstone", "tfc:powder/hematite", "minecraft:bone", "tfc:gem/ruby"),
-                    chances(1f, 0.30f, 0.04f, 0.04f, 0.03f, 0.001f));
-            checkSand(helper, "white", items("tfcm:ore_processing/sand_pile/white", "minecraft:bone_meal",
-                    "tfc:powder/sphalerite", "tfc:powder/native_silver",
-                    "tfcm:ore/quartz", "minecraft:bone", "tfc:gem/opal"),
-                    chances(1f, 0.15f, 0.015f, 0.01f, 0.01f, 0.025f, 0.0005f));
-            checkSand(helper, "yellow", items("tfcm:ore_processing/sand_pile/white", "tfcm:ore_processing/sand_pile/yellow",
-                    "tfc:powder/limonite", "tfc:powder/native_gold",
-                    "minecraft:bone", "tfc:ore/pyrite"), chances(1f, 0.30f, 0.08f, 0.03f, 0.03f, 0.001f));
+            checkSand(helper, "black", "tfc:powder/magnetite", "tfc:powder/sulfur");
+            checkSand(helper, "brown", "tfc:powder/cassiterite", "tfcm:ore_processing/powder/galena");
+            checkSand(helper, "green", "tfc:powder/malachite", "tfc:powder/garnierite");
+            checkSand(helper, "pink", "tfcm:ore_processing/powder/bauxite", "tfc:powder/bismuthinite");
+            checkSand(helper, "red", "tfc:powder/hematite", "minecraft:redstone");
+            checkSand(helper, "white", "tfcm:powder/quartz", "tfc:powder/native_silver");
+            checkSand(helper, "yellow", "tfc:powder/limonite", "tfc:powder/native_gold");
             for (String color : List.of("black", "brown", "green", "pink", "red", "white", "yellow")) {
                 ResourceLocation sandPile = ResourceLocation.fromNamespaceAndPath(TFCM.MOD_ID,
                         "ore_processing/sand_pile/" + color);
@@ -136,15 +119,20 @@ public final class TFCMSurfaceResourceGameTests {
         });
     }
 
-    private static void checkSand(GameTestHelper helper, String color, List<String> items, List<Float> chances) {
+    private static void checkSand(GameTestHelper helper, String color, String primary, String secondary) {
         JsonArray pools = resource(helper, "tfcm", "loot_table/surface_resource/sand/" + color + ".json");
-        require(pools.size() == items.size(), "Sand has the wrong pool count: " + color);
-        for (int index = 0; index < items.size(); index++) checkPool(pools, index, items.get(index), chances.get(index));
+        require(pools.size() == 5, "Sand has the wrong pool count: " + color);
+        checkPool(pools, 0, "tfcm:ore_processing/sand_pile/white", 1f);
+        checkPool(pools, 1, "tfcm:ore_processing/sand_pile/" + color, 0.30f);
+        checkPool(pools, 2, "minecraft:bone", 0.05f);
+        checkPool(pools, 3, primary, 0.05f);
+        checkPool(pools, 4, secondary, 0.02f);
         require(containsDirtyPile(pools) == false, "Sand produces Dirty Pile: " + color);
     }
 
     private static void checkPool(JsonArray pools, int index, String item, float chance) {
         JsonObject pool = pools.get(index).getAsJsonObject();
+        require(pool.get("rolls").getAsInt() == 1, "Expected one roll for " + item);
         require(pool.getAsJsonArray("entries").size() == 1, "Pool is not an independent item draw: " + index);
         String actualItem = pool.getAsJsonArray("entries").get(0).getAsJsonObject().get("name").getAsString();
         require(actualItem.equals(item),
@@ -173,14 +161,6 @@ public final class TFCMSurfaceResourceGameTests {
         } catch (Exception exception) {
             throw new GameTestAssertException("Could not inspect " + location + ": " + exception.getMessage());
         }
-    }
-
-    private static List<String> items(String... items) {
-        return List.of(items);
-    }
-
-    private static List<Float> chances(Float... chances) {
-        return List.of(chances);
     }
 
     private static ItemStack item(String id) {

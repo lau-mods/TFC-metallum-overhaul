@@ -37,13 +37,19 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfc:ore/gypsum"
+          "name": "minecraft:bone"
         }
       ],
       "name": "output_2",
       "rolls": 1
     },
     {
+      "neoforge:conditions": [
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "cassiterite"
+        }
+      ],
       "conditions": [
         {
           "chance": 0.05,
@@ -53,42 +59,32 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfc:ore/sylvite"
+          "name": "tfc:powder/cassiterite"
         }
       ],
       "name": "output_3",
       "rolls": 1
     },
     {
+      "neoforge:conditions": [
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "galena"
+        }
+      ],
       "conditions": [
         {
-          "chance": 0.03,
+          "chance": 0.02,
           "condition": "minecraft:random_chance"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone"
+          "name": "tfcm:ore_processing/powder/galena"
         }
       ],
       "name": "output_4",
-      "rolls": 1
-    },
-    {
-      "conditions": [
-        {
-          "chance": 0.001,
-          "condition": "minecraft:random_chance"
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "tfc:gem/topaz"
-        }
-      ],
-      "name": "output_5",
       "rolls": 1
     }
   ]

@@ -621,17 +621,17 @@ JEIが導入されている場合は、Sluiceの入力・出力・確率をJEI�
 | Slate | Slate Loose Rock | Pyrite |
 | Tuff | Tuff Loose Rock | Pyrite |
 
-**Sand**：Black、Brown、Green、Pink、Red、White、Yellowの7色について、次表の出力をそれぞれ独立に抽選する。Sand PileはTFCM自身のアイテムとして登録する。
+**Sand** は全7色でWhite Sand Pile 100%、Bone 5%に加え、入力と同色のSand Pile 30%を抽選する。Whiteでは確定分と追加分の両方がWhite Sand Pileになる。下表の粉2種を含め、各出力は1個ずつ独立に抽選する。レア出力は設けない。Sand PileはTFCM自身のアイテムとして登録する。
 
-| 入力Sand | 独立確率出力 |
-|---|---|
-| Black | White Sand Pile 100%、Black Sand Pile 30%、Galena Dirty Dust 5%、Charcoal Powder 5%、Bone 3%、Sulfur Powder 1%、Sapphire 0.1% |
-| Brown | White Sand Pile 100%、Brown Sand Pile 30%、Gypsum 5%、Sylvite 5%、Bone 3%、Topaz 0.1% |
-| Green | White Sand Pile 100%、Green Sand Pile 30%、Malachite Powder 5%、Bismuthinite Powder 5%、Garnierite Powder 2%、Bone 3%、Emerald 0.1% |
-| Pink | White Sand Pile 100%、Pink Sand Pile 30%、Redstone Dust 4%、Bauxite Powder 4%、Bone 3%、Ruby 0.1% |
-| Red | White Sand Pile 100%、Red Sand Pile 30%、Redstone Dust 4%、Hematite Powder 4%、Bone 3%、Ruby 0.1% |
-| White | White Sand Pile 100%、Bone Meal 15%、Sphalerite Powder 1.5%、Native Silver Powder 1%、Quartz 1%、Bone 2.5%、Opal 0.05% |
-| Yellow | White Sand Pile 100%、Yellow Sand Pile 30%、Limonite Powder 8%、Native Gold Powder 3%、Bone 3%、Pyrite 0.1% |
+| 入力Sand | 主産物 5% | 副産物 2% |
+|---|---|---|
+| Black | Magnetite Powder | Sulfur Powder |
+| Brown | Cassiterite Powder | Galena Powder |
+| Green | Malachite Powder | Garnierite Powder |
+| Pink | Bauxite Powder | Bismuthinite Powder |
+| Red | Hematite Powder | Redstone Dust |
+| White | Quartz Powder | Native Silver Powder |
+| Yellow | Limonite Powder | Native Gold Powder |
 
 #### Acceptance Criteria
 ##### AC-F016-001: Deposit

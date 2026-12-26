@@ -14,61 +14,33 @@
     {
       "conditions": [
         {
-          "chance": 0.15,
+          "chance": 0.3,
           "condition": "minecraft:random_chance"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone_meal"
+          "name": "tfcm:ore_processing/sand_pile/white"
         }
       ],
       "name": "output_1",
       "rolls": 1
     },
     {
-      "neoforge:conditions": [
-        {
-          "type": "tfcm:ore_enabled",
-          "ore": "sphalerite"
-        }
-      ],
       "conditions": [
         {
-          "chance": 0.015,
+          "chance": 0.05,
           "condition": "minecraft:random_chance"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfc:powder/sphalerite"
+          "name": "minecraft:bone"
         }
       ],
       "name": "output_2",
-      "rolls": 1
-    },
-    {
-      "neoforge:conditions": [
-        {
-          "type": "tfcm:ore_enabled",
-          "ore": "native_silver"
-        }
-      ],
-      "conditions": [
-        {
-          "chance": 0.01,
-          "condition": "minecraft:random_chance"
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "tfc:powder/native_silver"
-        }
-      ],
-      "name": "output_3",
       "rolls": 1
     },
     {
@@ -80,49 +52,39 @@
       ],
       "conditions": [
         {
-          "chance": 0.01,
+          "chance": 0.05,
           "condition": "minecraft:random_chance"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfcm:ore/quartz"
+          "name": "tfcm:powder/quartz"
+        }
+      ],
+      "name": "output_3",
+      "rolls": 1
+    },
+    {
+      "neoforge:conditions": [
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "native_silver"
+        }
+      ],
+      "conditions": [
+        {
+          "chance": 0.02,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tfc:powder/native_silver"
         }
       ],
       "name": "output_4",
-      "rolls": 1
-    },
-    {
-      "conditions": [
-        {
-          "chance": 0.025,
-          "condition": "minecraft:random_chance"
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bone"
-        }
-      ],
-      "name": "output_5",
-      "rolls": 1
-    },
-    {
-      "conditions": [
-        {
-          "chance": 5.0E-4,
-          "condition": "minecraft:random_chance"
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "tfc:gem/opal"
-        }
-      ],
-      "name": "output_6",
       "rolls": 1
     }
   ]

@@ -30,14 +30,14 @@
     {
       "conditions": [
         {
-          "chance": 0.04,
+          "chance": 0.05,
           "condition": "minecraft:random_chance"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone"
+          "name": "minecraft:bone"
         }
       ],
       "name": "output_2",
@@ -52,7 +52,7 @@
       ],
       "conditions": [
         {
-          "chance": 0.04,
+          "chance": 0.05,
           "condition": "minecraft:random_chance"
         }
       ],
@@ -66,35 +66,25 @@
       "rolls": 1
     },
     {
+      "neoforge:conditions": [
+        {
+          "type": "tfcm:ore_enabled",
+          "ore": "bismuthinite"
+        }
+      ],
       "conditions": [
         {
-          "chance": 0.03,
+          "chance": 0.02,
           "condition": "minecraft:random_chance"
         }
       ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:bone"
+          "name": "tfc:powder/bismuthinite"
         }
       ],
       "name": "output_4",
-      "rolls": 1
-    },
-    {
-      "conditions": [
-        {
-          "chance": 0.001,
-          "condition": "minecraft:random_chance"
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "tfc:gem/ruby"
-        }
-      ],
-      "name": "output_5",
       "rolls": 1
     }
   ]
