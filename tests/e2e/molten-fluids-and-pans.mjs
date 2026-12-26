@@ -10,7 +10,7 @@ const metals = ['compressed_iron', 'platinum', 'naquadah', 'iridium', 'osmium', 
   'andesite_alloy', 'draconium', 'awakened_draconium', 'boron', 'thorium', 'magnesium', 'beryllium', 'zirconium',
   'manganese', 'molybdenum', 'neodymium', 'vanadium', 'hastelloy', 'high_speed_steel', 'signalum', 'lumium', 'enderium'];
 // TFC's own deposit first, as the reference for how a filled pan looks
-const deposits = ['tfc:deposit/cassiterite/andesite', 'tfc:rock/gravel/andesite', 'tfc:sand/red', 'tfcm:ore_processing/rock_powder',
+const deposits = ['tfc:deposit/cassiterite/andesite', 'tfc:rock/gravel/andesite', 'tfc:sand/red',
   'tfcm:ore_processing/rocky_chunks/galena', 'tfcm:ore_processing/dirty_dust/native_gold'];
 const COLUMNS = 13;
 
@@ -45,7 +45,7 @@ await scenario(async ({ clients }) => {
   command(client, 'fill -16 1 8 16 12 9 minecraft:stone');
   command(client, 'fill -16 1 0 16 12 7 minecraft:air');
   for (const [index, deposit] of deposits.entries()) {
-    command(client, `summon minecraft:item_frame ${index - 3} 4 7 {Facing:2b,Fixed:1b,Item:{id:"tfc:pan/filled",count:1,components:{"tfc:deposit":{id:"${deposit}",count:1}}}}`);
+    command(client, `summon minecraft:item_frame ${index - 2} 4 7 {Facing:2b,Fixed:1b,Item:{id:"tfc:pan/filled",count:1,components:{"tfc:deposit":{id:"${deposit}",count:1}}}}`);
     command(client, `item replace entity @s hotbar.${index} with tfc:pan/filled[tfc:deposit={id:"${deposit}",count:1}]`);
   }
   await camera(client, { x: 0.5, y: 4.5, z: 3.5, yaw: 0, pitch: 0 });

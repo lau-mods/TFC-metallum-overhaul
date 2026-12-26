@@ -587,7 +587,7 @@ Expected Result: Small Oreの直接溶融は存在し、Poor・Normal・Richの�
 ### F-016: Pan・Sluiceによる地表資源採取
 #### Description
 
-TFCのPan・Sluiceで既存の堆積物を処理でき、岩石Gravel、Sand、Rock Powderのlootを追加する。TFC本体の仕組みを使用し、独自の選別機械を追加しない。
+TFCのPan・Sluiceで既存の堆積物を処理でき、岩石Gravel、Sandのlootを追加する。TFC本体の仕組みを使用し、独自の選別機械を追加しない。
 
 JEIが導入されている場合は、Sluiceの入力・出力・確率をJEIに表示する。確率はサーバーが読み込んだloot tableから同期し、データパックの変更も反映する。JEIは任意依存とし、未導入でも他の機能に影響しない。
 
@@ -633,8 +633,6 @@ JEIが導入されている場合は、Sluiceの入力・出力・確率をJEI�
 | White | White Sand Pile 100%、Bone Meal 15%、Sphalerite Powder 1.5%、Native Silver Powder 1%、Quartz 1%、Bone 2.5%、Opal 0.05% |
 | Yellow | White Sand Pile 100%、Yellow Sand Pile 30%、Limonite Powder 8%、Native Gold Powder 3%、Bone 3%、Pyrite 0.1% |
 
-**Rock Powder**：Rock PowderをPan・Sluiceで処理すると、Black Sand Pile 15%、Flint 5%、Native Copper Dirty Dust 3%、Sphalerite Dirty Dust 1%、Native Gold Dirty Dust 1%、Native Silver Dirty Dust 1%、Magnetite Dirty Dust 0.5%を独立抽選する。旧Dirty Pile経由の出力はすべてDirty Dustに置き換える。Rock Powderそのものの製作・採取レシピは新規に追加しない。
-
 #### Acceptance Criteria
 ##### AC-F016-001: Deposit
 Preconditions: 4種×21岩種のDepositがある。  
@@ -646,8 +644,8 @@ Preconditions: TFCの21岩種のGravelがある。
 Action: Pan・Sluiceで処理する。  
 Expected Result: Small Native Copper 1個が25%、Loose Rock 50%、Flint 15%、Bone 10%で抽選され、Gold Nuggetを出さない。
 
-##### AC-F016-003: SandとRock Powder
-Preconditions: 7色のSandとRock Powderがある。  
+##### AC-F016-003: Sand
+Preconditions: 7色のSandがある。\
 Action: Pan・Sluiceのlootを検査する。  
 Expected Result: 表の個別確率が一致し、必要なSand Pileが登録され、Dirty Pileが出力されない。
 

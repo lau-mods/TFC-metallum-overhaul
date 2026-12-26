@@ -94,21 +94,6 @@ public final class SurfaceResourceDataProvider implements DataProvider {
         }
 
         files.add(save(output, assets, "tfcm/models/item/pan/empty", emptyPan()));
-        files.add(save(output, assets, "tfcm/models/item/ore_processing/rock_powder",
-                model("tfcm:item/ore_processing/rock_powder")));
-        files.add(save(output, data, "tfcm/tfc/deposit/surface_resource/rock_powder",
-                deposit("tfcm:ore_processing/rock_powder", "tfcm:surface_resource/rock_powder",
-                        panStages(output, files, assets, "rock_powder", "minecraft:block/gravel"))));
-        JsonObject rockPowder = loot();
-        JsonArray pools = rockPowder.getAsJsonArray("pools");
-        pools.add(pool("black_sand_pile_15_percent", "tfcm:ore_processing/sand_pile/black", 0.15f));
-        pools.add(pool("flint_5_percent", "minecraft:flint", 0.05f));
-        pools.add(pool("native_copper_dirty_dust_3_percent", dirtyDust("native_copper"), 0.03f));
-        pools.add(pool("sphalerite_dirty_dust_1_percent", dirtyDust("sphalerite"), 0.01f));
-        pools.add(pool("native_gold_dirty_dust_1_percent", dirtyDust("native_gold"), 0.01f));
-        pools.add(pool("native_silver_dirty_dust_1_percent", dirtyDust("native_silver"), 0.01f));
-        pools.add(pool("magnetite_dirty_dust_0_5_percent", dirtyDust("magnetite"), 0.005f));
-        files.add(save(output, data, "tfcm/loot_table/surface_resource/rock_powder", rockPowder));
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
 
@@ -197,21 +182,8 @@ public final class SurfaceResourceDataProvider implements DataProvider {
         return json;
     }
 
-    private static JsonObject model(String texture) {
-        JsonObject json = new JsonObject();
-        json.addProperty("parent", "minecraft:item/generated");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("layer0", texture);
-        json.add("textures", textures);
-        return json;
-    }
-
     private CompletableFuture<?> save(CachedOutput output, Path root, String location, JsonObject json) {
         return DataProvider.saveStable(output, json, root.resolve(location + ".json"));
-    }
-
-    private static String dirtyDust(String series) {
-        return "tfcm:ore_processing/dirty_dust/" + series;
     }
 
     private record SandOutput(String id, List<Output> outputs) {

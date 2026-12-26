@@ -340,7 +340,7 @@
       "acId": "AC-F016-003",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMSurfaceResourceGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "sandandrockpowderusespecifiedpoolswithoutdirtypile"
+      "name": "sandusesspecifiedpoolswithoutdirtypile"
     },
     {
       "acId": "AC-F017-001",

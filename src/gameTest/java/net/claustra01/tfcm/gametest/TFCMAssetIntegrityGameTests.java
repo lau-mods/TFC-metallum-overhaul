@@ -490,8 +490,6 @@ public final class TFCMAssetIntegrityGameTests {
                 require(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(
                         "tfcm:ore_processing/pellet/" + series)), "No melting recipe, no pellet: " + series);
             }
-            require(readJson("assets/tfcm/models/item/ore_processing/rock_powder.json").getAsJsonObject("textures")
-                    .get("layer0").getAsString().equals("tfcm:item/ore_processing/rock_powder"), "Rock Powder sprite");
             require(readJson("assets/tfcm/models/item/leather_string.json").getAsJsonObject("textures")
                     .get("layer0").getAsString().equals("tfcm:item/leather_string"), "Leather String sprite");
             requireDifferent(items + "leather_string.png", items + "leather_strap.png");
@@ -504,7 +502,7 @@ public final class TFCMAssetIntegrityGameTests {
                     && !opaquePixels(items + "metal/dust/invar.png").equals(opaquePixels(items + "ore_processing/powder/chromite.png")),
                     "Metal Dust shares an outline with Ore Powder");
             for (String model : new String[] {"pan/empty", "pan/gravel/andesite_full", "pan/gravel/andesite_half",
-                    "pan/sand/black_full", "pan/rock_powder_half", "pan/rocky_chunks/galena_full", "pan/dirty_dust/galena_half"}) {
+                    "pan/sand/black_full", "pan/rocky_chunks/galena_full", "pan/dirty_dust/galena_half"}) {
                 checkModel(ResourceLocation.fromNamespaceAndPath("tfcm", "item/" + model));
             }
         });

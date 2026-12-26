@@ -100,7 +100,7 @@ public final class TFCMSurfaceResourceGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void sandAndRockPowderUseSpecifiedPoolsWithoutDirtyPile(GameTestHelper helper) {
+    public static void sandUsesSpecifiedPoolsWithoutDirtyPile(GameTestHelper helper) {
         helper.succeedIf(() -> {
             checkSand(helper, "black", items("tfcm:ore_processing/sand_pile/white", "tfcm:ore_processing/sand_pile/black",
                     "tfcm:ore_processing/dirty_dust/galena", "tfc:powder/charcoal", "minecraft:bone",
@@ -132,18 +132,7 @@ public final class TFCMSurfaceResourceGameTests {
                 require(BuiltInRegistries.ITEM.containsKey(sandPile), "Sand Pile is not registered: " + color);
                 checkDeposit("tfc:sand/" + color, "tfcm:surface_resource/sand/" + color, true);
             }
-
-            JsonArray rockPowder = resource(helper, "tfcm", "loot_table/surface_resource/rock_powder.json");
-            List<String> outputs = items("tfcm:ore_processing/sand_pile/black", "minecraft:flint",
-                    "tfcm:ore_processing/dirty_dust/native_copper", "tfcm:ore_processing/dirty_dust/sphalerite",
-                    "tfcm:ore_processing/dirty_dust/native_gold", "tfcm:ore_processing/dirty_dust/native_silver",
-                    "tfcm:ore_processing/dirty_dust/magnetite");
-            List<Float> chances = chances(0.15f, 0.05f, 0.03f, 0.01f, 0.01f, 0.01f, 0.005f);
-            require(rockPowder.size() == outputs.size(), "Rock Powder has the wrong pool count");
-            for (int index = 0; index < outputs.size(); index++)
-                checkPool(rockPowder, index, outputs.get(index), chances.get(index));
             require(TFCMItems.SAND_PILES.size() == 7, "Seven Sand Piles are not registered");
-            checkDeposit("tfcm:ore_processing/rock_powder", "tfcm:surface_resource/rock_powder", true);
         });
     }
 

@@ -397,7 +397,7 @@ def build_recipes(image):
                             for form in PROCESSING_FORMS)
     for path in sorted(processing_paths):
         form,name=path.parent.name,path.stem;options={}
-        if name in ('rock_overlay','rock_powder'):
+        if name == 'rock_overlay':
             add(path,project(path));continue
         if form=='sand_pile':
             shape=ref(f'washing/sand_pile/{name}.png');colors=ref(f'tfc/sand/{name}.png')
