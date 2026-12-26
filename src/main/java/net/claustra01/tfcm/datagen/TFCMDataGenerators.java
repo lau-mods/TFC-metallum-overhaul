@@ -17,6 +17,8 @@ public final class TFCMDataGenerators {
                 new ButcheryDataProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
                 new ProspectingDataProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+                new ScrapingKnifeDataProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(), new OreDataProvider(event.getGenerator().getPackOutput(),
                 event.getExistingFileHelper()));
         event.getGenerator().addProvider(event.includeServer(),

@@ -1,12 +1,6 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "firmalife"
-    }
-  ],
   "ingredient": {
-    "tag": "c:dusts/chromium"
+    "item": "tfcm:metal/dust/chromium"
   },
   "size": "small",
   "weight": "light"

@@ -235,13 +235,7 @@
     "#c:plates/tin",
     "#c:plates/wrought_iron",
     "#c:plates/zinc",
-    {
-      "id": "#c:plates/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:plates/stainless_steel",
-      "required": false
-    }
+    "#c:plates/chromium",
+    "#c:plates/stainless_steel"
   ]
 }

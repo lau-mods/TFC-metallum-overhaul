@@ -235,13 +235,7 @@
     "#c:stamens/tin",
     "#c:stamens/wrought_iron",
     "#c:stamens/zinc",
-    {
-      "id": "#c:stamens/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:stamens/stainless_steel",
-      "required": false
-    }
+    "#c:stamens/chromium",
+    "#c:stamens/stainless_steel"
   ]
 }

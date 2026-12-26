@@ -1,14 +1,8 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "firmalife"
-    }
-  ],
   "forging_temperature": 750.0,
   "heat_capacity": 0.71428573,
   "ingredient": {
-    "tag": "c:wires/chromium"
+    "item": "tfcm:metal/wire/chromium"
   },
   "welding_temperature": 1000.0
 }

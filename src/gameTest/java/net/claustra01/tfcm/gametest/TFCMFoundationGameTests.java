@@ -76,21 +76,16 @@ public final class TFCMFoundationGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void firmaLifeEnvironmentMatchesRun(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            boolean expected = Boolean.getBoolean("tfcm.gametest.firmalife");
-            boolean loaded = ModList.get().isLoaded("firmalife");
-            require(loaded == expected, "FirmaLife presence did not match the GameTest environment");
+            require(ModList.get().isLoaded("firmalife"), "FirmaLife 3.0.15 was not loaded");
+            require(version("firmalife").equals("3.0.15"), "FirmaLife 3.0.15 was not loaded");
             ResourceLocation chromite = ResourceLocation.fromNamespaceAndPath("firmalife", "ore/normal_chromite");
             ResourceLocation chromiteProcessing = ResourceLocation.fromNamespaceAndPath(
                     TFCM.MOD_ID, "lychee/ore_processing/crushing/normal_chromite");
-            require(BuiltInRegistries.ITEM.containsKey(chromite) == expected,
-                    "FirmaLife Chromite registration did not match the GameTest environment");
+            require(BuiltInRegistries.ITEM.containsKey(chromite),
+                    "FirmaLife Chromite registration is missing");
             require(helper.getLevel().getServer().getRecipeManager().getRecipes().stream()
-                    .anyMatch(recipe -> recipe.id().equals(chromiteProcessing)) == expected,
-                    "FirmaLife Chromite processing did not match the GameTest environment");
-            if (expected) {
-                require(version("firmalife").equals("3.0.15"), "FirmaLife 3.0.15 was not loaded");
-                require(ModList.get().isLoaded(TFCM.MOD_ID), "TFCM did not load with FirmaLife");
-            }
+                    .anyMatch(recipe -> recipe.id().equals(chromiteProcessing)),
+                    "FirmaLife Chromite processing recipe is missing");
         });
     }
 
@@ -106,7 +101,7 @@ public final class TFCMFoundationGameTests {
                 require(metadata.contains("versionRange=\"[4.2.12,)\""), "The supported TFC range is missing");
                 require(metadata.contains("modId=\"patchouli\"\n    type=\"required\""), "Patchouli is not a required dependency");
                 require(metadata.contains("versionRange=\"[1.21.1-93-NEOFORGE,)\""), "The supported Patchouli range is missing");
-                require(metadata.contains("modId=\"firmalife\"\n    type=\"optional\""), "FirmaLife is not optional");
+                require(metadata.contains("modId=\"firmalife\"\n    type=\"required\""), "FirmaLife is not required");
                 require(metadata.contains("versionRange=\"[3.0.15,)\""), "The supported FirmaLife range is missing");
                 require(metadata.contains("modId=\"survivorsbutchercraft\"\n    type=\"optional\""),
                         "Survivor's Butchery is not optional");

@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "tfcm:metal/wire/chromium",
-      "required": false
-    }
+    "tfcm:metal/wire/chromium"
   ]
 }

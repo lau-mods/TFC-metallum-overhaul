@@ -70,10 +70,6 @@
       "required": false
     },
     {
-      "id": "#tfcm:prospecting/tools/tungsten_steel",
-      "required": false
-    },
-    {
       "id": "tfcm:metal/mining_hammer/tungsten_steel",
       "required": false
     },
@@ -83,6 +79,14 @@
     },
     {
       "id": "tfcm:metal/excavator/tungsten_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/tungsten_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/tungsten_steel",
       "required": false
     }
   ]

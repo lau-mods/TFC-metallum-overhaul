@@ -235,13 +235,7 @@
     "#c:wires/tin",
     "#c:wires/wrought_iron",
     "#c:wires/zinc",
-    {
-      "id": "#c:wires/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:wires/stainless_steel",
-      "required": false
-    }
+    "#c:wires/chromium",
+    "#c:wires/stainless_steel"
   ]
 }

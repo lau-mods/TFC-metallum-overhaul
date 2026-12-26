@@ -10,7 +10,7 @@
     "item": "tfcm:metal/excavator/invar"
   },
   "result_fluid": {
-    "amount": 250,
+    "amount": 200,
     "id": "tfcm:metal/invar"
   },
   "temperature": 1250.0,

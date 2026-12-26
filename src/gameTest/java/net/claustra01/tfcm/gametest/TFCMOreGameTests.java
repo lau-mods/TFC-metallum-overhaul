@@ -226,15 +226,14 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void chromiteExistsOnlyWithFirmaLife(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            boolean loaded = ModList.get().isLoaded("firmalife");
-            require(TFCMBlocks.CHROMITE_ORES.size() == (loaded ? 3 * TFCMConfig.oreHosts().size() : 0),
-                    "Wrong conditional Chromite block count");
+            require(TFCMBlocks.CHROMITE_ORES.size() == 3 * TFCMConfig.oreHosts().size(),
+                    "Wrong Chromite block count");
             for (OreGrade grade : OreGrade.values()) {
                 for (String host : TFCMConfig.oreHosts().keySet()) {
                     String name = grade.id() + "_chromite/" + host;
-                    require(BuiltInRegistries.BLOCK.containsKey(id("ore/" + name)) == loaded,
-                            "Chromite registration did not follow FirmaLife presence");
-                    if (loaded) require(singleDrop(helper, TFCMBlocks.CHROMITE_ORES.get(name).get()).is(
+                    require(BuiltInRegistries.BLOCK.containsKey(id("ore/" + name)),
+                            "Chromite registration is missing: " + name);
+                    require(singleDrop(helper, TFCMBlocks.CHROMITE_ORES.get(name).get()).is(
                             BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(
                                     "firmalife", "ore/" + grade.id() + "_chromite"))),
                             "Chromite dimension ore has the wrong drop: " + name);
@@ -306,7 +305,8 @@ public final class TFCMOreGameTests {
         BlockPos position = helper.absolutePos(new BlockPos(5, 1, 1));
         helper.getLevel().setBlock(position, block.defaultBlockState(), Block.UPDATE_ALL);
         require(PropickItem.scanAreaFor(helper.getLevel(), position, 0, TFCTags.Blocks.PROSPECTABLE)
-                .getInt(block) == 1, "Prospector Pick scan did not detect " + BuiltInRegistries.BLOCK.getKey(block));
+                .getInt(PropickItem.getRepresentative(block)) == 1,
+                "Prospector Pick scan did not detect " + BuiltInRegistries.BLOCK.getKey(block));
         require(singleDrop(helper, block).is(expectedDrop.getItem()),
                 "Dimension ore has the wrong loot: " + BuiltInRegistries.BLOCK.getKey(block));
     }

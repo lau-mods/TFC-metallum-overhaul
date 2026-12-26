@@ -235,13 +235,7 @@
     "#c:nails/tin",
     "#c:nails/wrought_iron",
     "#c:nails/zinc",
-    {
-      "id": "#c:nails/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:nails/stainless_steel",
-      "required": false
-    }
+    "#c:nails/chromium",
+    "#c:nails/stainless_steel"
   ]
 }

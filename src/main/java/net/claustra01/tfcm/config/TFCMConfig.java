@@ -22,6 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.data.loading.DatagenModLoader;
 
 public final class TFCMConfig {
     public static final ModConfigSpec SPEC;
@@ -29,13 +30,20 @@ public final class TFCMConfig {
     public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_METALS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> DISABLED_ORES;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ORE_HOSTS;
+    public static final ModConfigSpec.IntValue PROSPECTOR_DRILL_PRIMARY_RADIUS;
+    public static final ModConfigSpec.IntValue PROSPECTOR_DRILL_SECONDARY_RADIUS;
+    public static final ModConfigSpec.IntValue PROSPECTOR_DRILL_DISPLACEMENT;
+    private static final List<String> DEFAULT_DISABLED_METALS = List.of(
+            "desh", "ostrum", "calorite", "etrium");
+    private static final List<String> DEFAULT_DISABLED_ORES = List.of(
+            "desh", "ostrum", "calorite");
     private static final List<String> DEFAULT_ORE_HOSTS = List.of(
             "netherrack=minecraft:block/netherrack",
             "end_stone=minecraft:block/end_stone");
     private static final Set<String> TFC_ROCKS = Arrays.stream(Rock.values())
             .map(Rock::getSerializedName).collect(java.util.stream.Collectors.toUnmodifiableSet());
-    private static Set<String> disabledMetals = Set.of();
-    private static Set<String> disabledOres = Set.of();
+    private static Set<String> disabledMetals = Set.copyOf(DEFAULT_DISABLED_METALS);
+    private static Set<String> disabledOres = Set.copyOf(DEFAULT_DISABLED_ORES);
     private static Map<String, String> oreHosts = parseOreHosts(DEFAULT_ORE_HOSTS);
 
     static {
@@ -45,24 +53,42 @@ public final class TFCMConfig {
                 .define("enableCustomVeinGeneration", true);
         DISABLED_METALS = builder.comment("Content is disabled after the game is restarted.",
                 listComment("Accepted metal IDs:", metalIds()))
-                .defineListAllowEmpty("disabledMetals", List::of, value -> value instanceof String);
+                .defineListAllowEmpty("disabledMetals", () -> DEFAULT_DISABLED_METALS, value -> value instanceof String);
         DISABLED_ORES = builder.comment("Unknown IDs are ignored. Content is disabled after the game is restarted.",
                 listComment("Accepted ore IDs:", oreIds()))
-                .defineListAllowEmpty("disabledOres", List::of, value -> value instanceof String);
+                .defineListAllowEmpty("disabledOres", () -> DEFAULT_DISABLED_ORES, value -> value instanceof String);
         ORE_HOSTS = builder.comment(
                 "Extra host rocks for ores in <suffix>=<texture_id> format. Changes take effect after restart.",
                 "Example: blackstone=minecraft:block/blackstone")
                 .defineListAllowEmpty("oreHosts", () -> DEFAULT_ORE_HOSTS, value -> value instanceof String);
+        PROSPECTOR_DRILL_PRIMARY_RADIUS = builder
+                .comment("The primary (perpendicular) scan radius of Prospector's Drills")
+                .defineInRange("prospectorDrillPrimaryRadius", 3, 0, 25);
+        PROSPECTOR_DRILL_SECONDARY_RADIUS = builder
+                .comment("The secondary (depth) scan radius of Prospector's Drills")
+                .defineInRange("prospectorDrillSecondaryRadius", 12, 0, 25);
+        PROSPECTOR_DRILL_DISPLACEMENT = builder
+                .comment("The centre displacement of Prospector's Drills away from the clicked face")
+                .defineInRange("prospectorDrillDisplacement", 10, 0, 25);
         SPEC = builder.build();
     }
 
     public static void loadDisabledContent() {
+        if (DatagenModLoader.isRunningDataGen()) {
+            disabledMetals = Set.of();
+            disabledOres = Set.of();
+            return;
+        }
         Path path = FMLPaths.CONFIGDIR.get().resolve("tfcm-common.toml");
         if (!Files.isRegularFile(path)) return;
         try (CommentedFileConfig config = CommentedFileConfig.of(path)) {
             config.load();
-            disabledMetals = acceptedValues(config.get("disabledMetals"), metalIds());
-            disabledOres = acceptedValues(config.get("disabledOres"), oreIds());
+            if (config.get("disabledMetals") instanceof List<?> configuredMetals) {
+                disabledMetals = acceptedValues(configuredMetals, metalIds());
+            }
+            if (config.get("disabledOres") instanceof List<?> configuredOres) {
+                disabledOres = acceptedValues(configuredOres, oreIds());
+            }
             if (config.get("oreHosts") instanceof List<?> configuredHosts) {
                 oreHosts = parseOreHosts(configuredHosts);
             }

@@ -235,13 +235,7 @@
     "#c:foils/tin",
     "#c:foils/wrought_iron",
     "#c:foils/zinc",
-    {
-      "id": "#c:foils/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:foils/stainless_steel",
-      "required": false
-    }
+    "#c:foils/chromium",
+    "#c:foils/stainless_steel"
   ]
 }

@@ -1,6 +1,0 @@
-{
-  "parent": "item/handheld",
-  "textures": {
-    "layer0": "tfcm:item/ceramic/unfired_excavator_head"
-  }
-}

@@ -97,18 +97,14 @@ public final class TFCMProcessingGameTests {
                     "Processing table must contain exactly five non-metal series");
             require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 35,
                     "Processing table must contain exactly 35 metal series");
-            boolean firmaLife = ModList.get().isLoaded("firmalife");
-            require(recipePresent(helper, "lychee/ore_processing/crushing/normal_chromite") == firmaLife,
-                    "Chromite processing availability does not match FirmaLife");
-            require((Deposit.get(stack(ProcessingSeries.CHROMITE, ProcessingForm.ROCKY_CHUNKS)) != null) == firmaLife,
-                    "Chromite Sluice input availability does not match FirmaLife");
+            require(recipePresent(helper, "lychee/ore_processing/crushing/normal_chromite"),
+                    "Chromite processing recipe is missing");
+            require(Deposit.get(stack(ProcessingSeries.CHROMITE, ProcessingForm.ROCKY_CHUNKS)) != null,
+                    "Chromite Sluice input is missing");
             for (ExpectedSeries expected : EXPECTED) {
                 ProcessingSeries actual = ProcessingSeries.valueOf(expected.id().toUpperCase());
-                if (actual == ProcessingSeries.CHROMITE) {
-                    require(TFCMItems.ORE_PROCESSING.containsKey(actual) == firmaLife,
-                            "Chromite items must only exist with FirmaLife");
-                    if (!firmaLife) continue;
-                }
+                require(TFCMItems.ORE_PROCESSING.containsKey(actual),
+                        "Missing processing series " + expected.id());
                 require(TFCMItems.ORE_PROCESSING.get(actual).size() == (expected.recoveryFluid() == null ? 3
                         : actual.powderItem().startsWith("tfcm:") ? 5 : 4),
                         "Missing processing form for " + expected.id());
@@ -205,9 +201,8 @@ public final class TFCMProcessingGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void metalPowderHeatingReturnsFiveMillibuckets(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            boolean firmaLife = ModList.get().isLoaded("firmalife");
             for (ExpectedSeries expected : EXPECTED) {
-                if (expected.nonMetal() || expected.id().equals("chromite") && !firmaLife) continue;
+                if (expected.nonMetal()) continue;
                 ResourceLocation fluid = ResourceLocation.parse(expected.recoveryFluid());
                 require(BuiltInRegistries.FLUID.containsKey(fluid), "Recovery fluid is not registered: " + fluid);
                 checkHeating(helper, ProcessingSeries.valueOf(expected.id().toUpperCase()),
@@ -220,7 +215,6 @@ public final class TFCMProcessingGameTests {
     public static void pelletCompactingPreservesAmounts(GameTestHelper helper) {
         helper.succeedIf(() -> {
             boolean create = ModList.get().isLoaded("create");
-            boolean firmaLife = ModList.get().isLoaded("firmalife");
             for (ExpectedSeries expected : EXPECTED) {
                 String name = expected.id();
                 for (String old : List.of("pellet", "unpack_pellet", "briquet", "unpack_briquet")) {
@@ -231,7 +225,7 @@ public final class TFCMProcessingGameTests {
                         && !recipePresent(helper, "heating/ore_processing/briquet/" + name),
                         "Obsolete briquet for " + name);
                 String path = "compat/create/compacting/pellet/" + name;
-                boolean enabled = expected.recoveryFluid() != null && (!name.equals("chromite") || firmaLife);
+                boolean enabled = expected.recoveryFluid() != null;
                 require(recipePresent(helper, path) == (create && enabled), "Wrong compacting availability for " + name);
                 if (!enabled) continue;
                 JsonObject compacting = resource("data/tfcm/recipe/" + path + ".json");
@@ -289,9 +283,8 @@ public final class TFCMProcessingGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void onlySmallRawOreMeltsDirectly(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            boolean firmaLife = ModList.get().isLoaded("firmalife");
             for (ExpectedSeries expected : EXPECTED) {
-                if (!expected.graded() || expected.id().equals("chromite") && !firmaLife) continue;
+                if (!expected.graded()) continue;
                 ResourceLocation small = ResourceLocation.fromNamespaceAndPath(expected.oreNamespace(),
                         "heating/ore/small_" + expected.id());
                 require(helper.getLevel().getServer().getRecipeManager().byKey(small).isPresent(),
@@ -311,9 +304,7 @@ public final class TFCMProcessingGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void everySeriesCompletesFiveProcessingSteps(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            boolean firmaLife = ModList.get().isLoaded("firmalife");
             for (ExpectedSeries expected : EXPECTED) {
-                if (expected.id().equals("chromite") && !firmaLife) continue;
                 ProcessingSeries series = ProcessingSeries.valueOf(expected.id().toUpperCase());
                 if (expected.graded()) {
                     GRADED_OUTPUTS.forEach((grade, count) -> checkCrushing(helper, expected.id(), grade,

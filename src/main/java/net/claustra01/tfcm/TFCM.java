@@ -7,13 +7,11 @@ import java.util.function.Supplier;
 import net.claustra01.tfcm.common.condition.MetalEnabledCondition;
 import net.claustra01.tfcm.common.condition.OreEnabledCondition;
 import net.claustra01.tfcm.common.ore.DynamicOreHostPack;
+import net.claustra01.tfcm.common.ore.OreProspecting;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
-import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.claustra01.tfcm.common.processing.SluiceRecipeSync;
 import net.claustra01.tfcm.config.TFCMConfig;
-import net.claustra01.tfcm.compat.firmalife.FirmaLifeCompat;
 import net.claustra01.tfcm.compat.hotornot.HotOrNotCompat;
-import net.claustra01.tfcm.compat.precisionprospecting.PrecisionProspectingCompat;
 import net.claustra01.tfcm.compat.survivorsbutchercraft.SurvivorsButchercraftCompat;
 import net.claustra01.tfcm.datagen.TFCMDataGenerators;
 import net.claustra01.tfcm.registry.TFCMArmorMaterials;
@@ -35,7 +33,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -43,6 +40,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -60,17 +58,11 @@ public final class TFCM {
         TFCMBiomeModifiers.SERIALIZERS.register(modBus);
         TFCMFeatures.FEATURES.register(modBus);
         TFCMArmorMaterials.ARMOR_MATERIALS.register(modBus);
-        if (ModList.get().isLoaded("firmalife")) {
-            FirmaLifeCompat.register();
-        }
         if (ModList.get().isLoaded("tfchotornot")) {
             HotOrNotCompat.register(modBus);
         }
         if (ModList.get().isLoaded("survivorsbutchercraft")) {
             SurvivorsButchercraftCompat.register(modBus);
-        }
-        if (ModList.get().isLoaded("precisionprospecting")) {
-            PrecisionProspectingCompat.register(modBus);
         }
         TFCMItems.ITEMS.register(modBus);
         var creativeTabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
@@ -88,6 +80,7 @@ public final class TFCM {
         MetalEnabledCondition.CONDITIONS.register(modBus);
         OreEnabledCondition.CONDITIONS.register(modBus);
         modBus.addListener(TFCMConfig::onLoad);
+        modBus.addListener(TFCM::onCommonSetup);
         modBus.addListener(TFCMDataGenerators::gatherData);
         modBus.addListener(TFCM::addAnvilBlocks);
         modBus.addListener(TFCM::registerCapabilities);
@@ -104,29 +97,20 @@ public final class TFCM {
                 .map(Supplier::get).toArray(Block[]::new));
     }
 
+    private static void onCommonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(OreProspecting::registerRepresentatives);
+    }
+
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        var molds = TFCMItems.AREA_TOOL_MOLDS.values().stream()
-                .map(Supplier::get).toArray(ItemLike[]::new);
-        event.registerItem(ItemCapabilities.MOLD, ItemCapabilities::forMold, molds);
-        event.registerItem(ItemCapabilities.HEAT, ItemCapabilities::forMold, molds);
-        event.registerItem(ItemCapabilities.FLUID, ItemCapabilities::forMold, molds);
+        ItemLike mold = TFCMItems.PROSPECTOR_DRILL_HEAD_MOLD.get();
+        event.registerItem(ItemCapabilities.MOLD, ItemCapabilities::forMold, mold);
+        event.registerItem(ItemCapabilities.HEAT, ItemCapabilities::forMold, mold);
+        event.registerItem(ItemCapabilities.FLUID, ItemCapabilities::forMold, mold);
     }
 
     private static void addReloadListeners(AddReloadListenerEvent event) {
         event.addListener((ResourceManagerReloadListener) resourceManager -> {
             var deposits = new HashMap<>(Deposit.MANAGER.getElements());
-            // Chromite's items only exist with FirmaLife, and TFC's Deposit data ignores load conditions
-            if (ModList.get().isLoaded("firmalife") && TFCMConfig.isOreEnabled("chromite")) {
-                for (ProcessingForm form : List.of(ProcessingForm.ROCKY_CHUNKS, ProcessingForm.DIRTY_DUST)) {
-                    String name = form.id() + "/chromite";
-                    deposits.put(ResourceLocation.fromNamespaceAndPath(MOD_ID, "ore_processing/" + name), new Deposit(
-                            Ingredient.of(TFCMItems.ORE_PROCESSING.get(ProcessingSeries.CHROMITE).get(form).get()),
-                            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "ore_processing/" + name)),
-                            List.of(ResourceLocation.fromNamespaceAndPath(MOD_ID, "item/pan/" + name + "_full"),
-                                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "item/pan/" + name + "_half"),
-                                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "item/pan/empty"))));
-                }
-            }
             for (String ore : TFCMConfig.oreIds()) {
                 if (TFCMConfig.isOreEnabled(ore)) continue;
                 deposits.remove(ResourceLocation.fromNamespaceAndPath(MOD_ID,

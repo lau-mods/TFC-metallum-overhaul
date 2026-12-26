@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "tfcm:metal/nugget/stainless_steel",
-      "required": false
-    }
+    "tfcm:metal/nugget/stainless_steel"
   ]
 }

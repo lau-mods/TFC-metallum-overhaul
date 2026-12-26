@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "tfcm:metal/gear/stainless_steel",
-      "required": false
-    }
+    "tfcm:metal/gear/stainless_steel"
   ]
 }

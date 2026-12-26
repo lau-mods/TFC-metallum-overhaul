@@ -6,6 +6,7 @@ public enum MaterialPart {
     SHORT_WOOD_HANDLE("short_wood_handle", "small", "light"),
     SAW_WOOD_HANDLE("saw_wood_handle", "small", "light"),
     LONG_STICK("long_stick", "large", "light"),
+    HARDENED_STICK("hardened_stick", "normal", "light"),
     LEATHER_STRING("leather_string", "tiny", "very_light"),
     LEATHER_STRAP("leather_strap", "small", "light"),
     LEATHER_STRIP("leather_strip", "tiny", "very_light"),

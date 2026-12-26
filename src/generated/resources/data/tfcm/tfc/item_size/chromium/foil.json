@@ -1,12 +1,6 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "firmalife"
-    }
-  ],
   "ingredient": {
-    "tag": "c:foils/chromium"
+    "item": "tfcm:metal/foil/chromium"
   },
   "size": "large",
   "weight": "medium"

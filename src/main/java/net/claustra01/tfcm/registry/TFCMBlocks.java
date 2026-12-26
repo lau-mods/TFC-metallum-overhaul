@@ -86,6 +86,11 @@ public final class TFCMBlocks {
                             metal.toolTier().level())));
         }
         registerOres();
+        if (TFCMConfig.isOreEnabled("chromite")) {
+            for (OreGrade grade : OreGrade.values()) {
+                registerDimensionOre(CHROMITE_ORES, grade.id() + "_chromite");
+            }
+        }
         registerGeodeBlocks();
     }
 

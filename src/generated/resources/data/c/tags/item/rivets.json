@@ -235,13 +235,7 @@
     "#c:rivets/tin",
     "#c:rivets/wrought_iron",
     "#c:rivets/zinc",
-    {
-      "id": "#c:rivets/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:rivets/stainless_steel",
-      "required": false
-    }
+    "#c:rivets/chromium",
+    "#c:rivets/stainless_steel"
   ]
 }

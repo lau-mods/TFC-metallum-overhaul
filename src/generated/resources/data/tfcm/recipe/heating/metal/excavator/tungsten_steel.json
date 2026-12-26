@@ -10,7 +10,7 @@
     "item": "tfcm:metal/excavator/tungsten_steel"
   },
   "result_fluid": {
-    "amount": 250,
+    "amount": 200,
     "id": "tfcm:metal/tungsten_steel"
   },
   "temperature": 1535.0,

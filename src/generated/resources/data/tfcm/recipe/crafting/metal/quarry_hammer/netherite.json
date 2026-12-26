@@ -12,7 +12,7 @@
       "tag": "c:glue"
     },
     "H": {
-      "tag": "c:rods/netherite"
+      "item": "tfcm:hardened_stick"
     },
     "L": {
       "tag": "c:leather/string"

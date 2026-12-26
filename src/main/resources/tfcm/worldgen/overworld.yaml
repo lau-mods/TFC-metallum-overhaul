@@ -7,10 +7,13 @@ veins:
     name: tfcm.ore_name.native_copper
     blocks:
       - block: tfc:ore/{tier}_native_copper/{rock}
+        weight: 100
+      - block: tfc:deposit/native_copper/{rock}
+        weight: 10
     type: tfc:cluster_vein
-    ymax: 130
+    ymax: 100
     ymin: 40
-    rarity: 24
+    rarity: 36
     density: 0.25
     size: 20
     random_name: surface_native_copper
@@ -34,10 +37,11 @@ veins:
     name: tfcm.ore_name.malachite
     blocks:
       - block: tfc:ore/{tier}_malachite/{rock}
+        weight: 100
     type: tfc:cluster_vein
-    ymax: 130
+    ymax: 100
     ymin: 40
-    rarity: 32
+    rarity: 48
     density: 0.25
     size: 20
     random_name: surface_malachite
@@ -57,17 +61,76 @@ veins:
       underground_rarity: 1
       underground_count: 0
 
-  - id: tfc:vein/surface_tetrahedrite
+  - id: tfc:vein/montane_native_copper
+    name: tfcm.ore_name.native_copper
+    blocks:
+      - block: tfc:ore/{tier}_native_copper/{rock}
+        weight: 100
+      - block: tfc:deposit/native_copper/{rock}
+        weight: 10
+    type: tfc:cluster_vein
+    ymax: 300
+    ymin: 100
+    rarity: 16
+    density: 0.25
+    size: 20
+    random_name: montane_native_copper
+    rocks:
+      - rhyolite
+      - basalt
+      - andesite
+      - dacite
+    tier:
+      poor: 70
+      normal: 25
+      rich: 5
+    indicator:
+      block: tfc:ore/small_native_copper
+      rarity: 14
+      depth: 35
+      underground_rarity: 1
+      underground_count: 0
+
+  - id: tfc:vein/montane_malachite
+    name: tfcm.ore_name.malachite
+    blocks:
+      - block: tfc:ore/{tier}_malachite/{rock}
+        weight: 100
+    type: tfc:cluster_vein
+    ymax: 300
+    ymin: 40
+    rarity: 11
+    density: 0.25
+    size: 20
+    random_name: montane_malachite
+    rocks:
+      - marble
+      - limestone
+      - chalk
+      - dolomite
+    tier:
+      poor: 70
+      normal: 25
+      rich: 5
+    indicator:
+      block: tfc:ore/small_malachite
+      rarity: 14
+      depth: 35
+      underground_rarity: 1
+      underground_count: 0
+
+  - id: tfc:vein/montane_tetrahedrite
     name: tfcm.ore_name.tetrahedrite
     blocks:
       - block: tfc:ore/{tier}_tetrahedrite/{rock}
+        weight: 100
     type: tfc:cluster_vein
-    ymax: 170
+    ymax: 270
     ymin: 90
-    rarity: 7
+    rarity: 3
     density: 0.25
     size: 20
-    random_name: surface_tetrahedrite
+    random_name: montane_tetrahedrite
     rocks:
       - quartzite
       - slate
@@ -90,6 +153,7 @@ veins:
     name: tfcm.ore_name.malachite
     blocks:
       - block: tfc:ore/{tier}_malachite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 70
     ymin: -30
@@ -117,6 +181,7 @@ veins:
     name: tfcm.ore_name.tetrahedrite
     blocks:
       - block: tfc:ore/{tier}_tetrahedrite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 70
     ymin: -30
@@ -146,6 +211,7 @@ veins:
     name: tfcm.ore_name.native_gold
     blocks:
       - block: tfc:ore/{tier}_native_gold/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 70
     ymin: 0
@@ -176,6 +242,7 @@ veins:
     name: tfcm.ore_name.native_gold
     blocks:
       - block: tfc:ore/{tier}_native_gold/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 20
     ymin: -80
@@ -198,17 +265,38 @@ veins:
       underground_rarity: 1
       underground_count: 4
 
-  - id: tfc:vein/surface_native_silver
+  - id: tfc:vein/fake_native_gold
+    name: tfcm.ore_name.pyrite.prospected
+    blocks:
+      - block: tfc:ore/pyrite/{rock}
+    type: tfc:cluster_vein
+    ymax: 70
+    ymin: -50
+    rarity: 16
+    density: 0.35
+    size: 15
+    random_name: fake_native_gold
+    rocks:
+      - rhyolite
+      - basalt
+      - andesite
+      - dacite
+      - granite
+      - diorite
+      - gabbro
+
+  - id: tfc:vein/montane_native_silver
     name: tfcm.ore_name.native_silver
     blocks:
       - block: tfc:ore/{tier}_native_silver/{rock}
+        weight: 100
     type: tfc:cluster_vein
-    ymax: 180
+    ymax: 280
     ymin: 90
-    rarity: 15
+    rarity: 7
     density: 0.2
     size: 10
-    random_name: surface_native_silver
+    random_name: montane_native_silver
     rocks:
       - granite
       - diorite
@@ -227,6 +315,7 @@ veins:
     name: tfcm.ore_name.native_silver
     blocks:
       - block: tfc:ore/{tier}_native_silver/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 20
     ymin: -80
@@ -250,17 +339,20 @@ veins:
       underground_rarity: 1
       underground_count: 9
 
-  - id: tfc:vein/surface_cassiterite
+  - id: tfc:vein/montane_cassiterite
     name: tfcm.ore_name.cassiterite
     blocks:
       - block: tfc:ore/{tier}_cassiterite/{rock}
+        weight: 100
+      - block: tfc:deposit/cassiterite/{rock}
+        weight: 10
     type: tfc:cluster_vein
-    ymax: 180
+    ymax: 300
     ymin: 80
-    rarity: 5
+    rarity: 2
     density: 0.4
     size: 15
-    random_name: surface_cassiterite
+    random_name: montane_cassiterite
     rocks:
       - granite
       - diorite
@@ -280,13 +372,46 @@ veins:
     name: tfcm.ore_name.bismuthinite
     blocks:
       - block: tfc:ore/{tier}_bismuthinite/{rock}
+        weight: 100
     type: tfc:cluster_vein
-    ymax: 130
+    ymax: 100
     ymin: 40
-    rarity: 32
+    rarity: 48
     density: 0.3
     size: 20
     random_name: surface_bismuthinite
+    rocks:
+      - shale
+      - claystone
+      - limestone
+      - conglomerate
+      - dolomite
+      - chert
+      - chalk
+      - tuff
+    tier:
+      poor: 70
+      normal: 25
+      rich: 5
+    indicator:
+      block: tfc:ore/small_bismuthinite
+      rarity: 14
+      depth: 35
+      underground_rarity: 1
+      underground_count: 0
+
+  - id: tfc:vein/montane_bismuthinite
+    name: tfcm.ore_name.bismuthinite
+    blocks:
+      - block: tfc:ore/{tier}_bismuthinite/{rock}
+        weight: 100
+    type: tfc:cluster_vein
+    ymax: 220
+    ymin: 100
+    rarity: 24
+    density: 0.3
+    size: 20
+    random_name: montane_bismuthinite
     rocks:
       - shale
       - claystone
@@ -311,6 +436,7 @@ veins:
     name: tfcm.ore_name.bismuthinite
     blocks:
       - block: tfc:ore/{tier}_bismuthinite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 20
     ymin: -80
@@ -337,13 +463,42 @@ veins:
     name: tfcm.ore_name.sphalerite
     blocks:
       - block: tfc:ore/{tier}_sphalerite/{rock}
+        weight: 100
     type: tfc:cluster_vein
-    ymax: 130
+    ymax: 100
     ymin: 40
-    rarity: 30
+    rarity: 40
     density: 0.3
     size: 20
     random_name: surface_sphalerite
+    rocks:
+      - rhyolite
+      - basalt
+      - andesite
+      - dacite
+    tier:
+      poor: 70
+      normal: 25
+      rich: 5
+    indicator:
+      block: tfc:ore/small_sphalerite
+      rarity: 12
+      depth: 35
+      underground_rarity: 1
+      underground_count: 0
+
+  - id: tfc:vein/montane_sphalerite
+    name: tfcm.ore_name.sphalerite
+    blocks:
+      - block: tfc:ore/{tier}_sphalerite/{rock}
+        weight: 100
+    type: tfc:cluster_vein
+    ymax: 220
+    ymin: 100
+    rarity: 20
+    density: 0.3
+    size: 20
+    random_name: montane_sphalerite
     rocks:
       - rhyolite
       - basalt
@@ -364,6 +519,7 @@ veins:
     name: tfcm.ore_name.sphalerite
     blocks:
       - block: tfc:ore/{tier}_sphalerite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 20
     ymin: -80
@@ -390,6 +546,7 @@ veins:
     name: tfcm.ore_name.hematite
     blocks:
       - block: tfc:ore/{tier}_hematite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 90
     ymin: 10
@@ -417,6 +574,7 @@ veins:
     name: tfcm.ore_name.magnetite
     blocks:
       - block: tfc:ore/{tier}_magnetite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 90
     ymin: 10
@@ -448,6 +606,7 @@ veins:
     name: tfcm.ore_name.limonite
     blocks:
       - block: tfc:ore/{tier}_limonite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 90
     ymin: 10
@@ -475,10 +634,103 @@ veins:
       underground_rarity: 1
       underground_count: 0
 
+  - id: tfc:vein/montane_hematite
+    name: tfcm.ore_name.hematite
+    blocks:
+      - block: tfc:ore/{tier}_hematite/{rock}
+        weight: 100
+    type: tfc:cluster_vein
+    ymax: 250
+    ymin: 90
+    rarity: 25
+    density: 0.4
+    size: 20
+    random_name: montane_hematite
+    rocks:
+      - rhyolite
+      - basalt
+      - andesite
+      - dacite
+    tier:
+      poor: 35
+      normal: 40
+      rich: 25
+    indicator:
+      block: tfc:ore/small_hematite
+      rarity: 24
+      depth: 35
+      underground_rarity: 1
+      underground_count: 0
+
+  - id: tfc:vein/montane_magnetite
+    name: tfcm.ore_name.magnetite
+    blocks:
+      - block: tfc:ore/{tier}_magnetite/{rock}
+        weight: 100
+    type: tfc:cluster_vein
+    ymax: 250
+    ymin: 90
+    rarity: 45
+    density: 0.4
+    size: 20
+    random_name: montane_magnetite
+    rocks:
+      - shale
+      - claystone
+      - limestone
+      - conglomerate
+      - dolomite
+      - chert
+      - chalk
+      - tuff
+    tier:
+      poor: 35
+      normal: 40
+      rich: 25
+    indicator:
+      block: tfc:ore/small_magnetite
+      rarity: 24
+      depth: 35
+      underground_rarity: 1
+      underground_count: 0
+
+  - id: tfc:vein/montane_limonite
+    name: tfcm.ore_name.limonite
+    blocks:
+      - block: tfc:ore/{tier}_limonite/{rock}
+        weight: 100
+    type: tfc:cluster_vein
+    ymax: 250
+    ymin: 90
+    rarity: 45
+    density: 0.4
+    size: 20
+    random_name: montane_limonite
+    rocks:
+      - shale
+      - claystone
+      - limestone
+      - conglomerate
+      - dolomite
+      - chert
+      - chalk
+      - tuff
+    tier:
+      poor: 35
+      normal: 40
+      rich: 25
+    indicator:
+      block: tfc:ore/small_limonite
+      rarity: 24
+      depth: 35
+      underground_rarity: 1
+      underground_count: 0
+
   - id: tfc:vein/normal_garnierite
     name: tfcm.ore_name.garnierite
     blocks:
       - block: tfc:ore/{tier}_garnierite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 0
     ymin: -80
@@ -505,6 +757,7 @@ veins:
     name: tfcm.ore_name.garnierite
     blocks:
       - block: tfc:ore/{tier}_garnierite/{rock}
+        weight: 100
     type: tfc:cluster_vein
     ymax: 0
     ymin: -80
@@ -526,26 +779,6 @@ veins:
       underground_count: 7
 
   # TFC (no indicator, not gems)
-  - id: tfc:vein/fake_native_gold
-    name: tfcm.ore_name.pyrite.prospected
-    blocks:
-      - block: tfc:ore/pyrite/{rock}
-    type: tfc:cluster_vein
-    ymax: 70
-    ymin: -50
-    rarity: 16
-    density: 0.35
-    size: 15
-    random_name: fake_native_gold
-    rocks:
-      - rhyolite
-      - basalt
-      - andesite
-      - dacite
-      - granite
-      - diorite
-      - gabbro
-
   - id: tfc:vein/graphite
     name: tfcm.ore_name.graphite
     blocks:
@@ -640,9 +873,9 @@ veins:
     blocks:
       - block: tfc:ore/sulfur/{rock}
     type: tfc:disc_vein
-    ymax: 120
+    ymax: 200
     ymin: 40
-    rarity: 4
+    rarity: 2
     density: 0.45
     size: 18
     height: 4
@@ -665,7 +898,7 @@ veins:
       - granite
       - diorite
 
-  - id: tfc:vein/cinnabar
+  - id: tfc:vein/normal_cinnabar
     name: tfcm.ore_name.cinnabar
     blocks:
       - block: tfc:ore/cinnabar/{rock}
@@ -675,7 +908,24 @@ veins:
     rarity: 14
     density: 0.6
     size: 18
-    random_name: cinnabar
+    random_name: normal_cinnabar
+    rocks:
+      - quartzite
+      - phyllite
+      - gneiss
+      - schist
+
+  - id: tfc:vein/montane_cinnabar
+    name: tfcm.ore_name.cinnabar
+    blocks:
+      - block: tfc:ore/cinnabar/{rock}
+    type: tfc:cluster_vein
+    ymax: 280
+    ymin: 120
+    rarity: 14
+    density: 0.6
+    size: 14
+    random_name: montane_cinnabar
     rocks:
       - quartzite
       - phyllite
@@ -784,7 +1034,6 @@ veins:
       - chalk
       - tuff
 
-  # TFC (gems)
   - id: tfc:vein/lapis_lazuli
     name: tfcm.ore_name.lapis_lazuli
     blocks:
@@ -842,74 +1091,19 @@ veins:
       - diorite
       - gabbro
 
-  - id: tfc:vein/ruby
+  - id: tfc:vein/deep_ruby
     name: tfcm.ore_name.ruby
     blocks:
       - block: tfc:ore/ruby/{rock}
     type: tfc:cluster_vein
     ymax: -10
     ymin: -70
-    rarity: 12
+    rarity: 80
     density: 0.2
     size: 22
-    random_name: ruby
+    random_name: deep_ruby
     rocks:
-      - schist
-      - gneiss
-
-  - id: tfc:vein/amethyst
-    name: tfcm.ore_name.amethyst
-    blocks:
-      - block: tfc:ore/amethyst/{rock}
-    type: tfc:disc_vein
-    ymax: 60
-    ymin: 40
-    rarity: 25
-    density: 0.2
-    size: 8
-    height: 4
-    random_name: amethyst
-    rocks:
-      - shale
-      - claystone
-      - limestone
-      - conglomerate
-      - dolomite
-      - chert
-      - chalk
-      - tuff
-      - quartzite
-      - slate
-      - phyllite
-      - schist
-      - gneiss
       - marble
-
-  - id: tfc:vein/opal
-    name: tfcm.ore_name.opal
-    blocks:
-      - block: tfc:ore/opal/{rock}
-    type: tfc:disc_vein
-    ymax: 60
-    ymin: 40
-    rarity: 25
-    density: 0.2
-    size: 8
-    height: 4
-    random_name: opal
-    rocks:
-      - shale
-      - claystone
-      - limestone
-      - conglomerate
-      - dolomite
-      - chert
-      - chalk
-      - tuff
-      - rhyolite
-      - basalt
-      - andesite
-      - dacite
 
   # Firmalife
   - id: firmalife:vein/normal_chromite

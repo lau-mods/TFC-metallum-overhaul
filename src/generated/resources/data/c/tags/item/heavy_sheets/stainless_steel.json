@@ -1,8 +1,5 @@
 {
   "values": [
-    {
-      "id": "tfcm:metal/heavy_sheet/stainless_steel",
-      "required": false
-    }
+    "tfcm:metal/heavy_sheet/stainless_steel"
   ]
 }

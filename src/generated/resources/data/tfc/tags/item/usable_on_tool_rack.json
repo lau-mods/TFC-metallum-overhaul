@@ -270,6 +270,14 @@
       "required": false
     },
     {
+      "id": "tfcm:metal/prospector_drill/copper",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/copper",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/bismuth_bronze",
       "required": false
     },
@@ -279,6 +287,14 @@
     },
     {
       "id": "tfcm:metal/excavator/bismuth_bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/bismuth_bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/bismuth_bronze",
       "required": false
     },
     {
@@ -294,6 +310,14 @@
       "required": false
     },
     {
+      "id": "tfcm:metal/prospector_drill/black_bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/black_bronze",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/bronze",
       "required": false
     },
@@ -303,6 +327,14 @@
     },
     {
       "id": "tfcm:metal/excavator/bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/bronze",
       "required": false
     },
     {
@@ -318,6 +350,14 @@
       "required": false
     },
     {
+      "id": "tfcm:metal/prospector_drill/wrought_iron",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/wrought_iron",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/steel",
       "required": false
     },
@@ -327,6 +367,14 @@
     },
     {
       "id": "tfcm:metal/excavator/steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/steel",
       "required": false
     },
     {
@@ -342,6 +390,14 @@
       "required": false
     },
     {
+      "id": "tfcm:metal/prospector_drill/black_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/black_steel",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/blue_steel",
       "required": false
     },
@@ -351,6 +407,14 @@
     },
     {
       "id": "tfcm:metal/excavator/blue_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/blue_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/blue_steel",
       "required": false
     },
     {
@@ -366,6 +430,14 @@
       "required": false
     },
     {
+      "id": "tfcm:metal/prospector_drill/red_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/red_steel",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/invar",
       "required": false
     },
@@ -375,6 +447,14 @@
     },
     {
       "id": "tfcm:metal/excavator/invar",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/invar",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/invar",
       "required": false
     },
     {
@@ -390,6 +470,14 @@
       "required": false
     },
     {
+      "id": "tfcm:metal/prospector_drill/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/titanium",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/mining_hammer/netherite",
       "required": false
     },
@@ -399,6 +487,14 @@
     },
     {
       "id": "tfcm:metal/excavator/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/netherite",
       "required": false
     },
     {
@@ -414,11 +510,15 @@
       "required": false
     },
     {
-      "id": "#tfcm:butchery/tool_rack",
+      "id": "tfcm:metal/prospector_drill/tungsten_steel",
       "required": false
     },
     {
-      "id": "#tfcm:prospecting/tool_rack",
+      "id": "tfcm:metal/scraping_knife/tungsten_steel",
+      "required": false
+    },
+    {
+      "id": "#tfcm:butchery/tool_rack",
       "required": false
     }
   ]

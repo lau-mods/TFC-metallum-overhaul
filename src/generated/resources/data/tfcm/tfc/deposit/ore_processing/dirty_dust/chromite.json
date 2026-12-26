@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "chromite"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:ore_processing/dirty_dust/chromite"
+  },
+  "loot_table": "tfcm:ore_processing/dirty_dust/chromite",
+  "model_stages": [
+    "tfcm:item/pan/dirty_dust/chromite_full",
+    "tfcm:item/pan/dirty_dust/chromite_half",
+    "tfcm:item/pan/empty"
+  ]
+}

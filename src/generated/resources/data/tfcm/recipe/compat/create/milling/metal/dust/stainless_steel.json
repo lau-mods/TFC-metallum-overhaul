@@ -2,10 +2,6 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "firmalife"
-    },
-    {
-      "type": "neoforge:mod_loaded",
       "modid": "create"
     }
   ],

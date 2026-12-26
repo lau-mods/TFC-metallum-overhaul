@@ -235,13 +235,7 @@
     "#c:gears/tin",
     "#c:gears/wrought_iron",
     "#c:gears/zinc",
-    {
-      "id": "#c:gears/chromium",
-      "required": false
-    },
-    {
-      "id": "#c:gears/stainless_steel",
-      "required": false
-    }
+    "#c:gears/chromium",
+    "#c:gears/stainless_steel"
   ]
 }

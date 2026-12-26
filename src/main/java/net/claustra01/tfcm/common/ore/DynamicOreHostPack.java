@@ -167,9 +167,6 @@ public final class DynamicOreHostPack extends AbstractPackResources {
 
         putJson(files, "data/c/tags/block/ores.json", tag(allBlockIds));
         putJson(files, "data/tfcm/tags/block/ores.json", tag(allBlockIds));
-        if (ModList.get().isLoaded("precisionprospecting")) {
-            putJson(files, "data/precisionprospecting/tags/block/prospectable_mineral.json", tag(mineralBlockIds));
-        }
         cachedResources = Map.copyOf(files);
         return cachedResources;
     }
@@ -200,7 +197,7 @@ public final class DynamicOreHostPack extends AbstractPackResources {
             if (!TFCMConfig.isOreEnabled(ore)) continue;
             variants.add(new Variant(ore, ore, "tfc:block/ore/" + ore, "tfc:ore/" + ore, true));
         }
-        if (ModList.get().isLoaded("firmalife") && TFCMConfig.isOreEnabled("chromite")) {
+        if (TFCMConfig.isOreEnabled("chromite")) {
             for (OreGrade grade : OreGrade.values()) {
                 String name = grade.id() + "_chromite";
                 variants.add(new Variant(name, "chromite",

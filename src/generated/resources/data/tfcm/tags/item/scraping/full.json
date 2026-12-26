@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:metal/scraping_knife/blue_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/red_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/tungsten_steel",
+      "required": false
+    }
+  ]
+}

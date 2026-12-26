@@ -12,6 +12,14 @@
     {
       "id": "tfcm:metal/excavator/bronze",
       "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/bronze",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/bronze",
+      "required": false
     }
   ]
 }

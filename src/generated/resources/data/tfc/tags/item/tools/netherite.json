@@ -70,10 +70,6 @@
       "required": false
     },
     {
-      "id": "#tfcm:prospecting/tools/netherite",
-      "required": false
-    },
-    {
       "id": "tfcm:metal/mining_hammer/netherite",
       "required": false
     },
@@ -83,6 +79,14 @@
     },
     {
       "id": "tfcm:metal/excavator/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/prospector_drill/netherite",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/netherite",
       "required": false
     }
   ]

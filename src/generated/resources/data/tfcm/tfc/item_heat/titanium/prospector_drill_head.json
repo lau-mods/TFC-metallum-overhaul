@@ -1,10 +1,6 @@
 {
   "neoforge:conditions": [
     {
-      "type": "neoforge:mod_loaded",
-      "modid": "precisionprospecting"
-    },
-    {
       "type": "tfcm:metal_enabled",
       "metal": "titanium"
     }
@@ -12,7 +8,7 @@
   "forging_temperature": 1020.0,
   "heat_capacity": 13.333332,
   "ingredient": {
-    "tag": "tfcm:prospecting/prospector_drill_head/titanium"
+    "item": "tfcm:metal/prospector_drill_head/titanium"
   },
   "welding_temperature": 1360.0
 }

@@ -112,15 +112,18 @@ BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',
              'skinning_knife': 'knife', 'skinning_knife_head': 'knife_blade',
              'bonesaw': 'saw', 'bonesaw_head': 'saw_blade',
              'gut_knife': 'knife', 'gut_knife_head': 'knife_blade'}
-PROSPECTING_TOOLS = ('prospector_hammer', 'prospector_drill', 'mineral_prospector')
+PROSPECTING_TOOLS = ('prospector_drill',)
 PROSPECTING = {*PROSPECTING_TOOLS, *(tool+'_head' for tool in PROSPECTING_TOOLS)}
+SCRAPING = {'scraping_knife': 'knife', 'scraping_knife_blade': 'knife_blade'}
+SCRAPING_WOOD = {(40, 30, 11), (73, 54, 21), (86, 59, 9), (104, 78, 30), (137, 103, 39)}
+SCRAPING_LOW_TIER = {'copper', 'bismuth_bronze', 'black_bronze', 'bronze'}
 # Precision Prospecting uses a larger metal fitting on tier 5 tools than on
 # tier 3 tools. Keep the highest existing tier's design for tiers 6 and 7.
 PROSPECTING_SHAPES = dict(invar='wrought_iron', titanium='red_steel',
                           netherite='red_steel', tungsten_steel='red_steel')
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
-PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA)}
+PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA),*PROSPECTING}
 # TFC's ranges wash out these dark, bright, or high-chroma materials and
 # their source identity. Preserve the original values with the base geometry.
 SOURCE_RANGE = {'compressed_iron', 'ferroboron', 'awakened_draconium',
@@ -230,7 +233,7 @@ def build_recipes(image):
                       for metal in AD_ASTRA_METALS | NEOTERIC_METALS for form in MATERIAL_FORMS)
     for path in sorted(item_paths):
         form,metal = path.parent.name,path.stem
-        if form in BUTCHERY or form in PROSPECTING:
+        if form in BUTCHERY or form in PROSPECTING or form in SCRAPING:
             continue
         suffix = ''
         if form=='shield' and metal.endswith(('_front','_back')):
@@ -310,6 +313,9 @@ def build_recipes(image):
     for form in sorted(PROSPECTING):
         head = form.endswith('_head')
         head_form = form if head else form+'_head'
+        for metal in TOOL_METALS:
+            path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
+            add(path, ref(f'precisionprospecting/{form}/{metal}.png'))
         for metal,shape_base in PROSPECTING_SHAPES.items():
             path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
             base = METAL_BASES[metal]
@@ -324,6 +330,20 @@ def build_recipes(image):
                 options['fixed'] = [i for i,p in enumerate(pixels(image(shape)))
                                     if p[3] and p[:3] not in head_palette]
             add(path,shape,original(metal),tone,**options)
+    for form,source_form in SCRAPING.items():
+        head = form.endswith('_blade')
+        for metal in [*TOOL_METALS, *TOOL_SHAPES]:
+            path = ASSETS/f'tfcm/textures/item/metal/{form}/{metal}.png'
+            base = METAL_BASES[metal]
+            shape = (ref('tfcscraping/scraping_knife_blade/wrought_iron.png') if head
+                     else ref(f'tfcscraping/scraping_knife/{"copper" if metal in SCRAPING_LOW_TIER else "wrought_iron"}.png'))
+            tone = tfc(source_form, base)
+            options = {}
+            if not head:
+                options['fixed'] = [i for i, p in enumerate(pixels(image(shape)))
+                                    if p[3] and p[:3] in SCRAPING_WOOD]
+                options['tone_fixed'] = tool_fixed(source_form, tone, [tfc(source_form, other(base, source_form))])
+            add(path, shape, original(metal), tone, **options)
     for namespace,form in [('tfcm','block'),('tfcm','smooth'),('tfc','smooth')]:
         root = ASSETS/f'{namespace}/textures/block/metal/{form}'
         paths = set(root.glob('*.png'))
@@ -486,6 +506,8 @@ def main():
                     for form in BUTCHERY for metal in TOOL_SHAPES)
     expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
                     for form in PROSPECTING for metal in PROSPECTING_SHAPES)
+    expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
+                    for form in SCRAPING for metal in [*TOOL_METALS, *TOOL_SHAPES])
     expected.update(f'tfcm/textures/entity/horse/armor/horse_armor_{m}.png' for m in ARMOR_BASES)
     for metal in AD_ASTRA_METALS | NEOTERIC_METALS:
         expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png' for form in MATERIAL_FORMS)

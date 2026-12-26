@@ -18,11 +18,23 @@
       "required": false
     },
     {
-      "id": "#tfcm:butchery/metal_items/titanium",
+      "id": "tfcm:metal/prospector_drill/titanium",
       "required": false
     },
     {
-      "id": "#tfcm:prospecting/metal_items/titanium",
+      "id": "tfcm:metal/prospector_drill_head/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife/titanium",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/scraping_knife_blade/titanium",
+      "required": false
+    },
+    {
+      "id": "#tfcm:butchery/metal_items/titanium",
       "required": false
     }
   ]

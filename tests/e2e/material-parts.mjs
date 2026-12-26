@@ -20,6 +20,7 @@ const parts = [
   "short_wood_handle",
   "saw_wood_handle",
   "long_stick",
+  "hardened_stick",
   "metal/crossguard/invar",
   "metal/pommel/invar",
   "metal/rivet/invar",

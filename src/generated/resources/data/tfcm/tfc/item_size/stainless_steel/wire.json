@@ -1,12 +1,6 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "firmalife"
-    }
-  ],
   "ingredient": {
-    "tag": "c:wires/stainless_steel"
+    "item": "tfcm:metal/wire/stainless_steel"
   },
   "size": "small",
   "weight": "light"

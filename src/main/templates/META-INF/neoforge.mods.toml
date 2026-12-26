@@ -100,7 +100,7 @@ Metallurgy and mining extensions for TerraFirmaCraft.
 
 [[dependencies.${mod_id}]]
     modId="firmalife"
-    type="optional"
+    type="required"
     versionRange="[3.0.15,)"
     ordering="AFTER"
     side="BOTH"
@@ -116,13 +116,6 @@ Metallurgy and mining extensions for TerraFirmaCraft.
     modId="survivorsbutchercraft"
     type="optional"
     versionRange="[2.0.8-beta,)"
-    ordering="AFTER"
-    side="BOTH"
-
-[[dependencies.${mod_id}]]
-    modId="precisionprospecting"
-    type="optional"
-    versionRange="[2.1,)"
     ordering="AFTER"
     side="BOTH"
 

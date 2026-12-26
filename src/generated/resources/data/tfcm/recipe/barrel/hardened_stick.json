@@ -1,0 +1,16 @@
+{
+  "type": "tfc:barrel_sealed",
+  "duration": 1200,
+  "input_fluid": {
+    "amount": 100,
+    "tag": "c:plantoil"
+  },
+  "input_item": {
+    "count": 1,
+    "item": "minecraft:stick"
+  },
+  "output_item": {
+    "count": 1,
+    "id": "tfcm:hardened_stick"
+  }
+}

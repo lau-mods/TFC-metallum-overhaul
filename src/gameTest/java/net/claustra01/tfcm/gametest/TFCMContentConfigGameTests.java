@@ -97,6 +97,58 @@ public final class TFCMContentConfigGameTests {
             require(helper.getLevel().getServer().getRecipeManager().getRecipes().stream()
                     .noneMatch(recipe -> recipe.id().getNamespace().equals(TFCM.MOD_ID)
                             && recipe.id().getPath().contains("lead")), "A Lead recipe remains loaded");
+            require(!BuiltInRegistries.ITEM.containsKey(id("metal/prospector_drill/titanium"))
+                    && !BuiltInRegistries.ITEM.containsKey(id("metal/prospector_drill_head/titanium")),
+                    "Disabled Titanium prospector drill or head remains registered");
+            require(helper.getLevel().getServer().getRecipeManager().getRecipes().stream()
+                    .noneMatch(recipe -> recipe.id().getNamespace().equals(TFCM.MOD_ID)
+                            && recipe.id().getPath().endsWith("/titanium")),
+                    "A disabled Titanium recipe remains loaded");
+            for (String tagId : new String[] {"c:tools/prospector_drill", "tfc:usable_on_tool_rack"}) {
+                require(!BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM,
+                        ResourceLocation.parse(tagId))).orElseThrow().stream()
+                        .anyMatch(holder -> BuiltInRegistries.ITEM.getKey(holder.value()).getPath().endsWith("/titanium")),
+                        "Disabled Titanium entry remains in tag " + tagId);
+            }
+            ItemStack invarDrill = new ItemStack(BuiltInRegistries.ITEM.get(id("metal/prospector_drill/invar")));
+            ItemStack invarDrillHead = new ItemStack(BuiltInRegistries.ITEM.get(id("metal/prospector_drill_head/invar")));
+            require(BuiltInRegistries.ITEM.containsKey(id("metal/prospector_drill/invar"))
+                    && BuiltInRegistries.ITEM.containsKey(id("metal/prospector_drill_head/invar"))
+                    && BuiltInRegistries.ITEM.containsKey(id("metal/prospector_drill/copper")),
+                    "Disabling Titanium removed other prospector drills");
+            require(HeatCapability.getDefinition(invarDrill) != null
+                    && ItemSizeManager.getDefinition(invarDrill) != null
+                    && HeatCapability.getDefinition(invarDrillHead) != null
+                    && ItemSizeManager.getDefinition(invarDrillHead) != null,
+                    "Invar prospector drill or head lost heat/size data");
+            require(helper.getLevel().getServer().getRecipeManager().byKey(
+                    id("crafting/metal/prospector_drill/invar")).isPresent()
+                    && helper.getLevel().getServer().getRecipeManager().byKey(
+                    id("crafting/metal/prospector_drill/copper")).isPresent(),
+                    "Disabling Titanium removed other prospector drill recipes");
+            require(!BuiltInRegistries.ITEM.containsKey(id("metal/scraping_knife/titanium"))
+                    && !BuiltInRegistries.ITEM.containsKey(id("metal/scraping_knife_blade/titanium")),
+                    "Disabled Titanium scraping knife or blade remains registered");
+            require(!BuiltInRegistries.ITEM.getTag(TagKey.create(Registries.ITEM,
+                    ResourceLocation.parse("c:tools/scraping_knife"))).orElseThrow().stream()
+                    .anyMatch(holder -> BuiltInRegistries.ITEM.getKey(holder.value()).getPath().endsWith("/titanium")),
+                    "Disabled Titanium entry remains in c:tools/scraping_knife");
+            ItemStack invarScraper = new ItemStack(BuiltInRegistries.ITEM.get(id("metal/scraping_knife/invar")));
+            ItemStack invarScraperBlade = new ItemStack(BuiltInRegistries.ITEM.get(id("metal/scraping_knife_blade/invar")));
+            require(BuiltInRegistries.ITEM.containsKey(id("metal/scraping_knife/invar"))
+                    && BuiltInRegistries.ITEM.containsKey(id("metal/scraping_knife_blade/invar"))
+                    && BuiltInRegistries.ITEM.containsKey(id("metal/scraping_knife/copper")),
+                    "Disabling Titanium removed other scraping knives");
+            require(HeatCapability.getDefinition(invarScraper) != null
+                    && ItemSizeManager.getDefinition(invarScraper) != null
+                    && HeatCapability.getDefinition(invarScraperBlade) != null
+                    && ItemSizeManager.getDefinition(invarScraperBlade) != null,
+                    "Invar scraping knife or blade lost heat/size data");
+            require(helper.getLevel().getServer().getRecipeManager().byKey(
+                    id("crafting/metal/scraping_knife/invar")).isPresent()
+                    && helper.getLevel().getServer().getRecipeManager().byKey(
+                    id("crafting/metal/scraping_knife/copper")).isPresent(),
+                    "Disabling Titanium removed other scraping knife recipes");
         });
     }
 

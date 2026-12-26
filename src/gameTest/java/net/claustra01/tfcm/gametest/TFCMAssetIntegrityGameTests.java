@@ -29,7 +29,7 @@ import net.claustra01.tfcm.common.processing.SluiceRecipe;
 import net.claustra01.tfcm.common.processing.SluiceRecipeSync;
 import net.claustra01.tfcm.common.tool.ToolMetal;
 import net.claustra01.tfcm.common.tool.ToolPart;
-import net.claustra01.tfcm.common.tool.area.AreaToolMetal;
+import net.claustra01.tfcm.common.tool.EquipmentMetal;
 import net.claustra01.tfcm.common.tool.area.AreaToolType;
 import net.claustra01.tfcm.registry.TFCMItems;
 import net.dries007.tfc.common.component.heat.HeatCapability;
@@ -60,7 +60,6 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -138,6 +137,8 @@ public final class TFCMAssetIntegrityGameTests {
         checkMaterialsAndProcessing();
         checkEquipment();
         checkAreaTools();
+        checkProspectorDrills();
+        checkScrapingKnives();
         checkOreTags();
         helper.succeed();
     }
@@ -157,7 +158,7 @@ public final class TFCMAssetIntegrityGameTests {
             }
         }
         for (TfcMetal metal : TfcMetal.values()) for (MetalForm form : MetalForm.values()) {
-            if (!form.isAddedForm() || metal.isFirmaLife() && !ModList.get().isLoaded("firmalife")) continue;
+            if (!form.isAddedForm()) continue;
             require(metalShapes.add(metal.item(form)), "Duplicate metal shape " + metal.item(form));
             ItemStack stack = BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.item(form))).getDefaultInstance();
             require(!stack.isEmpty(), "TFC metal form " + metal.item(form));
@@ -217,7 +218,7 @@ public final class TFCMAssetIntegrityGameTests {
         TagKey<Item> rack = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:usable_on_tool_rack"));
         TagKey<Item> tools = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools/mining_hammer"));
         TagKey<Item> mining = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools/mining_tool"));
-        for (AreaToolMetal metal : AreaToolMetal.values()) for (AreaToolType type : AreaToolType.values()) {
+        for (EquipmentMetal metal : EquipmentMetal.values()) for (AreaToolType type : AreaToolType.values()) {
             ItemStack stack = TFCMItems.AREA_TOOLS.get(metal).get(type).toStack();
             ItemStack head = TFCMItems.AREA_TOOL_HEADS.get(metal).get(type).toStack();
             ItemStack ingot = BuiltInRegistries.ITEM.get(ResourceLocation.parse(metal.namespace()
@@ -239,6 +240,64 @@ public final class TFCMAssetIntegrityGameTests {
             HeatCapability.setTemperature(stack, metal.forgingTemperature());
             require(Math.abs(HeatCapability.getTemperature(stack) - metal.forgingTemperature()) < 0.01f,
                     "Area tool heating " + type.id());
+        }
+    }
+
+    private static void checkProspectorDrills() {
+        TagKey<Item> rack = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:usable_on_tool_rack"));
+        TagKey<Item> drillTag = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools/prospector_drill"));
+        TagKey<Item> toolsTag = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools"));
+        TagKey<Item> unfiredMolds = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:unfired_molds"));
+        TagKey<Item> firedMolds = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:fired_molds"));
+        ItemStack unfiredMold = TFCMItems.UNFIRED_PROSPECTOR_DRILL_HEAD_MOLD.toStack();
+        ItemStack firedMold = TFCMItems.PROSPECTOR_DRILL_HEAD_MOLD.toStack();
+        require(unfiredMold.is(unfiredMolds) && firedMold.is(firedMolds), "Drill mold tags missing");
+        require(ItemSizeManager.getDefinition(unfiredMold).size() == Size.SMALL
+                && ItemSizeManager.getDefinition(unfiredMold).weight() == Weight.LIGHT
+                && ItemSizeManager.getDefinition(firedMold).size() == Size.SMALL
+                && ItemSizeManager.getDefinition(firedMold).weight() == Weight.LIGHT,
+                "Drill mold storage size/weight");
+        for (EquipmentMetal metal : EquipmentMetal.values()) {
+            ItemStack stack = TFCMItems.PROSPECTOR_DRILLS.get(metal).toStack();
+            ItemStack head = TFCMItems.PROSPECTOR_DRILL_HEADS.get(metal).toStack();
+            TagKey<Item> metalTools = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:tools/" + metal.id()));
+            require(stack.is(rack) && stack.is(drillTag) && stack.is(toolsTag) && stack.is(metalTools),
+                    "Prospector drill tags " + metal.id());
+            require(HeatCapability.getDefinition(stack) != null && HeatCapability.getDefinition(head) != null,
+                    "Prospector drill heat " + metal.id());
+            require(ItemSizeManager.getDefinition(stack).size() == Size.LARGE
+                    && ItemSizeManager.getDefinition(stack).weight() == Weight.HEAVY
+                    && ItemSizeManager.getDefinition(head).size() == Size.LARGE
+                    && ItemSizeManager.getDefinition(head).weight() == Weight.MEDIUM,
+                    "Prospector drill storage " + metal.id());
+            HeatCapability.setTemperature(stack, metal.forgingTemperature());
+            require(Math.abs(HeatCapability.getTemperature(stack) - metal.forgingTemperature()) < 0.01f,
+                    "Prospector drill heating " + metal.id());
+        }
+    }
+
+    private static void checkScrapingKnives() {
+        TagKey<Item> rack = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:usable_on_tool_rack"));
+        TagKey<Item> scrapingTag = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools/scraping_knife"));
+        TagKey<Item> toolsTag = TagKey.create(Registries.ITEM, ResourceLocation.parse("c:tools"));
+        TagKey<Item> sharpTools = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:sharp_tools"));
+        for (EquipmentMetal metal : EquipmentMetal.values()) {
+            ItemStack stack = TFCMItems.SCRAPING_KNIVES.get(metal).toStack();
+            ItemStack blade = TFCMItems.SCRAPING_KNIFE_BLADES.get(metal).toStack();
+            TagKey<Item> metalTools = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:tools/" + metal.id()));
+            require(stack.is(rack) && stack.is(scrapingTag) && stack.is(toolsTag)
+                    && stack.is(sharpTools) && stack.is(metalTools),
+                    "Scraping knife tags " + metal.id());
+            require(HeatCapability.getDefinition(stack) != null && HeatCapability.getDefinition(blade) != null,
+                    "Scraping knife heat " + metal.id());
+            require(ItemSizeManager.getDefinition(stack).size() == Size.LARGE
+                    && ItemSizeManager.getDefinition(stack).weight() == Weight.MEDIUM
+                    && ItemSizeManager.getDefinition(blade).size() == Size.LARGE
+                    && ItemSizeManager.getDefinition(blade).weight() == Weight.MEDIUM,
+                    "Scraping knife storage " + metal.id());
+            HeatCapability.setTemperature(stack, metal.forgingTemperature());
+            require(Math.abs(HeatCapability.getTemperature(stack) - metal.forgingTemperature()) < 0.01f,
+                    "Scraping knife heating " + metal.id());
         }
     }
 
@@ -371,12 +430,11 @@ public final class TFCMAssetIntegrityGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void firmaLifeFormsFollowTheMod(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            boolean loaded = ModList.get().isLoaded("firmalife");
             for (TfcMetal metal : new TfcMetal[] {TfcMetal.CHROMIUM, TfcMetal.STAINLESS_STEEL}) {
                 for (MetalForm form : MetalForm.values()) {
                     if (!form.isAddedForm()) continue;
                     String item = metal.item(form);
-                    require(BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item)) == loaded,
+                    require(BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item)),
                             "FirmaLife form registration " + item);
                     String path = switch (form) {
                         case HEAVY_SHEET -> "welding/metal/heavy_sheet/" + metal.id();
@@ -384,7 +442,7 @@ public final class TFCMAssetIntegrityGameTests {
                         default -> "anvil/metal/" + form.id + "/" + metal.id();
                     };
                     require(helper.getLevel().getRecipeManager().byKey(ResourceLocation.fromNamespaceAndPath("tfcm", path))
-                            .isPresent() == loaded, "FirmaLife form recipe " + path);
+                            .isPresent(), "FirmaLife form recipe " + path);
                 }
             }
         });
