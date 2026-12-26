@@ -3914,7 +3914,7 @@
   "tfcm.jei.sluice": "Рудопромывочный жёлоб",
   "tfcm.jei.sluice.chance": "Шанс: %s%%",
   "tfcm.jei.ore_vein": "Рудная жила",
-  "tfcm.jei.ore_vein.rock": "Порода, в которой залегает жила",
+  "tfcm.jei.ore_vein.spawn_in": "Порода:",
   "tfcm.jei.ore_vein.chance": "Доля: %s%%",
   "tfcm.jei.ore_vein.indicator": "Признак",
   "tfcm.jei.ore_vein.indicator.surface": "На поверхности: 1/%s, жила в пределах %s блоков",

@@ -3914,7 +3914,7 @@
   "tfcm.jei.sluice": "流し樋",
   "tfcm.jei.sluice.chance": "確率: %s%%",
   "tfcm.jei.ore_vein": "鉱脈",
-  "tfcm.jei.ore_vein.rock": "鉱脈に置換される岩石",
+  "tfcm.jei.ore_vein.spawn_in": "生成場所:",
   "tfcm.jei.ore_vein.chance": "割合: %s%%",
   "tfcm.jei.ore_vein.indicator": "目印",
   "tfcm.jei.ore_vein.indicator.surface": "地表: 1/%s（%s ブロック以内に鉱脈）",

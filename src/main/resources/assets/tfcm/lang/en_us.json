@@ -3914,7 +3914,7 @@
   "tfcm.jei.sluice": "Sluice",
   "tfcm.jei.sluice.chance": "Chance: %s%%",
   "tfcm.jei.ore_vein": "Ore Vein",
-  "tfcm.jei.ore_vein.rock": "Rock replaced by the vein",
+  "tfcm.jei.ore_vein.spawn_in": "Spawn in:",
   "tfcm.jei.ore_vein.chance": "Share: %s%%",
   "tfcm.jei.ore_vein.indicator": "Indicator",
   "tfcm.jei.ore_vein.indicator.surface": "Surface: 1/%s, vein within %s blocks",

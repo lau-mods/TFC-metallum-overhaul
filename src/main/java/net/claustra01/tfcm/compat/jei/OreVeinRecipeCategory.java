@@ -56,8 +56,7 @@ final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, VeinDisplay vein, IFocusGroup focuses) {
         builder.addInputSlot(WorldgenLayout.LAST_X, WorldgenLayout.SECOND_Y)
-                .addItemStacks(vein.rocks()).setStandardSlotBackground()
-                .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable("tfcm.jei.ore_vein.rock")));
+                .addItemStacks(vein.rocks()).setStandardSlotBackground();
         for (int index = 0; index < Math.min(vein.ores().size(), WorldgenLayout.COLUMNS); index++) {
             VeinDisplay.Ore ore = vein.ores().get(index);
             builder.addOutputSlot(WorldgenLayout.column(index), WorldgenLayout.FIRST_Y)
@@ -88,6 +87,12 @@ final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
                 vein.minY(), vein.maxY(), vein.rarity());
 
         Font font = Minecraft.getInstance().font;
+        Component spawnIn = Component.translatable("tfcm.jei.ore_vein.spawn_in");
+        int labelRight = WorldgenLayout.LAST_X - 5;
+        int labelWidth = Math.min(font.width(spawnIn), labelRight - WorldgenLayout.column(1));
+        WorldgenLayout.text(graphics, spawnIn, labelRight - labelWidth,
+                WorldgenLayout.SECOND_Y + (16 - font.lineHeight) / 2, labelWidth);
+
         graphics.pose().pushPose();
         graphics.pose().scale(.5f, .5f, 1);
         for (int index = 0; index < Math.min(vein.ores().size(), WorldgenLayout.COLUMNS); index++) {
