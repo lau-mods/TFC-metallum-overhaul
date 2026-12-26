@@ -10,28 +10,6 @@
       ],
       "conditions": [
         {
-          "chance": 0.5,
-          "condition": "minecraft:random_chance"
-        }
-      ],
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "tfc:powder/native_copper"
-        }
-      ],
-      "name": "copper_powder_50_percent",
-      "rolls": 1
-    },
-    {
-      "neoforge:conditions": [
-        {
-          "type": "tfcm:ore_enabled",
-          "ore": "native_copper"
-        }
-      ],
-      "conditions": [
-        {
           "chance": 0.25,
           "condition": "minecraft:random_chance"
         }
@@ -39,10 +17,10 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfc:powder/native_copper"
+          "name": "tfc:ore/small_native_copper"
         }
       ],
-      "name": "copper_powder_25_percent",
+      "name": "small_native_copper_25_percent",
       "rolls": 1
     },
     {

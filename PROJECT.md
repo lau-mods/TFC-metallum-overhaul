@@ -593,7 +593,7 @@ JEIが導入されている場合は、Sluiceの入力・出力・確率をJEI�
 
 **Deposit**：Native Copper、Native Gold、Native Silver、Cassiteriteの4種について、下表21岩石のDepositを対象とする。TFCのLoot Tableをそのまま使用する。Small Ore（50%）、Sluice限定のSmall Ore（10%）、同岩種のLoose Rock（50%）、下表の第一素材（25%）、第二素材（5.33%）の順に抽選し、最初に成立した出力を採用する。
 
-**Gravel**：21種類のTFC Rock Gravelを対象とし、Native Copper Powderを50%・25%の独立抽選、同岩種のLoose Rockを50%、Flintを15%、Boneを10%で抽選する。Gold Nuggetの生成は行わない。
+**Gravel**：21種類のTFC Rock Gravelを対象とし、Small Native Copper 1個を25%で1回抽選、同岩種のLoose Rockを50%、Flintを15%、Boneを10%で抽選する。Gold Nuggetの生成は行わない。
 
 **岩種ごとのDeposit副産物**
 
@@ -644,7 +644,7 @@ Expected Result: 1回の処理で出力は最大1個。JEIではSmall Oreを55%�
 ##### AC-F016-002: Gravel
 Preconditions: TFCの21岩種のGravelがある。  
 Action: Pan・Sluiceで処理する。  
-Expected Result: Copper Powderが50%・25%、Loose Rock 50%、Flint 15%、Bone 10%で抽選され、Gold Nuggetを出さない。
+Expected Result: Small Native Copper 1個が25%、Loose Rock 50%、Flint 15%、Bone 10%で抽選され、Gold Nuggetを出さない。
 
 ##### AC-F016-003: SandとRock Powder
 Preconditions: 7色のSandとRock Powderがある。  

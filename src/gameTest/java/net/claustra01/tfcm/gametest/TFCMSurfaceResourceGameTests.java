@@ -89,12 +89,11 @@ public final class TFCMSurfaceResourceGameTests {
                 checkDeposit("tfc:rock/gravel/" + rock.id(), "tfcm:surface_resource/gravel/" + rock.id(), true);
                 JsonArray pools = resource(helper, "tfcm",
                         "loot_table/surface_resource/gravel/" + rock.id() + ".json");
-                require(pools.size() == 5, "Gravel must have five independent pools: " + rock.id());
-                checkPool(pools, 0, "tfc:powder/native_copper", 0.50f);
-                checkPool(pools, 1, "tfc:powder/native_copper", 0.25f);
-                checkPool(pools, 2, "tfc:rock/loose/" + rock.id(), 0.50f);
-                checkPool(pools, 3, "minecraft:flint", 0.15f);
-                checkPool(pools, 4, "minecraft:bone", 0.10f);
+                require(pools.size() == 4, "Gravel must have four independent pools: " + rock.id());
+                checkPool(pools, 0, "tfc:ore/small_native_copper", 0.25f);
+                checkPool(pools, 1, "tfc:rock/loose/" + rock.id(), 0.50f);
+                checkPool(pools, 2, "minecraft:flint", 0.15f);
+                checkPool(pools, 3, "minecraft:bone", 0.10f);
                 require(containsItem(pools, "minecraft:gold_nugget") == false, "Gravel produces a Gold Nugget");
             }
         });

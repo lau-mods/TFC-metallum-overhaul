@@ -72,8 +72,7 @@ public final class SurfaceResourceDataProvider implements DataProvider {
                             "gravel/" + rockId, "tfc:block/rock/gravel/" + rockId))));
             JsonObject gravel = loot();
             JsonArray gravelPools = gravel.getAsJsonArray("pools");
-            gravelPools.add(pool("copper_powder_50_percent", powder("native_copper"), 0.50f));
-            gravelPools.add(pool("copper_powder_25_percent", powder("native_copper"), 0.25f));
+            gravelPools.add(pool("small_native_copper_25_percent", "tfc:ore/small_native_copper", 0.25f));
             gravelPools.add(pool("loose_rock_50_percent", "tfc:rock/loose/" + rockId, 0.50f));
             gravelPools.add(pool("flint_15_percent", "minecraft:flint", 0.15f));
             gravelPools.add(pool("bone_10_percent", "minecraft:bone", 0.10f));
@@ -154,6 +153,7 @@ public final class SurfaceResourceDataProvider implements DataProvider {
     }
 
     private static String referencedOre(String item) {
+        if (item.equals("tfc:ore/small_native_copper")) return "native_copper";
         if (item.startsWith("tfc:powder/")) return item.substring("tfc:powder/".length());
         if (item.startsWith("tfcm:ore_processing/powder/")
                 || item.startsWith("tfcm:ore_processing/dirty_dust/")) {
@@ -208,10 +208,6 @@ public final class SurfaceResourceDataProvider implements DataProvider {
 
     private CompletableFuture<?> save(CachedOutput output, Path root, String location, JsonObject json) {
         return DataProvider.saveStable(output, json, root.resolve(location + ".json"));
-    }
-
-    private static String powder(String series) {
-        return "tfc:powder/" + series;
     }
 
     private static String dirtyDust(String series) {
