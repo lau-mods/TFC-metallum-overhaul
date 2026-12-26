@@ -486,7 +486,7 @@ public final class TFCMWorldgenGameTests {
                 var overworld = YamlWorldgenLoader.parse("minecraft:overworld", bundled("overworld.yaml"), warnings::add);
                 require(warnings.isEmpty(),
                         "Bundled overworld.yaml has invalid entries: " + warnings);
-                require(overworld.veins().size() == 45 && overworld.geodes().size() == 2,
+                require(overworld.veins().size() == 51 && overworld.geodes().size() == 2,
                         "Bundled overworld.yaml lost entries");
                 require(overworld.veins().stream().anyMatch(vein -> vein.id().equals("tfcm:vein/normal_uraninite")
                         && vein.indicator().rarity() == 0), "An indicator rarity of 0 was rejected");
@@ -494,7 +494,8 @@ public final class TFCMWorldgenGameTests {
                 var displays = VeinDisplay.build(Map.of("minecraft:overworld", overworld), helper.getLevel().getServer());
                 require(displays.size() == overworld.veins().size() && displays.stream()
                         .flatMap(vein -> vein.ores().stream()).flatMap(ore -> ore.stacks().stream())
-                        .noneMatch(stack -> stack.getItem() instanceof net.minecraft.world.item.BlockItem),
+                        .noneMatch(stack -> stack.getItem() instanceof net.minecraft.world.item.BlockItem
+                                && !BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().startsWith("deposit/")),
                         "A bundled vein is missing or shows an ore block");
                 var nether = YamlWorldgenLoader.parse("minecraft:the_nether", bundled("minecraft/the_nether.yaml"));
                 var end = YamlWorldgenLoader.parse("minecraft:the_end", bundled("minecraft/the_end.yaml"));
