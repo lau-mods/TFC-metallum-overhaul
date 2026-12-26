@@ -549,9 +549,6 @@ public final class EquipmentDataProvider implements DataProvider {
         JsonObject json = new JsonObject();
         JsonArray values = new JsonArray();
         String prefix = unfired ? "tfcm:ceramic/unfired_" : "tfcm:ceramic/";
-        for (AreaToolType type : AreaToolType.values()) {
-            values.add(prefix + type.id() + "_head_mold");
-        }
         values.add(prefix + "prospector_drill_head_mold");
         json.add("values", values);
         json.addProperty("replace", false);

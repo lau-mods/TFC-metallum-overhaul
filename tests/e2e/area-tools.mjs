@@ -31,14 +31,13 @@ await scenario(async ({ clients }) => {
   command(client, 'kill @e[type=minecraft:item_frame]');
   for (let index = 0; index < tools.length; index++) {
     const x = -3 + index * 3;
-    command(client, `summon minecraft:item_frame ${x} 5 1.49 {Facing:2b,Fixed:1b,Item:{id:"tfcm:ceramic/unfired_${tools[index]}_head_mold",count:1}}`);
-    command(client, `summon minecraft:item_frame ${x + 1} 5 1.49 {Facing:2b,Fixed:1b,Item:{id:"tfcm:ceramic/${tools[index]}_head_mold",count:1}}`);
-    command(client, `summon minecraft:item_frame ${x} 3 1.49 {Facing:2b,Fixed:1b,Item:{id:"tfcm:metal/${tools[index]}_head/copper",count:1}}`);
-    command(client, `summon minecraft:item_frame ${x + 1} 3 1.49 {Facing:2b,Fixed:1b,Item:{id:"tfcm:metal/${tools[index]}/copper",count:1}}`);
+    command(client, `summon minecraft:item_frame ${x} 5 1.49 {Facing:2b,Fixed:1b,Item:{id:"tfcm:hardened_stick",count:1}}`);
+    command(client, `summon minecraft:item_frame ${x + 1} 5 1.49 {Facing:2b,Fixed:1b,Item:{id:"tfcm:metal/${tools[index]}_head/copper",count:1}}`);
+    command(client, `summon minecraft:item_frame ${x} 3 1.49 {Facing:2b,Fixed:1b,Item:{id:"tfcm:metal/${tools[index]}/copper",count:1}}`);
   }
   await new Promise(resolve => setTimeout(resolve, 3000));
   const status = mct(client, 'status', 'health');
   if (status.health <= 0) throw new Error('Player died before the area tool screenshots');
-  screenshot(client, 'AC-F021-001', 'unfired-fired-molds-heads-and-tools');
-  screenshot(client, 'AC-F021-003', 'quarry-hammer-mold-head-and-tool');
+  screenshot(client, 'AC-F021-001', 'hardened-sticks-heads-and-tools');
+  screenshot(client, 'AC-F021-003', 'quarry-hammer-head-and-tool');
 });

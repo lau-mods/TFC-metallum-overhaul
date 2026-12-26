@@ -51,10 +51,6 @@ public final class TFCMItems {
             new EnumMap<>(EquipmentMetal.class);
     public static final Map<EquipmentMetal, Map<AreaToolType, DeferredItem<Item>>> AREA_TOOL_HEADS =
             new EnumMap<>(EquipmentMetal.class);
-    public static final Map<AreaToolType, DeferredItem<Item>> UNFIRED_AREA_TOOL_MOLDS =
-            new EnumMap<>(AreaToolType.class);
-    public static final Map<AreaToolType, DeferredItem<MoldItem>> AREA_TOOL_MOLDS =
-            new EnumMap<>(AreaToolType.class);
     public static final Map<EquipmentMetal, DeferredItem<ProspectorDrillItem>> PROSPECTOR_DRILLS =
             new EnumMap<>(EquipmentMetal.class);
     public static final Map<EquipmentMetal, DeferredItem<Item>> PROSPECTOR_DRILL_HEADS =
@@ -88,11 +84,6 @@ public final class TFCMItems {
             ITEMS.registerSimpleItem("metal/ingot/high_carbon_tungsten_steel");
         TagKey<Fluid> moldFluids = TagKey.create(Registries.FLUID,
                 ResourceLocation.fromNamespaceAndPath("tfc", "usable_in_tool_head_mold"));
-        for (AreaToolType type : AreaToolType.values()) {
-            UNFIRED_AREA_TOOL_MOLDS.put(type, ITEMS.registerSimpleItem("ceramic/unfired_" + type.id() + "_head_mold"));
-            AREA_TOOL_MOLDS.put(type, ITEMS.register("ceramic/" + type.id() + "_head_mold",
-                    () -> new MoldItem(type::headAmount, moldFluids, new Item.Properties())));
-        }
         UNFIRED_PROSPECTOR_DRILL_HEAD_MOLD = ITEMS.registerSimpleItem("ceramic/unfired_prospector_drill_head_mold");
         PROSPECTOR_DRILL_HEAD_MOLD = ITEMS.register("ceramic/prospector_drill_head_mold",
                 () -> new MoldItem(() -> ProspectorDrillItem.METAL_AMOUNT, moldFluids, new Item.Properties()));

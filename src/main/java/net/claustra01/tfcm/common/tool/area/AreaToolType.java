@@ -36,8 +36,8 @@ public enum AreaToolType {
         return this == QUARRY_HAMMER ? 800 : 200;
     }
 
-    /** Metal in the finished tool: the Head and 50 mB of assembly parts. */
+    /** Metal in the finished tool: matches the Head now that the handle is a wooden Hardened Stick. */
     public int toolAmount() {
-        return headAmount() + 50;
+        return headAmount();
     }
 }

@@ -430,19 +430,19 @@
       "acId": "AC-F021-001",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAreaToolGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "moldsforgecastandassemblealltools"
+      "name": "headsforgeandassemblewithhardenedstick"
     },
     {
       "acId": "AC-F021-002",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAreaToolGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "moldsforgecastandassemblealltools"
+      "name": "headsforgeandassemblewithhardenedstick"
     },
     {
       "acId": "AC-F021-003",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAreaToolGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "moldsforgecastandassemblealltools"
+      "name": "headsforgeandassemblewithhardenedstick"
     },
     {
       "acId": "AC-F023-001",
@@ -718,7 +718,7 @@
       "acId": "AC-F029-003",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMAreaToolGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "moldsforgecastandassemblealltools"
+      "name": "headsforgeandassemblewithhardenedstick"
     },
     {
       "acId": "AC-F029-003",

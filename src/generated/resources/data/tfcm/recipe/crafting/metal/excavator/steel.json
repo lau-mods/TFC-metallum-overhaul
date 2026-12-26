@@ -6,7 +6,7 @@
       "tag": "c:glue"
     },
     "H": {
-      "tag": "c:rods/steel"
+      "item": "tfcm:hardened_stick"
     },
     "L": {
       "tag": "c:leather/strip"

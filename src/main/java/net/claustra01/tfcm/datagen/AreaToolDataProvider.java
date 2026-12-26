@@ -25,17 +25,11 @@ public final class AreaToolDataProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput output) {
         List<CompletableFuture<?>> files = new ArrayList<>();
         for (AreaToolType type : AreaToolType.values()) {
-            files.add(save(output, data, "tfcm/recipe/knapping/ceramic/unfired_" + type.id() + "_head_mold",
-                    knapping(type)));
-            files.add(save(output, data, "tfcm/recipe/heating/ceramic/" + type.id() + "_head_mold",
-                    moldHeating(type)));
             for (EquipmentMetal metal : EquipmentMetal.values()) {
                 if (type == AreaToolType.QUARRY_HAMMER) files.add(save(output, data,
                         "tfcm/recipe/welding/metal/" + type.id() + "_head/" + metal.id(), quarryHeadWelding(metal)));
                 else files.add(save(output, data, "tfcm/recipe/anvil/metal/" + type.id() + "_head/" + metal.id(),
                         anvil(metal, type)));
-                if (metal.isCastable()) files.add(save(output, data,
-                        "tfcm/recipe/casting/" + metal.id() + "_" + type.id() + "_head", casting(metal, type)));
                 files.add(save(output, data, "tfcm/recipe/crafting/metal/" + type.id() + "/" + metal.id(),
                         assembly(metal, type)));
                 files.add(save(output, data, "tfcm/recipe/heating/metal/" + type.id() + "_head/" + metal.id(),
@@ -52,7 +46,6 @@ public final class AreaToolDataProvider implements DataProvider {
                         itemSize(metal, type, true)));
             }
         }
-        files.add(save(output, data, "tfcm/tfc/item_size/area_tool_molds", moldSize()));
         files.add(save(output, data, "c/tags/item/tools/mining_hammer", toolTag(AreaToolType.MINING_HAMMER)));
         files.add(save(output, data, "c/tags/item/tools/quarry_hammer", toolTag(AreaToolType.QUARRY_HAMMER)));
         files.add(save(output, data, "c/tags/item/tools/excavator", toolTag(AreaToolType.EXCAVATOR)));
@@ -103,32 +96,6 @@ public final class AreaToolDataProvider implements DataProvider {
         return "tfcm:metal/" + type.id() + (head ? "_head/" : "/") + metal.id();
     }
 
-    private static JsonObject knapping(AreaToolType type) {
-        JsonObject json = new JsonObject();
-        json.addProperty("type", "tfc:knapping");
-        json.addProperty("knapping_type", "tfc:clay");
-        JsonArray pattern = new JsonArray();
-        List<String> rows = switch (type) {
-            case MINING_HAMMER -> List.of("  ###", "    #", "#   #", "#    ", "###  ");
-            case QUARRY_HAMMER -> List.of("   ##", "   ##", "     ", "##   ", "##   ");
-            case EXCAVATOR -> List.of("#####", "#   #", "#   #", "#   #", "#   #");
-        };
-        rows.forEach(pattern::add);
-        json.add("pattern", pattern);
-        json.addProperty("default_on", true);
-        json.add("result", result("tfcm:ceramic/unfired_" + type.id() + "_head_mold"));
-        return json;
-    }
-
-    private static JsonObject moldHeating(AreaToolType type) {
-        JsonObject json = new JsonObject();
-        json.addProperty("type", "tfc:heating");
-        json.add("ingredient", item("tfcm:ceramic/unfired_" + type.id() + "_head_mold"));
-        json.add("result_item", result("tfcm:ceramic/" + type.id() + "_head_mold"));
-        json.addProperty("temperature", 1399);
-        return json;
-    }
-
     private static JsonObject anvil(EquipmentMetal metal, AreaToolType type) {
         JsonObject json = conditioned(metal);
         json.addProperty("type", "tfc:anvil");
@@ -161,19 +128,7 @@ public final class AreaToolDataProvider implements DataProvider {
         return json;
     }
 
-    private static JsonObject casting(EquipmentMetal metal, AreaToolType type) {
-        JsonObject json = conditioned(metal);
-        json.addProperty("type", "tfc:casting");
-        JsonObject fluid = new JsonObject();
-        fluid.addProperty("amount", type.headAmount());
-        fluid.addProperty("fluid", metal.namespace() + ":metal/" + metal.id());
-        json.add("fluid", fluid);
-        json.add("mold", item("tfcm:ceramic/" + type.id() + "_head_mold"));
-        json.add("result", result(id(metal, type, true)));
-        return json;
-    }
-
-    // TFC Metal Tools style assembly from TFC Mining Hammer: tier 1-2 metals use rivet, rod and glue,
+    // TFC Metal Tools style assembly from TFC Mining Hammer: tier 1-2 metals use rivet, hardened stick and glue,
     // higher tiers add rings and leather (string for hammers, strip for the Excavator)
     private static JsonObject assembly(EquipmentMetal metal, AreaToolType type) {
         JsonObject json = conditioned(metal);
@@ -193,7 +148,7 @@ public final class AreaToolDataProvider implements DataProvider {
         key.add("N", tag("c:rivets/" + metal.id()));
         key.add("X", item(id(metal, type, true)));
         key.add("G", tag("c:glue"));
-        key.add("H", tag("c:rods/" + metal.id()));
+        key.add("H", item("tfcm:hardened_stick"));
         if (!simple) {
             key.add("R", tag("c:rings/" + metal.id()));
             key.add("L", tag(type == AreaToolType.EXCAVATOR ? "c:leather/strip" : "c:leather/string"));
@@ -234,19 +189,6 @@ public final class AreaToolDataProvider implements DataProvider {
         json.add("ingredient", item(id(metal, type, head)));
         json.addProperty("size", head ? "large" : "very_large");
         json.addProperty("weight", head ? "medium" : "very_heavy");
-        return json;
-    }
-
-    private static JsonObject moldSize() {
-        JsonObject json = new JsonObject();
-        JsonArray ingredients = new JsonArray();
-        for (AreaToolType type : AreaToolType.values()) {
-            ingredients.add(item("tfcm:ceramic/unfired_" + type.id() + "_head_mold"));
-            ingredients.add(item("tfcm:ceramic/" + type.id() + "_head_mold"));
-        }
-        json.add("ingredient", ingredients);
-        json.addProperty("size", "small");
-        json.addProperty("weight", "light");
         return json;
     }
 

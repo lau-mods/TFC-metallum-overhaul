@@ -102,13 +102,10 @@ public final class TFCM {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        var molds = new java.util.ArrayList<ItemLike>();
-        TFCMItems.AREA_TOOL_MOLDS.values().stream().map(Supplier::get).forEach(molds::add);
-        molds.add(TFCMItems.PROSPECTOR_DRILL_HEAD_MOLD.get());
-        ItemLike[] moldArray = molds.toArray(ItemLike[]::new);
-        event.registerItem(ItemCapabilities.MOLD, ItemCapabilities::forMold, moldArray);
-        event.registerItem(ItemCapabilities.HEAT, ItemCapabilities::forMold, moldArray);
-        event.registerItem(ItemCapabilities.FLUID, ItemCapabilities::forMold, moldArray);
+        ItemLike mold = TFCMItems.PROSPECTOR_DRILL_HEAD_MOLD.get();
+        event.registerItem(ItemCapabilities.MOLD, ItemCapabilities::forMold, mold);
+        event.registerItem(ItemCapabilities.HEAT, ItemCapabilities::forMold, mold);
+        event.registerItem(ItemCapabilities.FLUID, ItemCapabilities::forMold, mold);
     }
 
     private static void addReloadListeners(AddReloadListenerEvent event) {

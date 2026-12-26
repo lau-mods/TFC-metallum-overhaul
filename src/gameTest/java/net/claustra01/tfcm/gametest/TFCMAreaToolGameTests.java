@@ -15,15 +15,11 @@ import net.claustra01.tfcm.common.tool.area.AreaToolType;
 import net.claustra01.tfcm.registry.TFCMItems;
 import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.dries007.tfc.common.component.size.ItemSizeManager;
-import net.dries007.tfc.common.recipes.KnappingRecipe;
-import net.dries007.tfc.common.recipes.CastingRecipe;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
-import net.dries007.tfc.common.component.mold.IMold;
+import net.dries007.tfc.common.recipes.SealedBarrelRecipe;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
-import net.dries007.tfc.util.data.KnappingPattern;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -347,72 +343,76 @@ public final class TFCMAreaToolGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void moldsForgeCastAndAssembleAllTools(GameTestHelper helper) {
+    public static void headsForgeAndAssembleWithHardenedStick(GameTestHelper helper) {
         helper.succeedIf(() -> {
+            ItemStack hardenedStick = stack("tfcm:hardened_stick");
+            require(ItemSizeManager.getDefinition(hardenedStick) != null,
+                    "Hardened Stick is missing TFC size data");
+            var manager = helper.getLevel().getServer().getRecipeManager();
+            SealedBarrelRecipe barrel = (SealedBarrelRecipe) manager.byKey(
+                    ResourceLocation.fromNamespaceAndPath(TFCM.MOD_ID, "barrel/hardened_stick")).orElseThrow().value();
+            require(barrel.getDuration() == 1200 && barrel.getInputItem().count() == 1
+                    && barrel.getInputItem().ingredient().test(stack("minecraft:stick"))
+                    && barrel.getInputFluid().amount() == 100
+                    && barrel.getInputFluid().test(new FluidStack(BuiltInRegistries.FLUID.get(
+                            ResourceLocation.parse("tfc:canola_oil")), 100))
+                    && barrel.getInputFluid().test(new FluidStack(BuiltInRegistries.FLUID.get(
+                            ResourceLocation.parse("tfc:olive_oil")), 100))
+                    && barrel.getInputFluid().test(new FluidStack(BuiltInRegistries.FLUID.get(
+                            ResourceLocation.parse("firmalife:soybean_oil")), 100))
+                    && barrel.getResultItem(helper.getLevel().registryAccess()).is(hardenedStick.getItem()),
+                    "Hardened Stick barrel recipe is missing or uses the wrong inputs");
             for (AreaToolType type : AreaToolType.values()) {
-                require(TFCMItems.UNFIRED_AREA_TOOL_MOLDS.get(type).isBound()
-                        && TFCMItems.AREA_TOOL_MOLDS.get(type).isBound(), "Area tool mold is not registered");
-                require(recipeExists(helper, "knapping/ceramic/unfired_" + type.id() + "_head_mold")
-                        && recipeExists(helper, "heating/ceramic/" + type.id() + "_head_mold"),
-                        "Area tool mold cannot be knapped and fired");
-                KnappingRecipe knapping = (KnappingRecipe) helper.getLevel().getServer().getRecipeManager().byKey(
-                        ResourceLocation.fromNamespaceAndPath(TFCM.MOD_ID,
-                                "knapping/ceramic/unfired_" + type.id() + "_head_mold")).orElseThrow().value();
-                require(knapping.getPattern().matches(knappingPattern(type))
-                        && knapping.assemble().is(TFCMItems.UNFIRED_AREA_TOOL_MOLDS.get(type).get()),
-                        "Area tool mold knapping pattern does not match its own result");
-                for (AreaToolType other : AreaToolType.values()) {
-                    if (other != type) require(!knapping.getPattern().matches(knappingPattern(other)),
-                            "Two molds share a knapping recipe");
-                }
+                String mold = type.id() + "_head_mold";
+                require(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(TFCM.MOD_ID,
+                        "ceramic/unfired_" + mold)) && !BuiltInRegistries.ITEM.containsKey(
+                        ResourceLocation.fromNamespaceAndPath(TFCM.MOD_ID, "ceramic/" + mold)),
+                        "Area tool mold is still registered");
+                require(!recipeExists(helper, "knapping/ceramic/unfired_" + mold)
+                        && !recipeExists(helper, "heating/ceramic/" + mold),
+                        "Area tool mold recipe is still present");
                 for (EquipmentMetal metal : EquipmentMetal.values()) {
-                    boolean castingMatchesTfc = recipeExists(helper,
-                            "casting/" + metal.id() + "_" + type.id() + "_head") == metal.isCastable();
+                    require(!recipeExists(helper, "casting/" + metal.id() + "_" + type.id() + "_head"),
+                            "Area tool head casting recipe is still present");
                     require(recipeExists(helper, (type == AreaToolType.QUARRY_HAMMER ? "welding" : "anvil")
                             + "/metal/" + type.id() + "_head/" + metal.id())
-                            && castingMatchesTfc && recipeExists(helper,
-                                    "crafting/metal/" + type.id() + "/" + metal.id()),
+                            && recipeExists(helper, "crafting/metal/" + type.id() + "/" + metal.id()),
                             "Area tool head processing or assembly is missing");
                     ItemStack finished = tool(metal, type);
-                    ItemStack head = TFCMItems.AREA_TOOL_HEADS.get(metal).get(type).toStack();
-                    var manager = helper.getLevel().getServer().getRecipeManager();
+                    ItemStack head = stack("tfcm:metal/" + type.id() + "_head/" + metal.id());
                     CraftingRecipe assembly = (CraftingRecipe) manager.byKey(ResourceLocation.parse(
                             "tfcm:crafting/metal/" + type.id() + "/" + metal.id())).orElseThrow().value();
                     ItemStack rod = stack(metal.namespace() + ":metal/rod/" + metal.id());
                     ItemStack rivet = stack("tfcm:metal/rivet/" + metal.id());
                     ItemStack glue = stack("tfc:glue");
                     CraftingInput input;
+                    CraftingInput rodInput;
                     if (metal.tierLevel() <= 2) {
                         input = CraftingInput.of(3, 2, List.of(ItemStack.EMPTY, rivet, head,
+                                ItemStack.EMPTY, hardenedStick, glue));
+                        rodInput = CraftingInput.of(3, 2, List.of(ItemStack.EMPTY, rivet, head,
                                 ItemStack.EMPTY, rod, glue));
                     } else {
                         ItemStack ring = stack("tfcm:metal/ring/" + metal.id());
                         ItemStack leather = stack(type == AreaToolType.EXCAVATOR
                                 ? "tfcm:leather_strip" : "tfcm:leather_string");
                         input = CraftingInput.of(3, 3, List.of(ItemStack.EMPTY, rivet, head,
+                                glue, hardenedStick, ring, ring, leather, ItemStack.EMPTY));
+                        rodInput = CraftingInput.of(3, 3, List.of(ItemStack.EMPTY, rivet, head,
                                 glue, rod, ring, ring, leather, ItemStack.EMPTY));
                     }
                     require(assembly.matches(input, helper.getLevel())
                             && assembly.assemble(input, helper.getLevel().registryAccess()).is(finished.getItem()),
-                            "Head and metal tool parts do not assemble " + type.id() + " " + metal.id());
+                            "Head and Hardened Stick do not assemble " + type.id() + " " + metal.id());
+                    require(!assembly.matches(rodInput, helper.getLevel()),
+                            "Area tool assembly still accepts a metal rod for " + type.id() + " " + metal.id());
                     HeatingRecipe headHeating = (HeatingRecipe) manager.byKey(ResourceLocation.parse(
                             "tfcm:heating/metal/" + type.id() + "_head/" + metal.id())).orElseThrow().value();
                     HeatingRecipe toolHeating = (HeatingRecipe) manager.byKey(ResourceLocation.parse(
                             "tfcm:heating/metal/" + type.id() + "/" + metal.id())).orElseThrow().value();
                     require(headHeating.assembleFluid(head).getAmount() == (type == AreaToolType.QUARRY_HAMMER ? 800 : 200)
-                            && toolHeating.assembleFluid(finished).getAmount() == (type == AreaToolType.QUARRY_HAMMER ? 850 : 250),
+                            && toolHeating.assembleFluid(finished).getAmount() == (type == AreaToolType.QUARRY_HAMMER ? 800 : 200),
                             "Area tool metal amounts");
-                    if (metal.isCastable()) {
-                        ItemStack moldStack = TFCMItems.AREA_TOOL_MOLDS.get(type).toStack();
-                        IMold mold = IMold.get(moldStack);
-                        require(mold != null && mold.fill(new FluidStack(BuiltInRegistries.FLUID.get(ResourceLocation.parse(
-                                metal.namespace() + ":metal/" + metal.id())), type.headAmount()), FluidAction.EXECUTE) == type.headAmount(),
-                                "Head mold must hold the metal of its Head");
-                        HeatCapability.setTemperature(moldStack, 0);
-                        CastingRecipe casting = (CastingRecipe) manager.byKey(ResourceLocation.parse(
-                                "tfcm:casting/" + metal.id() + "_" + type.id() + "_head")).orElseThrow().value();
-                        require(casting.matches(mold) && casting.assemble(mold).is(head.getItem()), "Head casting route");
-                    }
                     require(HeatCapability.getDefinition(finished) != null && HeatCapability.getDefinition(head) != null,
                             "Area tool or head is missing TFC heat data");
                     require(ItemSizeManager.getDefinition(finished) != null
@@ -477,14 +477,6 @@ public final class TFCMAreaToolGameTests {
         Vec3 position = Vec3.atCenterOf(origin.relative(face, 3));
         player.setPos(position.x, position.y - player.getEyeHeight(), position.z);
         player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(origin));
-    }
-
-    private static KnappingPattern knappingPattern(AreaToolType type) {
-        return switch (type) {
-            case MINING_HAMMER -> KnappingPattern.from(true, "  ###", "    #", "#   #", "#    ", "###  ");
-            case QUARRY_HAMMER -> KnappingPattern.from(true, "   ##", "   ##", "     ", "##   ", "##   ");
-            case EXCAVATOR -> KnappingPattern.from(true, "#####", "#   #", "#   #", "#   #", "#   #");
-        };
     }
 
     private static void require(boolean value, String message) {

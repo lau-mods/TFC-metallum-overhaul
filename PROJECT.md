@@ -704,7 +704,7 @@ Quarry HammerをMining Hammerと独立した工具として登録し、Pickaxe�
 
 `u` は面内の左右、`v` は面内の上下または前後を表す。プレイヤーの向きと命中面の法線からローカル座標をワールド座標へ写す。方向反転によって「上3・下1」が逆になってはならない。
 
-Quarry Hammerには専用のHeadとHead Moldを登録する。HeadはMining Hammer HeadとHeavy Sheetを金属tierでWeldingして作る。金属量はHead 800 mB、完成工具850 mBとする。工具組立レシピはMining Hammerと同一の規則・数量を使用し、完成品だけQuarry Hammerへ置き換える。独自の耐久・攻撃力・採掘tierは設けない。
+Quarry Hammerには専用のHeadを登録する。HeadはMining Hammer HeadとHeavy Sheetを金属tierでWeldingして作る。金属量はHead・完成工具とも800 mBとする。工具組立レシピはMining Hammerと同一の規則・数量を使用し、完成品だけQuarry Hammerへ置き換える。独自の耐久・攻撃力・採掘tierは設けない。
 
 #### Acceptance Criteria
 ##### AC-F018-001: 垂直5×5
@@ -777,28 +777,28 @@ Preconditions: Layers付きブロックと追加採掘対象がある。
 Action: 範囲採掘する。  
 Expected Result: Layersは1層ずつ減り、追加破壊の連鎖で範囲が増殖しない。
 
-### F-021: 採掘工具Head・鋳型・組立
+### F-021: 採掘工具Head・組立
 #### Description
 
-Mining HammerおよびExcavatorに対応する完成工具、Tool Head、未焼成・焼成済みの陶製Head Moldを用意する。MoldはTFCのKnapping、Heating、Castingに統合する。Headは対象金属のTFC加工・工具組立に使用し、tool heat、size、rack、tool tagを定義する。
+Mining HammerおよびExcavatorに対応する完成工具とTool Headを用意する。Headは対象金属の金床鍛造で作り、工具組立とTFCのtool heat、size、rack、tool tagに使用する。Mining Hammer・Quarry Hammer・Excavator用のMoldと鋳造レシピは登録しない。
 
-Quarry Hammerにも専用のTool Headと未焼成・焼成済みHead Moldを登録する。Knapping、Moldの焼成、工具組立はMining Hammerと同じ材料数量・加工規則を適用し、Head加工とCastingはF-018に従う。Moldの容量は800 mBとする。
+Quarry Hammerにも専用のTool Headを登録する。工具組立およびHead加工はF-018に従う。完成工具の組立には、金属のRodの代わりにTFC BarrelでvanillaのStickを油とともに封入して作るHardened Stick `tfcm:hardened_stick` を使用する。
 
 #### Acceptance Criteria
-##### AC-F021-001: Mining Hammer・Excavatorの鋳型
-Preconditions: Knapping素材、未焼成鋳型、焼成設備、対象金属がある。  
-Action: Moldを作成・焼成・鋳造する。  
-Expected Result: Head MoldとTool HeadがTFC方式で作成され、工具組立に使用される。
+##### AC-F021-001: 工具Headの鍛造
+Preconditions: 対象金属の加工素材と金床または溶接設備がある。
+Action: Mining Hammer・Quarry Hammer・ExcavatorのHeadを製造する。
+Expected Result: 各Headが金床鍛造またはWeldingで作られ、Moldや鋳造レシピなしで工具組立に使用される。
 
 ##### AC-F021-002: 工具としての属性
-Preconditions: 完成したMining Hammer、Quarry Hammer、Excavatorを取得した。  
-Action: サイズ、熱、工具ラック、damage category、修理材料を確認する。  
+Preconditions: 完成したMining Hammer、Quarry Hammer、Excavatorを取得した。
+Action: サイズ、熱、工具ラック、damage category、修理材料を確認する。
 Expected Result: 対象金属に適合するTFC属性を持ち、未登録の中間素材を要求しない。
 
 ##### AC-F021-003: Quarry Hammerの製作
-Preconditions: Mining HammerのHead・Mold・組立に必要な素材と加工設備がある。  
-Action: F-018の加工規則でQuarry HammerのHeadを製造し、Moldを作成して、完成工具を組み立てる。  
-Expected Result: Quarry Hammerが製作でき、Mining Hammerとの性能の違いはF-018の採掘範囲だけである。Headは800 mB、完成工具は850 mBへ溶融する。
+Preconditions: Mining HammerのHead・組立に必要な素材と加工設備がある。
+Action: F-018の加工規則でQuarry HammerのHeadを製造し、完成工具を組み立てる。
+Expected Result: Quarry Hammerが製作でき、Mining Hammerとの性能の違いはF-018の採掘範囲だけである。Head・完成工具とも800 mBへ溶融する。
 
 ### F-022: Gem・Quartz・Fluorite
 #### Description
@@ -807,7 +807,7 @@ Raw Quartz `tfcm:ore/quartz`、Cut Quartz `tfcm:gem/cut_quartz`、Certus Quartz 
 
 #### Acceptance Criteria
 ##### AC-F022-001: Gemの登録と研磨
-Preconditions: Raw QuartzとTFCのGem加工設備・材料がある。  
+Preconditions: Raw QuartzとTFCのGem加工設備・材料がある。
 Action: Quartzを加工する。  
 Expected Result: Cut Quartzを入手でき、他の必須Modを増やさない。Certus QuartzとRose Quartzも別アイテムとして登録され、Raw Rose QuartzからRose Quartz gemを作れる。
 

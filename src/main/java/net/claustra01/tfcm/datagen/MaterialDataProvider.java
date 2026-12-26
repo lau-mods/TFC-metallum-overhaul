@@ -45,6 +45,8 @@ public final class MaterialDataProvider implements DataProvider {
         files.add(save(output, assets, "tfcm/models/item/plant_block", blockItemModel()));
         files.add(save(output, assets, "tfcm/blockstates/plant_block", blockState()));
         files.add(save(output, data, "tfcm/loot_table/blocks/plant_block", plantBlockLoot()));
+        files.add(save(output, data, "tfcm/recipe/barrel/hardened_stick", hardenedStickRecipe()));
+        files.add(save(output, data, "c/tags/fluid/plantoil", plantOilTag()));
 
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
@@ -69,6 +71,34 @@ public final class MaterialDataProvider implements DataProvider {
         json.add("ingredient", ingredient);
         json.addProperty("size", size);
         json.addProperty("weight", weight);
+        return json;
+    }
+
+    private static JsonObject hardenedStickRecipe() {
+        JsonObject json = new JsonObject();
+        json.addProperty("type", "tfc:barrel_sealed");
+        json.addProperty("duration", 1200);
+        JsonObject fluid = new JsonObject();
+        fluid.addProperty("amount", 100);
+        fluid.addProperty("tag", "c:plantoil");
+        json.add("input_fluid", fluid);
+        JsonObject input = new JsonObject();
+        input.addProperty("count", 1);
+        input.addProperty("item", "minecraft:stick");
+        json.add("input_item", input);
+        JsonObject output = new JsonObject();
+        output.addProperty("count", 1);
+        output.addProperty("id", "tfcm:hardened_stick");
+        json.add("output_item", output);
+        return json;
+    }
+
+    private static JsonObject plantOilTag() {
+        JsonObject json = new JsonObject();
+        json.addProperty("replace", false);
+        JsonArray values = new JsonArray();
+        values.add("#firmalife:oils");
+        json.add("values", values);
         return json;
     }
 
