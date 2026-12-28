@@ -1,0 +1,15 @@
+{
+  "type": "tfc:quern",
+  "ingredient": [
+    {
+      "item": "tfc:gem/opal"
+    },
+    {
+      "item": "tfc:ore/opal"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "tfc:powder/opal"
+  }
+}

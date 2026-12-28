@@ -1,8 +1,11 @@
 package net.claustra01.tfcm.gametest;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.HashSet;
@@ -58,6 +61,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.fml.ModList;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -497,9 +501,19 @@ public final class TFCMAssetIntegrityGameTests {
                         .getAsJsonObject("textures").get("layer0").getAsString()
                         .equals("tfcm:item/ore/small_" + ore.id()), "Small ore item model " + ore.id());
             }
-            require(!opaquePixels(items + "metal/dust/invar.png").equals(opaquePixels(items + "ore_processing/powder/galena.png"))
+            Set<Integer> powderOutline = opaquePixels(items + "ore_processing/powder/galena.png");
+            require(!opaquePixels(items + "metal/dust/invar.png").equals(powderOutline)
                     && !opaquePixels(items + "metal/dust/invar.png").equals(opaquePixels(items + "ore_processing/powder/chromite.png")),
                     "Metal Dust shares an outline with Ore Powder");
+            for (String gem : new String[] {"quartz", "rose_quartz", "fluorite", "certus_quartz"}) {
+                require(opaquePixels(items + "powder/" + gem + ".png").equals(powderOutline),
+                        "Gem powder does not use TFC powder outline: tfcm:" + gem);
+            }
+            for (String gem : new String[] {"amethyst", "diamond", "emerald", "lapis_lazuli", "opal", "pyrite",
+                    "ruby", "sapphire", "topaz"}) {
+                require(tfcmOpaquePixels("assets/tfc/textures/item/powder/" + gem + ".png").equals(powderOutline),
+                        "Gem powder override does not use TFC powder outline: tfc:" + gem);
+            }
             for (String model : new String[] {"pan/empty", "pan/gravel/andesite_full", "pan/gravel/andesite_half",
                     "pan/sand/black_full", "pan/rocky_chunks/galena_full", "pan/dirty_dust/galena_half"}) {
                 checkModel(ResourceLocation.fromNamespaceAndPath("tfcm", "item/" + model));
@@ -598,14 +612,28 @@ public final class TFCMAssetIntegrityGameTests {
     private static Set<Integer> opaquePixels(String path) {
         try (var stream = TFCMAssetIntegrityGameTests.class.getClassLoader().getResourceAsStream(path)) {
             require(stream != null, "Sprite " + path);
-            var image = ImageIO.read(stream);
-            Set<Integer> pixels = new HashSet<>();
-            for (int y = 0; y < image.getWidth(); y++) for (int x = 0; x < image.getWidth(); x++)
-                if (image.getRGB(x, y) >>> 24 != 0) pixels.add(y * image.getWidth() + x);
-            return pixels;
+            return opaquePixels(stream);
         } catch (IOException exception) {
             throw new GameTestAssertException("Cannot read " + path);
         }
+    }
+
+    private static Set<Integer> tfcmOpaquePixels(String path) {
+        Path packed = ModList.get().getModFileById(TFCM.MOD_ID).getFile().findResource(path.split("/"));
+        require(Files.isRegularFile(packed), "TFCM resource " + path);
+        try (var stream = Files.newInputStream(packed)) {
+            return opaquePixels(stream);
+        } catch (IOException exception) {
+            throw new GameTestAssertException("Cannot read " + path);
+        }
+    }
+
+    private static Set<Integer> opaquePixels(InputStream stream) throws IOException {
+        var image = ImageIO.read(stream);
+        Set<Integer> pixels = new HashSet<>();
+        for (int y = 0; y < image.getWidth(); y++) for (int x = 0; x < image.getWidth(); x++)
+            if (image.getRGB(x, y) >>> 24 != 0) pixels.add(y * image.getWidth() + x);
+        return pixels;
     }
 
     private static void requireDifferent(String first, String second) {

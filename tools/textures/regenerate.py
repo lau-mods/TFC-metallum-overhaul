@@ -408,6 +408,9 @@ def build_recipes(image):
                 overlay=image(project(processing/'rocky_chunks/rock_overlay.png'))
                 options['fixed']=[i for i,p in enumerate(pixels(overlay)) if p[3]]
         add(path,shape,colors,**options)
+    for swatch in sorted((REFERENCE/'gem_powder').glob('*/*.png')):
+        target = ASSETS/swatch.parent.name/'textures/item/powder'/swatch.name
+        add(target, ref('tfc/powder/graphite.png'), ref(str(swatch.relative_to(REFERENCE))))
     return recipes,ores,used
 
 
@@ -447,7 +450,7 @@ def main():
                 records.append([relative,index,'animated source palette',len(colors),len(palette(frame)),0])
         else:
             source = image(r['palette'])
-            if r['palette'].startswith(('immersivegeology/', 'ad_astra/')):
+            if r['palette'].startswith(('immersivegeology/', 'ad_astra/', 'gem_powder/')):
                 assert source.height == 1, relative
             else:
                 assert source.height == source.width, relative
@@ -498,7 +501,7 @@ def main():
         current = load(ASSETS/relative) if (ASSETS/relative).exists() else None
         if current is None or current.size != result.size or current.tobytes() != result.tobytes():
             differences.append(relative)
-    roots = ['tfcm/textures/item/metal','tfcm/textures/block/metal','tfc/textures/block/metal/smooth',
+    roots = ['tfc/textures/item/powder','tfcm/textures/item/powder','tfcm/textures/item/metal','tfcm/textures/block/metal','tfc/textures/block/metal/smooth',
              'tfcm/textures/models/armor','tfcm/textures/entity/projectiles','tfcm/textures/item/ore_processing',
              'tfcm/textures/entity/horse/armor']
     expected = {str(p.relative_to(ASSETS)) for directory in roots for p in (ASSETS/directory).rglob('*.png')}
@@ -515,6 +518,7 @@ def main():
         expected.add(f'tfc/textures/block/metal/smooth/{metal}.png')
     expected.update(f'tfcm/textures/item/ore_processing/{form}/{ore}.png'
                     for ore in AD_ASTRA_ORES for form in PROCESSING_FORMS)
+    expected.update(r['output'] for r in recipes if '/item/powder/' in r['output'])
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
     assert len(ore_palettes) == 40
     args.output.mkdir(parents=True,exist_ok=True)

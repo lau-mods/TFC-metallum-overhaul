@@ -67,14 +67,18 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, data, "c/tags/item/dusts/rose_quartz", tag(List.of("tfcm:powder/rose_quartz"))));
         files.add(save(output, data, "c/tags/item/dusts/certus_quartz",
                 tag(List.of("tfcm:powder/certus_quartz"))));
+        for (String gem : TFC_GEMS) {
+            files.add(save(output, data, "tfc/recipe/quern/powder/" + gem,
+                    quern("tfc:powder/" + gem, "tfc:gem/" + gem, "tfc:ore/" + gem)));
+        }
         files.add(save(output, data, "tfcm/recipe/quern/quartz",
-                conditioned("quartz", null, quern("quartz", "tfcm:ore/quartz", "tfcm:gem/cut_quartz"))));
+                conditioned("quartz", null, quern("tfcm:powder/quartz", "tfcm:ore/quartz", "tfcm:gem/cut_quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/rose_quartz", conditioned("rose_quartz", null,
-                quern("rose_quartz", "tfcm:ore/rose_quartz", "tfcm:gem/rose_quartz"))));
+                quern("tfcm:powder/rose_quartz", "tfcm:ore/rose_quartz", "tfcm:gem/rose_quartz"))));
         files.add(save(output, data, "tfcm/recipe/quern/fluorite",
-                conditioned("fluorite", null, quern("fluorite", "tfcm:ore/fluorite"))));
+                conditioned("fluorite", null, quern("tfcm:powder/fluorite", "tfcm:ore/fluorite"))));
         files.add(save(output, data, "tfcm/recipe/quern/certus_quartz",
-                quern("certus_quartz", "tfcm:gem/certus_quartz")));
+                quern("tfcm:powder/certus_quartz", "tfcm:gem/certus_quartz")));
         files.add(save(output, data, "tfcm/recipe/crafting/cut_quartz",
                 conditioned("quartz", null, polishing("tfcm:ore/quartz", "tfcm:gem/cut_quartz"))));
         files.add(save(output, data, "tfcm/recipe/crafting/rose_quartz",
@@ -334,6 +338,9 @@ public final class OreDataProvider implements DataProvider {
         return json;
     }
 
+    static final List<String> TFC_GEMS = List.of("amethyst", "diamond", "emerald", "lapis_lazuli",
+            "opal", "pyrite", "ruby", "sapphire", "topaz");
+
     private static JsonObject quern(String powder, String... inputs) {
         JsonObject json = new JsonObject();
         json.addProperty("type", "tfc:quern");
@@ -341,8 +348,8 @@ public final class OreDataProvider implements DataProvider {
         for (String input : inputs) ingredients.add(ingredient(input));
         json.add("ingredient", ingredients.size() == 1 ? ingredients.get(0) : ingredients);
         JsonObject result = new JsonObject();
-        result.addProperty("id", "tfcm:powder/" + powder);
-        result.addProperty("count", 4);
+        result.addProperty("id", powder);
+        result.addProperty("count", 1);
         json.add("result", result);
         return json;
     }

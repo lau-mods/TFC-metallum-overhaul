@@ -15,17 +15,7 @@ import net.minecraft.data.PackOutput;
 
 /** Optional machine routes share TFC's existing processing intermediates. */
 public final class MachineProcessingDataProvider implements DataProvider {
-    // TFC's nine gem powders plus the four TFCM powders use the same gem/raw ore inputs as the Quern.
-    private static final List<GemPowder> GEM_POWDERS = List.of(
-            new GemPowder("tfc:powder/amethyst", null, tfcGem("amethyst")),
-            new GemPowder("tfc:powder/diamond", null, tfcGem("diamond")),
-            new GemPowder("tfc:powder/emerald", null, tfcGem("emerald")),
-            new GemPowder("tfc:powder/lapis_lazuli", null, tfcGem("lapis_lazuli")),
-            new GemPowder("tfc:powder/opal", null, tfcGem("opal")),
-            new GemPowder("tfc:powder/pyrite", null, tfcGem("pyrite")),
-            new GemPowder("tfc:powder/ruby", null, tfcGem("ruby")),
-            new GemPowder("tfc:powder/sapphire", null, tfcGem("sapphire")),
-            new GemPowder("tfc:powder/topaz", null, tfcGem("topaz")),
+    private static final List<GemPowder> TFCM_GEM_POWDERS = List.of(
             new GemPowder("tfcm:powder/quartz", "quartz", List.of(
                     new GemSource("tfcm:gem/cut_quartz", "gem"),
                     new GemSource("tfcm:ore/quartz", "ore"))),
@@ -90,22 +80,25 @@ public final class MachineProcessingDataProvider implements DataProvider {
                         create("compacting", series.powderItem(), 20, pellet)));
             }
         }
-        for (GemPowder gem : GEM_POWDERS) addGemPowder(output, files, gem);
+        for (String name : OreDataProvider.TFC_GEMS) {
+            addGemPowder(output, files, new GemPowder("tfc:powder/" + name, null, tfcGem(name)));
+        }
+        for (GemPowder gem : TFCM_GEM_POWDERS) addGemPowder(output, files, gem);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
 
-    // The Quern produces four powders. Create uses its 200-tick milling baseline and IE the
+    // Create uses its 200-tick milling baseline and IE the
     // 3200 FE of its own four-output gem block crushing.
     private void addGemPowder(CachedOutput output, List<CompletableFuture<?>> files, GemPowder gem) {
         String name = gem.powder().substring(gem.powder().lastIndexOf('/') + 1);
         for (GemSource source : gem.sources()) {
             String path = "gem_powder/" + name + "_from_" + source.kind();
             JsonArray results = new JsonArray();
-            results.add(stack(gem.powder(), 4, 1));
+            results.add(stack(gem.powder(), 1, 1));
             files.add(saveGem(output, "create", "milling/" + path,
                     create("milling", source.item(), results), gem.condition()));
             files.add(saveGem(output, "immersiveengineering", "crusher/" + path,
-                    crusher(source.item(), gem.powder(), 4, 3200), gem.condition()));
+                    crusher(source.item(), gem.powder(), 1, 3200), gem.condition()));
         }
     }
 

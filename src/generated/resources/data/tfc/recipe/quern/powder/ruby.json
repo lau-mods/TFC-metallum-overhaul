@@ -1,0 +1,15 @@
+{
+  "type": "tfc:quern",
+  "ingredient": [
+    {
+      "item": "tfc:gem/ruby"
+    },
+    {
+      "item": "tfc:ore/ruby"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "tfc:powder/ruby"
+  }
+}

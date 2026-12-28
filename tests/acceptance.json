@@ -190,7 +190,7 @@
       "acId": "AC-F022-002",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "quartzandfluoritequerntofourtaggedpowders"
+      "name": "gemquernyieldsonetaggedpowder"
     },
     {
       "acId": "AC-F025-001",
@@ -664,7 +664,7 @@
       "acId": "AC-F029-003",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMOreGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "quartzandfluoritequerntofourtaggedpowders"
+      "name": "gemquernyieldsonetaggedpowder"
     },
     {
       "acId": "AC-F029-003",
