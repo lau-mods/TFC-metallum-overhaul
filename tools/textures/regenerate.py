@@ -105,7 +105,7 @@ PROJECTILE_BASES = dict(invar=('wrought_iron','steel'), titanium=('steel','wroug
 # Black Steel silhouettes when the palette's lightness reference changes.
 TOOL_SHAPES = PROJECTILE_BASES
 STANDARD = {'ingot','double_ingot','sheet','double_sheet','rod'}
-EXTENDED = {'foil','gear','heavy_sheet','nail','ring','rivet','screw','stamen','wire'}
+EXTENDED = {'foil','gear','nail','ring','rivet','screw','stamen','wire'}
 ARMOR = {'helmet','chestplate','greaves','boots','unfinished_helmet','unfinished_chestplate','unfinished_greaves','unfinished_boots','horse_armor'}
 FIXED_TOOLS = {'fishing_rod','pickaxe','propick','axe','shovel','hoe','chisel','hammer','saw','javelin','sword','mace','knife','scythe','shears'}
 BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',

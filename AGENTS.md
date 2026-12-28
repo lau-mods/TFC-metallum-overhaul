@@ -26,14 +26,14 @@
 
 ## M03 metal forms
 
-- 54金属すべてに`foil`、`gear`、`heavy_sheet`、`nail`、`ring`、`rivet`、`screw`、`stamen`、`wire`、`plate`、`nugget`、`dust`を常設し、IDは`tfcm:metal/<form>/<metal>`とする。
-- FoilはSheet 1→2、GearはDouble Sheet 1→1、Nail/Rivet/ScrewはStamen 1→5、RingはStamen 1→2、Stamen/WireはRod 1→2、PlateはIngot 1→1を金属tierのAnvilで作る。Heavy SheetはDouble Sheet 1とSheet 1→1のWeldingだけで作る。
+- 54金属すべてに`foil`、`gear`、`nail`、`ring`、`rivet`、`screw`、`stamen`、`wire`、`plate`、`nugget`、`dust`を常設し、IDは`tfcm:metal/<form>/<metal>`とする。
+- FoilはSheet 1→2、GearはDouble Sheet 1→1、Nail/Rivet/ScrewはStamen 1→5、RingはStamen 1→2、Stamen/WireはRod 1→2、PlateはIngot 1→1を金属tierのAnvilで作る。
 - Gearは`punch_last,hit_second_last,upset_third_last`、Nailは`punch_last,hit_not_last,bend_not_last`、Ringは`hit_last,draw_second_last,draw_third_last`、Rivetは`draw_not_last,bend_any,hit_any`、Screwは`hit_any,hit_any,draw_last`、Stamenは`bend_last,draw_second_last,draw_third_last`、それ以外のAnvil形状はTFC Sheet/Rodと同じ`hit_last,hit_second_last,hit_third_last`を使用する。TFC 4.2.12本体には拡張形状とPlateの同名レシピはないため、拡張形状の数値・操作列はTFC本体からは照合できない。
 - Nuggetは金属tierのAnvilで`#c:rods/<metal>` 1本から5個を作る。最後の3手は打撃（`hit_last,hit_second_last,hit_third_last`）とする。Ingotとの相互クラフトは廃止し、Ingotに戻すには1個10 mBで溶解して100 mBを再成形する。DustはIngot 1→Dust 1のTFC Quern加工で、Create導入時はMillstone（200 tick）、IE導入時はCrusher（3,000 FE）でも同じ加工ができる。IEのArc Furnaceは`#c:dusts/<metal>` 1個を同金属のIngot 1個へ戻す（添加物なし、100 tick、51,200 FE）。CrusherとArc FurnaceはIE本体に同じ加工がある場合は同一IDを置換し、金属無効時は共通タグ経由の加工を残す。Nuggetの画像は元の横向きの輪郭を時計回りに90度回転し、Vanilla Gold Nuggetと同じ向きにする。PlateとDustの溶融量は各100 mB。Dustは鉱石Powderと別アイテム・別タグにする。
-- 金属別common item tagは`c:<form>s/<metal>`（Heavy Sheetは`c:heavy_sheets/<metal>`）を用い、集合タグ`c:<form>s`にも含める。各形状のHeating、item heat、size/weight、翻訳、modelとtextureを生成・登録する。
-- TFC More Items・TFC Metal Tools相当として、SheetとRodを持つTFC 4.2.12の19金属（`TfcMetal`: Bismuth、Bismuth Bronze、Black Bronze、Black Steel、Blue Steel、Brass、Bronze、Cast Iron、Copper、Gold、Nickel、Red Steel、Rose Gold、Silver、Steel、Sterling Silver、Tin、Wrought Iron、Zinc）にもF-004・F-005の12形状を`tfcm:metal/<form>/<metal>`で常設する。加工規則、個数、溶融量、size/weightは上記の同形状と同じとし、Anvil・Welding tierはTFC本体の同金属Rod/Sheetレシピに合わせる（TFCがtierを持たない金属は省略）。熱特性はTFCの同金属Ingot item heatとfluid heat、溶融先は`tfc:metal/<metal>`。Wrought Ironは部品・範囲工具を含む全形状で`tfc:metal/cast_iron`、Compressed Ironは全形状で`tfc:metal/wrought_iron`へ溶融する。`c:<form>s/<metal>`と集合タグへ含め、textureはTFC More Itemsの同金属形状へ同金属IngotパレットをL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
-- FirmaLife 3.0.15（必須）のChromium、Stainless Steel（`TfcMetal`内）も上記12形状を常設登録する。tierは4、溶融先は`firmalife:metal/<metal>`、熱特性はFirmaLifeの値で、FirmaLife読込条件や任意tagの回避策は付けない。textureはFirmaLifeのIngotパレットをSteel系の明度幅へL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
-- `./gradlew runData`で生成物を同期し、`./gradlew classes build runGameTestServer`で全GameTest runを検証する。M03 GameTestは9拡張形状の登録・加工・熱、Plate、Nugget、Dust、54金属への適用を確認する。
+- 金属別common item tagは`c:<form>s/<metal>`を用い、集合タグ`c:<form>s`にも含める。各形状のHeating、item heat、size/weight、翻訳、modelとtextureを生成・登録する。
+- TFC More Items・TFC Metal Tools相当として、SheetとRodを持つTFC 4.2.12の19金属（`TfcMetal`: Bismuth、Bismuth Bronze、Black Bronze、Black Steel、Blue Steel、Brass、Bronze、Cast Iron、Copper、Gold、Nickel、Red Steel、Rose Gold、Silver、Steel、Sterling Silver、Tin、Wrought Iron、Zinc）にもF-004・F-005の11形状を`tfcm:metal/<form>/<metal>`で常設する。加工規則、個数、溶融量、size/weightは上記の同形状と同じとし、Anvil tierはTFC本体の同金属Rod/Sheetレシピに合わせる（TFCがtierを持たない金属は省略）。熱特性はTFCの同金属Ingot item heatとfluid heat、溶融先は`tfc:metal/<metal>`。Wrought Ironは部品・範囲工具を含む全形状で`tfc:metal/cast_iron`、Compressed Ironは全形状で`tfc:metal/wrought_iron`へ溶融する。`c:<form>s/<metal>`と集合タグへ含め、textureはTFC More Itemsの同金属形状へ同金属IngotパレットをL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
+- FirmaLife 3.0.15（必須）のChromium、Stainless Steel（`TfcMetal`内）も上記11形状を常設登録する。tierは4、溶融先は`firmalife:metal/<metal>`、熱特性はFirmaLifeの値で、FirmaLife読込条件や任意tagの回避策は付けない。textureはFirmaLifeのIngotパレットをSteel系の明度幅へL補正して適用する。専用形状のPlate・Nugget・Dustは既存の輪郭を維持する。
+- `./gradlew runData`で生成物を同期し、`./gradlew classes build runGameTestServer`で全GameTest runを検証する。M03 GameTestは8拡張形状の登録・加工・熱、Plate、Nugget、Dust、54金属への適用を確認する。
 
 ## M04 material parts
 
@@ -52,7 +52,7 @@
 - 防具のBoots/Leggings/Chestplate/Helmet防御はInvar `1/4/5/2`、Titanium `2/5/6/2`、Netherite `3/6/8/3`、Tungsten Steel `4/7/9/4`。耐久は順に`429/495/528/370`、`650/750/800/550`、`884/1020/1010/715`、`1105/1275/1360/935`、Enchantabilityは`12/17/23/25`、Toughnessは`0/2/3/4`、Knockback抵抗は`0/0.05/0.10/0.15`とする。
 - 工具組立にはF-006のHandle、Binding、Tool Riveting由来のCrossguard/Pommelと、F-004のRing・Rivet・Wireを使用する。Crossguard/Pommelは専用アートが確定するまで中立な小金属部品モデルを用いる。
 - Tong PartとTongsは`tfchotornot`導入時だけ登録し、Tongsは同Modの公開`TongsItem`を使用する。`tfchotornot:tongs`へ統合するが`insulating`には追加せず、独自の耐熱倍率や保持効果を付けない。
-- Heavy SheetのWelding tierはDouble Sheetと同じ金属tierの1つ下とする。TFC More Itemsの一律tier 1は採らない。形状のAnvil tierと熱特性はF-002、TFCの同金属Sheet/Rodレシピと量比例の計算を正とし、参照元の値へ揃えない。Crossguard 25 mBとPommel 24 mBの熱容量も同じ計算とする。
+- 形状のAnvil tierと熱特性はF-002、TFCの同金属Sheet/Rodレシピと量比例の計算を正とし、参照元の値へ揃えない。Crossguard 25 mBとPommel 24 mBの熱容量も同じ計算とする。
 - Fishing RodはTFCと同じ` S/ SL/SXL`（X=Fish Hook）で組み立てる。
 - `TfcToolAssemblyDataProvider`はTFC Metal Tools 1.0.7の組立をTFCの工具金属9種へ適用する。13工具の完成品はTFCの同一ID `tfc:crafting/metal/<tool>/<metal>`を置換し、tier 2以下は`NX/HG`、tier 3以上は` NX/GHR/RL `を基本にする。CopperのPickaxe/Propickは`NX/HN`（`#c:string/plant`）、Sawは`GX/HG`（`#c:string`）の紐組立とする。工具ごとの例外は同classの表を正本とし、Headの鍛造bonusは`input_row`/`input_column`で引き継ぐ。Shearsは`tfcm:crafting/metal/shears/<metal>`を追加し、TFCのWeldingも残す。
 - 9金属のCrossguardはRod 1→2のAnvil（`bend_last,draw_second_last,draw_third_last`、bonusあり）、PommelはRing 2個のtier 1 Weldingで作り、溶融量は25/24 mBとする。textureはTFC Metal Toolsの各金属の画像をそのまま使う（金属ごとに輪郭が異なる）。
@@ -101,7 +101,7 @@
 
 - Mining HammerとExcavatorは起点中央の3×3、Quarry Hammerは床・天井で起点中央の5×5、壁で起点の上3・下1・左右2の5×5を処理する。各工具の採掘速度は素材tierの40%とする。
 - 追加候補ごとにmineable tagとtierを確認し、個別のBreak Eventと通常のサーバー破壊・loot処理を通す。Survivalでは1ブロックごとに耐久1を消費し、Creativeではdropと耐久消費を行わない。多層blockは通常破壊経路を通して1層だけ減らし、追加破壊を再帰起動しない。
-- 3工具の攻撃補正はMining/Quarry Hammer 1.0、Excavator 0.9、攻撃速度補正は-3.1で、属性はTFCの`ToolItem.productAttributes`で作る。工具とHeadのrarityは金属のrarityとする。Quarry Hammer HeadはMining Hammer HeadとHeavy Sheetの金属tier Welding（bonusは`copy_best`）で作る。金属量はHead・完成工具ともQuarry Hammerが800 mB、Mining HammerとExcavatorが200 mBとする。
+- 3工具の攻撃補正はMining/Quarry Hammer 1.0、Excavator 0.9、攻撃速度補正は-3.1で、属性はTFCの`ToolItem.productAttributes`で作る。工具とHeadのrarityは金属のrarityとする。Quarry Hammer HeadはMining Hammer Headと同金属のDouble Sheetの金属tier Welding（bonusは`copy_best`）で作る。金属量はHead・完成工具ともQuarry Hammerが600 mB、Mining HammerとExcavatorが200 mBとする。
 - 3工具とHeadはTFCの工具金属9種とInvar、Titanium、Netherite、Tungsten Steelへ展開する。Mining Hammer HeadはDouble Ingot 1個から`punch_last,upset_second_last,upset_third_last`、Excavator HeadはSheet 1個から`bend_last,upset_second_last,draw_third_last`を金属tierの金床で加工する。M09の工具Moldと鋳造レシピは登録しない。
 - Hardened Stickは`tfcm:hardened_stick`の素材部品（`normal/light`）とし、TFC Barrelで`minecraft:stick` 1個を`#c:plantoil` 100 mB・1200 tickのsealed処理で作る。textureはvanilla stickを暗くした専用の手持ち表示を使う。
 - 完成工具の組立はTFC Mining HammerのTFC Metal Tools版を常に使い、`crafting/metal/<tool>/<metal>`へ条件なしで生成する。tier 2以下は` NX/ HG`（`#c:rivets/<metal>`、Head、`tfcm:hardened_stick`、`#c:glue`）、tier 3以上は` NX/GHR/RL `で`#c:rings/<metal>`とLeather（Mining/Quarry Hammerは`#c:leather/string`、Excavatorは`#c:leather/strip`）を加え、Headの鍛造bonusを引き継ぐ。
@@ -158,7 +158,7 @@
 
 - GameTest `TFCMAssetIntegrityGameTests` audits registered resources, tags, heat and size, and metal sprite dimensions. Its JUnit cases are registered in `tests/acceptance.json`.
 - Equipment and Excavator models inherit TFC parent geometry. Their texture overrides must use texture keys from the actual TFC 4.2.12 parent models; armor uses the `tfcm` armor layer namespace. Mining Hammer and Quarry Hammer use dedicated item and head textures. The hammer tools belong to `c:tools/mining_tool`.
-- Licence: `LICENCE` separates textures and models, which keep the licence of their source work, from everything else, which is MIT. Heavy Sheet shapes come from TFC More Items. Processing uses TFC Ore Washing Graphite/Chromium shapes and TFC Graphite Powder, colored from mineral-only ore overlays; neutral rock remains fixed.
+- Licence: `LICENCE` separates textures and models, which keep the licence of their source work, from everything else, which is MIT. Processing uses TFC Ore Washing Graphite/Chromium shapes and TFC Graphite Powder, colored from mineral-only ore overlays; neutral rock remains fixed.
 - Asset source: published TFC Metallum Overhaul `tfcm-1.5.1-mc1.21.1.jar`, https://www.curseforge.com/minecraft/mc-mods/tfc-metallum-overhaul/files/8553056, MIT licence (https://www.curseforge.com/minecraft/mc-mods/tfc-metallum-overhaul/license). Imported paths are `assets/tfcm/textures/block/metal/`, `block/mineral/`, `block/ore/`, `entity/projectiles/`, `item/gem/`, `item/metal/`, `item/ore/`, `item/powder/`, and `models/armor/`. The nugget, Mining Hammer, and Quarry Hammer textures are project-created derivatives of the imported metal palette. Plate retains its project-created riveted shape; Dust retains the Quartz Powder shape. Metal colors now come from upstream ingots with the L correction described below. Leather String (Bamboo String shape) and Certus Quartz Powder (Quartz Powder shape) are project-created recolors. `ja_jp` translates every name except the mod name; TFC terms come from TFC's own `ja_jp`.
 - Run `./gradlew runData`, `./gradlew classes build runGameTestServer`, then `node tests/e2e/asset-integrity.mjs` with the client harness running.
 

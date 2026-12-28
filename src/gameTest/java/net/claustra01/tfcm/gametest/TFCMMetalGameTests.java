@@ -68,7 +68,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class TFCMMetalGameTests {
     private static final String BATCH = "tfcm_foundation";
     private static final List<MetalForm> EXTENDED = List.of(MetalForm.FOIL, MetalForm.GEAR,
-            MetalForm.HEAVY_SHEET, MetalForm.NAIL, MetalForm.RING, MetalForm.RIVET,
+            MetalForm.NAIL, MetalForm.RING, MetalForm.RIVET,
             MetalForm.SCREW, MetalForm.STAMEN, MetalForm.WIRE);
 
     private TFCMMetalGameTests() {
@@ -91,7 +91,6 @@ public final class TFCMMetalGameTests {
         helper.succeedIf(() -> {
             for (Metal metal : Metal.values()) {
                 for (MetalForm metalForm : EXTENDED) {
-                    if (metalForm == MetalForm.HEAVY_SHEET) continue;
                     String form = metalForm.id;
                     AnvilRecipe anvil = (AnvilRecipe) recipe(helper, "anvil/metal/" + form + "/" + metal.id());
                     require(anvil.getMinTier() == metal.forgingTier(), "Wrong anvil tier for " + form + " " + metal.id());
@@ -106,13 +105,6 @@ public final class TFCMMetalGameTests {
                     require(output.is(itemValue("metal/" + form + "/" + metal.id())) && output.getCount() == count,
                             "Wrong anvil output for " + form + " " + metal.id());
                 }
-                WeldingRecipe heavy = (WeldingRecipe) recipe(helper, "welding/metal/heavy_sheet/" + metal.id());
-                require(heavy.matches(weldingInput(itemValue("metal/double_sheet/" + metal.id()).getDefaultInstance(),
-                        itemValue("metal/sheet/" + metal.id()).getDefaultInstance(), metal.forgingTier())),
-                        "Heavy sheet welding does not match " + metal.id());
-                require(!heavy.matches(weldingInput(itemValue("metal/double_sheet/" + metal.id()).getDefaultInstance(),
-                        itemValue("metal/double_sheet/" + metal.id()).getDefaultInstance(), metal.forgingTier())),
-                        "Heavy sheet welding accepts two double sheets " + metal.id());
                 for (MetalForm metalForm : EXTENDED) {
                     String form = metalForm.id;
                     ItemStack stack = itemValue("metal/" + form + "/" + metal.id()).getDefaultInstance();

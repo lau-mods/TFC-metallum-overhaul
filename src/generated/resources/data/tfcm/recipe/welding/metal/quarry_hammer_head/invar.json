@@ -15,7 +15,7 @@
     "id": "tfcm:metal/quarry_hammer_head/invar"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/invar"
+    "tag": "c:double_sheets/invar"
   },
   "tier": 3
 }

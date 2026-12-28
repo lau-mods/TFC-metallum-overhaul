@@ -4,7 +4,7 @@
     "item": "tfcm:metal/quarry_hammer/red_steel"
   },
   "result_fluid": {
-    "amount": 800,
+    "amount": 600,
     "id": "tfc:metal/red_steel"
   },
   "temperature": 1540.0,

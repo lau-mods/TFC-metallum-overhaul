@@ -4,7 +4,7 @@
     "item": "tfcm:metal/quarry_hammer/bismuth_bronze"
   },
   "result_fluid": {
-    "amount": 800,
+    "amount": 600,
     "id": "tfc:metal/bismuth_bronze"
   },
   "temperature": 985.0,

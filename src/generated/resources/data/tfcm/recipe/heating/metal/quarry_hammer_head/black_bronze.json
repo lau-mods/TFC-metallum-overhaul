@@ -4,7 +4,7 @@
     "item": "tfcm:metal/quarry_hammer_head/black_bronze"
   },
   "result_fluid": {
-    "amount": 800,
+    "amount": 600,
     "id": "tfc:metal/black_bronze"
   },
   "temperature": 1070.0

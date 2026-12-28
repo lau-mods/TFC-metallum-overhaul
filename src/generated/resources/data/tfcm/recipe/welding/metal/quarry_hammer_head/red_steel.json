@@ -9,7 +9,7 @@
     "id": "tfcm:metal/quarry_hammer_head/red_steel"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/red_steel"
+    "tag": "c:double_sheets/red_steel"
   },
   "tier": 6
 }

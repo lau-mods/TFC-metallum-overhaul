@@ -9,7 +9,7 @@
     "id": "tfcm:metal/quarry_hammer_head/wrought_iron"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/wrought_iron"
+    "tag": "c:double_sheets/wrought_iron"
   },
   "tier": 3
 }

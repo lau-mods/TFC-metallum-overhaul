@@ -121,7 +121,7 @@ public final class AreaToolDataProvider implements DataProvider {
         JsonObject json = conditioned(metal);
         json.addProperty("type", "tfc:welding");
         json.add("first_input", item(id(metal, AreaToolType.MINING_HAMMER, true)));
-        json.add("second_input", tag("c:heavy_sheets/" + metal.id()));
+        json.add("second_input", tag("c:double_sheets/" + metal.id()));
         json.add("result", result(id(metal, AreaToolType.QUARRY_HAMMER, true)));
         json.addProperty("tier", metal.tierLevel());
         json.addProperty("bonus", "copy_best");

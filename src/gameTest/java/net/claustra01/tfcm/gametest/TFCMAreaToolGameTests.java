@@ -410,8 +410,8 @@ public final class TFCMAreaToolGameTests {
                             "tfcm:heating/metal/" + type.id() + "_head/" + metal.id())).orElseThrow().value();
                     HeatingRecipe toolHeating = (HeatingRecipe) manager.byKey(ResourceLocation.parse(
                             "tfcm:heating/metal/" + type.id() + "/" + metal.id())).orElseThrow().value();
-                    require(headHeating.assembleFluid(head).getAmount() == (type == AreaToolType.QUARRY_HAMMER ? 800 : 200)
-                            && toolHeating.assembleFluid(finished).getAmount() == (type == AreaToolType.QUARRY_HAMMER ? 800 : 200),
+                    require(headHeating.assembleFluid(head).getAmount() == (type == AreaToolType.QUARRY_HAMMER ? 600 : 200)
+                            && toolHeating.assembleFluid(finished).getAmount() == (type == AreaToolType.QUARRY_HAMMER ? 600 : 200),
                             "Area tool metal amounts");
                     require(HeatCapability.getDefinition(finished) != null && HeatCapability.getDefinition(head) != null,
                             "Area tool or head is missing TFC heat data");

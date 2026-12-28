@@ -10,7 +10,7 @@
     "item": "tfcm:metal/quarry_hammer/netherite"
   },
   "result_fluid": {
-    "amount": 800,
+    "amount": 600,
     "id": "tfcm:metal/netherite"
   },
   "temperature": 1535.0,

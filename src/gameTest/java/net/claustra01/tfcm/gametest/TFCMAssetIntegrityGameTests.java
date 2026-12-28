@@ -437,7 +437,6 @@ public final class TFCMAssetIntegrityGameTests {
                     require(BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item)),
                             "FirmaLife form registration " + item);
                     String path = switch (form) {
-                        case HEAVY_SHEET -> "welding/metal/heavy_sheet/" + metal.id();
                         case DUST -> "quern/metal/dust/" + metal.id();
                         default -> "anvil/metal/" + form.id + "/" + metal.id();
                     };

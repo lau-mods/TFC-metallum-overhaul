@@ -179,18 +179,18 @@ Expected Result: Andesite 1個から90 mB、追加金属10 mBからAndesite Allo
 ### F-004: 拡張金属形状
 #### Description
 
-全54金属に `foil`、`gear`、`heavy_sheet`、`nail`、`ring`、`rivet`、`screw`、`stamen`、`wire` の9形状を常設する。IDは `tfcm:metal/<form>/<metal>` とする。Foil・Gear・Nail・Ring・Rivet・Screw・Stamen・WireはTFC Anvil加工、Heavy SheetはWeldingで製造する。各形状の素材投入量、完成個数、鍛造操作列は基準となるTFC加工ルールと一致させる。根拠のない独自の消費量は設定しない。
+全54金属に `foil`、`gear`、`nail`、`ring`、`rivet`、`screw`、`stamen`、`wire` の8形状を常設する。IDは `tfcm:metal/<form>/<metal>` とする。Foil・Gear・Nail・Ring・Rivet・Screw・Stamen・WireはTFC Anvil加工で製造する。各形状の素材投入量、完成個数、鍛造操作列は基準となるTFC加工ルールと一致させる。根拠のない独自の消費量は設定しない。
 
 加工形状すべてにTFC Heating、item size/weight、金属別および形状別common tag、翻訳、アイコン、モデルを用意する。
 
 #### Acceptance Criteria
-##### AC-F004-001: 9形状の登録
+##### AC-F004-001: 8形状の登録
 Preconditions: 全54金属が有効な環境がある。
 Action: 拡張形状を列挙する。  
-Expected Result: 54金属それぞれに9形状があり、特定の追加Modの有無に依存しない。
+Expected Result: 54金属それぞれに8形状があり、特定の追加Modの有無に依存しない。
 
 ##### AC-F004-002: TFC加工と熱
-Preconditions: 必要な金属材料とTFC Anvil・Welding設備がある。  
+Preconditions: 必要な金属材料とTFC Anvilがある。
 Action: 拡張形状を製作・再加熱・再溶融する。  
 Expected Result: 加工方法が形状ごとに定義され、熱・量・タグが欠落しない。
 
@@ -702,7 +702,7 @@ Quarry HammerをMining Hammerと独立した工具として登録し、Pickaxe�
 
 `u` は面内の左右、`v` は面内の上下または前後を表す。プレイヤーの向きと命中面の法線からローカル座標をワールド座標へ写す。方向反転によって「上3・下1」が逆になってはならない。
 
-Quarry Hammerには専用のHeadを登録する。HeadはMining Hammer HeadとHeavy Sheetを金属tierでWeldingして作る。金属量はHead・完成工具とも800 mBとする。工具組立レシピはMining Hammerと同一の規則・数量を使用し、完成品だけQuarry Hammerへ置き換える。独自の耐久・攻撃力・採掘tierは設けない。
+Quarry Hammerには専用のHeadを登録する。HeadはMining Hammer Headと同金属のDouble Sheetを金属tierでWeldingして作る。金属量はHead・完成工具とも600 mBとする。工具組立レシピはMining Hammerと同一の規則・数量を使用し、完成品だけQuarry Hammerへ置き換える。独自の耐久・攻撃力・採掘tierは設けない。
 
 #### Acceptance Criteria
 ##### AC-F018-001: 垂直5×5
@@ -796,7 +796,7 @@ Expected Result: 対象金属に適合するTFC属性を持ち、未登録の中
 ##### AC-F021-003: Quarry Hammerの製作
 Preconditions: Mining HammerのHead・組立に必要な素材と加工設備がある。
 Action: F-018の加工規則でQuarry HammerのHeadを製造し、完成工具を組み立てる。
-Expected Result: Quarry Hammerが製作でき、Mining Hammerとの性能の違いはF-018の採掘範囲だけである。Head・完成工具とも800 mBへ溶融する。
+Expected Result: Quarry Hammerが製作でき、Mining Hammerとの性能の違いはF-018の採掘範囲だけである。Head・完成工具とも600 mBへ溶融する。
 
 ### F-022: Gem・Quartz・Fluorite
 #### Description

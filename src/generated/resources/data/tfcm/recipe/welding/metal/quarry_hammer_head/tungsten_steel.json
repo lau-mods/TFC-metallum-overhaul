@@ -15,7 +15,7 @@
     "id": "tfcm:metal/quarry_hammer_head/tungsten_steel"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/tungsten_steel"
+    "tag": "c:double_sheets/tungsten_steel"
   },
   "tier": 7
 }
