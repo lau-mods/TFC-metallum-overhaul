@@ -12,7 +12,7 @@ from pathlib import Path
 import shutil
 
 from PIL import Image
-from palette_transfer import lab, load, normalize, palette, pixels, recolor, recolor_smooth
+from palette_transfer import lab, load, normalize, palette, pixels, recolor, recolor_smooth, rgb, sample
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -136,6 +136,23 @@ NEOTERIC_METALS = {'ferroboron', 'tough_alloy', 'zircaloy', 'hsla_steel', 'super
                    'neutronium', 'extreme_alloy', 'hard_carbon'}
 MATERIAL_FORMS = STANDARD | EXTENDED | {'plate', 'dust', 'nugget'}
 PROCESSING_FORMS = ('rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet')
+
+
+def sparkle_gem_palette(source):
+    """Build an 8-tone crystalline gem powder palette with bright specular glints."""
+    cols = palette(source)
+    base = [sample(cols, i / 5) for i in range(6)]
+    top_rich = max(cols[len(cols) // 2:], key=lambda c: (max(c) - min(c), sum(c)))
+    _, a_r, b_r = lab(top_rich)
+    if lab(base[0])[0] > 0.65:
+        for idx, shift in ((0, -0.15), (1, -0.11), (2, -0.07)):
+            L, a, b = lab(base[idx])
+            base[idx] = rgb(max(0.50, L + shift), a * 1.35, b * 1.35)
+    L5, a5, b5 = lab(base[5])
+    base[5] = rgb(min(0.90, max(L5, 0.80)), a5, b5)
+    c6 = rgb(min(0.955, max(lab(cols[-1])[0] + 0.07, 0.91)), a_r * 0.40, b_r * 0.40)
+    c7 = rgb(0.992, a_r * 0.10, b_r * 0.10)
+    return [*base, c6, c7]
 
 
 def animate_metal(shape, source, smooth_ingot, rotate):
@@ -410,7 +427,8 @@ def build_recipes(image):
         add(path,shape,colors,**options)
     for swatch in sorted((REFERENCE/'gem_powder').glob('*/*.png')):
         target = ASSETS/swatch.parent.name/'textures/item/powder'/swatch.name
-        add(target, ref('tfc/powder/graphite.png'), ref(str(swatch.relative_to(REFERENCE))))
+        add(target, ref('project/tfcm/textures/item/powder/gem_shape.png'),
+            ref(str(swatch.relative_to(REFERENCE))), sparkle=True)
     return recipes,ores,used
 
 
@@ -475,12 +493,12 @@ def main():
                                for c in corrected),relative
                     cache[key] = dict(zip(original,corrected))
                 correction = cache[key]
-            colors = palette(source)
+            colors = sparkle_gem_palette(source) if r.get('sparkle') else palette(source)
             if correction:
                 colors = [correction[c] for c in colors]
             result = recolor_smooth(shape,source,image(r['smooth_ingot']),shape) if 'smooth_ingot' in r else recolor(shape,colors,fixed)
-            records.append([relative,0,'D smooth' if 'smooth_ingot' in r else 'L' if correction else 'source palette',
-                            len(colors),len(palette(result,fixed)),len(fixed)])
+            method = 'D smooth' if 'smooth_ingot' in r else 'gem sparkle' if r.get('sparkle') else 'L' if correction else 'source palette'
+            records.append([relative,0,method,len(colors),len(palette(result,fixed)),len(fixed)])
         if Path(relative).parent.name == 'nugget' and 'animation' not in r:
             result = result.transpose(Image.Transpose.ROTATE_270)  # Clockwise, like the vanilla gold nugget.
         assert list(result.size) == r['size'],(relative,result.size,r['size'])
