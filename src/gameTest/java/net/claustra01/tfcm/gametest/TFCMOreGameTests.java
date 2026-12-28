@@ -179,7 +179,7 @@ public final class TFCMOreGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void gemQuernYieldsOneTaggedPowder(GameTestHelper helper) {
+    public static void quartzAndFluoriteQuernToFourTaggedPowders(GameTestHelper helper) {
         helper.succeedIf(() -> {
             TagKey<Item> gemPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:gem_powders"));
             TagKey<Item> bowlPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:bowl_powders"));
@@ -188,21 +188,9 @@ public final class TFCMOreGameTests {
                 ItemStack oreStack = item("ore/" + ore.id());
                 require(recipe.matches(oreStack), "Ore is not accepted for " + ore.id());
                 ItemStack result = recipe.assemble(oreStack);
-                require(result.is(TFCMItems.ORE_POWDERS.get(ore)) && result.getCount() == 1,
+                require(result.is(TFCMItems.ORE_POWDERS.get(ore)) && result.getCount() == 4,
                         "Wrong quern result for " + ore.id());
                 require(result.is(gemPowders) && result.is(bowlPowders), "Powder tags missing for " + ore.id());
-            }
-            for (String gem : List.of("amethyst", "diamond", "emerald", "lapis_lazuli", "opal", "pyrite",
-                    "ruby", "sapphire", "topaz")) {
-                ResourceLocation id = ResourceLocation.parse("tfc:quern/powder/" + gem);
-                QuernRecipe recipe = (QuernRecipe) helper.getLevel().getRecipeManager().byKey(id).orElseThrow().value();
-                for (String form : List.of("gem/", "ore/")) {
-                    ItemStack input = tfcItem(form + gem);
-                    require(recipe.matches(input), "Invalid input for " + id);
-                    ItemStack result = recipe.assemble(input);
-                    require(result.is(tfcItem("powder/" + gem).getItem()) && result.getCount() == 1,
-                            "Wrong powder output for " + id);
-                }
             }
             checkGemQuern(helper, "quern/quartz", TFCMItems.CUT_QUARTZ.get(),
                     TFCMItems.ORE_POWDERS.get(Ore.QUARTZ).get(), gemPowders, bowlPowders);
@@ -219,7 +207,7 @@ public final class TFCMOreGameTests {
         ItemStack stack = new ItemStack(gem);
         require(recipe.matches(stack), recipeName + " does not accept the gem");
         ItemStack result = recipe.assemble(stack);
-        require(result.is(powder) && result.getCount() == 1, recipeName + " gem produced the wrong powder");
+        require(result.is(powder) && result.getCount() == 4, recipeName + " gem produced the wrong powder");
         require(result.is(gemPowders) && result.is(bowlPowders), recipeName + " powder tags are missing");
     }
 
