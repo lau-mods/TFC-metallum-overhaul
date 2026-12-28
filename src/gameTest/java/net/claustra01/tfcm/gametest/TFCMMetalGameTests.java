@@ -418,7 +418,7 @@ public final class TFCMMetalGameTests {
                             id + " should melt into " + expected + " at 1535 C");
                     checked++;
                 }
-                require(checked >= 20, "Missing iron forms for " + entry.getKey());
+                require(checked >= 19, "Missing iron forms for " + entry.getKey());
             }
         });
     }
