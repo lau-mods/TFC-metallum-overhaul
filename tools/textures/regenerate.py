@@ -127,7 +127,13 @@ PROSPECTING_SHAPES = dict(invar='wrought_iron', titanium='red_steel',
                           netherite='red_steel', tungsten_steel='red_steel')
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
 AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
-PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AREA),*PROSPECTING}
+PRESERVED_TFC_FORMS = {*AREA,*(name+'_head' for name in AREA),*PROSPECTING}
+# Shade positions along the finished ingot palette, measured on a 0–6 scale.
+FITTING_SHADES = {
+    ('crossguard', 4): (.45, 1.5, 2.65, 4.25),
+    ('crossguard', 5): (.45, 1.55, 2.35, 3.05, 4.4),
+    ('pommel', 5): (.85, 1.85, 2.9, 3.8, 4.85),
+}
 # TFC's ranges wash out these dark, bright, or high-chroma materials and
 # their source identity. Preserve the original values with the base geometry.
 SOURCE_RANGE = {'compressed_iron', 'ferroboron', 'awakened_draconium',
@@ -141,6 +147,9 @@ PROCESSING_FORMS = ('chunks', 'dirty_dust', 'powder', 'pellet')
 
 
 def part_paths():
+    for metal in [*TOOL_METALS, *TOOL_SHAPES]:
+        for form in ('crossguard', 'pommel'):
+            yield ASSETS / 'tfcm/textures/item/metal' / form / f'{metal}.png'
     for metal in METAL_BASES.keys() - INTERMEDIATE_INGOTS:
         for form in PARTS:
             namespace = 'tfcm'
@@ -150,6 +159,24 @@ def part_paths():
                 elif metal in FIRMALIFE_METALS:
                     namespace = 'firmalife'
             yield ASSETS / namespace / 'textures/item/metal' / form / f'{metal}.png'
+
+
+def recolor_fitting(shape, ingot, form, trim_corners):
+    colors = palette(ingot)
+    shades = []
+    for position in FITTING_SHADES[form, len(palette(shape))]:
+        index = position * (len(colors) - 1) / 6
+        left = int(index)
+        # Round half up to match the approved pixel art.
+        shades.append(tuple(int(a + (b - a) * (index - left) + .5)
+                            for a, b in zip(colors[left], colors[left + 1])))
+    result = recolor(shape, shades)
+    if trim_corners:
+        # Bevel the outer elbows of the Red Steel guard without shortening the hooks.
+        for point in ((5, 3), (12, 10)):
+            assert result.getpixel(point)[3] == 255
+            result.putpixel(point, (0, 0, 0, 0))
+    return result
 
 
 def recolor_processing(shape, colors, graphite, dirty):
@@ -315,9 +342,9 @@ def build_recipes(image):
         elif form in ('crossguard','pommel'):
             shape_base=TOOL_SHAPES[metal][0] if metal in TOOL_SHAPES else base
             shape=ref(f'metaltools/{form}/{shape_base}.png')
-            tone=ref(f'metaltools/{form}/{base}.png')
-            if metal in TFC_METALS:
-                colors=tone=None  # Native TFC Metal Tools PNG is copied byte for byte.
+            tone = tfc('ingot', base)
+            options['fitting'] = form
+            options['trim_corners'] = form == 'crossguard' and shape_base == 'red_steel'
         elif form in ('tongs','tong_part'):
             shape_base,comparison=TOOL_SHAPES[metal]
             shape=ref(f'hotornot/{form}/{shape_base}.png')
@@ -547,7 +574,11 @@ def main():
             colors = sparkle_gem_palette(source) if r.get('sparkle') else palette(source)
             if correction:
                 colors = [correction[c] for c in colors]
-            if 'processing' in r:
+            if 'fitting' in r:
+                # Rebuild the ingot in memory so generation never depends on installed outputs.
+                ingot = recolor(image(r['tone']), colors)
+                result = recolor_fitting(shape, ingot, r['fitting'], r['trim_corners'])
+            elif 'processing' in r:
                 result = recolor_processing(shape, colors, palette(image('tfc/powder/graphite.png')),
                                             r['processing'] == 'dirty_dust')
             elif 'smooth_ingot' in r:

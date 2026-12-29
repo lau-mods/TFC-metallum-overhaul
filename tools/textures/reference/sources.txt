@@ -23,9 +23,6 @@ Applied Energistics 2 (AE2)
 TFC More Items 1.2.1
   Arrow parts, bow parts, bamboo, leather and plant materials, long stick
   and wooden handles. Leather String uses the Bamboo String silhouette.
-TFC Metal Tools 1.0.7
-  metaltools/ — crossguards and pommels for the nine TFC tool metals.
-  The additional tool metals use recolored variants.
 Precision Prospecting 2.1 (Modrinth 6byVqPH3)
   precisionprospecting/ — drill and head sprites for the nine TFC tool
   metals, ceramic mold sprites and recolored drill variants.
