@@ -425,13 +425,16 @@ def build_recipes(image):
                 overlay=image(project(processing/'rocky_chunks/rock_overlay.png'))
                 options['fixed']=[i for i,p in enumerate(pixels(overlay)) if p[3]]
         add(path,shape,colors,**options)
-    for swatch in sorted((REFERENCE/'gem_powder').glob('*/*.png')):
-        target = ASSETS/swatch.parent.name/'textures/item/powder'/swatch.name
-        if swatch.stem == 'fluorite':
-            add(target, ref('tfc/powder/graphite.png'), ref(str(swatch.relative_to(REFERENCE))))
-        else:
-            add(target, ref('project/tfcm/textures/item/powder/gem_shape.png'),
-                ref(str(swatch.relative_to(REFERENCE))), sparkle=True)
+    gem_shape = ref('project/tfcm/textures/item/powder/gem_shape.png')
+    for swatch in sorted((REFERENCE/'gem_powder/tfc').glob('*.png')):
+        target = ASSETS/'tfc/textures/item/powder'/swatch.name
+        add(target, gem_shape, ref(str(swatch.relative_to(REFERENCE))), sparkle=True)
+    for name, source in (('quartz', 'tfcm/textures/item/gem/cut_quartz.png'),
+                         ('rose_quartz', 'tfcm/textures/item/gem/rose_quartz.png'),
+                         ('certus_quartz', 'tfcm/textures/item/gem/certus_quartz.png')):
+        add(ASSETS/f'tfcm/textures/item/powder/{name}.png', gem_shape, source, sparkle=True)
+    add(ASSETS/'tfcm/textures/item/powder/fluorite.png', ref('tfc/powder/graphite.png'),
+        'tfcm/textures/block/ore/fluorite.png')
     return recipes,ores,used
 
 
