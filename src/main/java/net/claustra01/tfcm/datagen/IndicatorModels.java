@@ -75,6 +75,7 @@ final class IndicatorModels {
     static final Map<String, Shape> SHAPES = Map.ofEntries(
             Map.entry("native_naquadah", Shape.NUGGETS_B),
             Map.entry("mithril_matrix", Shape.CHUNK_A), Map.entry("magnesite", Shape.CHUNK_A),
+            Map.entry("beryl", Shape.CRYSTALS_A),
             Map.entry("molybdenite", Shape.CHUNK_A),
             Map.entry("cinnabar", Shape.CHUNK_A),
             Map.entry("lapis_lazuli", Shape.CHUNK_B),

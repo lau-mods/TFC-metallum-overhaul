@@ -32,7 +32,7 @@ public final class OreDataProvider implements DataProvider {
             Map.entry(Ore.MOLYBDENITE, Metal.MOLYBDENUM), Map.entry(Ore.VANADINITE, Metal.VANADIUM),
             Map.entry(Ore.MAGNESITE, Metal.MAGNESIUM), Map.entry(Ore.ZIRCON, Metal.ZIRCONIUM),
             Map.entry(Ore.DESH, Metal.DESH), Map.entry(Ore.OSTRUM, Metal.OSTRUM),
-            Map.entry(Ore.CALORITE, Metal.CALORITE));
+            Map.entry(Ore.CALORITE, Metal.CALORITE), Map.entry(Ore.BERYL, Metal.BERYLLIUM));
     private final Path data;
     private final Path assets;
     private final IndicatorModels indicators;
@@ -75,6 +75,11 @@ public final class OreDataProvider implements DataProvider {
                 conditioned("fluorite", null, quern("fluorite", "tfcm:ore/fluorite"))));
         files.add(save(output, data, "tfcm/recipe/quern/apatite",
                 conditioned("apatite", null, quern("apatite", "tfcm:ore/apatite"))));
+        JsonObject apatiteFertilizer = new JsonObject();
+        apatiteFertilizer.add("ingredient", ingredient("tfcm:powder/apatite"));
+        apatiteFertilizer.addProperty("phosphorus", 0.5f);
+        files.add(save(output, data, "tfcm/tfc/fertilizer/powder/apatite",
+                conditioned("apatite", null, apatiteFertilizer)));
         files.add(save(output, data, "tfcm/recipe/quern/certus_quartz",
                 quern("certus_quartz", "tfcm:gem/certus_quartz")));
         files.add(save(output, data, "tfcm/recipe/crafting/cut_quartz",

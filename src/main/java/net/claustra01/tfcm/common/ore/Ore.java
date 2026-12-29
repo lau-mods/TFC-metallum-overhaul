@@ -23,6 +23,7 @@ public enum Ore {
     MONAZITE(true),
     MOLYBDENITE(true),
     VANADINITE(true),
+    BERYL(true),
     DESH(true),
     OSTRUM(true),
     CALORITE(true),

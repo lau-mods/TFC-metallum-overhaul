@@ -109,6 +109,10 @@
       "required": false
     },
     {
+      "id": "#c:metal/rocky_chunks/beryl",
+      "required": false
+    },
+    {
       "id": "#c:metal/rocky_chunks/thorianite",
       "required": false
     },

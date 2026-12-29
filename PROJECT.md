@@ -338,17 +338,17 @@ Expected Result: それぞれ対応金属1400 mBへ戻り、`tfc:anvils` 系tag�
 ### F-009: 独自鉱石と品位・母岩
 #### Description
 
-独自鉱石は24種類とする。品位あり21種類はPoor、Normal、Richの3品位とSmall Oreを持つ。品位なし3種類は単一の鉱石アイテムを持つ。
+独自鉱石は28種類とする。品位あり24種類はPoor、Normal、Richの3品位とSmall Oreを持つ。品位なし4種類は単一の鉱石アイテムを持つ。
 
 Pyrolusite（軟マンガン鉱）はTFC Metallum 1.4.2（Minecraft 1.12.2）、Monazite（モナズ石）はTFC Metallum U 1.0.8の配色を参考に独自に描く。鉱脈の追加は任意で、Overworld YAMLのblockに `tfcm:ore/{tier}_pyrolusite/{rock}` または `tfcm:ore/{tier}_monazite/{rock}` を指定できる。
 
-| 品位あり21鉱石 | 品位なし3鉱石 |
+| 品位あり24鉱石 | 品位なし4鉱石 |
 |---|---|
-| `native_platinum`、`native_naquadah`、`native_iridium`、`native_osmium`、`rutile`、`cobaltite`、`spodumene`、`bauxite`、`galena`、`uraninite`、`mithril_matrix`、`stibnite`、`wolframite`、`thorianite`、`magnesite`、`zircon`、`pyrolusite`、`monazite`、`desh`、`ostrum`、`calorite` | `fluorite`、`quartz`、`rose_quartz` |
+| `native_platinum`、`native_naquadah`、`native_iridium`、`native_osmium`、`rutile`、`cobaltite`、`spodumene`、`bauxite`、`galena`、`uraninite`、`mithril_matrix`、`stibnite`、`wolframite`、`thorianite`、`magnesite`、`zircon`、`pyrolusite`、`monazite`、`molybdenite`、`vanadinite`、`beryl`、`desh`、`ostrum`、`calorite` | `fluorite`、`apatite`、`quartz`、`rose_quartz` |
 
 Desh、Ostrum、Caloriteは既定で無効とし、有効時はTFCMの3品位の鉱石とSmall Oreを用意する。鉱脈の配置はワールドごとのYAMLで指定できる。ブロックIDは `tfcm:ore/{tier}_desh/{rock}` と同じ形式を使う。
 
-全鉱石にTFCの各母岩に埋まったブロックとNetherrack・End Stone版を登録する。品位あり鉱石のアイテムIDは `tfcm:ore/<grade>_<ore>`、品位なしアイテムは `tfcm:ore/<ore>`、母岩ブロックは末尾に `/<rock>` を付ける。Small Oreは `tfcm:ore/small_<ore>` を使用する。Fluorite・Quartz・Rose Quartzには地表の小鉱石表現を用意し、単独の取得用BlockItemを作らない。
+全鉱石にTFCの各母岩に埋まったブロックとNetherrack・End Stone版を登録する。品位あり鉱石のアイテムIDは `tfcm:ore/<grade>_<ore>`、品位なしアイテムは `tfcm:ore/<ore>`、母岩ブロックは末尾に `/<rock>` を付ける。Small Oreは `tfcm:ore/small_<ore>` を使用する。Fluorite・Apatite・Quartz・Rose Quartzには地表の小鉱石表現を用意し、単独の取得用BlockItemを作らない。
 
 Nether鉱石は硬度3・爆発耐性10、End鉱石は硬度3・爆発耐性9とする。TFC母岩版は母岩のTFC硬度規則を用いる。
 
@@ -356,7 +356,7 @@ Nether鉱石は硬度3・爆発耐性10、End鉱石は硬度3・爆発耐性9と
 ##### AC-F009-001: 鉱石の登録
 Preconditions: 無効化設定が空の環境がある。  
 Action: 全鉱石と品位を列挙する。  
-Expected Result: 品位あり21種、品位なし3種が指定のIDで登録される。
+Expected Result: 品位あり24種、品位なし4種が指定のIDで登録される。
 
 ##### AC-F009-002: 母岩と異世界のブロック
 Preconditions: 各種TFC母岩、Netherrack、End Stoneがある。  
@@ -371,7 +371,7 @@ Expected Result: 品位あり鉱石のSmall Oreと、品位なし鉱石の小鉱
 ### F-010: 鉱石処理定義表
 #### Description
 
-鉱石の粉砕・洗浄は、金属鉱石34種類と非金属鉱物5種類の計39系列で構成する。表の「砂」は二次洗浄で排出するSand Pileの色、「主岩」「副岩」は一次洗浄で出るLoose Rock、「宝石」は一次洗浄の極低確率出力、「副産物A」はCreate・IEのStep 3、「副産物B」はStep 4で得る別鉱石のDirty Dustを示す。副産物B欄は既存TFC経路の値とし、CreateではMithril MatrixのみNative Silverへ変更する。他の系列は共通とする。Gemが「なし」の系列ではGem抽選を設定しない。
+鉱石の粉砕・洗浄は、金属鉱石37種類と非金属鉱物5種類の計42系列で構成する。表の「砂」は二次洗浄で排出するSand Pileの色、「主岩」「副岩」は一次洗浄で出るLoose Rock、「宝石」は一次洗浄の極低確率出力、「副産物A」はCreate・IEのStep 3、「副産物B」はStep 4で得る別鉱石のDirty Dustを示す。副産物B欄は既存TFC経路の値とし、CreateではMithril MatrixのみNative Silverへ変更する。他の系列は共通とする。Gemが「なし」の系列ではGem抽選を設定しない。
 
 金属鉱石は一次粉砕後の `rocky_chunks`、`chunks`、`dirty_dust`、`powder` と最終の対応金属を持つ。非金属鉱物は同じ洗浄工程を持つが、最終出力を表のPowder等とし、金属流体の生成は個別に定義されている場合だけ行う。
 
@@ -402,6 +402,9 @@ Expected Result: 品位あり鉱石のSmall Oreと、品位なし鉱石の小鉱
 | Wolframite | Black | Granite | Gneiss | Quartz | Bismuthinite | Cassiterite | Tungsten |
 | Pyrolusite | Brown | Limestone | Shale | なし | Hematite | Limonite | Manganese |
 | Monazite | White | Granite | Gneiss | Quartz | Rutile | Zircon | Neodymium |
+| Molybdenite | Black | Granite | Gneiss | Quartz | Native Copper | Wolframite | Molybdenum |
+| Vanadinite | Red | Limestone | Dolomite | Topaz | Hematite | Galena | Vanadium |
+| Beryl | White | Granite | Gneiss | Emerald | Cassiterite | Spodumene | Beryllium |
 | Thorianite | Black | Granite | Gneiss | なし | Uraninite | Galena | Thorium |
 | Native Iridium | Black | Gabbro | Basalt | なし | Native Osmium | Native Platinum | Iridium |
 | Native Osmium | Black | Gabbro | Basalt | なし | Native Iridium | Native Platinum | Osmium |
@@ -409,13 +412,17 @@ Expected Result: 品位あり鉱石のSmall Oreと、品位なし鉱石の小鉱
 | **Native Naquadah** | **Black** | **Gabbro** | **Basalt** | **なし** | Native Iridium | **Native Osmium** | **Naquadah** |
 | **Mithril Matrix** | **White** | **Gneiss** | **Granite** | **Amethyst** | Native Platinum | **Native Platinum** | **Mithril** |
 | Cinnabar | Red | Quartzite | Schist | Ruby | Stibnite | Sulfur | Redstone Dust |
-| Cryolite | White | Granite | Gneiss | Topaz | Cassiterite | Spodumene | Redstone Dust |
+| Cryolite | White | Granite | Gneiss | Topaz | Cassiterite | Spodumene | Cryolite Powder |
 | Graphite | Black | Schist | Phyllite | Diamond | Magnetite | Hematite | Graphite Powder |
 | Sulfur | Yellow | Tuff | Basalt | Pyrite | Cinnabar | Hematite | Sulfur Powder |
 | Borax | White | Granite | Gneiss | Topaz | なし | Graphite | Borax Powder |
 | Desh | Brown | Basalt | Gabbro | Opal | Magnetite | Rutile | Desh |
 | Ostrum | Red | Tuff | Basalt | Amethyst | Pyrolusite | Hematite | Ostrum |
 | Calorite | Red | Basalt | Andesite | Ruby | Cinnabar | Sulfur | Calorite |
+
+Berylは通常の品位あり鉱石として加工する。CreateでBeryl Powder 20個をBeryl Pellet 1個に圧縮する。Emerald Powderからの圧縮経路は廃止する。1287℃で粉1個から5 mB、ペレット1個から100 mBのベリリウムを回収する。
+
+Cryoliteの二次洗浄はSluiceとCreateの両方で `tfcm:ore_processing/powder/cryolite` を出力する。Cinnabarは引き続きRedstone Dustを出力する。
 
 Pyrolusiteにはマンガン酸化鉱床に共産するHematiteとLimoniteを割り当てる。Monazite、Zircon、Rutile、Cassiteriteの組み合わせは、砂鉱床での重鉱物の共産に基づく。[USGSのマンガン鉱床調査](https://pubs.usgs.gov/bul/0979b/report.pdf)・[砂錫鉱床モデル](https://pubs.usgs.gov/bul/b1693/html/bull3pke.htm)・[重鉱物砂鉱床モデル](https://www.usgs.gov/publications/deposit-model-heavy-mineral-sands-coastal-environments)
 
@@ -445,10 +452,10 @@ Step 1のRocky Chunks出力は以下のとおり。「＋確率」は追加1個�
 | Step 4: Dirty Dust → Powder | Create Encased Fan / Splashing | Powder 100%、対応色Sand Pile 25%、同系列Dirty Dust 25%、副産物B Dirty Dust 0.5% |
 
 #### Acceptance Criteria
-##### AC-F010-001: 39系列の処理
+##### AC-F010-001: 42系列の処理
 Preconditions: TFCMとTFCが動作し、FirmaLifeを必要とするChromite系列についてはFirmaLifeも導入されている。  
 Action: 鉱石処理定義を列挙し、入力と最終出力を表と照合する。  
-Expected Result: 金属鉱石34系列、非金属鉱物5系列が存在し、表にない系列を生成しない。
+Expected Result: 金属鉱石37系列、非金属鉱物5系列が存在し、表にない系列を生成しない。
 
 ##### AC-F010-002: NaquadahとMithril Matrix
 Preconditions: Native Naquadah、Mithril Matrixの鉱石と加工設備がある。  
@@ -796,10 +803,12 @@ Preconditions: Mining HammerのHead・組立に必要な素材と加工設備が
 Action: F-018の加工規則でQuarry HammerのHeadを製造し、完成工具を組み立てる。
 Expected Result: Quarry Hammerが製作でき、Mining Hammerとの性能の違いはF-018の採掘範囲だけである。Head・完成工具とも600 mBへ溶融する。
 
-### F-022: Gem・Quartz・Fluorite
+### F-022: Gem・Quartz・Fluorite・Apatite
 #### Description
 
-Raw Quartz `tfcm:ore/quartz`、Cut Quartz `tfcm:gem/cut_quartz`、Certus Quartz `tfcm:gem/certus_quartz`、Certus Quartz Powder `tfcm:powder/certus_quartz`、Rose Quartz `tfcm:ore/rose_quartz`・`tfcm:gem/rose_quartz`・`tfcm:powder/rose_quartz` を登録する。Rose QuartzはQuartzと同じく岩石ホストの鉱石ブロック・small ore・Raw itemを持ち、RawをTFC Sandpaperでgemへ研磨する。QuartzとRose Quartzはraw ore itemとgemの両方から、Fluoriteはraw ore itemから、Quernで各4個の対応Powderへ粉砕する。Certus Quartzはgemのみから4個のCertus Quartz Powderへ粉砕する。同じ4個の粉砕を、Create導入時はMillstone、Immersive Engineering導入時はCrusherでも行え、TFCのgem powder 9種（Amethyst、Diamond、Emerald、Lapis Lazuli、Opal、Pyrite、Ruby、Sapphire、Topaz）もgem・raw oreの両方から同様に粉砕できる。Quartzの研磨はTFCの既存宝石加工レシピに準じ、同じ材料・製作手順・工具損耗規則を用いる。特定の別Modを必要とする道具を要求しない。Cut Quartzを`c:gems/quartz`、Rose Quartzを`c:gems/rose_quartz`、Certus QuartzをAE2互換の`c:gems/certus_quartz`で扱い、`c:gems`は3つを参照する。Fluorite・Quartz・Rose Quartz・Certus QuartzのPowderはTFCのgem powderおよびbowl powder、Rose QuartzとCertus QuartzのPowderはそれぞれ`c:dusts/rose_quartz`・`c:dusts/certus_quartz`として登録する。
+Raw Quartz `tfcm:ore/quartz`、Cut Quartz `tfcm:gem/cut_quartz`、Certus Quartz `tfcm:gem/certus_quartz`、Certus Quartz Powder `tfcm:powder/certus_quartz`、Rose Quartz `tfcm:ore/rose_quartz`・`tfcm:gem/rose_quartz`・`tfcm:powder/rose_quartz` を登録する。Rose QuartzはQuartzと同じく岩石ホストの鉱石ブロック・small ore・Raw itemを持ち、RawをTFC Sandpaperでgemへ研磨する。QuartzとRose Quartzはraw ore itemとgemの両方から、FluoriteとApatiteはraw ore itemから、Quernで各4個の対応Powderへ粉砕する。Certus Quartzはgemのみから4個のCertus Quartz Powderへ粉砕する。同じ4個の粉砕を、Create導入時はMillstone、Immersive Engineering導入時はCrusherでも行え、TFCのgem powder 9種（Amethyst、Diamond、Emerald、Lapis Lazuli、Opal、Pyrite、Ruby、Sapphire、Topaz）もgem・raw oreの両方から同様に粉砕できる。Quartzの研磨はTFCの既存宝石加工レシピに準じ、同じ材料・製作手順・工具損耗規則を用いる。特定の別Modを必要とする道具を要求しない。Cut Quartzを`c:gems/quartz`、Rose Quartzを`c:gems/rose_quartz`、Certus QuartzをAE2互換の`c:gems/certus_quartz`で扱い、`c:gems`は3つを参照する。Fluorite・Apatite・Quartz・Rose Quartz・Certus QuartzのPowderはTFCのgem powderおよびbowl powder、Rose QuartzとCertus QuartzのPowderはそれぞれ`c:dusts/rose_quartz`・`c:dusts/certus_quartz`として登録する。
+
+Apatite Powder `tfcm:powder/apatite` はTFCの肥料として1個でリンを50%補給する。窒素とカリウムの補給量は0とする。
 
 #### Acceptance Criteria
 ##### AC-F022-001: Gemの登録と研磨
@@ -808,9 +817,9 @@ Action: Quartzを加工する。
 Expected Result: Cut Quartzを入手でき、他の必須Modを増やさない。Certus QuartzとRose Quartzも別アイテムとして登録され、Raw Rose QuartzからRose Quartz gemを作れる。
 
 ##### AC-F022-002: Quern粉砕
-Preconditions: Quartz、Rose Quartz、Fluorite、Certus Quartzが各1個ある。  
+Preconditions: Quartz、Rose Quartz、Fluorite、Apatite、Certus Quartzが各1個ある。
 Action: TFC Quernで粉砕する。  
-Expected Result: Quartz Powder、Rose Quartz Powder、Fluorite Powder、Certus Quartz Powderがそれぞれ4個生成され、TFC powder tagが適用される。QuartzとRose Quartzはraw ore itemとgemのどちらからも、Certus Quartzはgemのみを入力にできる。  
+Expected Result: Quartz Powder、Rose Quartz Powder、Fluorite Powder、Apatite Powder、Certus Quartz Powderがそれぞれ4個生成され、TFC powder tagが適用される。QuartzとRose Quartzはraw ore itemとgemのどちらからも、Certus Quartzはgemのみを入力にできる。
 
 ##### AC-F022-003: Create・IEによるgem powder  
 Preconditions: CreateまたはImmersive Engineeringが導入され、TFCMとTFCのgemまたはraw oreがある。  
@@ -987,7 +996,7 @@ Expected Result: 金属形状が正しいサイズで表示され、アセット
 ### F-029: 統合検証とリリース品質
 #### Description
 
-新規実装として以下を必須とする。専用サーバー/クライアントでの起動、Data Generation、レシピJSONの解析、全登録IDの照合、(54金属+TFC金属)×基本・追加形状の網羅、(39鉱石+TFC構成)系列のレシピ確認、TFC設備での手動実行、3ディメンションの生成、3種の範囲採掘工具の保護・loot・耐久・方向試験を行う（FirmaLifeは必須依存として常時導入）。
+新規実装として以下を必須とする。専用サーバー/クライアントでの起動、Data Generation、レシピJSONの解析、全登録IDの照合、(54金属+TFC金属)×基本・追加形状の網羅、鉱石加工42系列のレシピ確認、TFC設備での手動実行、3ディメンションの生成、3種の範囲採掘工具の保護・loot・耐久・方向試験を行う（FirmaLifeは必須依存として常時導入）。
 
 ゲーム内の数値は本書に列挙したものを使用する。新しい仕組みに必要な値が本書にない場合は実装側で値を作らず、Open Questionsへ記録して仕様決定後に実装する。
 
@@ -998,7 +1007,7 @@ Action: Java 21で完全ビルドし、クライアント・専用サーバー�
 Expected Result: ビルド成功、正常ロード、レジストリ競合やresource読み込みエラーなし。
 
 ##### AC-F029-002: 鉱石処理の網羅
-Preconditions: 39系列の入力鉱石とTFC加工設備がある。
+Preconditions: 42系列の入力鉱石とTFC加工設備がある。
 Action: Step 1〜5を必要な全系列で実行しloot・加工量を検査する。  
 Expected Result: 本書の数量と確率、Native Naquadah・Mithril Matrixの固有設定、Dirty Pile廃止が確認される。
 

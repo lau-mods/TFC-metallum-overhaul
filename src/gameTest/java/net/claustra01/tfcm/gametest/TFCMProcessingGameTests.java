@@ -74,6 +74,7 @@ public final class TFCMProcessingGameTests {
             series("monazite", "white", "granite", "gneiss", "quartz", "zircon", "tfcm:metal/neodymium", true, false, "tfcm"),
             series("molybdenite", "black", "granite", "gneiss", "quartz", "wolframite", "tfcm:metal/molybdenum", true, false, "tfcm"),
             series("vanadinite", "red", "limestone", "dolomite", "topaz", "galena", "tfcm:metal/vanadium", true, false, "tfcm"),
+            series("beryl", "white", "granite", "gneiss", "emerald", "spodumene", "tfcm:metal/beryllium", true, false, "tfcm"),
             series("thorianite", "black", "granite", "gneiss", null, "galena", "tfcm:metal/thorium", true, false, "tfcm"),
             series("native_iridium", "black", "gabbro", "basalt", null, "native_platinum", "tfcm:metal/iridium", true, false, "tfcm"),
             series("native_osmium", "black", "gabbro", "basalt", null, "native_platinum", "tfcm:metal/osmium", true, false, "tfcm"),
@@ -93,14 +94,14 @@ public final class TFCMProcessingGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void processingTableHasThirtyFourMetalAndFiveNonMetalSeries(GameTestHelper helper) {
+    public static void processingTableMatchesExpectedSeries(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(ProcessingSeries.values().length == 41 && EXPECTED.size() == 41,
-                    "Processing table must contain exactly 41 series");
+            require(ProcessingSeries.values().length == 42 && EXPECTED.size() == 42,
+                    "Processing table must contain exactly 42 series");
             require(EXPECTED.stream().filter(ExpectedSeries::nonMetal).count() == 5,
                     "Processing table must contain exactly five non-metal series");
-            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 36,
-                    "Processing table must contain exactly 36 metal series");
+            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 37,
+                    "Processing table must contain exactly 37 metal series");
             require(recipePresent(helper, "lychee/ore_processing/crushing/normal_chromite"),
                     "Chromite processing recipe is missing");
             require(Deposit.get(stack(ProcessingSeries.CHROMITE, ProcessingForm.ROCKY_CHUNKS)) != null,
@@ -109,8 +110,9 @@ public final class TFCMProcessingGameTests {
                 ProcessingSeries actual = ProcessingSeries.valueOf(expected.id().toUpperCase());
                 require(TFCMItems.ORE_PROCESSING.containsKey(actual),
                         "Missing processing series " + expected.id());
-                require(TFCMItems.ORE_PROCESSING.get(actual).size() == (expected.recoveryFluid() == null ? 3
-                        : actual.powderItem().startsWith("tfcm:") ? 5 : 4),
+                int forms = 3 + (expected.recoveryFluid() != null ? 1 : 0)
+                        + (processingItem("powder", expected.id()).startsWith("tfcm:") ? 1 : 0);
+                require(TFCMItems.ORE_PROCESSING.get(actual).size() == forms,
                         "Missing processing form for " + expected.id());
             }
         });
@@ -253,25 +255,8 @@ public final class TFCMProcessingGameTests {
                         "heating/ore_processing/" + form.id() + "/bauxite");
                 require(aluminum.getTemperature() == 660, "Wrong bauxite heating temperature for " + form.id());
             }
-            require(BuiltInRegistries.ITEM.containsKey(id("ore_processing/pellet/beryl")),
-                    "Beryl pellet is not registered");
-            String berylPath = "compat/create/compacting/pellet/beryl";
-            require(recipePresent(helper, berylPath) == create, "Wrong compacting availability for beryl");
-            JsonObject berylCompacting = resource("data/tfcm/recipe/" + berylPath + ".json");
-            JsonArray berylInputs = berylCompacting.getAsJsonArray("ingredients");
-            require(berylCompacting.get("type").getAsString().equals("create:compacting") && berylInputs.size() == 20,
-                    "Expected 20 inputs for compacting beryl");
-            for (var input : berylInputs) {
-                require(input.getAsJsonObject().get("item").getAsString().equals("tfc:powder/emerald"),
-                        "Wrong powder for beryl");
-            }
-            JsonArray berylResults = berylCompacting.getAsJsonArray("results");
-            require(berylResults.size() == 1 && berylResults.get(0).getAsJsonObject().get("count").getAsInt() == 1
-                    && berylResults.get(0).getAsJsonObject().get("id").getAsString()
-                            .equals("tfcm:ore_processing/pellet/beryl"),
-                    "Expected one beryl pellet");
             HeatingRecipe berylHeating = (HeatingRecipe) recipe(helper, "heating/ore_processing/pellet/beryl");
-            ItemStack berylStack = new ItemStack(TFCMItems.BERYL_PELLET.get());
+            ItemStack berylStack = stack(ProcessingSeries.BERYL, ProcessingForm.PELLET);
             require(berylHeating.matches(berylStack) && berylHeating.getTemperature() == 1287
                     && berylHeating.getDisplayOutputFluid().getAmount() == 100
                     && BuiltInRegistries.FLUID.getKey(berylHeating.getDisplayOutputFluid().getFluid())
@@ -303,6 +288,12 @@ public final class TFCMProcessingGameTests {
                         "Non-metal compressed form heating is wrong: " + expected.id());
                 require(recipePresent(helper, "heating/ore_processing/powder/" + expected.id())
                         == expected.id().equals("borax"), "Non-metal Powder heating is wrong: " + expected.id());
+            }
+            for (String suffix : List.of("", "_without_byproduct")) {
+                JsonObject washing = resource("data/tfcm/recipe/compat/create/splashing/dirty_dust/cryolite"
+                        + suffix + ".json");
+                require(washing.getAsJsonArray("results").get(0).getAsJsonObject().get("id").getAsString()
+                        .equals("tfcm:ore_processing/powder/cryolite"), "Wrong Create cryolite washing output");
             }
             require(BuiltInRegistries.FLUID.containsKey(ResourceLocation.parse("tfcm:metal/boron")),
                     "Borax recovery fluid tfcm:metal/boron is not registered");
@@ -523,7 +514,7 @@ public final class TFCMProcessingGameTests {
 
     private static String processingItem(String form, String name) {
         if (form.equals("powder")) {
-            if (name.equals("cinnabar") || name.equals("cryolite")) return "minecraft:redstone";
+            if (name.equals("cinnabar")) return "minecraft:redstone";
             if (List.of("graphite", "sulfur", "bismuthinite", "cassiterite", "garnierite", "hematite", "limonite",
                     "magnetite", "malachite", "native_copper", "native_gold", "native_silver", "sphalerite",
                     "tetrahedrite").contains(name)) return "tfc:powder/" + name;

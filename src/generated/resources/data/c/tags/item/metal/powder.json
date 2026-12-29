@@ -109,6 +109,10 @@
       "required": false
     },
     {
+      "id": "#c:metal/powder/beryl",
+      "required": false
+    },
+    {
       "id": "#c:metal/powder/thorianite",
       "required": false
     },
@@ -130,6 +134,10 @@
     },
     {
       "id": "#c:metal/powder/mithril_matrix",
+      "required": false
+    },
+    {
+      "id": "#c:metal/powder/cryolite",
       "required": false
     },
     {

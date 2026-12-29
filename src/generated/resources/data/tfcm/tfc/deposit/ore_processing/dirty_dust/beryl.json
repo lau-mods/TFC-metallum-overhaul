@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "beryl"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:ore_processing/dirty_dust/beryl"
+  },
+  "loot_table": "tfcm:ore_processing/dirty_dust/beryl",
+  "model_stages": [
+    "tfcm:item/pan/dirty_dust/beryl_full",
+    "tfcm:item/pan/dirty_dust/beryl_half",
+    "tfcm:item/pan/empty"
+  ]
+}

@@ -18,6 +18,7 @@ import net.dries007.tfc.common.items.PropickItem;
 import net.dries007.tfc.common.items.ProspectResult;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.QuernRecipe;
+import net.dries007.tfc.util.data.Fertilizer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -49,8 +50,8 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void customOreItemsAndGradesAreComplete(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(Ore.values().length == 27, "Expected exactly 27 custom ores");
-            require(TFCMItems.GRADED_ORES.size() == 23 && TFCMItems.ORES.size() == 4,
+            require(Ore.values().length == 28, "Expected exactly 28 custom ores");
+            require(TFCMItems.GRADED_ORES.size() == 24 && TFCMItems.ORES.size() == 4,
                     "Wrong graded or ungraded ore count");
             for (Ore ore : Ore.values()) {
                 if (ore.graded()) {
@@ -94,7 +95,7 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void smallOreAndGroundcoverHaveDistinctAcquisition(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(TFCMBlocks.SMALL_ORES.size() == 23 && TFCMItems.SMALL_ORES.size() == 23,
+            require(TFCMBlocks.SMALL_ORES.size() == 24 && TFCMItems.SMALL_ORES.size() == 24,
                     "Every graded ore needs a small ore block item");
             require(TFCMBlocks.ORE_GROUNDCOVER.size() == 4 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
                     "Ungraded ore groundcover is missing");
@@ -189,6 +190,9 @@ public final class TFCMOreGameTests {
         helper.succeedIf(() -> {
             TagKey<Item> gemPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:gem_powders"));
             TagKey<Item> bowlPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:bowl_powders"));
+            Fertilizer fertilizer = Fertilizer.get(new ItemStack(TFCMItems.ORE_POWDERS.get(Ore.APATITE).get()));
+            require(fertilizer != null && fertilizer.phosphorus() == 0.5f
+                    && fertilizer.nitrogen() == 0 && fertilizer.potassium() == 0, "Wrong apatite fertilizer nutrients");
             for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE, Ore.APATITE)) {
                 QuernRecipe recipe = (QuernRecipe) recipe(helper, "quern/" + ore.id());
                 ItemStack oreStack = item("ore/" + ore.id());

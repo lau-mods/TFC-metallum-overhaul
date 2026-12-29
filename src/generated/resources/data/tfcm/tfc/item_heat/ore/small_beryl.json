@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "beryl"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "beryllium"
+    }
+  ],
+  "forging_temperature": 772.2,
+  "heat_capacity": 0.28571433,
+  "ingredient": {
+    "tag": "tfcm:small_ores/beryl"
+  },
+  "welding_temperature": 1029.6
+}

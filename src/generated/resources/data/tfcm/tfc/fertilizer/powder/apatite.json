@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "apatite"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:powder/apatite"
+  },
+  "phosphorus": 0.5
+}

@@ -6,74 +6,70 @@
     },
     {
       "type": "tfcm:ore_enabled",
-      "ore": "emerald"
-    },
-    {
-      "type": "tfcm:metal_enabled",
-      "metal": "beryllium"
+      "ore": "beryl"
     }
   ],
   "type": "create:compacting",
   "ingredients": [
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     },
     {
-      "item": "tfc:powder/emerald"
+      "item": "tfcm:ore_processing/powder/beryl"
     }
   ],
   "results": [

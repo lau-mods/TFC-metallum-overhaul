@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "tfcm:block/groundcover/beryl"
+      },
+      {
+        "model": "tfcm:block/groundcover/beryl",
+        "y": 90
+      },
+      {
+        "model": "tfcm:block/groundcover/beryl",
+        "y": 180
+      },
+      {
+        "model": "tfcm:block/groundcover/beryl",
+        "y": 270
+      }
+    ]
+  }
+}
