@@ -18,6 +18,7 @@ import net.dries007.tfc.common.items.PropickItem;
 import net.dries007.tfc.common.items.ProspectResult;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.QuernRecipe;
+import net.dries007.tfc.util.data.Fertilizer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -189,6 +190,9 @@ public final class TFCMOreGameTests {
         helper.succeedIf(() -> {
             TagKey<Item> gemPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:gem_powders"));
             TagKey<Item> bowlPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:bowl_powders"));
+            Fertilizer fertilizer = Fertilizer.get(new ItemStack(TFCMItems.ORE_POWDERS.get(Ore.APATITE).get()));
+            require(fertilizer != null && fertilizer.phosphorus() == 0.5f
+                    && fertilizer.nitrogen() == 0 && fertilizer.potassium() == 0, "Wrong apatite fertilizer nutrients");
             for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE, Ore.APATITE)) {
                 QuernRecipe recipe = (QuernRecipe) recipe(helper, "quern/" + ore.id());
                 ItemStack oreStack = item("ore/" + ore.id());

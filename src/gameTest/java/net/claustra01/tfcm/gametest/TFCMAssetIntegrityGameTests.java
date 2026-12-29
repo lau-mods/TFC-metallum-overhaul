@@ -478,6 +478,7 @@ public final class TFCMAssetIntegrityGameTests {
                         "c:metal/" + form.id() + "/galena");
             }
             requireTags("tfcm:ore_processing/powder/galena", "c:ores/clean_dusts");
+            requireTags("tfcm:ore_processing/powder/cryolite", "c:metal/powder/cryolite", "c:ores/clean_dusts");
             requireTags("tfcm:metal/mining_hammer/steel", "tfc:deals_crushing_damage", "c:tools", "tfc:tools/steel");
             requireTags("tfcm:metal/quarry_hammer/invar", "tfc:deals_crushing_damage", "c:tools", "tfc:tools/invar");
             requireTags("tfcm:metal/excavator/steel", "tfc:deals_crushing_damage", "c:tools");

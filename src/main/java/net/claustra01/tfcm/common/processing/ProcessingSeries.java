@@ -79,7 +79,7 @@ public enum ProcessingSeries {
 
     public String powderItem() {
         return switch (this) {
-            case CINNABAR, CRYOLITE -> "minecraft:redstone";
+            case CINNABAR -> "minecraft:redstone";
             case GRAPHITE, SULFUR, BISMUTHINITE, CASSITERITE, GARNIERITE, HEMATITE, LIMONITE, MAGNETITE, MALACHITE,
                     NATIVE_COPPER, NATIVE_GOLD, NATIVE_SILVER, SPHALERITE, TETRAHEDRITE -> "tfc:powder/" + id();
             default -> "tfcm:ore_processing/powder/" + id();
@@ -118,10 +118,12 @@ public enum ProcessingSeries {
         return nonMetal;
     }
 
-    /** Only series with a recovery fluid have metal powder and pellet forms. */
     public boolean hasForm(ProcessingForm form) {
-        return recoveryFluid != null || form == ProcessingForm.ROCKY_CHUNKS || form == ProcessingForm.CHUNKS
-                || form == ProcessingForm.DIRTY_DUST;
+        return switch (form) {
+            case PELLET -> recoveryFluid != null;
+            case POWDER -> recoveryFluid != null || this == CRYOLITE;
+            default -> true;
+        };
     }
 
     public String recoveryFluid() {

@@ -110,8 +110,9 @@ public final class TFCMProcessingGameTests {
                 ProcessingSeries actual = ProcessingSeries.valueOf(expected.id().toUpperCase());
                 require(TFCMItems.ORE_PROCESSING.containsKey(actual),
                         "Missing processing series " + expected.id());
-                require(TFCMItems.ORE_PROCESSING.get(actual).size() == (expected.recoveryFluid() == null ? 3
-                        : actual.powderItem().startsWith("tfcm:") ? 5 : 4),
+                int forms = 3 + (expected.recoveryFluid() != null ? 1 : 0)
+                        + (processingItem("powder", expected.id()).startsWith("tfcm:") ? 1 : 0);
+                require(TFCMItems.ORE_PROCESSING.get(actual).size() == forms,
                         "Missing processing form for " + expected.id());
             }
         });
@@ -287,6 +288,12 @@ public final class TFCMProcessingGameTests {
                         "Non-metal compressed form heating is wrong: " + expected.id());
                 require(recipePresent(helper, "heating/ore_processing/powder/" + expected.id())
                         == expected.id().equals("borax"), "Non-metal Powder heating is wrong: " + expected.id());
+            }
+            for (String suffix : List.of("", "_without_byproduct")) {
+                JsonObject washing = resource("data/tfcm/recipe/compat/create/splashing/dirty_dust/cryolite"
+                        + suffix + ".json");
+                require(washing.getAsJsonArray("results").get(0).getAsJsonObject().get("id").getAsString()
+                        .equals("tfcm:ore_processing/powder/cryolite"), "Wrong Create cryolite washing output");
             }
             require(BuiltInRegistries.FLUID.containsKey(ResourceLocation.parse("tfcm:metal/boron")),
                     "Borax recovery fluid tfcm:metal/boron is not registered");
@@ -507,7 +514,7 @@ public final class TFCMProcessingGameTests {
 
     private static String processingItem(String form, String name) {
         if (form.equals("powder")) {
-            if (name.equals("cinnabar") || name.equals("cryolite")) return "minecraft:redstone";
+            if (name.equals("cinnabar")) return "minecraft:redstone";
             if (List.of("graphite", "sulfur", "bismuthinite", "cassiterite", "garnierite", "hematite", "limonite",
                     "magnetite", "malachite", "native_copper", "native_gold", "native_silver", "sphalerite",
                     "tetrahedrite").contains(name)) return "tfc:powder/" + name;

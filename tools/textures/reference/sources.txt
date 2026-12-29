@@ -45,7 +45,7 @@ TerraFirmaCraft 4.2.12
   smooth blocks, tools and heads, weapons, shields, armor, horse armor
   (inventory and equipped), and projectiles.
   tfc/powder/native_copper.png — local metal ore processing powders.
-  tfc/powder/graphite.png — Borax and Fluorite powders. The same outline
+  tfc/powder/graphite.png — Borax, Cryolite, Fluorite and Apatite powders. The same outline
   is used by project/tfcm/textures/item/powder/gem_shape.png for gem powders.
 TFC Metallum Overhaul 1.5.1
   Metal Dust retains the earlier Quartz Powder shape.

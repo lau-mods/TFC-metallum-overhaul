@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:redstone"
+          "name": "tfcm:ore_processing/powder/cryolite"
         }
       ],
       "name": "powder",

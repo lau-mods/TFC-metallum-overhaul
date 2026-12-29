@@ -445,8 +445,7 @@ def build_recipes(image):
         for model in sorted((models/form).glob('*.json')):
             path = processing/form/(model.stem + '.png')
             if form == 'powder':
-                # Borax is the only non-metal powder supplied by TFCM.
-                add(path, graphite if model.stem == 'borax' else copper, ores[model.stem])
+                add(path, graphite if model.stem in ('borax', 'cryolite') else copper, ores[model.stem])
             else:
                 add(path, project(processing/f'{form}.png'), ores[model.stem], processing=form)
     gem_shape = ref('project/tfcm/textures/item/powder/gem_shape.png')

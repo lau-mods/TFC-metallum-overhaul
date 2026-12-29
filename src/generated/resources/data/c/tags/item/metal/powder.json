@@ -137,6 +137,10 @@
       "required": false
     },
     {
+      "id": "#c:metal/powder/cryolite",
+      "required": false
+    },
+    {
       "id": "#c:metal/powder/borax",
       "required": false
     },
