@@ -18,11 +18,6 @@ FirmaLife 3.0.15
 
 Imported textures and models
 ----------------------------
-TFC-IE Crossover 2.1.3
-  Groundcover models and UVs for Bauxite, Galena and Uraninite.
-TFC Metallum U 1.0.8
-  Groundcover models and UVs for Cobaltite, Monazite, Native Iridium,
-  Native Osmium, Native Platinum, Rutile, Stibnite and Wolframite.
 Applied Energistics 2 (AE2)
   Certus Quartz gem (certus_quartz_crystal) and all six geode textures.
 TFC More Items 1.2.1
