@@ -16,7 +16,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfcm:ore/desh"
+          "name": "tfcm:ore/small_desh"
         }
       ],
       "rolls": 1

@@ -113,7 +113,7 @@ public final class ProcessingDataProvider implements DataProvider {
                 }
             }
         } else {
-            addCrushing(output, files, series, null, series.nonMetal() ? 7 : 5);
+            addCrushing(output, files, series, null, 7);
         }
         addDeposit(output, files, series, ProcessingForm.ROCKY_CHUNKS);
         files.add(save(output, data, "tfcm/loot_table/ore_processing/rocky_chunks/" + series.id(),

@@ -218,6 +218,42 @@
       "required": false
     },
     {
+      "id": "tfcm:ore/poor_desh",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_desh",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_desh",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_ostrum",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_ostrum",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_ostrum",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_calorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_calorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_calorite",
+      "required": false
+    },
+    {
       "id": "tfcm:ore/fluorite",
       "required": false
     },
@@ -227,22 +263,6 @@
     },
     {
       "id": "tfcm:ore/rose_quartz",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/carobbiite",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/desh",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/ostrum",
-      "required": false
-    },
-    {
-      "id": "tfcm:ore/calorite",
       "required": false
     }
   ]

@@ -16,7 +16,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfcm:ore/calorite"
+          "name": "tfcm:ore/small_calorite"
         }
       ],
       "rolls": 1

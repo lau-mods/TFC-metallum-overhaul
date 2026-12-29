@@ -73,7 +73,6 @@ public final class TFCMProcessingGameTests {
             series("native_iridium", "black", "gabbro", "basalt", null, "native_platinum", "tfcm:metal/iridium", true, false, "tfcm"),
             series("native_osmium", "black", "gabbro", "basalt", null, "native_platinum", "tfcm:metal/osmium", true, false, "tfcm"),
             series("spodumene", "white", "granite", "gneiss", "topaz", "cassiterite", "tfcm:metal/lithium", true, false, "tfcm"),
-            series("carobbiite", "white", "granite", "gneiss", "emerald", "native_platinum", "tfcm:metal/beryllium", false, false, "tfcm"),
             series("native_naquadah", "black", "gabbro", "basalt", null, "native_osmium", "tfcm:metal/naquadah", true, false, "tfcm"),
             series("mithril_matrix", "white", "gneiss", "granite", "amethyst", "native_platinum", "tfcm:metal/mithril", true, false, "tfcm"),
             series("cinnabar", "red", "quartzite", "schist", "ruby", "sulfur", null, false, true, "tfc"),
@@ -81,22 +80,22 @@ public final class TFCMProcessingGameTests {
             series("graphite", "black", "schist", "phyllite", "diamond", "hematite", null, false, true, "tfc"),
             series("sulfur", "yellow", "tuff", "basalt", "pyrite", "hematite", null, false, true, "tfc"),
             series("borax", "white", "granite", "gneiss", "topaz", "graphite", "tfcm:metal/boron", false, true, "tfc"),
-            series("desh", "brown", "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", false, false, "tfcm"),
-            series("ostrum", "red", "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", false, false, "tfcm"),
-            series("calorite", "red", "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", false, false, "tfcm"));
+            series("desh", "brown", "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", true, false, "tfcm"),
+            series("ostrum", "red", "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", true, false, "tfcm"),
+            series("calorite", "red", "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", true, false, "tfcm"));
 
     private TFCMProcessingGameTests() {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void processingTableHasThirtyFiveMetalAndFiveNonMetalSeries(GameTestHelper helper) {
+    public static void processingTableHasThirtyFourMetalAndFiveNonMetalSeries(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(ProcessingSeries.values().length == 40 && EXPECTED.size() == 40,
-                    "Processing table must contain exactly 40 series");
+            require(ProcessingSeries.values().length == 39 && EXPECTED.size() == 39,
+                    "Processing table must contain exactly 39 series");
             require(EXPECTED.stream().filter(ExpectedSeries::nonMetal).count() == 5,
                     "Processing table must contain exactly five non-metal series");
-            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 35,
-                    "Processing table must contain exactly 35 metal series");
+            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 34,
+                    "Processing table must contain exactly 34 metal series");
             require(recipePresent(helper, "lychee/ore_processing/crushing/normal_chromite"),
                     "Chromite processing recipe is missing");
             require(Deposit.get(stack(ProcessingSeries.CHROMITE, ProcessingForm.ROCKY_CHUNKS)) != null,
@@ -143,9 +142,8 @@ public final class TFCMProcessingGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void ungradedMetalAndMineralCrushingYieldFiveAndSeven(GameTestHelper helper) {
+    public static void ungradedMineralCrushingYieldsSeven(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            checkCrushing(helper, "carobbiite", null, 5, "tfcm");
             checkCrushing(helper, "cinnabar", null, 7, "tfc");
         });
     }
@@ -310,7 +308,7 @@ public final class TFCMProcessingGameTests {
                     GRADED_OUTPUTS.forEach((grade, count) -> checkCrushing(helper, expected.id(), grade,
                             count, expected.oreNamespace()));
                 } else {
-                    checkCrushing(helper, expected.id(), null, expected.nonMetal() ? 7 : 5,
+                    checkCrushing(helper, expected.id(), null, 7,
                             expected.oreNamespace());
                 }
                 require(Deposit.get(stack(series, ProcessingForm.ROCKY_CHUNKS)) != null,

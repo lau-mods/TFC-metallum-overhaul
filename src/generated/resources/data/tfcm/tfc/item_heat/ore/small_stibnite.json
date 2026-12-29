@@ -12,7 +12,7 @@
   "forging_temperature": 378.0,
   "heat_capacity": 0.40000004,
   "ingredient": {
-    "item": "tfcm:ore/small_stibnite"
+    "tag": "tfcm:small_ores/stibnite"
   },
   "welding_temperature": 504.0
 }

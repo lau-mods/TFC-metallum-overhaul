@@ -2,7 +2,15 @@
   "replace": false,
   "values": [
     {
-      "id": "tfcm:ore/ostrum",
+      "id": "#c:ores/ostrum/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/ostrum/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/ostrum/rich",
       "required": false
     }
   ]

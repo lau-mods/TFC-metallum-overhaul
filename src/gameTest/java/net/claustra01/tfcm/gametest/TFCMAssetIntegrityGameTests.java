@@ -464,7 +464,13 @@ public final class TFCMAssetIntegrityGameTests {
             requireTags("tfcm:metal/double_ingot/invar", "tfc:double_ingots");
             requireTags("tfcm:ore/normal_galena", "tfc:metal_ores", "tfc:ore_pieces", "c:ores", "c:ores/galena",
                     "c:ores/lead/normal");
-            requireTags("tfcm:ore/carobbiite", "tfc:metal_ores", "c:ores", "c:ores/beryllium");
+            for (String ore : List.of("desh", "ostrum", "calorite")) {
+                requireTags("tfcm:ore/small_" + ore, "tfc:small_ore_pieces");
+                for (String grade : List.of("poor", "normal", "rich")) {
+                    requireTags("tfcm:ore/" + grade + "_" + ore, "tfc:metal_ores", "tfc:ore_pieces",
+                            "c:ores", "c:ores/" + ore, "c:ores/" + ore + "/" + grade);
+                }
+            }
             requireTags("tfcm:ore/quartz", "tfc:ore_pieces", "c:ores/quartz");
             requireTags("tfcm:ore/small_galena", "tfc:small_ore_pieces");
             for (ProcessingForm form : ProcessingForm.values()) {

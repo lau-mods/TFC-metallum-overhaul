@@ -127,6 +127,10 @@ public final class MachineProcessingDataProvider implements DataProvider {
     // byproduct is disabled or requires an absent optional mod (Chromite).
     private void addByproductVariants(CachedOutput output, List<CompletableFuture<?>> files,
             ProcessingSeries series, String mod, String path, JsonObject base, String byproduct, float chance) {
+        if (byproduct == null) {
+            files.add(save(output, series, mod, path, base));
+            return;
+        }
         JsonObject available = ContentConditions.ore(byproduct);
         JsonObject with = base.deepCopy();
         if (mod.equals("create")) {
@@ -249,9 +253,8 @@ public final class MachineProcessingDataProvider implements DataProvider {
             case NATIVE_PLATINUM, NATIVE_OSMIUM, NATIVE_NAQUADAH -> "native_iridium";
             case THORIANITE -> "uraninite";
             case NATIVE_IRIDIUM -> "native_osmium";
-            case CAROBBIITE -> "borax";
             case CRYOLITE -> "cassiterite";
-            case BORAX -> "carobbiite";
+            case BORAX -> null;
             case DESH -> "magnetite";
             case OSTRUM -> "pyrolusite";
             case CALORITE -> "cinnabar";

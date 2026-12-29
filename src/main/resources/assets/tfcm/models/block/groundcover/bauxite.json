@@ -1,8 +1,8 @@
 {
   "credit": "Made with Blockbench",
   "textures": {
-    "2": "tfcm:item/ore/normal_bauxite",
-    "particle": "tfcm:item/ore/normal_bauxite"
+    "2": "tfcm:block/groundcover/bauxite",
+    "particle": "tfcm:block/groundcover/bauxite"
   },
   "elements": [
     {

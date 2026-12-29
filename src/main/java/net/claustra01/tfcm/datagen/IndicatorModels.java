@@ -82,7 +82,7 @@ final class IndicatorModels {
             Map.entry("desh", Shape.NUGGETS_A), Map.entry("ostrum", Shape.CUBES_A),
             Map.entry("calorite", Shape.BLADES_A),
             Map.entry("pyrite", Shape.CUBES_A), Map.entry("sylvite", Shape.CUBES_A),
-            Map.entry("fluorite", Shape.CUBES_B), Map.entry("carobbiite", Shape.CUBES_B),
+            Map.entry("fluorite", Shape.CUBES_B),
             Map.entry("thorianite", Shape.CUBES_B),
             Map.entry("halite", Shape.CUBES_C),
             Map.entry("quartz", Shape.CRYSTALS_A), Map.entry("rose_quartz", Shape.CRYSTALS_A),

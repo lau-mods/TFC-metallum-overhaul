@@ -117,10 +117,6 @@
       "required": false
     },
     {
-      "id": "#c:metal/chunks/carobbiite",
-      "required": false
-    },
-    {
       "id": "#c:metal/chunks/native_naquadah",
       "required": false
     },

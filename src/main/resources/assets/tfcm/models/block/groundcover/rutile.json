@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "tfcm:item/ore/normal_rutile",
-		"particle": "tfcm:item/ore/normal_rutile"
+		"0": "tfcm:block/groundcover/rutile",
+		"particle": "tfcm:block/groundcover/rutile"
 	},
 	"elements": [
 		{

@@ -16,7 +16,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tfcm:ore/ostrum"
+          "name": "tfcm:ore/small_ostrum"
         }
       ],
       "rolls": 1

@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "tfcm:item/ore/normal_stibnite",
-		"particle": "tfcm:item/ore/normal_stibnite"
+		"0": "tfcm:block/groundcover/stibnite",
+		"particle": "tfcm:block/groundcover/stibnite"
 	},
 	"elements": [
 		{

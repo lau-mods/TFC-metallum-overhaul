@@ -21,13 +21,12 @@ public enum Ore {
     ZIRCON(true),
     PYROLUSITE(true),
     MONAZITE(true),
+    DESH(true),
+    OSTRUM(true),
+    CALORITE(true),
     FLUORITE(false),
     QUARTZ(false),
-    ROSE_QUARTZ(false),
-    CAROBBIITE(false),
-    DESH(false),
-    OSTRUM(false),
-    CALORITE(false);
+    ROSE_QUARTZ(false);
 
     private final boolean graded;
 

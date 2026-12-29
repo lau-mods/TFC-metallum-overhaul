@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "calorite"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "calorite"
+    }
+  ],
+  "forging_temperature": 870.0,
+  "heat_capacity": 0.28571433,
+  "ingredient": {
+    "tag": "tfcm:small_ores/calorite"
+  },
+  "welding_temperature": 1160.0
+}

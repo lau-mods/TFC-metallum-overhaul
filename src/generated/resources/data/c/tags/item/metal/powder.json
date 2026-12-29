@@ -117,10 +117,6 @@
       "required": false
     },
     {
-      "id": "#c:metal/powder/carobbiite",
-      "required": false
-    },
-    {
       "id": "#c:metal/powder/native_naquadah",
       "required": false
     },

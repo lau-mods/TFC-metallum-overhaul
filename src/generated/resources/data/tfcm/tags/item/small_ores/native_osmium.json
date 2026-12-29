@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tfcm:ore/small_native_osmium",
+      "required": false
+    }
+  ]
+}

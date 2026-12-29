@@ -30,7 +30,6 @@ public final class OreDataProvider implements DataProvider {
             Map.entry(Ore.WOLFRAMITE, Metal.TUNGSTEN), Map.entry(Ore.THORIANITE, Metal.THORIUM),
             Map.entry(Ore.PYROLUSITE, Metal.MANGANESE), Map.entry(Ore.MONAZITE, Metal.NEODYMIUM),
             Map.entry(Ore.MAGNESITE, Metal.MAGNESIUM), Map.entry(Ore.ZIRCON, Metal.ZIRCONIUM),
-            Map.entry(Ore.CAROBBIITE, Metal.BERYLLIUM),
             Map.entry(Ore.DESH, Metal.DESH), Map.entry(Ore.OSTRUM, Metal.OSTRUM),
             Map.entry(Ore.CALORITE, Metal.CALORITE));
     private final Path data;
@@ -155,20 +154,14 @@ public final class OreDataProvider implements DataProvider {
         for (Ore ore : Ore.values()) {
             if (!ore.graded()) {
                 String item = "tfcm:ore/" + ore.id();
-                Metal metal = ORE_METALS.get(ore);
-                if (metal != null) {
-                    metalOres.add(item);
-                    if (!metal.id().equals(ore.id())) {
-                        files.add(save(output, data, "c/tags/item/ores/" + metal.id(), tag(List.of(item))));
-                        commonOres.add("#c:ores/" + metal.id());
-                    }
-                }
                 orePieces.add(item);
                 files.add(save(output, data, "c/tags/item/ores/" + ore.id(), tag(List.of(item))));
                 commonOres.add("#c:ores/" + ore.id());
                 continue;
             }
-            smallOres.add("tfcm:ore/small_" + ore.id());
+            String small = "tfcm:ore/small_" + ore.id();
+            smallOres.add(small);
+            files.add(save(output, data, "tfcm/tags/item/small_ores/" + ore.id(), tag(List.of(small))));
             List<String> grades = new ArrayList<>();
             for (OreGrade grade : OreGrade.values()) {
                 String item = "tfcm:ore/" + ore.itemName(grade);
@@ -177,7 +170,9 @@ public final class OreDataProvider implements DataProvider {
                 grades.add("#c:ores/" + ore.id() + "/" + grade.id());
                 files.add(save(output, data, "c/tags/item/ores/" + ore.id() + "/" + grade.id(), tag(List.of(item))));
                 String metal = ORE_METALS.get(ore).id();
-                files.add(save(output, data, "c/tags/item/ores/" + metal + "/" + grade.id(), tag(List.of(item))));
+                if (!metal.equals(ore.id())) {
+                    files.add(save(output, data, "c/tags/item/ores/" + metal + "/" + grade.id(), tag(List.of(item))));
+                }
                 commonOres.add("#c:ores/" + metal + "/" + grade.id());
             }
             files.add(save(output, data, "c/tags/item/ores/" + ore.id(), tag(grades)));
@@ -327,7 +322,10 @@ public final class OreDataProvider implements DataProvider {
 
     private static JsonObject smallOreHeat(Ore ore, Metal metal) {
         JsonObject json = new JsonObject();
-        json.add("ingredient", ingredient("tfcm:ore/small_" + ore.id()));
+        // TFC reads heat data even when the ore is disabled. Its optional tag then resolves to no items.
+        JsonObject ingredient = new JsonObject();
+        ingredient.addProperty("tag", "tfcm:small_ores/" + ore.id());
+        json.add("ingredient", ingredient);
         json.addProperty("heat_capacity", metal.specificHeat() * 33.333334f);
         json.addProperty("forging_temperature", metal.forgingTemperature());
         json.addProperty("welding_temperature", metal.weldingTemperature());

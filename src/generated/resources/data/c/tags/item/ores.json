@@ -218,6 +218,42 @@
       "required": false
     },
     {
+      "id": "#c:ores/desh/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/desh/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/desh/rich",
+      "required": false
+    },
+    {
+      "id": "#c:ores/ostrum/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/ostrum/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/ostrum/rich",
+      "required": false
+    },
+    {
+      "id": "#c:ores/calorite/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/calorite/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/calorite/rich",
+      "required": false
+    },
+    {
       "id": "#c:ores/fluorite",
       "required": false
     },
@@ -227,26 +263,6 @@
     },
     {
       "id": "#c:ores/rose_quartz",
-      "required": false
-    },
-    {
-      "id": "#c:ores/beryllium",
-      "required": false
-    },
-    {
-      "id": "#c:ores/carobbiite",
-      "required": false
-    },
-    {
-      "id": "#c:ores/desh",
-      "required": false
-    },
-    {
-      "id": "#c:ores/ostrum",
-      "required": false
-    },
-    {
-      "id": "#c:ores/calorite",
       "required": false
     }
   ]

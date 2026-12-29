@@ -72,6 +72,18 @@
     {
       "id": "tfcm:ore/small_monazite",
       "required": false
+    },
+    {
+      "id": "tfcm:ore/small_desh",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/small_ostrum",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/small_calorite",
+      "required": false
     }
   ]
 }

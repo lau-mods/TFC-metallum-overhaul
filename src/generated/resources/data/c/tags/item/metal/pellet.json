@@ -117,10 +117,6 @@
       "required": false
     },
     {
-      "id": "#c:metal/pellet/carobbiite",
-      "required": false
-    },
-    {
       "id": "#c:metal/pellet/native_naquadah",
       "required": false
     },

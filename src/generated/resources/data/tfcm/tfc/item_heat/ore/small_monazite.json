@@ -12,7 +12,7 @@
   "forging_temperature": 614.4,
   "heat_capacity": 0.28571433,
   "ingredient": {
-    "item": "tfcm:ore/small_monazite"
+    "tag": "tfcm:small_ores/monazite"
   },
   "welding_temperature": 819.2
 }

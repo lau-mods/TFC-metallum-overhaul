@@ -117,10 +117,6 @@
       "required": false
     },
     {
-      "id": "#c:metal/dirty_dust/carobbiite",
-      "required": false
-    },
-    {
       "id": "#c:metal/dirty_dust/native_naquadah",
       "required": false
     },

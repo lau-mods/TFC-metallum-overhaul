@@ -32,7 +32,6 @@ public enum ProcessingSeries {
     NATIVE_IRIDIUM(SandPile.BLACK, "gabbro", "basalt", null, "native_platinum", "tfcm:metal/iridium", 1535, true),
     NATIVE_OSMIUM(SandPile.BLACK, "gabbro", "basalt", null, "native_platinum", "tfcm:metal/osmium", 1535, true),
     SPODUMENE(SandPile.WHITE, "granite", "gneiss", "topaz", "cassiterite", "tfcm:metal/lithium", 181, true),
-    CAROBBIITE(SandPile.WHITE, "granite", "gneiss", "emerald", "native_platinum", "tfcm:metal/beryllium", 1287, false),
     NATIVE_NAQUADAH(SandPile.BLACK, "gabbro", "basalt", null, "native_osmium", "tfcm:metal/naquadah", 2000, true),
     MITHRIL_MATRIX(SandPile.WHITE, "gneiss", "granite", "amethyst", "native_platinum", "tfcm:metal/mithril", 940, true),
     CINNABAR(SandPile.RED, "quartzite", "schist", "ruby", "sulfur", null, null, false, true),
@@ -41,9 +40,9 @@ public enum ProcessingSeries {
     SULFUR(SandPile.YELLOW, "tuff", "basalt", "pyrite", "hematite", null, null, false, true),
     BORAX(SandPile.WHITE, "granite", "gneiss", "topaz", "graphite", "tfcm:metal/boron", 2076,
             false, true),
-    DESH(SandPile.BROWN, "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", 1100, false),
-    OSTRUM(SandPile.RED, "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", 1250, false),
-    CALORITE(SandPile.RED, "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", 1450, false);
+    DESH(SandPile.BROWN, "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", 1100, true),
+    OSTRUM(SandPile.RED, "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", 1250, true),
+    CALORITE(SandPile.RED, "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", 1450, true);
 
     private final SandPile sand;
     private final String primaryRock;

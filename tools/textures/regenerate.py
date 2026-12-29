@@ -395,7 +395,7 @@ def build_recipes(image):
         def projectile(name):return ref(f'tfc/projectiles/{name}_javelin.png')
         shape=projectile(old);tone=projectile(base)
         add(path,shape,original(metal),tone,fixed=fixed(shape,[projectile(comparison)]),tone_fixed=fixed(tone,[projectile(other(base))]))
-    ores = {name: f'tfcm/textures/block/ore/{name}.png' for name in AD_ASTRA_ORES}
+    ores = {name: f'tfcm/textures/block/ore/normal_{name}.png' for name in AD_ASTRA_ORES}
     processing=ASSETS/'tfcm/textures/item/ore_processing'
     for path in sorted((processing/'chunks').glob('*.png')):
         name=path.stem
@@ -538,7 +538,7 @@ def main():
                     for ore in AD_ASTRA_ORES for form in PROCESSING_FORMS)
     expected.update(r['output'] for r in recipes if '/item/powder/' in r['output'])
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
-    assert len(ore_palettes) == 40
+    assert len(ore_palettes) == 39
     args.output.mkdir(parents=True,exist_ok=True)
     with (args.output/'color-counts.csv').open('w',newline='') as f:
         writer = csv.writer(f)

@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "ostrum"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "ostrum"
+    }
+  ],
+  "forging_temperature": 750.0,
+  "heat_capacity": 0.28571433,
+  "ingredient": {
+    "tag": "tfcm:small_ores/ostrum"
+  },
+  "welding_temperature": 1000.0
+}

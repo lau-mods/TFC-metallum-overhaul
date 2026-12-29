@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import net.claustra01.tfcm.TFCM;
+import net.claustra01.tfcm.common.metal.Metal;
 import net.claustra01.tfcm.common.ore.Ore;
 import net.claustra01.tfcm.common.ore.OreGrade;
 import net.claustra01.tfcm.common.ore.TfcOre;
@@ -48,11 +49,13 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void customOreItemsAndGradesAreComplete(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(Ore.values().length == 25, "Expected exactly 25 custom ores");
-            require(TFCMItems.GRADED_ORES.size() == 18 && TFCMItems.ORES.size() == 7,
+            require(Ore.values().length == 24, "Expected exactly 24 custom ores");
+            require(TFCMItems.GRADED_ORES.size() == 21 && TFCMItems.ORES.size() == 3,
                     "Wrong graded or ungraded ore count");
             for (Ore ore : Ore.values()) {
                 if (ore.graded()) {
+                    require(!BuiltInRegistries.ITEM.containsKey(id("ore/" + ore.id())),
+                            "Unexpected ungraded item for " + ore.id());
                     require(TFCMItems.GRADED_ORES.get(ore).size() == 3, "Missing grade for " + ore.id());
                     for (OreGrade grade : OreGrade.values()) require(
                             BuiltInRegistries.ITEM.containsKey(id("ore/" + ore.itemName(grade))),
@@ -91,9 +94,9 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void smallOreAndGroundcoverHaveDistinctAcquisition(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(TFCMBlocks.SMALL_ORES.size() == 18 && TFCMItems.SMALL_ORES.size() == 18,
+            require(TFCMBlocks.SMALL_ORES.size() == 21 && TFCMItems.SMALL_ORES.size() == 21,
                     "Every graded ore needs a small ore block item");
-            require(TFCMBlocks.ORE_GROUNDCOVER.size() == 7 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
+            require(TFCMBlocks.ORE_GROUNDCOVER.size() == 3 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
                     "Ungraded ore groundcover is missing");
             BlockPos position = helper.absolutePos(new BlockPos(1, 1, 1));
             TFCMBlocks.TFC_ORE_GROUNDCOVER.forEach((ore, block) -> {
@@ -114,17 +117,20 @@ public final class TFCMOreGameTests {
                 require(singleDrop(helper, groundcover).is(TFCMItems.ORES.get(ore)),
                         "Ungraded groundcover did not yield its raw ore: " + ore.id());
             });
-            Block smallOre = TFCMBlocks.SMALL_ORES.get(Ore.NATIVE_PLATINUM).get();
-            helper.getLevel().setBlock(position, smallOre.defaultBlockState(), Block.UPDATE_ALL);
-            require(singleDrop(helper, smallOre).is(TFCMItems.SMALL_ORES.get(Ore.NATIVE_PLATINUM)),
-                    "Graded small ore did not yield its BlockItem");
-            HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/ore/small_native_platinum");
-            ItemStack smallStack = TFCMItems.SMALL_ORES.get(Ore.NATIVE_PLATINUM).toStack();
-            require(heating.matches(smallStack)
-                    && heating.assembleFluid(smallStack).getFluid() == TFCMFluids.METALS
-                            .get(net.claustra01.tfcm.common.metal.Metal.PLATINUM).source().get()
-                    && heating.assembleFluid(smallStack).getAmount() == 10,
-                    "Small Native Platinum must melt directly to 10 mB of platinum");
+            Map.of(Ore.NATIVE_PLATINUM, Metal.PLATINUM, Ore.DESH, Metal.DESH,
+                    Ore.OSTRUM, Metal.OSTRUM, Ore.CALORITE, Metal.CALORITE).forEach((ore, metal) -> {
+                Block smallOre = TFCMBlocks.SMALL_ORES.get(ore).get();
+                helper.getLevel().setBlock(position, smallOre.defaultBlockState(), Block.UPDATE_ALL);
+                require(singleDrop(helper, smallOre).is(TFCMItems.SMALL_ORES.get(ore)),
+                        "Graded small ore did not yield its BlockItem");
+                HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/ore/small_" + ore.id());
+                ItemStack smallStack = TFCMItems.SMALL_ORES.get(ore).toStack();
+                require(heating.matches(smallStack)
+                        && heating.assembleFluid(smallStack).getFluid() == TFCMFluids.METALS
+                                .get(metal).source().get()
+                        && heating.assembleFluid(smallStack).getAmount() == 10,
+                        "Expected 10 mB from small " + ore.id());
+            });
         });
     }
 
