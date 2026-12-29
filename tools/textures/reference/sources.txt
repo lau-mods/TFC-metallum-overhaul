@@ -23,9 +23,8 @@ TFC-IE Crossover 2.1.3
 TFC Metallum U 1.0.8
   Groundcover models and UVs for Cobaltite, Monazite, Native Iridium,
   Native Osmium, Native Platinum, Rutile, Stibnite and Wolframite.
-TFC Metallum Overhaul 1.5.1 (Minecraft 1.21.1, CurseForge file 8553056)
-  Certus Quartz gem and geode. Quartz geode textures retain the same
-  release's Quartz layouts with revised colors.
+Applied Energistics 2 (AE2)
+  Certus Quartz gem (certus_quartz_crystal) and all six geode textures.
 TFC More Items 1.2.1
   Arrow parts, bow parts, bamboo, leather and plant materials, long stick
   and wooden handles. Leather String uses the Bamboo String silhouette.
