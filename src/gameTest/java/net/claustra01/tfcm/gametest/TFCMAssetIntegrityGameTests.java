@@ -507,17 +507,23 @@ public final class TFCMAssetIntegrityGameTests {
                         .getAsJsonObject("textures").get("layer0").getAsString()
                         .equals("tfcm:item/ore/small_" + ore.id()), "Small ore item model " + ore.id());
             }
-            Set<Integer> powderOutline = opaquePixels(items + "ore_processing/powder/galena.png");
-            require(!opaquePixels(items + "metal/dust/invar.png").equals(powderOutline)
-                    && !opaquePixels(items + "metal/dust/invar.png").equals(opaquePixels(items + "ore_processing/powder/chromite.png")),
+            Set<Integer> metalPowder = opaquePixels("assets/tfc/textures/item/powder/native_copper.png");
+            Set<Integer> mineralPowder = opaquePixels("assets/tfc/textures/item/powder/graphite.png");
+            for (ProcessingSeries series : ProcessingSeries.values()) {
+                if (!series.powderItem().startsWith("tfcm:")) continue;
+                String path = items + "ore_processing/powder/" + series.id() + ".png";
+                require(opaquePixels(path).equals(series.nonMetal() ? mineralPowder : metalPowder),
+                        "Wrong TFC powder outline: " + series.id());
+            }
+            require(!opaquePixels(items + "metal/dust/invar.png").equals(metalPowder),
                     "Metal Dust shares an outline with Ore Powder");
             for (String gem : new String[] {"quartz", "rose_quartz", "fluorite", "certus_quartz"}) {
-                require(opaquePixels(items + "powder/" + gem + ".png").equals(powderOutline),
+                require(opaquePixels(items + "powder/" + gem + ".png").equals(mineralPowder),
                         "Gem powder does not use TFC powder outline: tfcm:" + gem);
             }
             for (String gem : new String[] {"amethyst", "diamond", "emerald", "lapis_lazuli", "opal", "pyrite",
                     "ruby", "sapphire", "topaz"}) {
-                require(tfcmOpaquePixels("assets/tfc/textures/item/powder/" + gem + ".png").equals(powderOutline),
+                require(tfcmOpaquePixels("assets/tfc/textures/item/powder/" + gem + ".png").equals(mineralPowder),
                         "Gem powder override does not use TFC powder outline: tfc:" + gem);
             }
             for (String model : new String[] {"pan/empty", "pan/gravel/andesite_full", "pan/gravel/andesite_half",

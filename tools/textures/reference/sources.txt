@@ -5,9 +5,8 @@ tfc/horse_armor_entity/<metal>.png: assets/tfc/textures/entity/horse/armor/horse
 moreitems/: TFC More Items 1.2.1
 metaltools/: TFC Metal Tools 1.0.7
 hotornot/: TFC Hot or Not, CurseForge file 7342480
-washing/: TFC Ore Washing 1.1.4
+washing/sand_pile/: TFC Ore Washing 1.1.4
 firmalife/: FirmaLife 3.0.15
-tfcm/ore/: published TFC Metallum Overhaul 1.5.1 mineral overlays
 project/: existing authored geometry / neutral overlays from TFCM before recoloring
 
 Original upstream metal palettes:
@@ -52,7 +51,8 @@ immersivegeology/: RGB swatches of the opaque colors used by the ingot item mode
 
 original/{signalum,lumium,enderium}.png: Thermal Foundation 1.20.1-11.0.6.70, bundled thermal_core-1.20.1-11.0.6.24.jar, assets/thermal/textures/item/<metal>_ingot.png
 
-TFCM ore items and overlays are original 16x16 sprites. Pyrolusite and Monazite use TFC Metallum 1.4.2 and TFC Metallum U 1.0.8 as visual references. Their processing palettes and those for Desh, Ostrum and Calorite use the shipped normal-grade overlays.
+TFCM ore items and overlays are original 16x16 sprites. Pyrolusite and Monazite use TFC Metallum 1.4.2 and TFC Metallum U 1.0.8 as visual references. All 21 TFCM processing palettes use the shipped normal-grade overlays.
+project/tfcm/textures/item/ore_processing/: original 16x16 Chunks, Dirty Dust and Pellet bases drawn with the ten tones from tfc/powder/graphite.png. Dirty Dust also has six stone pixels outside this ramp. Rocky Chunks use the same Chunks texture with a shared rock_overlay.png. Local metal powders use tfc/powder/native_copper.png (TerraFirmaCraft 4.2.12, assets/tfc/textures/item/powder/native_copper.png). Borax retains tfc/powder/graphite.png.
 
 Butchercraft 2.6.5 (CurseForge file 7777338, CC-BY-NC-SA-4.0): butchercraft/{butcher_knife,skinning_knife,bonesaw,gut_knife}.png from assets/butchercraft/textures/item/{butcherknife,skinningknife,bonesaw,gutknife}.png.
 Survivor's Butchery 2.0.8-beta (CurseForge file 9480854, CC-BY-NC-SA-4.0): survivorsbutchercraft/<tool>_head.png from assets/survivorsbutchercraft/textures/item/metal/<tool>_head/wrought_iron.png.

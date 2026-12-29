@@ -1,6 +1,7 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "tfcm:item/ore_processing/rocky_chunks/graphite"
+    "layer0": "tfcm:item/ore_processing/chunks/graphite",
+    "layer1": "tfcm:item/ore_processing/rocky_chunks/rock_overlay"
   }
 }
