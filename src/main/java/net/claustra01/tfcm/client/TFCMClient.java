@@ -28,6 +28,7 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 @EventBusSubscriber(modid = TFCM.MOD_ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
@@ -100,5 +101,10 @@ public final class TFCMClient {
                     TFCMFluids.WEAK_TUNGSTEN_STEEL.getType());
         event.registerFluidType(new FluidRendererExtension(0xFF74736C, STILL, FLOW, null, null),
                 TFCMFluids.MOLTEN_ANDESITE.getType());
+    }
+
+    @SubscribeEvent
+    public static void addPackFinders(AddPackFindersEvent event) {
+        AssetOverridePack.addPackFinders(event);
     }
 }
