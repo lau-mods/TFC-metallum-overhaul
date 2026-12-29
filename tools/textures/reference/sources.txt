@@ -55,8 +55,6 @@ TFC: Hammer Time
   Mining Hammer and Excavator use the sledgehammer and excavator shapes.
 TFC Hot or Not (CurseForge file 7342480)
   hotornot/ — tongs and tong parts.
-TFC Ore Washing 1.1.4
-  washing/sand_pile/ — sand piles.
 Butchercraft 2.6.5 (CurseForge file 7777338)
   butchercraft/ — butcher knife, skinning knife, bonesaw and gut knife.
 Survivor's Butchery 2.0.8-beta (CurseForge file 9480854)

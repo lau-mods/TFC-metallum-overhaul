@@ -431,8 +431,11 @@ def build_recipes(image):
         assert textures['layer0'] == f'tfcm:item/ore_processing/chunks/{model.stem}', model
         assert textures['layer1'] == 'tfcm:item/ore_processing/rocky_chunks/rock_overlay', model
 
-    for path in sorted((processing/'sand_pile').glob('*.png')):
-        add(path, ref(f'washing/sand_pile/{path.name}'), ref(f'tfc/sand/{path.name}'))
+    sand = project(processing/'sand_pile.png')
+    assert len(palette(image(sand))) == 10
+    for model in sorted((models/'sand_pile').glob('*.json')):
+        name = model.stem + '.png'
+        add(processing/'sand_pile'/name, sand, ref(f'tfc/sand/{name}'))
 
     # Rocky Chunks layer these same chunks under the shared stone texture.
     # External powders and series without pellets have no local item model.

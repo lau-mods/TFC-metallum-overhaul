@@ -80,7 +80,7 @@
 - 鉱石を手に持って`#c:stones/hardened`を右クリックすると、Lycheeの`block_interacting`レシピが鉱石を1個消費し、Small/Poor/Normal/Richを`2/3/5/7`個、非金属を7個のRocky Chunkへ加工してその場に落とす。一次SluiceはChunk 100%、主岩30%、副岩15%、定義済みGemだけ0.02%の独立pool、QuernはChunk 1→同系列Dirty Dust 1とする。
 - 二次SluiceはPowder 100%、Sand Pile 15%、同系列Dirty Dust 5%、副産物BのDirty Dust 1%を独立poolで出す。金属系列とBorax（Boron回収）のHeatingはPowder 5 mB、Pellet 100 mBとする。Create導入時のみ`create:compacting`で同系列のPowder 20個からPellet 1個を作る。圧縮・解体のクラフトレシピは生成しない。溶融レシピのないCinnabar、Cryolite、Graphite、Sulfurは流体を定義せず、Pelletも登録しない。Beryl Pellet `tfcm:ore_processing/pellet/beryl`の圧縮には同系列の粉を使う。Berylの溶融温度は1287℃。
 - TFC 4.2.12の12系列とFirmaLife 3.0.15のChromiteについて、Poor/Normal/Richの既存Heating IDを同名のfalse conditionで無効化する。Small Oreのitem heatは無効時に空になる任意登録タグ`tfcm:small_ores/<ore>`を使う。Small Oreの直接溶融は維持し、TFCM鉱石には元からPoor/Normal/Rich直接溶融を生成しない。
-- Sand Pile 4個とSand 1個は7色とも相互にクラフトできる。洗浄工程を迂回するTFCのQuern（品位あり12系列の4段階、Sulfur、Graphite、Redstone）は同一IDで無効化する。TFC 4.2.12に同名のPowderがある12系列、Graphite、Sulfurの洗浄結果は`tfc:powder/<系列>`そのもので、TFCMに同じPowderを登録しない。
+- Sand Pileは共通の10階調の山形にTFCの砂の色を適用する。Sand Pile 4個とSand 1個は7色とも相互にクラフトできる。洗浄工程を迂回するTFCのQuern（品位あり12系列の4段階、Sulfur、Graphite、Redstone）は同一IDで無効化する。TFC 4.2.12に同名のPowderがある12系列、Graphite、Sulfurの洗浄結果は`tfc:powder/<系列>`そのもので、TFCMに同じPowderを登録しない。
 - 中間itemを`c:metal/<form>`と`c:metal/<form>/<series>`へ追加し、`c:ores/clean_dusts`は`c:metal/powder`を含む。Dirty Pileのtagは作らない。
 - Rocky Chunksは全42系列で同系列のChunksをlayer0、共通の`rocky_chunks/rock_overlay`をlayer1に使う。TFCMで画像を持つ金属鉱石のPowderはTFC Native Copper Powderの形状に各鉱石の色を適用し、非金属のBoraxはGraphite Powderの形状を維持する。
 - 変更後は`./gradlew runData`で生成物を同期し、`./gradlew classes build runGameTestServer`でTFC単独とFirmaLife追加の両runを検証する。GameTestは独立した42行の期待表と生成loot JSONを照合する。
