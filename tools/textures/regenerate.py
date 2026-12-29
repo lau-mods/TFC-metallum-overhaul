@@ -45,6 +45,7 @@ METAL_BASES = {'compressed_iron': 'wrought_iron',
  'tungsten': 'steel',
  'solder': 'tin',
  'tungsten_steel': 'black_steel',
+ 'weak_tungsten_steel': 'weak_steel',
  'high_carbon_tungsten_steel': 'high_carbon_black_steel',
  'netherite': 'black_steel',
  'dawnstone': 'brass',
@@ -98,6 +99,7 @@ METAL_BASES = {'compressed_iron': 'wrought_iron',
  'zinc': 'zinc',
  'steel': 'steel',
  'gold': 'gold'}
+INTERMEDIATE_INGOTS = {'weak_tungsten_steel', 'high_carbon_tungsten_steel'}
 TFC_METALS = set("bismuth bismuth_bronze black_bronze black_steel blue_steel brass bronze cast_iron copper gold nickel red_steel rose_gold silver steel sterling_silver tin wrought_iron zinc".split())
 FIRMALIFE_METALS = {'chromium', 'stainless_steel'}
 ARMOR_BASES = dict(invar='wrought_iron', titanium='black_steel', tungsten_steel='steel', netherite='black_bronze')
@@ -129,7 +131,7 @@ PRESERVED_TFC_FORMS = {'pommel','crossguard',*AREA,*(name+'_head' for name in AR
 # TFC's ranges wash out these dark, bright, or high-chroma materials and
 # their source identity. Preserve the original values with the base geometry.
 SOURCE_RANGE = {'compressed_iron', 'ferroboron', 'awakened_draconium',
-                'naquadah', 'neutronium'}
+                'naquadah', 'neutronium', 'weak_tungsten_steel'}
 
 # Raw items and block overlays are maintained directly in the assets.
 AD_ASTRA_METALS = {'desh', 'ostrum', 'calorite', 'etrium'}
@@ -139,7 +141,7 @@ PROCESSING_FORMS = ('chunks', 'dirty_dust', 'powder', 'pellet')
 
 
 def part_paths():
-    for metal in METAL_BASES.keys() - {'high_carbon_tungsten_steel'}:
+    for metal in METAL_BASES.keys() - INTERMEDIATE_INGOTS:
         for form in PARTS:
             namespace = 'tfcm'
             if form == 'rod':
@@ -209,6 +211,9 @@ def build_recipes(image):
     def tfc(form, metal):
         return ref(f'tfc/{form}/{metal}.png')
     def original(metal):
+        swatch = f'metal_palette/{metal}.png'
+        if (REFERENCE/swatch).is_file():
+            return ref(swatch)
         if metal in AD_ASTRA_METALS:
             return ref(f'ad_astra/{metal}.png')
         ig = f'immersivegeology/{metal}.png'
@@ -271,6 +276,7 @@ def build_recipes(image):
     item_metal = ASSETS/'tfcm/textures/item/metal'
     item_paths = set(item_metal.glob('*/*.png'))
     item_paths.update(part_paths())
+    item_paths.update(item_metal/f'ingot/{name}.png' for name in INTERMEDIATE_INGOTS)
     item_paths.update(item_metal/f'{form}/{metal}.png'
                       for metal in AD_ASTRA_METALS | NEOTERIC_METALS for form in STANDARD)
     for path in sorted(item_paths):
@@ -391,6 +397,8 @@ def build_recipes(image):
         paths = set(root.glob('*.png'))
         if (namespace, form) in (('tfcm', 'block'), ('tfc', 'smooth')):
             paths.update(root/f'{metal}.png' for metal in AD_ASTRA_METALS | NEOTERIC_METALS)
+        if (namespace, form) == ('tfc', 'smooth'):
+            paths.update(root/f'{metal}.png' for metal in INTERMEDIATE_INGOTS)
         for path in sorted(paths):
             shape=tfc(form,METAL_BASES[path.stem])
             options = {'smooth_ingot': tfc('ingot',METAL_BASES[path.stem])} if form == 'smooth' else {}
@@ -511,7 +519,7 @@ def main():
                 records.append([relative,index,'animated source palette',len(colors),len(palette(frame)),0])
         else:
             source = image(r['palette'])
-            if r['palette'].startswith(('immersivegeology/', 'ad_astra/', 'gem_powder/')):
+            if r['palette'].startswith(('immersivegeology/', 'ad_astra/', 'gem_powder/', 'metal_palette/')):
                 assert source.height == 1, relative
             else:
                 assert source.height == source.width, relative
@@ -571,6 +579,8 @@ def main():
              'tfcm/textures/entity/horse/armor','tfc/textures/item/metal/rod','firmalife/textures/item/metal/rod']
     expected = {str(p.relative_to(ASSETS)) for directory in roots for p in (ASSETS/directory).rglob('*.png')}
     expected.update(str(path.relative_to(ASSETS)) for path in part_paths())
+    expected.update(f'tfcm/textures/item/metal/ingot/{name}.png' for name in INTERMEDIATE_INGOTS)
+    expected.update(f'tfc/textures/block/metal/smooth/{name}.png' for name in INTERMEDIATE_INGOTS)
     expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
                     for form in BUTCHERY for metal in TOOL_SHAPES)
     expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'

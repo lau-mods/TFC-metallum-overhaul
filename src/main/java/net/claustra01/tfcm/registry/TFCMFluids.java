@@ -28,6 +28,15 @@ public final class TFCMFluids {
                     .block(TFCMBlocks.MOLTEN_ANDESITE).explosionResistance(100f),
             () -> new FluidType(moltenProperties()), MoltenFluid.Source::new, MoltenFluid.Flowing::new);
 
+    public static final FluidHolder<MoltenFluid> WEAK_TUNGSTEN_STEEL = TFCMConfig.isMetalEnabled(Metal.TUNGSTEN_STEEL)
+            ? RegistrationHelpers.registerFluid(FLUID_TYPES, FLUIDS, "metal/weak_tungsten_steel",
+                    "metal/weak_tungsten_steel", "metal/flowing_weak_tungsten_steel",
+                    properties -> properties.bucket(TFCMItems.WEAK_TUNGSTEN_STEEL_BUCKET)
+                            .block(TFCMBlocks.WEAK_TUNGSTEN_STEEL),
+                    () -> new FluidType(moltenProperties().rarity(Metal.TUNGSTEN_STEEL.rarity())),
+                    MoltenFluid.Source::new, MoltenFluid.Flowing::new)
+            : null;
+
     static {
         for (Metal metal : Metal.values()) {
             if (!TFCMConfig.isMetalEnabled(metal)) continue;

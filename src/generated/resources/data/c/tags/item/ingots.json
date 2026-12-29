@@ -215,6 +215,14 @@
     {
       "id": "#c:ingots/hard_carbon",
       "required": false
+    },
+    {
+      "id": "#c:ingots/weak_tungsten_steel",
+      "required": false
+    },
+    {
+      "id": "#c:ingots/high_carbon_tungsten_steel",
+      "required": false
     }
   ]
 }

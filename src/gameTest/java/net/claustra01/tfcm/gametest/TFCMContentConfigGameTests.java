@@ -57,6 +57,24 @@ public final class TFCMContentConfigGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
+    public static void disabledTungstenSteelRemovesIntermediates(GameTestHelper helper) {
+        helper.succeedIf(() -> {
+            require(BuiltInRegistries.ITEM.containsKey(id("metal/ingot/tungsten")), "Tungsten was disabled with its alloy");
+            for (String path : new String[] {"metal/ingot/weak_tungsten_steel", "metal/ingot/high_carbon_tungsten_steel",
+                    "bucket/metal/weak_tungsten_steel"}) {
+                require(!BuiltInRegistries.ITEM.containsKey(id(path)), "Disabled intermediate remains: " + path);
+            }
+            require(!BuiltInRegistries.FLUID.containsKey(id("metal/weak_tungsten_steel"))
+                    && !BuiltInRegistries.FLUID.containsKey(id("metal/flowing_weak_tungsten_steel"))
+                    && !BuiltInRegistries.BLOCK.containsKey(id("fluid/metal/weak_tungsten_steel")),
+                    "Disabled weak tungsten steel fluid remains");
+            require(helper.getLevel().getRecipeManager().getRecipes().stream()
+                    .noneMatch(recipe -> recipe.id().getNamespace().equals(TFCM.MOD_ID)
+                            && recipe.id().getPath().contains("tungsten_steel")), "Disabled tungsten steel recipe remains");
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
     public static void disabledMetalRemovesOnlyItsContent(GameTestHelper helper) {
         helper.succeedIf(() -> {
             for (MetalForm form : MetalForm.values()) {

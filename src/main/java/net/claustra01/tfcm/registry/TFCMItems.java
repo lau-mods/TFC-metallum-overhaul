@@ -78,9 +78,18 @@ public final class TFCMItems {
             "molten_andesite_bucket", () -> new BucketItem(TFCMFluids.MOLTEN_ANDESITE.getSource(),
                     new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
 
+    public static final DeferredItem<BucketItem> WEAK_TUNGSTEN_STEEL_BUCKET;
+
     static {
-        if (TFCMConfig.isMetalEnabled(Metal.TUNGSTEN_STEEL))
+        if (TFCMConfig.isMetalEnabled(Metal.TUNGSTEN_STEEL)) {
+            ITEMS.registerSimpleItem("metal/ingot/weak_tungsten_steel");
             ITEMS.registerSimpleItem("metal/ingot/high_carbon_tungsten_steel");
+            WEAK_TUNGSTEN_STEEL_BUCKET = ITEMS.register("bucket/metal/weak_tungsten_steel",
+                    () -> new BucketItem(TFCMFluids.WEAK_TUNGSTEN_STEEL.getSource(),
+                            new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
+        } else {
+            WEAK_TUNGSTEN_STEEL_BUCKET = null;
+        }
         TagKey<Fluid> moldFluids = TagKey.create(Registries.FLUID,
                 ResourceLocation.fromNamespaceAndPath("tfc", "usable_in_tool_head_mold"));
         UNFIRED_PROSPECTOR_DRILL_HEAD_MOLD = ITEMS.registerSimpleItem("ceramic/unfired_prospector_drill_head_mold");

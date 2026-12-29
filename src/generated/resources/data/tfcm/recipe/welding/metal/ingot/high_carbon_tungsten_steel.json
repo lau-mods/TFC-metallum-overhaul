@@ -3,22 +3,18 @@
     {
       "type": "tfcm:metal_enabled",
       "metal": "tungsten_steel"
-    },
-    {
-      "type": "tfcm:metal_enabled",
-      "metal": "tungsten"
     }
   ],
   "type": "tfc:welding",
   "first_input": {
-    "tag": "c:ingots/tungsten"
+    "tag": "c:ingots/weak_tungsten_steel"
   },
   "result": {
     "count": 1,
     "id": "tfcm:metal/ingot/high_carbon_tungsten_steel"
   },
   "second_input": {
-    "item": "tfc:metal/ingot/black_steel"
+    "tag": "c:ingots/black_steel"
   },
   "tier": 6
 }

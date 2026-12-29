@@ -108,7 +108,7 @@ Desh、Ostrum、Calorite、EtriumはAd Astra由来の架空金属として常設
 
 Ferroboron、Tough Alloy、Zircaloy、HSLA Steel、Super Alloy、Neutroniumの鍛造tierと融点はTFCM 1.5.1に従う。Extreme AlloyとHard Carbonも含め、比熱は各 `0.008571429` とする。
 
-全金属の基本形状は `ingot`、`double_ingot`、`sheet`、`double_sheet`、`rod`、metal block、block slab、block stairsの8種とする。通常のアイテムIDは `tfcm:metal/<form>/<metal>`、ブロックIDは `tfcm:metal/block/<metal>`、スラブと階段は `<metal>_slab` と `<metal>_stairs` を使用する。高炭素中間素材 `tfcm:metal/ingot/high_carbon_tungsten_steel` を別途登録する。
+全金属の基本形状は `ingot`、`double_ingot`、`sheet`、`double_sheet`、`rod`、metal block、block slab、block stairsの8種とする。通常のアイテムIDは `tfcm:metal/<form>/<metal>`、ブロックIDは `tfcm:metal/block/<metal>`、スラブと階段は `<metal>_slab` と `<metal>_stairs` を使用する。タングステン鋼の中間材 `tfcm:metal/ingot/weak_tungsten_steel` と `tfcm:metal/ingot/high_carbon_tungsten_steel` を別途登録する。
 
 #### Acceptance Criteria
 ##### AC-F002-001: 金属と形状の完全登録
@@ -121,10 +121,10 @@ Preconditions: 54金属の仕様値を読み込んだ環境がある。
 Action: 融点、鍛造tier、工具提供対象を一覧表と照合する。  
 Expected Result: 各値が一致し、工具対象外の金属に架空の完全工具セットを登録しない。
 
-##### AC-F002-003: 高炭素中間素材
+##### AC-F002-003: タングステン鋼の中間材
 Preconditions: Tungsten Steelが有効な環境がある。  
-Action: 高炭素Tungsten Steelインゴットを確認する。  
-Expected Result: 通常の54金属とは別の中間アイテムとして存在し、F-003の鋼加工に使用される。
+Action: Weak Tungsten SteelとHigh Carbon Tungsten Steelのインゴットを確認する。
+Expected Result: どちらもF-003の鋼加工に使う中間材で、Weakには溶融流体とバケツがある。Tungsten Steelを無効化すると両中間材とその関連コンテンツも無効になる。
 
 ### F-003: 金属の鋳造・鍛造・溶接・合金
 #### Description
@@ -137,6 +137,7 @@ TFC標準のCrucible、鋳型、Anvil、Welding、Heatingを用いる。各金�
 
 | 生成合金 | 配合 |
 |---|---|
+| Weak Tungsten Steel | Black Steel 45–55%、Tungsten 45–55% |
 | Constantan | Copper 40–60%、Nickel 40–60% |
 | Electrum | Gold 40–60%、Silver 40–60% |
 | Invar | Wrought Iron 60–70%、Nickel 30–40% |
@@ -150,6 +151,8 @@ TFC標準のCrucible、鋳型、Anvil、Welding、Heatingを用いる。各金�
 | Super Alloy | Tough Alloy 45–55%、Titanium 45–55% |
 | Solder | Antimony 40–60%、Bismuth 20–40%、Tin 20–40% |
 | Andesite Alloy | Molten Andesite 89–91%、Zinc 9–11%、またはTin 9–11% |
+
+Weak Tungsten Steelは通常・耐火のインゴット鋳型で100 mBずつ鋳造する。Weak Ingot 1個とBlack Steel Ingot 1個を溶接してHigh Carbon Ingot 1個を作り、最後の3手を打撃にしてTungsten Steel Ingot 1個へ鍛造する。完成したインゴット2個からDouble Ingot 1個を溶接するまで、すべてtier 6の金床で加工できる。Weak・High Carbonの再溶融では、いずれも1535℃で溶融Weak Tungsten Steel 100 mBに戻す。
 
 Molten Andesiteを独立流体として登録し、TFCのLoose Andesite 1個を1300℃で90 mBに溶融する。これをZincまたはTin 10 mBと混合してAndesite Alloy 100 mBを得る。表に合金配合のない特殊金属について、独自の合成レシピは追加しない。NuclearCraft: Neotericとの連携には共通タグを用いる。Neutroniumは `c:ingots/neutronium` を共有し、Hard Carbonは `hard_carbon`、Extreme Alloyは `extreme` の共通タグでIngot、Dust、Plate、溶融流体を共有する。
 

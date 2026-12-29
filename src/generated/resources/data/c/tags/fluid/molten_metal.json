@@ -1,6 +1,14 @@
 {
   "values": [
     {
+      "id": "tfcm:metal/weak_tungsten_steel",
+      "required": false
+    },
+    {
+      "id": "tfcm:metal/flowing_weak_tungsten_steel",
+      "required": false
+    },
+    {
       "id": "tfcm:metal/compressed_iron",
       "required": false
     },

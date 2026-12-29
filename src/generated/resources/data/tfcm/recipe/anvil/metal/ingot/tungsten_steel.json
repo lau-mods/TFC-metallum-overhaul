@@ -7,7 +7,7 @@
   ],
   "type": "tfc:anvil",
   "ingredient": {
-    "item": "tfcm:metal/ingot/high_carbon_tungsten_steel"
+    "tag": "c:ingots/high_carbon_tungsten_steel"
   },
   "result": {
     "count": 1,

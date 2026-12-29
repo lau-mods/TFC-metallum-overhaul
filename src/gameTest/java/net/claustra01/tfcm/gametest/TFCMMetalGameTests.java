@@ -443,15 +443,64 @@ public final class TFCMMetalGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void highCarbonTungstenSteelIsAnIntermediate(GameTestHelper helper) {
+    public static void weakTungstenSteelAlloysCastsAndRemelts(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(item("metal/ingot/high_carbon_tungsten_steel"), "High carbon tungsten steel is missing");
-            Recipe<?> recipe = recipe(helper, "anvil/metal/ingot/tungsten_steel");
-            require(recipe instanceof AnvilRecipe anvil && anvil.getMinTier() == 6,
-                    "High carbon tungsten steel does not use the tier 7 anvil route");
-            HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/metal/ingot/high_carbon_tungsten_steel");
-            require(heating.getDisplayOutputFluid().getAmount() == 100,
-                    "High carbon tungsten steel does not retain one ingot of metal");
+            FlowingFluid weak = TFCMFluids.WEAK_TUNGSTEN_STEEL.source().get();
+            assertMoltenFluid(helper, weak);
+            require(weak.getBucket() == itemValue("bucket/metal/weak_tungsten_steel")
+                    && weak.defaultFluidState().createLegacyBlock().getBlock() == TFCMBlocks.WEAK_TUNGSTEN_STEEL.get(),
+                    "Weak tungsten steel fluid is not linked to its bucket and block");
+            require(FluidHeat.get(weak).specificHeatCapacity() == .015f, "Incorrect weak tungsten steel fluid heat");
+            AlloyRecipe alloy = (AlloyRecipe) recipe(helper, "alloy/weak_tungsten_steel");
+            require(alloy.result() == weak, "The alloy must not produce finished tungsten steel");
+            for (int tungsten : new int[] {44, 45, 50, 55, 56}) {
+                var mixture = alloy(tungsten, "tfcm:metal/tungsten", 100 - tungsten, "tfc:metal/black_steel");
+                require(alloy.matches(mixture) == (tungsten >= 45 && tungsten <= 55),
+                        "Wrong weak tungsten steel alloy range at " + tungsten + "% tungsten");
+            }
+            for (String mold : List.of("ingot", "fire_ingot")) {
+                CastingRecipe cast = (CastingRecipe) recipe(helper, "casting/weak_tungsten_steel_" + mold);
+                require(cast.getBreakChance() == (mold.equals("ingot") ? .1f : .01f), "Wrong mold break chance");
+                assertCasts(cast, "tfc:ceramic/" + mold + "_mold", weak, "weak_tungsten_steel");
+            }
+            for (String id : List.of("weak_tungsten_steel", "high_carbon_tungsten_steel")) {
+                ItemStack ingot = itemValue("metal/ingot/" + id).getDefaultInstance();
+                HeatDefinition heat = HeatCapability.getDefinition(ingot);
+                require(heat != null && heat.forgingTemperature() == 921 && heat.weldingTemperature() == 1228,
+                        "Incorrect working temperatures for " + id);
+                HeatingRecipe heating = (HeatingRecipe) recipe(helper, "heating/metal/ingot/" + id);
+                FluidStack melt = heating.assembleFluid(ingot);
+                require(heating.getTemperature() == 1535 && melt.getFluid() == weak && melt.getAmount() == 100,
+                        id + " must remelt into 100 mB of weak tungsten steel");
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
+    public static void tungstenSteelReachesDoubleIngotOnTierSix(GameTestHelper helper) {
+        helper.succeedIf(() -> {
+            ItemStack weak = itemValue("metal/ingot/weak_tungsten_steel").getDefaultInstance();
+            ItemStack black = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tfc:metal/ingot/black_steel")).getDefaultInstance();
+            WeldingRecipe weld = (WeldingRecipe) recipe(helper, "welding/metal/ingot/high_carbon_tungsten_steel");
+            var input = weldingInput(weak, black, 6);
+            require(weld.matches(input) && weld.isCorrectTier(6) && !weld.isCorrectTier(5), "Weak steel weld tier");
+            require(!weld.matches(weldingInput(itemValue("metal/ingot/tungsten").getDefaultInstance(), black, 6)),
+                    "Raw tungsten bypasses alloying");
+            ItemStack high = weld.assemble(input);
+            require(high.is(itemValue("metal/ingot/high_carbon_tungsten_steel")) && high.getCount() == 1,
+                    "Incorrect high carbon tungsten steel output");
+            AnvilRecipe forge = (AnvilRecipe) recipe(helper, "anvil/metal/ingot/tungsten_steel");
+            require(forge.matches(anvilInput(high, 6), helper.getLevel()) && !forge.matches(anvilInput(high, 5), helper.getLevel()),
+                    "Tungsten steel must be forged on a tier 6 anvil");
+            require(forge.getRules().stream().map(rule -> rule.getSerializedName()).toList()
+                    .equals(List.of("hit_last", "hit_second_last", "hit_third_last")), "Missing three final hits");
+            ItemStack finished = forge.getResultItem(helper.getLevel().registryAccess());
+            require(finished.is(itemValue("metal/ingot/tungsten_steel")) && finished.getCount() == 1, "Wrong forged ingot");
+            WeldingRecipe pair = (WeldingRecipe) recipe(helper, "welding/metal/double_ingot/tungsten_steel");
+            var pairInput = weldingInput(finished, finished.copy(), 6);
+            require(pair.matches(pairInput) && pair.isCorrectTier(6) && !pair.isCorrectTier(5)
+                    && pair.assemble(pairInput).is(itemValue("metal/double_ingot/tungsten_steel")),
+                    "Tungsten steel double ingots must be weldable on a tier 6 anvil");
         });
     }
 
@@ -464,8 +513,8 @@ public final class TFCMMetalGameTests {
                     "Ingot mold break chance is not 10%");
             require(fire.getBreakChance() == 0.01f,
                     "Fire ingot mold break chance is not 1%");
-            assertCasts(normal, "tfc:ceramic/ingot_mold");
-            assertCasts(fire, "tfc:ceramic/fire_ingot_mold");
+            assertCasts(normal, "tfc:ceramic/ingot_mold", TFCMFluids.METALS.get(Metal.PLATINUM).getSource(), "platinum");
+            assertCasts(fire, "tfc:ceramic/fire_ingot_mold", TFCMFluids.METALS.get(Metal.PLATINUM).getSource(), "platinum");
         });
     }
 
@@ -500,7 +549,7 @@ public final class TFCMMetalGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void onlySpecifiedAlloyRecipesLoad(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            String[] alloys = {"constantan", "electrum", "invar", "osmiridium", "solder", "high_speed_steel", "andesite_alloy_zinc", "andesite_alloy_tin",
+            String[] alloys = {"weak_tungsten_steel", "constantan", "electrum", "invar", "osmiridium", "solder", "high_speed_steel", "andesite_alloy_zinc", "andesite_alloy_tin",
                     "ferroboron", "tough_alloy", "zircaloy", "hsla_steel", "super_alloy"};
             for (String alloy : alloys) {
                 require(recipe(helper, "alloy/" + alloy) instanceof AlloyRecipe, "Missing alloy recipe " + alloy);
@@ -604,15 +653,15 @@ public final class TFCMMetalGameTests {
         require(pig.getHealth() < health && pig.isOnFire(), "Molten contact did not damage and ignite an entity");
     }
 
-    private static void assertCasts(CastingRecipe recipe, String moldId) {
+    private static void assertCasts(CastingRecipe recipe, String moldId, Fluid source, String metal) {
         ItemStack stack = BuiltInRegistries.ITEM.get(ResourceLocation.parse(moldId)).getDefaultInstance();
         IMold mold = IMold.get(stack);
         require(mold != null, "Missing mold capability for " + moldId);
-        require(mold.fill(new FluidStack(TFCMFluids.METALS.get(Metal.PLATINUM).source().get(), 100), FluidAction.EXECUTE) == 100,
+        require(mold.fill(new FluidStack(source, 100), FluidAction.EXECUTE) == 100,
                 "Could not fill " + moldId);
         HeatCapability.setTemperature(stack, 0);
         require(recipe.matches(mold), "Casting recipe does not match " + moldId);
-        require(recipe.assemble(mold).is(itemValue("metal/ingot/platinum")), "Casting did not produce platinum ingot");
+        require(recipe.assemble(mold).is(itemValue("metal/ingot/" + metal)), "Casting did not produce a " + metal + " ingot");
     }
 
     private static void checkAlloy(GameTestHelper helper, Metal metal, boolean expectedMatch, Map<String, Integer> amounts) {

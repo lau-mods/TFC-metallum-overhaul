@@ -73,6 +73,8 @@ public final class TFCMClient {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         event.register(new DynamicFluidContainerModel.Colors(), TFCMItems.METAL_BUCKETS.values().stream()
                 .map(DeferredItem::get).toArray(ItemLike[]::new));
+        if (TFCMItems.WEAK_TUNGSTEN_STEEL_BUCKET != null)
+            event.register(new DynamicFluidContainerModel.Colors(), TFCMItems.WEAK_TUNGSTEN_STEEL_BUCKET.get());
         event.register(new DynamicFluidContainerModel.Colors(), TFCMItems.MOLTEN_ANDESITE_BUCKET.get());
     }
 
@@ -93,6 +95,9 @@ public final class TFCMClient {
         });
         TFCMFluids.METALS.forEach((metal, fluid) -> event.registerFluidType(
                 new FluidRendererExtension(metal.color(), STILL, FLOW, null, null), fluid.getType()));
+        if (TFCMFluids.WEAK_TUNGSTEN_STEEL != null)
+            event.registerFluidType(new FluidRendererExtension(0xFF4C575D, STILL, FLOW, null, null),
+                    TFCMFluids.WEAK_TUNGSTEN_STEEL.getType());
         event.registerFluidType(new FluidRendererExtension(0xFF74736C, STILL, FLOW, null, null),
                 TFCMFluids.MOLTEN_ANDESITE.getType());
     }

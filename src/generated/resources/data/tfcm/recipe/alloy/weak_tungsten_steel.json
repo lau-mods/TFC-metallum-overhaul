@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "tungsten_steel"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "tungsten"
+    }
+  ],
+  "type": "tfc:alloy",
+  "contents": [
+    {
+      "fluid": "tfc:metal/black_steel",
+      "max": 0.55,
+      "min": 0.45
+    },
+    {
+      "fluid": "tfcm:metal/tungsten",
+      "max": 0.55,
+      "min": 0.45
+    }
+  ],
+  "result": "tfcm:metal/weak_tungsten_steel"
+}

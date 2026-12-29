@@ -64,6 +64,12 @@ public final class TFCMBlocks {
             () -> new MoltenFluidBlock(TFCMFluids.MOLTEN_ANDESITE.source(),
                     BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()));
 
+    public static final DeferredBlock<LiquidBlock> WEAK_TUNGSTEN_STEEL = TFCMConfig.isMetalEnabled(Metal.TUNGSTEN_STEEL)
+            ? BLOCKS.register("fluid/metal/weak_tungsten_steel",
+                    () -> new MoltenFluidBlock(TFCMFluids.WEAK_TUNGSTEN_STEEL.source(),
+                            BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA).noLootTable()))
+            : null;
+
     static {
         for (Metal metal : Metal.values()) {
             if (!TFCMConfig.isMetalEnabled(metal)) continue;

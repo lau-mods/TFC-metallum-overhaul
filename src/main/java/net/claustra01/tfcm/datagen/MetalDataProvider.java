@@ -22,6 +22,8 @@ public final class MetalDataProvider implements DataProvider {
     private static final Set<String> IE_DUST_METALS = Set.of("aluminum", "brass", "bronze", "cobalt",
             "constantan", "copper", "electrum", "gold", "invar", "lead", "nickel", "osmium", "platinum",
             "rose_gold", "silver", "steel", "tin", "tungsten", "uranium", "zinc");
+    private static final String WEAK_STEEL = "weak_tungsten_steel";
+    private static final String HIGH_CARBON_STEEL = "high_carbon_tungsten_steel";
     private final Path data;
 
     public MetalDataProvider(PackOutput output) {
@@ -32,9 +34,7 @@ public final class MetalDataProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput output) {
         List<CompletableFuture<?>> files = new ArrayList<>();
         for (Metal metal : Metal.values()) {
-            files.add(save(output, "tfcm/tfc/fluid_heat/" + metal.id(), fluidHeat(metal)));
-            files.add(save(output, "tfcm/recipe/casting/" + metal.id() + "_ingot", casting(metal, false)));
-            files.add(save(output, "tfcm/recipe/casting/" + metal.id() + "_fire_ingot", casting(metal, true)));
+            addIngotCasting(output, files, metal, metal.id());
             files.add(save(output, "tfcm/recipe/anvil/metal/sheet/" + metal.id(), anvil(metal, "sheet", "double_ingots", 1, forgeRules())));
             files.add(save(output, "tfcm/recipe/anvil/metal/rod/" + metal.id(), anvil(metal, "rod", "ingots", 2, forgeRules())));
             files.add(save(output, "tfcm/recipe/welding/metal/double_ingot/" + metal.id(), welding(metal, "double_ingot", "ingots", "ingots", doubleTier(metal))));
@@ -49,7 +49,7 @@ public final class MetalDataProvider implements DataProvider {
             for (MetalForm form : MetalForm.values()) {
                 files.add(save(output, "tfcm/recipe/heating/metal/" + form.id + "/" + metal.id(), heating(metal, form)));
                 files.add(save(output, "tfcm/tfc/item_heat/" + metal.id() + "/" + form.id, itemHeat(metal, form)));
-                files.add(save(output, "tfcm/tfc/item_size/" + metal.id() + "/" + form.id, itemSize(metal, form)));
+                files.add(save(output, "tfcm/tfc/item_size/" + metal.id() + "/" + form.id, itemSize(metal, form, form.item(metal))));
             }
             files.add(save(output, "c/tags/item/ingots/" + metal.id(), optionalMetalItemTag(metal, MetalForm.INGOT)));
             files.add(save(output, "c/tags/item/double_ingots/" + metal.id(), tag(metal, itemId(metal, "double_ingot"))));
@@ -147,15 +147,9 @@ public final class MetalDataProvider implements DataProvider {
 
     private void addSpecialRecipes(CachedOutput output, List<CompletableFuture<?>> files) {
         files.add(save(output, "tfcm/recipe/lychee/item_exploding/compressed_iron", compressedIron()));
-        files.add(save(output, "tfcm/recipe/anvil/metal/ingot/tungsten_steel", highCarbonAnvil()));
-        files.add(save(output, "tfcm/recipe/welding/metal/ingot/high_carbon_tungsten_steel", highCarbonWelding()));
+        addTungstenSteel(output, files);
         files.add(save(output, "tfcm/recipe/welding/metal/ingot/netherite", netheriteWelding()));
         files.add(save(output, "tfcm/tfc/item_heat/netherite/scrap", netheriteScrapHeat()));
-        files.add(save(output, "tfcm/recipe/heating/metal/ingot/high_carbon_tungsten_steel", highCarbonHeating()));
-        files.add(save(output, "tfcm/tfc/item_heat/tungsten_steel/high_carbon_ingot", highCarbonHeat()));
-        files.add(save(output, "tfcm/tfc/item_size/tungsten_steel/high_carbon_ingot", highCarbonSize()));
-        files.add(save(output, "c/tags/item/ingots/high_carbon_tungsten_steel", tag(Metal.TUNGSTEN_STEEL,
-                "tfcm:metal/ingot/high_carbon_tungsten_steel")));
         files.add(save(output, "tfcm/recipe/heating/loose_andesite", andesiteHeating()));
         files.add(save(output, "tfcm/tfc/item_heat/loose_andesite", andesiteItemHeat()));
         files.add(save(output, "tfcm/tfc/fluid_heat/molten_andesite", andesiteFluidHeat()));
@@ -201,19 +195,25 @@ public final class MetalDataProvider implements DataProvider {
         return DataProvider.saveStable(output, json, data.resolve(location + ".json"));
     }
 
-    private static JsonObject casting(Metal metal, boolean fire) {
+    private void addIngotCasting(CachedOutput output, List<CompletableFuture<?>> files, Metal metal, String id) {
+        files.add(save(output, "tfcm/tfc/fluid_heat/" + id, fluidHeat(metal, id)));
+        files.add(save(output, "tfcm/recipe/casting/" + id + "_ingot", casting(metal, id, false)));
+        files.add(save(output, "tfcm/recipe/casting/" + id + "_fire_ingot", casting(metal, id, true)));
+    }
+
+    private static JsonObject casting(Metal metal, String id, boolean fire) {
         JsonObject json = conditioned(metal);
         json.addProperty("type", "tfc:casting");
         json.addProperty("break_chance", fire ? .01 : .1);
-        json.add("fluid", fluid("fluid", "tfcm:metal/" + metal.id(), 100));
+        json.add("fluid", fluid("fluid", "tfcm:metal/" + id, 100));
         json.add("mold", itemIngredient(fire ? "tfc:ceramic/fire_ingot_mold" : "tfc:ceramic/ingot_mold"));
-        json.add("result", item(itemId(metal, "ingot"), 1));
+        json.add("result", item("tfcm:metal/ingot/" + id, 1));
         return json;
     }
 
-    private static JsonObject fluidHeat(Metal metal) {
+    private static JsonObject fluidHeat(Metal metal, String id) {
         JsonObject json = conditioned(metal);
-        json.addProperty("fluid", "tfcm:metal/" + metal.id());
+        json.addProperty("fluid", "tfcm:metal/" + id);
         json.addProperty("melt_temperature", metal.meltingPoint());
         json.addProperty("specific_heat_capacity", metal.specificHeat());
         return json;
@@ -409,33 +409,53 @@ public final class MetalDataProvider implements DataProvider {
         return json;
     }
 
-    private static JsonObject itemSize(Metal metal, MetalForm form) {
+    private static JsonObject itemSize(Metal metal, MetalForm form, String item) {
         JsonObject json = conditioned(metal);
-        json.add("ingredient", itemIngredient(form.item(metal)));
+        json.add("ingredient", itemIngredient(item));
         json.addProperty("size", form.size);
         json.addProperty("weight", form.weight);
         return json;
     }
 
-    private static JsonObject highCarbonAnvil() {
-        JsonObject json = conditioned(Metal.TUNGSTEN_STEEL);
-        json.addProperty("type", "tfc:anvil");
-        json.add("ingredient", itemIngredient("tfcm:metal/ingot/high_carbon_tungsten_steel"));
-        json.add("result", item("tfcm:metal/ingot/tungsten_steel", 1));
-        json.add("rules", forgeRules());
-        json.addProperty("tier", 6);
-        return json;
-    }
+    private void addTungstenSteel(CachedOutput output, List<CompletableFuture<?>> files) {
+        Metal metal = Metal.TUNGSTEN_STEEL;
+        int tier = doubleTier(metal);
+        addIngotCasting(output, files, metal, WEAK_STEEL);
+        files.add(save(output, "c/tags/fluid/molten_" + WEAK_STEEL, tag(metal,
+                "tfcm:metal/" + WEAK_STEEL, "tfcm:metal/flowing_" + WEAK_STEEL)));
+        files.add(save(output, "tfcm/recipe/alloy/" + WEAK_STEEL, alloy(metal, WEAK_STEEL,
+                range("tfc:metal/black_steel", .45, .55), range("tfcm:metal/tungsten", .45, .55))));
 
-    private static JsonObject highCarbonWelding() {
-        JsonObject json = conditioned(Metal.TUNGSTEN_STEEL);
-        json.getAsJsonArray("neoforge:conditions").add(ContentConditions.metal(Metal.TUNGSTEN.id()));
-        json.addProperty("type", "tfc:welding");
-        json.add("first_input", tagIngredient("c:ingots/tungsten"));
-        json.add("second_input", itemIngredient("tfc:metal/ingot/black_steel"));
-        json.add("result", item("tfcm:metal/ingot/high_carbon_tungsten_steel", 1));
-        json.addProperty("tier", 6);
-        return json;
+        // Both intermediate ingots remelt to weak steel, so casting cannot bypass forging.
+        for (String stage : List.of("weak", "high_carbon")) {
+            String id = stage + "_" + metal.id();
+            String item = "tfcm:metal/ingot/" + id;
+            files.add(save(output, "c/tags/item/ingots/" + id, tag(metal, item)));
+            files.add(save(output, "tfcm/tfc/item_heat/tungsten_steel/" + stage + "_ingot", itemHeat(metal, MetalForm.INGOT, item)));
+            files.add(save(output, "tfcm/tfc/item_size/tungsten_steel/" + stage + "_ingot", itemSize(metal, MetalForm.INGOT, item)));
+            JsonObject heating = conditioned(metal);
+            heating.addProperty("type", "tfc:heating");
+            heating.add("ingredient", tagIngredient("c:ingots/" + id));
+            heating.add("result_fluid", fluid("id", "tfcm:metal/" + WEAK_STEEL, 100));
+            heating.addProperty("temperature", metal.meltingPoint());
+            files.add(save(output, "tfcm/recipe/heating/metal/ingot/" + id, heating));
+        }
+
+        JsonObject weld = conditioned(metal);
+        weld.addProperty("type", "tfc:welding");
+        weld.add("first_input", tagIngredient("c:ingots/" + WEAK_STEEL));
+        weld.add("second_input", tagIngredient("c:ingots/black_steel"));
+        weld.add("result", item("tfcm:metal/ingot/" + HIGH_CARBON_STEEL, 1));
+        weld.addProperty("tier", tier);
+        files.add(save(output, "tfcm/recipe/welding/metal/ingot/" + HIGH_CARBON_STEEL, weld));
+
+        JsonObject forge = conditioned(metal);
+        forge.addProperty("type", "tfc:anvil");
+        forge.add("ingredient", tagIngredient("c:ingots/" + HIGH_CARBON_STEEL));
+        forge.add("result", item(itemId(metal, "ingot"), 1));
+        forge.add("rules", forgeRules());
+        forge.addProperty("tier", tier);
+        files.add(save(output, "tfcm/recipe/anvil/metal/ingot/tungsten_steel", forge));
     }
 
     private static JsonObject netheriteWelding() {
@@ -451,27 +471,6 @@ public final class MetalDataProvider implements DataProvider {
     // the scrap has to reach welding temperature; values of the Netherite ingot it becomes
     private static JsonObject netheriteScrapHeat() {
         return itemHeat(Metal.NETHERITE, MetalForm.INGOT, "minecraft:netherite_scrap");
-    }
-
-    private static JsonObject highCarbonHeating() {
-        JsonObject json = conditioned(Metal.TUNGSTEN_STEEL);
-        json.addProperty("type", "tfc:heating");
-        json.add("ingredient", itemIngredient("tfcm:metal/ingot/high_carbon_tungsten_steel"));
-        json.add("result_fluid", fluid("id", "tfcm:metal/tungsten_steel", 100));
-        json.addProperty("temperature", Metal.TUNGSTEN_STEEL.meltingPoint());
-        return json;
-    }
-
-    private static JsonObject highCarbonHeat() {
-        return itemHeat(Metal.TUNGSTEN_STEEL, MetalForm.INGOT, "tfcm:metal/ingot/high_carbon_tungsten_steel");
-    }
-
-    private static JsonObject highCarbonSize() {
-        JsonObject json = conditioned(Metal.TUNGSTEN_STEEL);
-        json.add("ingredient", itemIngredient("tfcm:metal/ingot/high_carbon_tungsten_steel"));
-        json.addProperty("size", "large");
-        json.addProperty("weight", "medium");
-        return json;
     }
 
     private static JsonObject itemHeat(Metal metal, MetalForm form, String id) {
@@ -550,6 +549,8 @@ public final class MetalDataProvider implements DataProvider {
     private static JsonObject allMetalFluids(boolean includeFlowing) {
         JsonObject json = new JsonObject();
         JsonArray values = new JsonArray();
+        values.add(ContentConditions.optional("tfcm:metal/" + WEAK_STEEL));
+        if (includeFlowing) values.add(ContentConditions.optional("tfcm:metal/flowing_" + WEAK_STEEL));
         for (Metal metal : Metal.values()) {
             values.add(ContentConditions.optional("tfcm:metal/" + metal.id()));
             if (includeFlowing) values.add(ContentConditions.optional("tfcm:metal/flowing_" + metal.id()));
@@ -562,6 +563,10 @@ public final class MetalDataProvider implements DataProvider {
         JsonObject json = new JsonObject();
         JsonArray values = new JsonArray();
         for (Metal metal : Metal.values()) values.add(ContentConditions.optional("#c:" + form + "/" + metal.id()));
+        if (form.equals("ingots")) {
+            values.add(ContentConditions.optional("#c:ingots/" + WEAK_STEEL));
+            values.add(ContentConditions.optional("#c:ingots/" + HIGH_CARBON_STEEL));
+        }
         boolean added = false;
         for (MetalForm metalForm : MetalForm.values()) added |= metalForm.isAddedForm() && metalForm.tag().equals(form);
         if (added) {
@@ -632,6 +637,10 @@ public final class MetalDataProvider implements DataProvider {
     }
 
     private static JsonObject alloy(Metal result, JsonObject... ranges) {
+        return alloy(result, result.id(), ranges);
+    }
+
+    private static JsonObject alloy(Metal result, String id, JsonObject... ranges) {
         JsonObject json = conditioned(result);
         json.addProperty("type", "tfc:alloy");
         JsonArray contents = new JsonArray();
@@ -646,7 +655,7 @@ public final class MetalDataProvider implements DataProvider {
             }
         }
         json.add("contents", contents);
-        json.addProperty("result", "tfcm:metal/" + result.id());
+        json.addProperty("result", "tfcm:metal/" + id);
         return json;
     }
 

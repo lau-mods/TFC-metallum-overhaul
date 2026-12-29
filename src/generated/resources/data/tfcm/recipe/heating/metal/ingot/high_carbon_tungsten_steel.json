@@ -7,11 +7,11 @@
   ],
   "type": "tfc:heating",
   "ingredient": {
-    "item": "tfcm:metal/ingot/high_carbon_tungsten_steel"
+    "tag": "c:ingots/high_carbon_tungsten_steel"
   },
   "result_fluid": {
     "amount": 100,
-    "id": "tfcm:metal/tungsten_steel"
+    "id": "tfcm:metal/weak_tungsten_steel"
   },
-  "temperature": 1535.0
+  "temperature": 1535
 }
