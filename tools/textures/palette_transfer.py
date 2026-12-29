@@ -79,9 +79,10 @@ def sample(colors, t):
     f = pos-i
     return tuple(round(a*(1-f)+b*f) for a, b in zip(colors[i], colors[min(i+1,len(colors)-1)]))
 
-def recolor(shape, colors, fixed=()):
+def recolor(shape, colors, fixed=(), *, ramp=None):
     fixed = set(fixed)
-    own = palette(shape, fixed)
+    # Preserve shade positions when the sprite uses only part of a shared ramp.
+    own = palette(shape, fixed) if ramp is None else ramp
     lookup = {c: sample(colors, i/(len(own)-1) if len(own)>1 else .5) for i,c in enumerate(own)}
     old = pixels(shape)
     out = Image.new('RGBA', shape.size)

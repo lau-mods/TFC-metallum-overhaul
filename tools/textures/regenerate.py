@@ -99,14 +99,15 @@ METAL_BASES = {'compressed_iron': 'wrought_iron',
  'steel': 'steel',
  'gold': 'gold'}
 TFC_METALS = set("bismuth bismuth_bronze black_bronze black_steel blue_steel brass bronze cast_iron copper gold nickel red_steel rose_gold silver steel sterling_silver tin wrought_iron zinc".split())
+FIRMALIFE_METALS = {'chromium', 'stainless_steel'}
 ARMOR_BASES = dict(invar='wrought_iron', titanium='black_steel', tungsten_steel='steel', netherite='black_bronze')
 PROJECTILE_BASES = dict(invar=('wrought_iron','steel'), titanium=('steel','wrought_iron'), tungsten_steel=('red_steel','blue_steel'), netherite=('red_steel','blue_steel'))
 # Geometry follows the established equipment design, independently of METAL_BASES
 # (the material chosen for lightness). Red Steel tool silhouettes must not become
 # Black Steel silhouettes when the palette's lightness reference changes.
 TOOL_SHAPES = PROJECTILE_BASES
-STANDARD = {'ingot','double_ingot','sheet','double_sheet','rod'}
-EXTENDED = {'foil','gear','nail','ring','rivet','screw','stamen','wire'}
+STANDARD = {'ingot','double_ingot','sheet','double_sheet'}
+PARTS = {'rod','plate','dust','nugget','foil','gear','nail','ring','rivet','screw','stamen','wire'}
 ARMOR = {'helmet','chestplate','greaves','boots','unfinished_helmet','unfinished_chestplate','unfinished_greaves','unfinished_boots','horse_armor'}
 FIXED_TOOLS = {'fishing_rod','pickaxe','propick','axe','shovel','hoe','chisel','hammer','saw','javelin','sword','mace','knife','scythe','shears'}
 BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',
@@ -134,8 +135,19 @@ SOURCE_RANGE = {'compressed_iron', 'ferroboron', 'awakened_draconium',
 AD_ASTRA_METALS = {'desh', 'ostrum', 'calorite', 'etrium'}
 NEOTERIC_METALS = {'ferroboron', 'tough_alloy', 'zircaloy', 'hsla_steel', 'super_alloy',
                    'neutronium', 'extreme_alloy', 'hard_carbon'}
-MATERIAL_FORMS = STANDARD | EXTENDED | {'plate', 'dust', 'nugget'}
 PROCESSING_FORMS = ('chunks', 'dirty_dust', 'powder', 'pellet')
+
+
+def part_paths():
+    for metal in METAL_BASES.keys() - {'high_carbon_tungsten_steel'}:
+        for form in PARTS:
+            namespace = 'tfcm'
+            if form == 'rod':
+                if metal in TFC_METALS:
+                    namespace = 'tfc'
+                elif metal in FIRMALIFE_METALS:
+                    namespace = 'firmalife'
+            yield ASSETS / namespace / 'textures/item/metal' / form / f'{metal}.png'
 
 
 def recolor_processing(shape, colors, graphite, dirty):
@@ -169,16 +181,14 @@ def sparkle_gem_palette(source):
     return [*base, c6, c7]
 
 
-def animate_metal(shape, source, smooth_ingot, rotate):
+def animate_metal(shape, source, smooth_ingot, ramp):
     frame_size = source.width
     assert source.height % frame_size == 0
     frames = []
     for y in range(0, source.height, frame_size):
         frame = source.crop((0, y, frame_size, y + frame_size))
         painted = (recolor_smooth(shape, frame, smooth_ingot, shape) if smooth_ingot is not None
-                   else recolor(shape, palette(frame)))
-        if rotate:
-            painted = painted.transpose(Image.Transpose.ROTATE_270)
+                   else recolor(shape, palette(frame), ramp=ramp))
         frames.append(painted)
     assert len({frame.tobytes() for frame in frames}) > 1
     width, height = frames[0].size
@@ -260,8 +270,9 @@ def build_recipes(image):
         recipes.append(recipe)
     item_metal = ASSETS/'tfcm/textures/item/metal'
     item_paths = set(item_metal.glob('*/*.png'))
+    item_paths.update(part_paths())
     item_paths.update(item_metal/f'{form}/{metal}.png'
-                      for metal in AD_ASTRA_METALS | NEOTERIC_METALS for form in MATERIAL_FORMS)
+                      for metal in AD_ASTRA_METALS | NEOTERIC_METALS for form in STANDARD)
     for path in sorted(item_paths):
         form,metal = path.parent.name,path.stem
         if form in BUTCHERY or form in PROSPECTING or form in SCRAPING:
@@ -272,15 +283,15 @@ def build_recipes(image):
         base=METAL_BASES[metal];options={};tone=None;colors=original(metal)
         if form in STANDARD:
             shape=tone=tfc(form,base)
-        elif form in EXTENDED:
-            shape=ref(f'moreitems/{form}/{"stainless_steel" if metal=="stainless_steel" else base}.png')
-            tone=ref(f'moreitems/{form}/{base}.png')
-        elif form in ('plate','dust','nugget'):
-            if form == 'nugget' and (REFERENCE/'project'/path.relative_to(ASSETS)).is_file():
-                shape = project(path)
+        elif form in PARTS:
+            shape = project(item_metal/f'{form}.png')
+            if form in ('ring', 'wire'):
+                # Keep the narrower lightness range of the original thin parts.
+                tone = ref(f'moreitems/{form}_palette/{base}.png')
+                options['ramp'] = ref(f'moreitems/{form}_palette/copper.png')
             else:
-                shape = project(ASSETS/f'tfcm/textures/item/metal/{form}/invar.png')
-            tone=tfc('sheet' if form=='plate' else 'ingot',base)
+                tone = tfc('ingot', base)
+                options['ramp'] = tfc('ingot', 'copper')
         elif form.removesuffix('_head') in AREA:
             shape=project(path)
             if metal in TFC_METALS:
@@ -486,6 +497,7 @@ def main():
         assert relative not in outputs, relative
         outputs.add(relative)
         shape = image(r['shape'])
+        ramp = palette(image(r['ramp'])) if 'ramp' in r else None
         fixed = r.get('fixed', [])
         if 'palette' not in r:
             result = shape.copy()
@@ -493,7 +505,7 @@ def main():
         elif 'animation' in r:
             source = image(r['palette'])
             smooth = image(r['smooth_ingot']) if 'smooth_ingot' in r else None
-            result, frames = animate_metal(shape, source, smooth, Path(relative).parent.name == 'nugget')
+            result, frames = animate_metal(shape, source, smooth, ramp)
             for index, frame in enumerate(frames):
                 colors = palette(source.crop((0, index * source.width, source.width, (index + 1) * source.width)))
                 records.append([relative,index,'animated source palette',len(colors),len(palette(frame)),0])
@@ -533,11 +545,9 @@ def main():
             elif 'smooth_ingot' in r:
                 result = recolor_smooth(shape, source, image(r['smooth_ingot']), shape)
             else:
-                result = recolor(shape, colors, fixed)
+                result = recolor(shape, colors, fixed, ramp=ramp)
             method = 'D smooth' if 'smooth_ingot' in r else 'gem sparkle' if r.get('sparkle') else 'L' if correction else 'source palette'
             records.append([relative,0,method,len(colors),len(palette(result,fixed)),len(fixed)])
-        if Path(relative).parent.name == 'nugget' and 'animation' not in r:
-            result = result.transpose(Image.Transpose.ROTATE_270)  # Clockwise, like the vanilla gold nugget.
         assert list(result.size) == r['size'],(relative,result.size,r['size'])
         target = args.output/relative
         target.parent.mkdir(parents=True,exist_ok=True)
@@ -558,8 +568,9 @@ def main():
             differences.append(relative)
     roots = ['tfc/textures/item/powder','tfcm/textures/item/powder','tfcm/textures/item/metal','tfcm/textures/block/metal','tfc/textures/block/metal/smooth',
              'tfcm/textures/models/armor','tfcm/textures/entity/projectiles','tfcm/textures/item/ore_processing',
-             'tfcm/textures/entity/horse/armor']
+             'tfcm/textures/entity/horse/armor','tfc/textures/item/metal/rod','firmalife/textures/item/metal/rod']
     expected = {str(p.relative_to(ASSETS)) for directory in roots for p in (ASSETS/directory).rglob('*.png')}
+    expected.update(str(path.relative_to(ASSETS)) for path in part_paths())
     expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
                     for form in BUTCHERY for metal in TOOL_SHAPES)
     expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png'
@@ -568,7 +579,7 @@ def main():
                     for form in SCRAPING for metal in [*TOOL_METALS, *TOOL_SHAPES])
     expected.update(f'tfcm/textures/entity/horse/armor/horse_armor_{m}.png' for m in ARMOR_BASES)
     for metal in AD_ASTRA_METALS | NEOTERIC_METALS:
-        expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png' for form in MATERIAL_FORMS)
+        expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png' for form in STANDARD)
         expected.add(f'tfcm/textures/block/metal/block/{metal}.png')
         expected.add(f'tfc/textures/block/metal/smooth/{metal}.png')
     expected.update(f'tfcm/textures/item/ore_processing/{form}/{model.stem}.png'

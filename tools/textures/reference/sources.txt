@@ -39,17 +39,14 @@ Recolored or adapted shapes
 ---------------------------
 Minecraft 1.21.1
   Hardened Stick uses the vanilla stick shape.
+  Metal Dust uses Sugar's shape and metal Nugget uses Gold Nugget's shape.
 TerraFirmaCraft 4.2.12
-  tfc/ — ingots, double ingots, sheets, double sheets, rods, plated and
+  tfc/ — ingots, double ingots, sheets, double sheets, plated and
   smooth blocks, tools and heads, weapons, shields, armor, horse armor
   (inventory and equipped), and projectiles.
   tfc/powder/native_copper.png — local metal ore processing powders.
   tfc/powder/graphite.png — Borax, Cryolite, Fluorite and Apatite powders. The same outline
   is used by project/tfcm/textures/item/powder/gem_shape.png for gem powders.
-TFC Metallum Overhaul 1.5.1
-  Metal Dust retains the earlier Quartz Powder shape.
-TFC More Items 1.2.1
-  moreitems/ — foil, gear, nail, ring, rivet, screw, stamen and wire.
 TFC: Hammer Time
   Mining Hammer and Excavator use the sledgehammer and excavator shapes.
 TFC Hot or Not (CurseForge file 7342480)
