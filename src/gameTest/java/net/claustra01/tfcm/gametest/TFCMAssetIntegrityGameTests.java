@@ -206,10 +206,6 @@ public final class TFCMAssetIntegrityGameTests {
                 require(HeatCapability.getDefinition(BuiltInRegistries.ITEM.get(id).getDefaultInstance()) != null,
                         "Processing heat " + id);
         }
-        ResourceLocation beryl = ResourceLocation.parse("tfcm:ore_processing/pellet/beryl");
-        if (BuiltInRegistries.ITEM.containsKey(beryl))
-            require(HeatCapability.getDefinition(BuiltInRegistries.ITEM.get(beryl).getDefaultInstance()) != null,
-                    "Processing heat " + beryl);
     }
 
     private static void checkEquipment() {

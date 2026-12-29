@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:ores/beryl/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/beryl/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/beryl/rich",
+      "required": false
+    }
+  ]
+}

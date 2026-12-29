@@ -445,9 +445,7 @@ def build_recipes(image):
                 # Borax is the only non-metal powder supplied by TFCM.
                 add(path, graphite if model.stem == 'borax' else copper, ores[model.stem])
             else:
-                palette_source = (ref('gem_powder/tfc/emerald.png')
-                                  if form == 'pellet' and model.stem == 'beryl' else ores[model.stem])
-                add(path, project(processing/f'{form}.png'), palette_source, processing=form)
+                add(path, project(processing/f'{form}.png'), ores[model.stem], processing=form)
     gem_shape = ref('project/tfcm/textures/item/powder/gem_shape.png')
     for swatch in sorted((REFERENCE/'gem_powder/tfc').glob('*.png')):
         target = ASSETS/'tfc/textures/item/powder'/swatch.name
@@ -577,7 +575,7 @@ def main():
     expected.add('tfcm/textures/item/ore_processing/rocky_chunks/rock_overlay.png')
     expected.update(r['output'] for r in recipes if '/item/powder/' in r['output'])
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
-    assert len(ore_palettes) == 41
+    assert len(ore_palettes) == 42
     args.output.mkdir(parents=True,exist_ok=True)
     with (args.output/'color-counts.csv').open('w',newline='') as f:
         writer = csv.writer(f)

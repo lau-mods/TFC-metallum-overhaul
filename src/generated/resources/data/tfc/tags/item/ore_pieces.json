@@ -242,6 +242,18 @@
       "required": false
     },
     {
+      "id": "tfcm:ore/poor_beryl",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl",
+      "required": false
+    },
+    {
       "id": "tfcm:ore/poor_desh",
       "required": false
     },

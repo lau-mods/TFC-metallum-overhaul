@@ -5042,6 +5042,258 @@
       "required": false
     },
     {
+      "id": "tfcm:ore/poor_beryl/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_beryl/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_beryl/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_beryl/marble",
+      "required": false
+    },
+    {
       "id": "tfcm:ore/poor_desh/granite",
       "required": false
     },

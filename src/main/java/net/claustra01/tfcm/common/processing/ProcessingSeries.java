@@ -30,6 +30,7 @@ public enum ProcessingSeries {
     MONAZITE(SandPile.WHITE, "granite", "gneiss", "quartz", "zircon", "tfcm:metal/neodymium", 1024, true),
     MOLYBDENITE(SandPile.BLACK, "granite", "gneiss", "quartz", "wolframite", "tfcm:metal/molybdenum", 1535, true),
     VANADINITE(SandPile.RED, "limestone", "dolomite", "topaz", "galena", "tfcm:metal/vanadium", 1700, true),
+    BERYL(SandPile.WHITE, "granite", "gneiss", "emerald", "spodumene", "tfcm:metal/beryllium", 1287, true),
     THORIANITE(SandPile.BLACK, "granite", "gneiss", null, "galena", "tfcm:metal/thorium", 1750, true),
     NATIVE_IRIDIUM(SandPile.BLACK, "gabbro", "basalt", null, "native_platinum", "tfcm:metal/iridium", 1535, true),
     NATIVE_OSMIUM(SandPile.BLACK, "gabbro", "basalt", null, "native_platinum", "tfcm:metal/osmium", 1535, true),

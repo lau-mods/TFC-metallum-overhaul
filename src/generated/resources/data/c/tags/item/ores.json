@@ -242,6 +242,18 @@
       "required": false
     },
     {
+      "id": "#c:ores/beryllium/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/beryllium/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/beryllium/rich",
+      "required": false
+    },
+    {
       "id": "#c:ores/desh/poor",
       "required": false
     },

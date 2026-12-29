@@ -92,16 +92,6 @@ public final class MachineProcessingDataProvider implements DataProvider {
                         create("compacting", series.powderItem(), 20, pellet)));
             }
         }
-        JsonArray berylPellet = new JsonArray();
-        berylPellet.add(stack("tfcm:ore_processing/pellet/beryl", 1, 1));
-        JsonObject berylCompacting = create("compacting", "tfc:powder/emerald", 20, berylPellet);
-        JsonArray berylConditions = new JsonArray();
-        berylConditions.add(ContentConditions.modLoaded("create"));
-        berylConditions.add(ContentConditions.ore("emerald"));
-        berylConditions.add(ContentConditions.metal("beryllium"));
-        berylCompacting.add("neoforge:conditions", berylConditions);
-        files.add(DataProvider.saveStable(output, berylCompacting,
-                recipes.resolve("create/compacting/pellet/beryl.json")));
         for (GemPowder gem : GEM_POWDERS) addGemPowder(output, files, gem);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
@@ -266,7 +256,7 @@ public final class MachineProcessingDataProvider implements DataProvider {
             case NATIVE_PLATINUM, NATIVE_OSMIUM, NATIVE_NAQUADAH -> "native_iridium";
             case THORIANITE -> "uraninite";
             case NATIVE_IRIDIUM -> "native_osmium";
-            case CRYOLITE -> "cassiterite";
+            case CRYOLITE, BERYL -> "cassiterite";
             case BORAX -> null;
             case DESH -> "magnetite";
             case OSTRUM -> "pyrolusite";

@@ -49,8 +49,8 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void customOreItemsAndGradesAreComplete(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(Ore.values().length == 27, "Expected exactly 27 custom ores");
-            require(TFCMItems.GRADED_ORES.size() == 23 && TFCMItems.ORES.size() == 4,
+            require(Ore.values().length == 28, "Expected exactly 28 custom ores");
+            require(TFCMItems.GRADED_ORES.size() == 24 && TFCMItems.ORES.size() == 4,
                     "Wrong graded or ungraded ore count");
             for (Ore ore : Ore.values()) {
                 if (ore.graded()) {
@@ -94,7 +94,7 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void smallOreAndGroundcoverHaveDistinctAcquisition(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(TFCMBlocks.SMALL_ORES.size() == 23 && TFCMItems.SMALL_ORES.size() == 23,
+            require(TFCMBlocks.SMALL_ORES.size() == 24 && TFCMItems.SMALL_ORES.size() == 24,
                     "Every graded ore needs a small ore block item");
             require(TFCMBlocks.ORE_GROUNDCOVER.size() == 4 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
                     "Ungraded ore groundcover is missing");

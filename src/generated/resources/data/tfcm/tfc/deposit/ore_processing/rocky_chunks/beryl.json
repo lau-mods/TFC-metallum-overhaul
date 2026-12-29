@@ -1,0 +1,17 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "beryl"
+    }
+  ],
+  "ingredient": {
+    "item": "tfcm:ore_processing/rocky_chunks/beryl"
+  },
+  "loot_table": "tfcm:ore_processing/rocky_chunks/beryl",
+  "model_stages": [
+    "tfcm:item/pan/rocky_chunks/beryl_full",
+    "tfcm:item/pan/rocky_chunks/beryl_half",
+    "tfcm:item/pan/empty"
+  ]
+}

@@ -82,6 +82,10 @@
       "required": false
     },
     {
+      "id": "tfcm:ore/small_beryl",
+      "required": false
+    },
+    {
       "id": "tfcm:ore/small_desh",
       "required": false
     },

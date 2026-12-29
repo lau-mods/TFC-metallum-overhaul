@@ -109,6 +109,10 @@
       "required": false
     },
     {
+      "id": "#c:metal/pellet/beryl",
+      "required": false
+    },
+    {
       "id": "#c:metal/pellet/thorianite",
       "required": false
     },
@@ -146,10 +150,6 @@
     },
     {
       "id": "#c:metal/pellet/calorite",
-      "required": false
-    },
-    {
-      "id": "#c:metal/pellet/beryl",
       "required": false
     }
   ]
