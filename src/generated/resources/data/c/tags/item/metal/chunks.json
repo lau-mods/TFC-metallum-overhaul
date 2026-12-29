@@ -101,6 +101,14 @@
       "required": false
     },
     {
+      "id": "#c:metal/chunks/molybdenite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/chunks/vanadinite",
+      "required": false
+    },
+    {
       "id": "#c:metal/chunks/thorianite",
       "required": false
     },

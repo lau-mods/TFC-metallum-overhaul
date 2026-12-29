@@ -49,8 +49,8 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void customOreItemsAndGradesAreComplete(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(Ore.values().length == 24, "Expected exactly 24 custom ores");
-            require(TFCMItems.GRADED_ORES.size() == 21 && TFCMItems.ORES.size() == 3,
+            require(Ore.values().length == 27, "Expected exactly 27 custom ores");
+            require(TFCMItems.GRADED_ORES.size() == 23 && TFCMItems.ORES.size() == 4,
                     "Wrong graded or ungraded ore count");
             for (Ore ore : Ore.values()) {
                 if (ore.graded()) {
@@ -94,9 +94,9 @@ public final class TFCMOreGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void smallOreAndGroundcoverHaveDistinctAcquisition(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(TFCMBlocks.SMALL_ORES.size() == 21 && TFCMItems.SMALL_ORES.size() == 21,
+            require(TFCMBlocks.SMALL_ORES.size() == 23 && TFCMItems.SMALL_ORES.size() == 23,
                     "Every graded ore needs a small ore block item");
-            require(TFCMBlocks.ORE_GROUNDCOVER.size() == 3 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
+            require(TFCMBlocks.ORE_GROUNDCOVER.size() == 4 && TFCMBlocks.TFC_ORE_GROUNDCOVER.size() == 21,
                     "Ungraded ore groundcover is missing");
             BlockPos position = helper.absolutePos(new BlockPos(1, 1, 1));
             TFCMBlocks.TFC_ORE_GROUNDCOVER.forEach((ore, block) -> {
@@ -189,7 +189,7 @@ public final class TFCMOreGameTests {
         helper.succeedIf(() -> {
             TagKey<Item> gemPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:gem_powders"));
             TagKey<Item> bowlPowders = TagKey.create(Registries.ITEM, ResourceLocation.parse("tfc:bowl_powders"));
-            for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE)) {
+            for (Ore ore : List.of(Ore.QUARTZ, Ore.ROSE_QUARTZ, Ore.FLUORITE, Ore.APATITE)) {
                 QuernRecipe recipe = (QuernRecipe) recipe(helper, "quern/" + ore.id());
                 ItemStack oreStack = item("ore/" + ore.id());
                 require(recipe.matches(oreStack), "Ore is not accepted for " + ore.id());

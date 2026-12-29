@@ -101,6 +101,14 @@
       "required": false
     },
     {
+      "id": "#c:metal/pellet/molybdenite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/pellet/vanadinite",
+      "required": false
+    },
+    {
       "id": "#c:metal/pellet/thorianite",
       "required": false
     },

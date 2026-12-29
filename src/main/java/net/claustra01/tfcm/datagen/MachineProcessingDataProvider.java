@@ -34,6 +34,8 @@ public final class MachineProcessingDataProvider implements DataProvider {
                     new GemSource("tfcm:ore/rose_quartz", "ore"))),
             new GemPowder("tfcm:powder/fluorite", "fluorite",
                     List.of(new GemSource("tfcm:ore/fluorite", "ore"))),
+            new GemPowder("tfcm:powder/apatite", "apatite",
+                    List.of(new GemSource("tfcm:ore/apatite", "ore"))),
             new GemPowder("tfcm:powder/certus_quartz", null,
                     List.of(new GemSource("tfcm:gem/certus_quartz", "gem"))));
 
@@ -255,8 +257,9 @@ public final class MachineProcessingDataProvider implements DataProvider {
             case LIMONITE, MAGNESITE, CHROMITE -> "garnierite";
             case SPHALERITE -> "tetrahedrite";
             case GALENA -> "native_silver";
-            case PYROLUSITE -> "hematite";
+            case PYROLUSITE, VANADINITE -> "hematite";
             case MONAZITE, BAUXITE, ZIRCON -> "rutile";
+            case MOLYBDENITE -> "native_copper";
             case URANINITE, COBALTITE, WOLFRAMITE -> "bismuthinite";
             case RUTILE, SPODUMENE -> "zircon";
             case STIBNITE, SULFUR -> "cinnabar";

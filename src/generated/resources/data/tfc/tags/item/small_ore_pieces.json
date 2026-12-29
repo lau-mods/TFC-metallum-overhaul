@@ -74,6 +74,14 @@
       "required": false
     },
     {
+      "id": "tfcm:ore/small_molybdenite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/small_vanadinite",
+      "required": false
+    },
+    {
       "id": "tfcm:ore/small_desh",
       "required": false
     },

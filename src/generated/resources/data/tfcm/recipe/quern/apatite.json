@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "apatite"
+    }
+  ],
+  "type": "tfc:quern",
+  "ingredient": {
+    "item": "tfcm:ore/apatite"
+  },
+  "result": {
+    "count": 4,
+    "id": "tfcm:powder/apatite"
+  }
+}

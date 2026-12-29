@@ -14,6 +14,10 @@
       "required": false
     },
     {
+      "id": "tfcm:powder/apatite",
+      "required": false
+    },
+    {
       "id": "tfcm:powder/certus_quartz",
       "required": false
     }

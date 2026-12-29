@@ -101,6 +101,14 @@
       "required": false
     },
     {
+      "id": "#c:metal/powder/molybdenite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/powder/vanadinite",
+      "required": false
+    },
+    {
       "id": "#c:metal/powder/thorianite",
       "required": false
     },

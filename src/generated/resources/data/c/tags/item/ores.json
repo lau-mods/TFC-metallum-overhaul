@@ -218,6 +218,30 @@
       "required": false
     },
     {
+      "id": "#c:ores/molybdenum/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/molybdenum/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/molybdenum/rich",
+      "required": false
+    },
+    {
+      "id": "#c:ores/vanadium/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/vanadium/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/vanadium/rich",
+      "required": false
+    },
+    {
       "id": "#c:ores/desh/poor",
       "required": false
     },
@@ -255,6 +279,10 @@
     },
     {
       "id": "#c:ores/fluorite",
+      "required": false
+    },
+    {
+      "id": "#c:ores/apatite",
       "required": false
     },
     {

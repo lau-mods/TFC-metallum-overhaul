@@ -21,10 +21,13 @@ public enum Ore {
     ZIRCON(true),
     PYROLUSITE(true),
     MONAZITE(true),
+    MOLYBDENITE(true),
+    VANADINITE(true),
     DESH(true),
     OSTRUM(true),
     CALORITE(true),
     FLUORITE(false),
+    APATITE(false),
     QUARTZ(false),
     ROSE_QUARTZ(false);
 

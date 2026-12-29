@@ -521,7 +521,7 @@ public final class TFCMAssetIntegrityGameTests {
             }
             require(!opaquePixels(items + "metal/dust/invar.png").equals(metalPowder),
                     "Metal Dust shares an outline with Ore Powder");
-            for (String gem : new String[] {"quartz", "rose_quartz", "fluorite", "certus_quartz"}) {
+            for (String gem : new String[] {"quartz", "rose_quartz", "fluorite", "apatite", "certus_quartz"}) {
                 require(opaquePixels(items + "powder/" + gem + ".png").equals(mineralPowder),
                         "Gem powder does not use TFC powder outline: tfcm:" + gem);
             }

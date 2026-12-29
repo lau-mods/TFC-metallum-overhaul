@@ -72,6 +72,8 @@ public final class TFCMProcessingGameTests {
             series("wolframite", "black", "granite", "gneiss", "quartz", "cassiterite", "tfcm:metal/tungsten", true, false, "tfcm"),
             series("pyrolusite", "brown", "limestone", "shale", null, "limonite", "tfcm:metal/manganese", true, false, "tfcm"),
             series("monazite", "white", "granite", "gneiss", "quartz", "zircon", "tfcm:metal/neodymium", true, false, "tfcm"),
+            series("molybdenite", "black", "granite", "gneiss", "quartz", "wolframite", "tfcm:metal/molybdenum", true, false, "tfcm"),
+            series("vanadinite", "red", "limestone", "dolomite", "topaz", "galena", "tfcm:metal/vanadium", true, false, "tfcm"),
             series("thorianite", "black", "granite", "gneiss", null, "galena", "tfcm:metal/thorium", true, false, "tfcm"),
             series("native_iridium", "black", "gabbro", "basalt", null, "native_platinum", "tfcm:metal/iridium", true, false, "tfcm"),
             series("native_osmium", "black", "gabbro", "basalt", null, "native_platinum", "tfcm:metal/osmium", true, false, "tfcm"),
@@ -93,12 +95,12 @@ public final class TFCMProcessingGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void processingTableHasThirtyFourMetalAndFiveNonMetalSeries(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(ProcessingSeries.values().length == 39 && EXPECTED.size() == 39,
-                    "Processing table must contain exactly 39 series");
+            require(ProcessingSeries.values().length == 41 && EXPECTED.size() == 41,
+                    "Processing table must contain exactly 41 series");
             require(EXPECTED.stream().filter(ExpectedSeries::nonMetal).count() == 5,
                     "Processing table must contain exactly five non-metal series");
-            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 34,
-                    "Processing table must contain exactly 34 metal series");
+            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 36,
+                    "Processing table must contain exactly 36 metal series");
             require(recipePresent(helper, "lychee/ore_processing/crushing/normal_chromite"),
                     "Chromite processing recipe is missing");
             require(Deposit.get(stack(ProcessingSeries.CHROMITE, ProcessingForm.ROCKY_CHUNKS)) != null,

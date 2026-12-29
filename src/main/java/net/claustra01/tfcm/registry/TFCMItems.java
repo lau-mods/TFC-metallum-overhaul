@@ -170,6 +170,8 @@ public final class TFCMItems {
             ORE_POWDERS.put(Ore.ROSE_QUARTZ, ITEMS.registerSimpleItem("powder/rose_quartz"));
         if (TFCMConfig.isOreEnabled("fluorite"))
             ORE_POWDERS.put(Ore.FLUORITE, ITEMS.registerSimpleItem("powder/fluorite"));
+        if (TFCMConfig.isOreEnabled("apatite"))
+            ORE_POWDERS.put(Ore.APATITE, ITEMS.registerSimpleItem("powder/apatite"));
         BERYL_PELLET = TFCMConfig.isMetalEnabled(Metal.BERYLLIUM) && TFCMConfig.isOreEnabled("emerald")
                 ? ITEMS.registerSimpleItem("ore_processing/pellet/beryl") : null;
         for (SandPile sand : SandPile.values()) {

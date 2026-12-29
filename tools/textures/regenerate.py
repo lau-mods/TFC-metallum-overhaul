@@ -458,6 +458,8 @@ def build_recipes(image):
         add(ASSETS/f'tfcm/textures/item/powder/{name}.png', gem_shape, source, sparkle=True)
     add(ASSETS/'tfcm/textures/item/powder/fluorite.png', ref('tfc/powder/graphite.png'),
         'tfcm/textures/block/ore/fluorite.png')
+    add(ASSETS/'tfcm/textures/item/powder/apatite.png', ref('tfc/powder/graphite.png'),
+        'tfcm/textures/block/ore/apatite.png')
     return recipes,ores,used
 
 
@@ -575,7 +577,7 @@ def main():
     expected.add('tfcm/textures/item/ore_processing/rocky_chunks/rock_overlay.png')
     expected.update(r['output'] for r in recipes if '/item/powder/' in r['output'])
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
-    assert len(ore_palettes) == 39
+    assert len(ore_palettes) == 41
     args.output.mkdir(parents=True,exist_ok=True)
     with (args.output/'color-counts.csv').open('w',newline='') as f:
         writer = csv.writer(f)

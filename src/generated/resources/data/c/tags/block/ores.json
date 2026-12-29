@@ -4538,6 +4538,510 @@
       "required": false
     },
     {
+      "id": "tfcm:ore/poor_molybdenite/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_molybdenite/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_molybdenite/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_molybdenite/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_vanadinite/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite/marble",
+      "required": false
+    },
+    {
       "id": "tfcm:ore/poor_desh/granite",
       "required": false
     },
@@ -5375,6 +5879,90 @@
     },
     {
       "id": "tfcm:ore/fluorite/marble",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/granite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/diorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/gabbro",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/shale",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/claystone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/limestone",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/conglomerate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/dolomite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/chert",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/chalk",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/tuff",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/rhyolite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/basalt",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/andesite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/dacite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/quartzite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/slate",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/phyllite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/schist",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/gneiss",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/apatite/marble",
       "required": false
     },
     {
