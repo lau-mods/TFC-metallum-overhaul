@@ -12,7 +12,7 @@
   "forging_temperature": 921.0,
   "heat_capacity": 0.28571433,
   "ingredient": {
-    "item": "tfcm:ore/small_native_iridium"
+    "tag": "tfcm:small_ores/native_iridium"
   },
   "welding_temperature": 1228.0
 }

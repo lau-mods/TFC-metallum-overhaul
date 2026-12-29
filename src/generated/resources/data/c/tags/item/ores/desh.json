@@ -2,7 +2,15 @@
   "replace": false,
   "values": [
     {
-      "id": "tfcm:ore/desh",
+      "id": "#c:ores/desh/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/desh/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/desh/rich",
       "required": false
     }
   ]

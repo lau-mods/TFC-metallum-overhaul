@@ -2,7 +2,15 @@
   "replace": false,
   "values": [
     {
-      "id": "tfcm:ore/calorite",
+      "id": "#c:ores/calorite/poor",
+      "required": false
+    },
+    {
+      "id": "#c:ores/calorite/normal",
+      "required": false
+    },
+    {
+      "id": "#c:ores/calorite/rich",
       "required": false
     }
   ]

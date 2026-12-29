@@ -67,6 +67,7 @@ public final class TFCMItems {
     public static final Map<Ore, DeferredItem<Item>> ORE_POWDERS = new EnumMap<>(Ore.class);
     public static final Map<ProcessingSeries, Map<ProcessingForm, DeferredItem<Item>>> ORE_PROCESSING =
             new EnumMap<>(ProcessingSeries.class);
+    public static final DeferredItem<Item> BERYL_PELLET;
     public static final Map<SandPile, DeferredItem<Item>> SAND_PILES = new EnumMap<>(SandPile.class);
     public static final DeferredItem<Item> CUT_QUARTZ = ITEMS.registerSimpleItem("gem/cut_quartz");
     public static final DeferredItem<Item> CERTUS_QUARTZ = ITEMS.registerSimpleItem("gem/certus_quartz");
@@ -169,6 +170,10 @@ public final class TFCMItems {
             ORE_POWDERS.put(Ore.ROSE_QUARTZ, ITEMS.registerSimpleItem("powder/rose_quartz"));
         if (TFCMConfig.isOreEnabled("fluorite"))
             ORE_POWDERS.put(Ore.FLUORITE, ITEMS.registerSimpleItem("powder/fluorite"));
+        if (TFCMConfig.isOreEnabled("apatite"))
+            ORE_POWDERS.put(Ore.APATITE, ITEMS.registerSimpleItem("powder/apatite"));
+        BERYL_PELLET = TFCMConfig.isMetalEnabled(Metal.BERYLLIUM) && TFCMConfig.isOreEnabled("emerald")
+                ? ITEMS.registerSimpleItem("ore_processing/pellet/beryl") : null;
         for (SandPile sand : SandPile.values()) {
             SAND_PILES.put(sand, ITEMS.registerSimpleItem("ore_processing/sand_pile/" + sand.id()));
         }

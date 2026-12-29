@@ -12,7 +12,7 @@
   "forging_temperature": 1050.0,
   "heat_capacity": 0.28571433,
   "ingredient": {
-    "item": "tfcm:ore/small_thorianite"
+    "tag": "tfcm:small_ores/thorianite"
   },
   "welding_temperature": 1400.0
 }

@@ -220,13 +220,13 @@
       "acId": "AC-F010-001",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "processingtablehasthirtyfivemetalandfivenonmetalseries"
+      "name": "processingtablehasthirtyfourmetalandfivenonmetalseries"
     },
     {
       "acId": "AC-F010-001",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "processingtablehasthirtyfivemetalandfivenonmetalseries"
+      "name": "processingtablehasthirtyfourmetalandfivenonmetalseries"
     },
     {
       "acId": "AC-F010-002",
@@ -250,7 +250,7 @@
       "acId": "AC-F011-002",
       "report": "build/test-results/gametest/TEST-net.claustra01.tfcm.gametest.TFCMProcessingGameTests.xml",
       "classname": "tfcm:empty",
-      "name": "ungradedmetalandmineralcrushingyieldfiveandseven"
+      "name": "ungradedmineralcrushingyieldsseven"
     },
     {
       "acId": "AC-F012-001",

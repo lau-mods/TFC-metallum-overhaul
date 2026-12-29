@@ -8,7 +8,7 @@ await scenario(async ({ clients }) => {
   command(client, 'weather clear');
   command(client, 'fill -2 0 -5 2 0 0 minecraft:stone');
   await camera(client, { x: 0.5, y: 1, z: -2.5, yaw: 0, pitch: 10 });
-  const extended = ['foil', 'gear', 'heavy_sheet', 'nail', 'ring', 'rivet', 'screw', 'stamen', 'wire'];
+  const extended = ['foil', 'gear', 'nail', 'ring', 'rivet', 'screw', 'stamen', 'wire'];
   for (let slot = 0; slot < extended.length; slot++) {
     command(client, `item replace entity @s hotbar.${slot} with tfcm:metal/${extended[slot]}/titanium`);
   }

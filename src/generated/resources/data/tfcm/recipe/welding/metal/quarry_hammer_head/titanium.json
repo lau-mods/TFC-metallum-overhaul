@@ -15,7 +15,7 @@
     "id": "tfcm:metal/quarry_hammer_head/titanium"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/titanium"
+    "tag": "c:double_sheets/titanium"
   },
   "tier": 5
 }

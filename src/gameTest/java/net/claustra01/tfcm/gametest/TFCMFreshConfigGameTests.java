@@ -53,14 +53,19 @@ public final class TFCMFreshConfigGameTests {
                         .replace("\n", "\n#")),
                         "The complete grouped ore ID comment is missing");
                 require(config.contains("enableCustomVeinGeneration = true\n\n#Content is disabled")
-                        && config.contains("disabledMetals = []\n\n#Unknown IDs are ignored.")
-                        && config.contains("disabledOres = []\n\n#Extra host rocks")
+                        && config.contains("disabledMetals = [\"desh\", \"ostrum\", \"calorite\", \"etrium\"]\n\n#Unknown IDs are ignored.")
+                        && config.contains("disabledOres = [\"desh\", \"ostrum\", \"calorite\"]\n\n#Extra host rocks")
                         && config.contains("prospectorDrillPrimaryRadius = 3\n\n#The secondary")
                         && config.contains("prospectorDrillSecondaryRadius = 12\n\n#The centre")
                         && config.contains("prospectorDrillDisplacement = 10"),
                         "Config entries are not separated by blank lines or missing drill defaults");
-                require(config.contains("disabledMetals = []") && config.contains("disabledOres = []"),
-                        "A generated comment changed the config values");
+                for (String ore : java.util.List.of("desh", "ostrum", "calorite")) {
+                    require(!TFCMConfig.isOreEnabled(ore), "Unexpected default ore: " + ore);
+                    for (String grade : java.util.List.of("small", "poor", "normal", "rich")) {
+                        require(!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("tfcm:ore/" + grade + "_" + ore)),
+                                "Disabled ore registered: " + grade + "_" + ore);
+                    }
+                }
                 require(config.contains("netherrack=minecraft:block/netherrack")
                         && config.contains("end_stone=minecraft:block/end_stone")
                         && TFCMConfig.oreHosts().equals(java.util.Map.of(

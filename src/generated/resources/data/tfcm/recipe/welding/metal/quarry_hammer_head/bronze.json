@@ -9,7 +9,7 @@
     "id": "tfcm:metal/quarry_hammer_head/bronze"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/bronze"
+    "tag": "c:double_sheets/bronze"
   },
   "tier": 2
 }

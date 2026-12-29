@@ -10,7 +10,7 @@
     "item": "tfcm:metal/quarry_hammer/invar"
   },
   "result_fluid": {
-    "amount": 800,
+    "amount": 600,
     "id": "tfcm:metal/invar"
   },
   "temperature": 1250.0,

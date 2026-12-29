@@ -8,7 +8,7 @@ public enum MetalForm {
     ROD("rod", 50, "normal", "light"), BLOCK("block", 100, "large", "medium"),
     SLAB("slab", 50, "small", "very_light"), STAIRS("stairs", 75, "small", "light"),
     FOIL("foil", 100, "large", "medium"), GEAR("gear", 400, "large", "heavy"),
-    HEAVY_SHEET("heavy_sheet", 600, "large", "heavy"), NAIL("nail", 5, "very_small", "very_light"),
+    NAIL("nail", 5, "very_small", "very_light"),
     RING("ring", 12, "small", "light"), RIVET("rivet", 5, "very_small", "very_light"),
     SCREW("screw", 5, "very_small", "very_light"), STAMEN("stamen", 25, "small", "light"),
     WIRE("wire", 25, "small", "light"), PLATE("plate", 100, "normal", "medium"),
@@ -31,7 +31,7 @@ public enum MetalForm {
     }
 
     public boolean isAnvilForm() {
-        return isAddedForm() && this != HEAVY_SHEET && this != DUST;
+        return isAddedForm() && this != DUST;
     }
 
     public boolean isItem() {
@@ -41,7 +41,6 @@ public enum MetalForm {
     public String tag() {
         return switch (this) {
             case BLOCK, SLAB, STAIRS -> "storage_blocks";
-            case HEAVY_SHEET -> "heavy_sheets";
             default -> id + "s";
         };
     }

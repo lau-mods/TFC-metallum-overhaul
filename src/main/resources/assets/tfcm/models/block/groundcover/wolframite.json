@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "tfcm:item/ore/normal_wolframite",
-		"particle": "tfcm:item/ore/normal_wolframite"
+		"0": "tfcm:block/groundcover/wolframite",
+		"particle": "tfcm:block/groundcover/wolframite"
 	},
 	"elements": [
 		{

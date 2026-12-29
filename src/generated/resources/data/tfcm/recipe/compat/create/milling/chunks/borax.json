@@ -1,10 +1,6 @@
 {
   "neoforge:conditions": [
     {
-      "type": "tfcm:ore_enabled",
-      "ore": "carobbiite"
-    },
-    {
       "type": "neoforge:mod_loaded",
       "modid": "create"
     },
@@ -29,11 +25,6 @@
       "chance": 0.25,
       "count": 1,
       "id": "tfcm:ore_processing/dirty_dust/borax"
-    },
-    {
-      "chance": 0.005,
-      "count": 1,
-      "id": "tfcm:ore_processing/dirty_dust/carobbiite"
     }
   ]
 }

@@ -34,6 +34,8 @@ public final class MachineProcessingDataProvider implements DataProvider {
                     new GemSource("tfcm:ore/rose_quartz", "ore"))),
             new GemPowder("tfcm:powder/fluorite", "fluorite",
                     List.of(new GemSource("tfcm:ore/fluorite", "ore"))),
+            new GemPowder("tfcm:powder/apatite", "apatite",
+                    List.of(new GemSource("tfcm:ore/apatite", "ore"))),
             new GemPowder("tfcm:powder/certus_quartz", null,
                     List.of(new GemSource("tfcm:gem/certus_quartz", "gem"))));
 
@@ -90,6 +92,16 @@ public final class MachineProcessingDataProvider implements DataProvider {
                         create("compacting", series.powderItem(), 20, pellet)));
             }
         }
+        JsonArray berylPellet = new JsonArray();
+        berylPellet.add(stack("tfcm:ore_processing/pellet/beryl", 1, 1));
+        JsonObject berylCompacting = create("compacting", "tfc:powder/emerald", 20, berylPellet);
+        JsonArray berylConditions = new JsonArray();
+        berylConditions.add(ContentConditions.modLoaded("create"));
+        berylConditions.add(ContentConditions.ore("emerald"));
+        berylConditions.add(ContentConditions.metal("beryllium"));
+        berylCompacting.add("neoforge:conditions", berylConditions);
+        files.add(DataProvider.saveStable(output, berylCompacting,
+                recipes.resolve("create/compacting/pellet/beryl.json")));
         for (GemPowder gem : GEM_POWDERS) addGemPowder(output, files, gem);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
@@ -127,6 +139,10 @@ public final class MachineProcessingDataProvider implements DataProvider {
     // byproduct is disabled or requires an absent optional mod (Chromite).
     private void addByproductVariants(CachedOutput output, List<CompletableFuture<?>> files,
             ProcessingSeries series, String mod, String path, JsonObject base, String byproduct, float chance) {
+        if (byproduct == null) {
+            files.add(save(output, series, mod, path, base));
+            return;
+        }
         JsonObject available = ContentConditions.ore(byproduct);
         JsonObject with = base.deepCopy();
         if (mod.equals("create")) {
@@ -241,17 +257,17 @@ public final class MachineProcessingDataProvider implements DataProvider {
             case LIMONITE, MAGNESITE, CHROMITE -> "garnierite";
             case SPHALERITE -> "tetrahedrite";
             case GALENA -> "native_silver";
-            case PYROLUSITE -> "hematite";
+            case PYROLUSITE, VANADINITE -> "hematite";
             case MONAZITE, BAUXITE, ZIRCON -> "rutile";
+            case MOLYBDENITE -> "native_copper";
             case URANINITE, COBALTITE, WOLFRAMITE -> "bismuthinite";
             case RUTILE, SPODUMENE -> "zircon";
             case STIBNITE, SULFUR -> "cinnabar";
             case NATIVE_PLATINUM, NATIVE_OSMIUM, NATIVE_NAQUADAH -> "native_iridium";
             case THORIANITE -> "uraninite";
             case NATIVE_IRIDIUM -> "native_osmium";
-            case CAROBBIITE -> "borax";
             case CRYOLITE -> "cassiterite";
-            case BORAX -> "carobbiite";
+            case BORAX -> null;
             case DESH -> "magnetite";
             case OSTRUM -> "pyrolusite";
             case CALORITE -> "cinnabar";

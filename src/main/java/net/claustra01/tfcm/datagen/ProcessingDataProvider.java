@@ -37,6 +37,7 @@ public final class ProcessingDataProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput output) {
         List<CompletableFuture<?>> files = new ArrayList<>();
         for (ProcessingSeries series : ProcessingSeries.values()) addSeries(output, files, series);
+        addBerylPellet(output, files);
         addCommonTags(output, files);
         addSandPiles(output, files);
         addQuernBypassRemoval(output, files);
@@ -88,6 +89,14 @@ public final class ProcessingDataProvider implements DataProvider {
                 files.add(save(output, data, "c/tags/item/metal/" + form.id() + "/" + series.id(), json));
                 collection.add(ContentConditions.optional("#" + tag));
             }
+            if (form == ProcessingForm.PELLET) {
+                JsonArray berylValues = new JsonArray();
+                berylValues.add(ContentConditions.optional("tfcm:ore_processing/pellet/beryl"));
+                JsonObject berylTag = new JsonObject();
+                berylTag.add("values", berylValues);
+                files.add(save(output, data, "c/tags/item/metal/pellet/beryl", berylTag));
+                collection.add(ContentConditions.optional("#c:metal/pellet/beryl"));
+            }
             JsonObject json = new JsonObject();
             json.add("values", collection);
             files.add(save(output, data, "c/tags/item/metal/" + form.id(), json));
@@ -113,7 +122,7 @@ public final class ProcessingDataProvider implements DataProvider {
                 }
             }
         } else {
-            addCrushing(output, files, series, null, series.nonMetal() ? 7 : 5);
+            addCrushing(output, files, series, null, 7);
         }
         addDeposit(output, files, series, ProcessingForm.ROCKY_CHUNKS);
         files.add(save(output, data, "tfcm/loot_table/ore_processing/rocky_chunks/" + series.id(),
@@ -128,6 +137,22 @@ public final class ProcessingDataProvider implements DataProvider {
             addHeating(output, files, series, ProcessingForm.POWDER, 5);
             addHeating(output, files, series, ProcessingForm.PELLET, 100);
         }
+    }
+
+    private void addBerylPellet(CachedOutput output, List<CompletableFuture<?>> files) {
+        String pellet = "tfcm:ore_processing/pellet/beryl";
+        files.add(save(output, data, "tfcm/recipe/heating/ore_processing/pellet/beryl",
+                conditionalBeryl(heating(pellet, "tfcm:metal/beryllium", 100, Metal.BERYLLIUM.meltingPoint()))));
+        files.add(save(output, data, "tfcm/tfc/item_heat/ore_processing/pellet/beryl",
+                conditionalBeryl(itemHeat(ingredient(pellet), 100, Metal.BERYLLIUM.specificHeat()))));
+    }
+
+    private static JsonObject conditionalBeryl(JsonObject json) {
+        JsonArray conditions = new JsonArray();
+        conditions.add(ContentConditions.ore("emerald"));
+        conditions.add(ContentConditions.metal("beryllium"));
+        json.add("neoforge:conditions", conditions);
+        return json;
     }
 
     private void addCrushing(CachedOutput output, List<CompletableFuture<?>> files, ProcessingSeries series,

@@ -1,8 +1,0 @@
-{
-  "forging_temperature": 750.0,
-  "heat_capacity": 17.142859,
-  "ingredient": {
-    "item": "tfcm:metal/heavy_sheet/chromium"
-  },
-  "welding_temperature": 1000.0
-}

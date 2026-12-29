@@ -1,8 +1,11 @@
 package net.claustra01.tfcm.gametest;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.HashSet;
@@ -58,6 +61,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.fml.ModList;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -202,6 +206,10 @@ public final class TFCMAssetIntegrityGameTests {
                 require(HeatCapability.getDefinition(BuiltInRegistries.ITEM.get(id).getDefaultInstance()) != null,
                         "Processing heat " + id);
         }
+        ResourceLocation beryl = ResourceLocation.parse("tfcm:ore_processing/pellet/beryl");
+        if (BuiltInRegistries.ITEM.containsKey(beryl))
+            require(HeatCapability.getDefinition(BuiltInRegistries.ITEM.get(beryl).getDefaultInstance()) != null,
+                    "Processing heat " + beryl);
     }
 
     private static void checkEquipment() {
@@ -437,7 +445,6 @@ public final class TFCMAssetIntegrityGameTests {
                     require(BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(item)),
                             "FirmaLife form registration " + item);
                     String path = switch (form) {
-                        case HEAVY_SHEET -> "welding/metal/heavy_sheet/" + metal.id();
                         case DUST -> "quern/metal/dust/" + metal.id();
                         default -> "anvil/metal/" + form.id + "/" + metal.id();
                     };
@@ -461,7 +468,13 @@ public final class TFCMAssetIntegrityGameTests {
             requireTags("tfcm:metal/double_ingot/invar", "tfc:double_ingots");
             requireTags("tfcm:ore/normal_galena", "tfc:metal_ores", "tfc:ore_pieces", "c:ores", "c:ores/galena",
                     "c:ores/lead/normal");
-            requireTags("tfcm:ore/carobbiite", "tfc:metal_ores", "c:ores", "c:ores/beryllium");
+            for (String ore : List.of("desh", "ostrum", "calorite")) {
+                requireTags("tfcm:ore/small_" + ore, "tfc:small_ore_pieces");
+                for (String grade : List.of("poor", "normal", "rich")) {
+                    requireTags("tfcm:ore/" + grade + "_" + ore, "tfc:metal_ores", "tfc:ore_pieces",
+                            "c:ores", "c:ores/" + ore, "c:ores/" + ore + "/" + grade);
+                }
+            }
             requireTags("tfcm:ore/quartz", "tfc:ore_pieces", "c:ores/quartz");
             requireTags("tfcm:ore/small_galena", "tfc:small_ore_pieces");
             for (ProcessingForm form : ProcessingForm.values()) {
@@ -498,9 +511,25 @@ public final class TFCMAssetIntegrityGameTests {
                         .getAsJsonObject("textures").get("layer0").getAsString()
                         .equals("tfcm:item/ore/small_" + ore.id()), "Small ore item model " + ore.id());
             }
-            require(!opaquePixels(items + "metal/dust/invar.png").equals(opaquePixels(items + "ore_processing/powder/galena.png"))
-                    && !opaquePixels(items + "metal/dust/invar.png").equals(opaquePixels(items + "ore_processing/powder/chromite.png")),
+            Set<Integer> metalPowder = opaquePixels("assets/tfc/textures/item/powder/native_copper.png");
+            Set<Integer> mineralPowder = opaquePixels("assets/tfc/textures/item/powder/graphite.png");
+            for (ProcessingSeries series : ProcessingSeries.values()) {
+                if (!series.powderItem().startsWith("tfcm:")) continue;
+                String path = items + "ore_processing/powder/" + series.id() + ".png";
+                require(opaquePixels(path).equals(series.nonMetal() ? mineralPowder : metalPowder),
+                        "Wrong TFC powder outline: " + series.id());
+            }
+            require(!opaquePixels(items + "metal/dust/invar.png").equals(metalPowder),
                     "Metal Dust shares an outline with Ore Powder");
+            for (String gem : new String[] {"quartz", "rose_quartz", "fluorite", "apatite", "certus_quartz"}) {
+                require(opaquePixels(items + "powder/" + gem + ".png").equals(mineralPowder),
+                        "Gem powder does not use TFC powder outline: tfcm:" + gem);
+            }
+            for (String gem : new String[] {"amethyst", "diamond", "emerald", "lapis_lazuli", "opal", "pyrite",
+                    "ruby", "sapphire", "topaz"}) {
+                require(tfcmOpaquePixels("assets/tfc/textures/item/powder/" + gem + ".png").equals(mineralPowder),
+                        "Gem powder override does not use TFC powder outline: tfc:" + gem);
+            }
             for (String model : new String[] {"pan/empty", "pan/gravel/andesite_full", "pan/gravel/andesite_half",
                     "pan/sand/black_full", "pan/rocky_chunks/galena_full", "pan/dirty_dust/galena_half"}) {
                 checkModel(ResourceLocation.fromNamespaceAndPath("tfcm", "item/" + model));
@@ -599,14 +628,28 @@ public final class TFCMAssetIntegrityGameTests {
     private static Set<Integer> opaquePixels(String path) {
         try (var stream = TFCMAssetIntegrityGameTests.class.getClassLoader().getResourceAsStream(path)) {
             require(stream != null, "Sprite " + path);
-            var image = ImageIO.read(stream);
-            Set<Integer> pixels = new HashSet<>();
-            for (int y = 0; y < image.getWidth(); y++) for (int x = 0; x < image.getWidth(); x++)
-                if (image.getRGB(x, y) >>> 24 != 0) pixels.add(y * image.getWidth() + x);
-            return pixels;
+            return opaquePixels(stream);
         } catch (IOException exception) {
             throw new GameTestAssertException("Cannot read " + path);
         }
+    }
+
+    private static Set<Integer> tfcmOpaquePixels(String path) {
+        Path packed = ModList.get().getModFileById(TFCM.MOD_ID).getFile().findResource(path.split("/"));
+        require(Files.isRegularFile(packed), "TFCM resource " + path);
+        try (var stream = Files.newInputStream(packed)) {
+            return opaquePixels(stream);
+        } catch (IOException exception) {
+            throw new GameTestAssertException("Cannot read " + path);
+        }
+    }
+
+    private static Set<Integer> opaquePixels(InputStream stream) throws IOException {
+        var image = ImageIO.read(stream);
+        Set<Integer> pixels = new HashSet<>();
+        for (int y = 0; y < image.getWidth(); y++) for (int x = 0; x < image.getWidth(); x++)
+            if (image.getRGB(x, y) >>> 24 != 0) pixels.add(y * image.getWidth() + x);
+        return pixels;
     }
 
     private static void requireDifferent(String first, String second) {

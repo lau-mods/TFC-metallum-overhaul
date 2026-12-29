@@ -218,19 +218,63 @@
       "required": false
     },
     {
-      "id": "tfcm:ore/carobbiite",
+      "id": "tfcm:ore/poor_molybdenite",
       "required": false
     },
     {
-      "id": "tfcm:ore/desh",
+      "id": "tfcm:ore/normal_molybdenite",
       "required": false
     },
     {
-      "id": "tfcm:ore/ostrum",
+      "id": "tfcm:ore/rich_molybdenite",
       "required": false
     },
     {
-      "id": "tfcm:ore/calorite",
+      "id": "tfcm:ore/poor_vanadinite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_vanadinite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_vanadinite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_desh",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_desh",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_desh",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_ostrum",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_ostrum",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_ostrum",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/poor_calorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/normal_calorite",
+      "required": false
+    },
+    {
+      "id": "tfcm:ore/rich_calorite",
       "required": false
     }
   ]

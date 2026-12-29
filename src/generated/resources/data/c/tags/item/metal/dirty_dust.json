@@ -101,6 +101,14 @@
       "required": false
     },
     {
+      "id": "#c:metal/dirty_dust/molybdenite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/dirty_dust/vanadinite",
+      "required": false
+    },
+    {
       "id": "#c:metal/dirty_dust/thorianite",
       "required": false
     },
@@ -114,10 +122,6 @@
     },
     {
       "id": "#c:metal/dirty_dust/spodumene",
-      "required": false
-    },
-    {
-      "id": "#c:metal/dirty_dust/carobbiite",
       "required": false
     },
     {

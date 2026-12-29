@@ -9,7 +9,7 @@
     "id": "tfcm:metal/quarry_hammer_head/bismuth_bronze"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/bismuth_bronze"
+    "tag": "c:double_sheets/bismuth_bronze"
   },
   "tier": 2
 }

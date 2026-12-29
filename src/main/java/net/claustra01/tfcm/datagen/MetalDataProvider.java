@@ -39,7 +39,6 @@ public final class MetalDataProvider implements DataProvider {
             files.add(save(output, "tfcm/recipe/anvil/metal/rod/" + metal.id(), anvil(metal, "rod", "ingots", 2, forgeRules())));
             files.add(save(output, "tfcm/recipe/welding/metal/double_ingot/" + metal.id(), welding(metal, "double_ingot", "ingots", "ingots", doubleTier(metal))));
             files.add(save(output, "tfcm/recipe/welding/metal/double_sheet/" + metal.id(), welding(metal, "double_sheet", "sheets", "sheets", doubleTier(metal))));
-            files.add(save(output, "tfcm/recipe/welding/metal/heavy_sheet/" + metal.id(), welding(metal, "heavy_sheet", "double_sheets", "sheets", doubleTier(metal))));
             for (MetalForm form : MetalForm.values()) {
                 if (form.isAnvilForm() && form != MetalForm.PLATE)
                     files.add(save(output, "tfcm/recipe/anvil/metal/" + form.id + "/" + metal.id(), extendedAnvil(metal, form)));
@@ -87,13 +86,6 @@ public final class MetalDataProvider implements DataProvider {
         String recipe = "tfcm/recipe/";
         files.add(save(output, recipe + "anvil/metal/plate/" + metal.id(), tfcAnvil(metal, MetalForm.PLATE, "ingots",
                 1, forgeRules())));
-        JsonObject welding = new JsonObject();
-        welding.addProperty("type", "tfc:welding");
-        welding.add("first_input", tagIngredient("c:double_sheets/" + metal.id()));
-        welding.add("second_input", tagIngredient("c:sheets/" + metal.id()));
-        welding.add("result", item(metal.item(MetalForm.HEAVY_SHEET), 1));
-        if (metal.weldingTier() > 0) welding.addProperty("tier", metal.weldingTier());
-        files.add(save(output, recipe + "welding/metal/heavy_sheet/" + metal.id(), welding));
         addDustRecipes(output, files, metal.id(), metal.ingot(), new JsonObject());
 
         for (MetalForm form : MetalForm.values()) {

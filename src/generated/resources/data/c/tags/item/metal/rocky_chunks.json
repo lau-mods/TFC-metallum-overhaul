@@ -101,6 +101,14 @@
       "required": false
     },
     {
+      "id": "#c:metal/rocky_chunks/molybdenite",
+      "required": false
+    },
+    {
+      "id": "#c:metal/rocky_chunks/vanadinite",
+      "required": false
+    },
+    {
       "id": "#c:metal/rocky_chunks/thorianite",
       "required": false
     },
@@ -114,10 +122,6 @@
     },
     {
       "id": "#c:metal/rocky_chunks/spodumene",
-      "required": false
-    },
-    {
-      "id": "#c:metal/rocky_chunks/carobbiite",
       "required": false
     },
     {

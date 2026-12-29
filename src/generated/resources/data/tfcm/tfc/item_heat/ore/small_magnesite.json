@@ -12,7 +12,7 @@
   "forging_temperature": 390.0,
   "heat_capacity": 0.28571433,
   "ingredient": {
-    "item": "tfcm:ore/small_magnesite"
+    "tag": "tfcm:small_ores/magnesite"
   },
   "welding_temperature": 520.0
 }

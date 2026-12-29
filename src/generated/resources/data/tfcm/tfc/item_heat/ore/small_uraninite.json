@@ -12,7 +12,7 @@
   "forging_temperature": 678.0,
   "heat_capacity": 0.83333343,
   "ingredient": {
-    "item": "tfcm:ore/small_uraninite"
+    "tag": "tfcm:small_ores/uraninite"
   },
   "welding_temperature": 904.0
 }

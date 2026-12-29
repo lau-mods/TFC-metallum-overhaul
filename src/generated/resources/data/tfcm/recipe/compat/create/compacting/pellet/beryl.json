@@ -1,0 +1,85 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "emerald"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "beryllium"
+    }
+  ],
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    },
+    {
+      "item": "tfc:powder/emerald"
+    }
+  ],
+  "results": [
+    {
+      "count": 1,
+      "id": "tfcm:ore_processing/pellet/beryl"
+    }
+  ]
+}

@@ -12,7 +12,7 @@
   "forging_temperature": 921.0,
   "heat_capacity": 0.5,
   "ingredient": {
-    "item": "tfcm:ore/small_wolframite"
+    "tag": "tfcm:small_ores/wolframite"
   },
   "welding_temperature": 1228.0
 }

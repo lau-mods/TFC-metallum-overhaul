@@ -14,16 +14,19 @@ import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
 import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.claustra01.tfcm.registry.TFCMItems;
+import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.QuernRecipe;
 import net.dries007.tfc.util.data.Deposit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -69,11 +72,12 @@ public final class TFCMProcessingGameTests {
             series("wolframite", "black", "granite", "gneiss", "quartz", "cassiterite", "tfcm:metal/tungsten", true, false, "tfcm"),
             series("pyrolusite", "brown", "limestone", "shale", null, "limonite", "tfcm:metal/manganese", true, false, "tfcm"),
             series("monazite", "white", "granite", "gneiss", "quartz", "zircon", "tfcm:metal/neodymium", true, false, "tfcm"),
+            series("molybdenite", "black", "granite", "gneiss", "quartz", "wolframite", "tfcm:metal/molybdenum", true, false, "tfcm"),
+            series("vanadinite", "red", "limestone", "dolomite", "topaz", "galena", "tfcm:metal/vanadium", true, false, "tfcm"),
             series("thorianite", "black", "granite", "gneiss", null, "galena", "tfcm:metal/thorium", true, false, "tfcm"),
             series("native_iridium", "black", "gabbro", "basalt", null, "native_platinum", "tfcm:metal/iridium", true, false, "tfcm"),
             series("native_osmium", "black", "gabbro", "basalt", null, "native_platinum", "tfcm:metal/osmium", true, false, "tfcm"),
             series("spodumene", "white", "granite", "gneiss", "topaz", "cassiterite", "tfcm:metal/lithium", true, false, "tfcm"),
-            series("carobbiite", "white", "granite", "gneiss", "emerald", "native_platinum", "tfcm:metal/beryllium", false, false, "tfcm"),
             series("native_naquadah", "black", "gabbro", "basalt", null, "native_osmium", "tfcm:metal/naquadah", true, false, "tfcm"),
             series("mithril_matrix", "white", "gneiss", "granite", "amethyst", "native_platinum", "tfcm:metal/mithril", true, false, "tfcm"),
             series("cinnabar", "red", "quartzite", "schist", "ruby", "sulfur", null, false, true, "tfc"),
@@ -81,22 +85,22 @@ public final class TFCMProcessingGameTests {
             series("graphite", "black", "schist", "phyllite", "diamond", "hematite", null, false, true, "tfc"),
             series("sulfur", "yellow", "tuff", "basalt", "pyrite", "hematite", null, false, true, "tfc"),
             series("borax", "white", "granite", "gneiss", "topaz", "graphite", "tfcm:metal/boron", false, true, "tfc"),
-            series("desh", "brown", "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", false, false, "tfcm"),
-            series("ostrum", "red", "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", false, false, "tfcm"),
-            series("calorite", "red", "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", false, false, "tfcm"));
+            series("desh", "brown", "basalt", "gabbro", "opal", "rutile", "tfcm:metal/desh", true, false, "tfcm"),
+            series("ostrum", "red", "tuff", "basalt", "amethyst", "hematite", "tfcm:metal/ostrum", true, false, "tfcm"),
+            series("calorite", "red", "basalt", "andesite", "ruby", "sulfur", "tfcm:metal/calorite", true, false, "tfcm"));
 
     private TFCMProcessingGameTests() {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void processingTableHasThirtyFiveMetalAndFiveNonMetalSeries(GameTestHelper helper) {
+    public static void processingTableHasThirtyFourMetalAndFiveNonMetalSeries(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(ProcessingSeries.values().length == 40 && EXPECTED.size() == 40,
-                    "Processing table must contain exactly 40 series");
+            require(ProcessingSeries.values().length == 41 && EXPECTED.size() == 41,
+                    "Processing table must contain exactly 41 series");
             require(EXPECTED.stream().filter(ExpectedSeries::nonMetal).count() == 5,
                     "Processing table must contain exactly five non-metal series");
-            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 35,
-                    "Processing table must contain exactly 35 metal series");
+            require(EXPECTED.stream().filter(expected -> !expected.nonMetal()).count() == 36,
+                    "Processing table must contain exactly 36 metal series");
             require(recipePresent(helper, "lychee/ore_processing/crushing/normal_chromite"),
                     "Chromite processing recipe is missing");
             require(Deposit.get(stack(ProcessingSeries.CHROMITE, ProcessingForm.ROCKY_CHUNKS)) != null,
@@ -143,9 +147,8 @@ public final class TFCMProcessingGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void ungradedMetalAndMineralCrushingYieldFiveAndSeven(GameTestHelper helper) {
+    public static void ungradedMineralCrushingYieldsSeven(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            checkCrushing(helper, "carobbiite", null, 5, "tfcm");
             checkCrushing(helper, "cinnabar", null, 7, "tfc");
         });
     }
@@ -250,6 +253,34 @@ public final class TFCMProcessingGameTests {
                         "heating/ore_processing/" + form.id() + "/bauxite");
                 require(aluminum.getTemperature() == 660, "Wrong bauxite heating temperature for " + form.id());
             }
+            require(BuiltInRegistries.ITEM.containsKey(id("ore_processing/pellet/beryl")),
+                    "Beryl pellet is not registered");
+            String berylPath = "compat/create/compacting/pellet/beryl";
+            require(recipePresent(helper, berylPath) == create, "Wrong compacting availability for beryl");
+            JsonObject berylCompacting = resource("data/tfcm/recipe/" + berylPath + ".json");
+            JsonArray berylInputs = berylCompacting.getAsJsonArray("ingredients");
+            require(berylCompacting.get("type").getAsString().equals("create:compacting") && berylInputs.size() == 20,
+                    "Expected 20 inputs for compacting beryl");
+            for (var input : berylInputs) {
+                require(input.getAsJsonObject().get("item").getAsString().equals("tfc:powder/emerald"),
+                        "Wrong powder for beryl");
+            }
+            JsonArray berylResults = berylCompacting.getAsJsonArray("results");
+            require(berylResults.size() == 1 && berylResults.get(0).getAsJsonObject().get("count").getAsInt() == 1
+                    && berylResults.get(0).getAsJsonObject().get("id").getAsString()
+                            .equals("tfcm:ore_processing/pellet/beryl"),
+                    "Expected one beryl pellet");
+            HeatingRecipe berylHeating = (HeatingRecipe) recipe(helper, "heating/ore_processing/pellet/beryl");
+            ItemStack berylStack = new ItemStack(TFCMItems.BERYL_PELLET.get());
+            require(berylHeating.matches(berylStack) && berylHeating.getTemperature() == 1287
+                    && berylHeating.getDisplayOutputFluid().getAmount() == 100
+                    && BuiltInRegistries.FLUID.getKey(berylHeating.getDisplayOutputFluid().getFluid())
+                            .equals(ResourceLocation.parse("tfcm:metal/beryllium")),
+                    "Wrong heating recipe for beryl pellet");
+            require(HeatCapability.getDefinition(berylStack) != null, "Item heat missing for beryl pellet");
+            require(berylStack.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:metal/pellet/beryl")))
+                    && berylStack.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:metal/pellet"))),
+                    "Pellet tags missing for beryl pellet");
         });
     }
 
@@ -310,7 +341,7 @@ public final class TFCMProcessingGameTests {
                     GRADED_OUTPUTS.forEach((grade, count) -> checkCrushing(helper, expected.id(), grade,
                             count, expected.oreNamespace()));
                 } else {
-                    checkCrushing(helper, expected.id(), null, expected.nonMetal() ? 7 : 5,
+                    checkCrushing(helper, expected.id(), null, 7,
                             expected.oreNamespace());
                 }
                 require(Deposit.get(stack(series, ProcessingForm.ROCKY_CHUNKS)) != null,

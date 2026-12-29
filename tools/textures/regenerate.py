@@ -8,11 +8,12 @@ No downloads, archives, hash tables, Gradle or game startup are involved.
 """
 import argparse
 import csv
+import json
 from pathlib import Path
 import shutil
 
 from PIL import Image
-from palette_transfer import lab, load, normalize, palette, pixels, recolor, recolor_smooth
+from palette_transfer import lab, load, normalize, palette, pixels, recolor, recolor_smooth, rgb, sample
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -105,7 +106,7 @@ PROJECTILE_BASES = dict(invar=('wrought_iron','steel'), titanium=('steel','wroug
 # Black Steel silhouettes when the palette's lightness reference changes.
 TOOL_SHAPES = PROJECTILE_BASES
 STANDARD = {'ingot','double_ingot','sheet','double_sheet','rod'}
-EXTENDED = {'foil','gear','heavy_sheet','nail','ring','rivet','screw','stamen','wire'}
+EXTENDED = {'foil','gear','nail','ring','rivet','screw','stamen','wire'}
 ARMOR = {'helmet','chestplate','greaves','boots','unfinished_helmet','unfinished_chestplate','unfinished_greaves','unfinished_boots','horse_armor'}
 FIXED_TOOLS = {'fishing_rod','pickaxe','propick','axe','shovel','hoe','chisel','hammer','saw','javelin','sword','mace','knife','scythe','shears'}
 BUTCHERY = {'butcher_knife': 'knife', 'butcher_knife_head': 'knife_blade',
@@ -130,12 +131,42 @@ SOURCE_RANGE = {'compressed_iron', 'ferroboron', 'awakened_draconium',
                 'naquadah', 'neutronium'}
 
 # Raw items and block overlays are maintained directly in the assets.
-AD_ASTRA_ORES = {'desh', 'ostrum', 'calorite'}
-AD_ASTRA_METALS = {*AD_ASTRA_ORES, 'etrium'}
+AD_ASTRA_METALS = {'desh', 'ostrum', 'calorite', 'etrium'}
 NEOTERIC_METALS = {'ferroboron', 'tough_alloy', 'zircaloy', 'hsla_steel', 'super_alloy',
                    'neutronium', 'extreme_alloy', 'hard_carbon'}
 MATERIAL_FORMS = STANDARD | EXTENDED | {'plate', 'dust', 'nugget'}
-PROCESSING_FORMS = ('rocky_chunks', 'chunks', 'dirty_dust', 'powder', 'pellet')
+PROCESSING_FORMS = ('chunks', 'dirty_dust', 'powder', 'pellet')
+
+
+def recolor_processing(shape, colors, graphite, dirty):
+    """Keep the same ten shade positions even when a shape skips some tones."""
+    shades = {tone: sample(colors, i / (len(graphite) - 1)) for i, tone in enumerate(graphite)}
+    # Dirty Dust's six stone pixels are outside the graphite ramp. Give them a
+    # little mineral color while retaining the stone's own light and shadow.
+    for tone in palette(shape):
+        if tone not in shades:
+            assert dirty, tone
+            shades[tone] = sample([tone, sample(colors, 1 / 3)], .24)
+    result = Image.new('RGBA', shape.size)
+    result.putdata([(*shades[p[:3]], p[3]) if p[3] else p for p in pixels(shape)])
+    return result
+
+
+def sparkle_gem_palette(source):
+    """Build an 8-tone crystalline gem powder palette with bright specular glints."""
+    cols = palette(source)
+    base = [sample(cols, i / 5) for i in range(6)]
+    top_rich = max(cols[len(cols) // 2:], key=lambda c: (max(c) - min(c), sum(c)))
+    _, a_r, b_r = lab(top_rich)
+    if lab(base[0])[0] > 0.65:
+        for idx, shift in ((0, -0.15), (1, -0.11), (2, -0.07)):
+            L, a, b = lab(base[idx])
+            base[idx] = rgb(max(0.50, L + shift), a * 1.35, b * 1.35)
+    L5, a5, b5 = lab(base[5])
+    base[5] = rgb(min(0.90, max(L5, 0.80)), a5, b5)
+    c6 = rgb(min(0.955, max(lab(cols[-1])[0] + 0.07, 0.91)), a_r * 0.40, b_r * 0.40)
+    c7 = rgb(0.992, a_r * 0.10, b_r * 0.10)
+    return [*base, c6, c7]
 
 
 def animate_metal(shape, source, smooth_ingot, rotate):
@@ -378,36 +409,57 @@ def build_recipes(image):
         def projectile(name):return ref(f'tfc/projectiles/{name}_javelin.png')
         shape=projectile(old);tone=projectile(base)
         add(path,shape,original(metal),tone,fixed=fixed(shape,[projectile(comparison)]),tone_fixed=fixed(tone,[projectile(other(base))]))
-    ores = {name: f'tfcm/textures/block/ore/{name}.png' for name in AD_ASTRA_ORES}
-    processing=ASSETS/'tfcm/textures/item/ore_processing'
-    for path in sorted((processing/'chunks').glob('*.png')):
-        name=path.stem
-        if name in ores:
-            continue
-        for group in ('tfc','firmalife','tfcm'):
-            found=next((f'{group}/ore/{stem}.png' for stem in ('normal_'+name,name) if (REFERENCE/f'{group}/ore/{stem}.png').is_file()),None)
-            if found:
-                ores[name]=ref(found);break
-        if name not in ores:
-            overlay = f'tfcm/textures/block/ore/normal_{name}.png'
-            assert (ASSETS/overlay).is_file(), name
+    processing = ASSETS/'tfcm/textures/item/ore_processing'
+    models = ASSETS/'tfcm/models/item/ore_processing'
+    ores = {}
+    for model in sorted((models/'chunks').glob('*.json')):
+        name = model.stem
+        overlay = f'tfcm/textures/block/ore/normal_{name}.png'
+        if (ASSETS/overlay).is_file():
             ores[name] = overlay
-    processing_paths = set(processing.rglob('*.png'))
-    processing_paths.update(processing/f'{form}/{ore}.png' for ore in AD_ASTRA_ORES
-                            for form in PROCESSING_FORMS)
-    for path in sorted(processing_paths):
-        form,name=path.parent.name,path.stem;options={}
-        if name == 'rock_overlay':
-            add(path,project(path));continue
-        if form=='sand_pile':
-            shape=ref(f'washing/sand_pile/{name}.png');colors=ref(f'tfc/sand/{name}.png')
         else:
-            colors=ores[name]
-            shape=ref('tfc/powder/graphite.png') if form=='powder' else ref(f'washing/{form}_{"chromium" if form=="pellet" else "graphite"}.png')
-            if form=='rocky_chunks':
-                overlay=image(project(processing/'rocky_chunks/rock_overlay.png'))
-                options['fixed']=[i for i,p in enumerate(pixels(overlay)) if p[3]]
-        add(path,shape,colors,**options)
+            group = 'firmalife' if name == 'chromite' else 'tfc'
+            stem = name if (REFERENCE/f'{group}/ore/{name}.png').is_file() else 'normal_' + name
+            ores[name] = ref(f'{group}/ore/{stem}.png')
+
+    rock = processing/'rocky_chunks/rock_overlay.png'
+    add(rock, project(rock))
+    rocky_models = sorted((models/'rocky_chunks').glob('*.json'))
+    assert {model.stem for model in rocky_models} == set(ores)
+    for model in rocky_models:
+        textures = json.loads(model.read_text(encoding='utf-8'))['textures']
+        assert textures['layer0'] == f'tfcm:item/ore_processing/chunks/{model.stem}', model
+        assert textures['layer1'] == 'tfcm:item/ore_processing/rocky_chunks/rock_overlay', model
+
+    for path in sorted((processing/'sand_pile').glob('*.png')):
+        add(path, ref(f'washing/sand_pile/{path.name}'), ref(f'tfc/sand/{path.name}'))
+
+    # Rocky Chunks layer these same chunks under the shared stone texture.
+    # External powders and series without pellets have no local item model.
+    graphite = ref('tfc/powder/graphite.png')
+    copper = ref('tfc/powder/native_copper.png')
+    for form in PROCESSING_FORMS:
+        for model in sorted((models/form).glob('*.json')):
+            path = processing/form/(model.stem + '.png')
+            if form == 'powder':
+                # Borax is the only non-metal powder supplied by TFCM.
+                add(path, graphite if model.stem == 'borax' else copper, ores[model.stem])
+            else:
+                palette_source = (ref('gem_powder/tfc/emerald.png')
+                                  if form == 'pellet' and model.stem == 'beryl' else ores[model.stem])
+                add(path, project(processing/f'{form}.png'), palette_source, processing=form)
+    gem_shape = ref('project/tfcm/textures/item/powder/gem_shape.png')
+    for swatch in sorted((REFERENCE/'gem_powder/tfc').glob('*.png')):
+        target = ASSETS/'tfc/textures/item/powder'/swatch.name
+        add(target, gem_shape, ref(str(swatch.relative_to(REFERENCE))), sparkle=True)
+    for name, source in (('quartz', 'tfcm/textures/item/gem/cut_quartz.png'),
+                         ('rose_quartz', 'tfcm/textures/item/gem/rose_quartz.png'),
+                         ('certus_quartz', 'tfcm/textures/item/gem/certus_quartz.png')):
+        add(ASSETS/f'tfcm/textures/item/powder/{name}.png', gem_shape, source, sparkle=True)
+    add(ASSETS/'tfcm/textures/item/powder/fluorite.png', ref('tfc/powder/graphite.png'),
+        'tfcm/textures/block/ore/fluorite.png')
+    add(ASSETS/'tfcm/textures/item/powder/apatite.png', ref('tfc/powder/graphite.png'),
+        'tfcm/textures/block/ore/apatite.png')
     return recipes,ores,used
 
 
@@ -447,7 +499,7 @@ def main():
                 records.append([relative,index,'animated source palette',len(colors),len(palette(frame)),0])
         else:
             source = image(r['palette'])
-            if r['palette'].startswith(('immersivegeology/', 'ad_astra/')):
+            if r['palette'].startswith(('immersivegeology/', 'ad_astra/', 'gem_powder/')):
                 assert source.height == 1, relative
             else:
                 assert source.height == source.width, relative
@@ -472,12 +524,18 @@ def main():
                                for c in corrected),relative
                     cache[key] = dict(zip(original,corrected))
                 correction = cache[key]
-            colors = palette(source)
+            colors = sparkle_gem_palette(source) if r.get('sparkle') else palette(source)
             if correction:
                 colors = [correction[c] for c in colors]
-            result = recolor_smooth(shape,source,image(r['smooth_ingot']),shape) if 'smooth_ingot' in r else recolor(shape,colors,fixed)
-            records.append([relative,0,'D smooth' if 'smooth_ingot' in r else 'L' if correction else 'source palette',
-                            len(colors),len(palette(result,fixed)),len(fixed)])
+            if 'processing' in r:
+                result = recolor_processing(shape, colors, palette(image('tfc/powder/graphite.png')),
+                                            r['processing'] == 'dirty_dust')
+            elif 'smooth_ingot' in r:
+                result = recolor_smooth(shape, source, image(r['smooth_ingot']), shape)
+            else:
+                result = recolor(shape, colors, fixed)
+            method = 'D smooth' if 'smooth_ingot' in r else 'gem sparkle' if r.get('sparkle') else 'L' if correction else 'source palette'
+            records.append([relative,0,method,len(colors),len(palette(result,fixed)),len(fixed)])
         if Path(relative).parent.name == 'nugget' and 'animation' not in r:
             result = result.transpose(Image.Transpose.ROTATE_270)  # Clockwise, like the vanilla gold nugget.
         assert list(result.size) == r['size'],(relative,result.size,r['size'])
@@ -498,7 +556,7 @@ def main():
         current = load(ASSETS/relative) if (ASSETS/relative).exists() else None
         if current is None or current.size != result.size or current.tobytes() != result.tobytes():
             differences.append(relative)
-    roots = ['tfcm/textures/item/metal','tfcm/textures/block/metal','tfc/textures/block/metal/smooth',
+    roots = ['tfc/textures/item/powder','tfcm/textures/item/powder','tfcm/textures/item/metal','tfcm/textures/block/metal','tfc/textures/block/metal/smooth',
              'tfcm/textures/models/armor','tfcm/textures/entity/projectiles','tfcm/textures/item/ore_processing',
              'tfcm/textures/entity/horse/armor']
     expected = {str(p.relative_to(ASSETS)) for directory in roots for p in (ASSETS/directory).rglob('*.png')}
@@ -513,10 +571,13 @@ def main():
         expected.update(f'tfcm/textures/item/metal/{form}/{metal}.png' for form in MATERIAL_FORMS)
         expected.add(f'tfcm/textures/block/metal/block/{metal}.png')
         expected.add(f'tfc/textures/block/metal/smooth/{metal}.png')
-    expected.update(f'tfcm/textures/item/ore_processing/{form}/{ore}.png'
-                    for ore in AD_ASTRA_ORES for form in PROCESSING_FORMS)
+    expected.update(f'tfcm/textures/item/ore_processing/{form}/{model.stem}.png'
+                    for form in PROCESSING_FORMS
+                    for model in (ASSETS/'tfcm/models/item/ore_processing'/form).glob('*.json'))
+    expected.add('tfcm/textures/item/ore_processing/rocky_chunks/rock_overlay.png')
+    expected.update(r['output'] for r in recipes if '/item/powder/' in r['output'])
     assert outputs == expected,{'missing':sorted(expected-outputs),'extra':sorted(outputs-expected)}
-    assert len(ore_palettes) == 40
+    assert len(ore_palettes) == 41
     args.output.mkdir(parents=True,exist_ok=True)
     with (args.output/'color-counts.csv').open('w',newline='') as f:
         writer = csv.writer(f)

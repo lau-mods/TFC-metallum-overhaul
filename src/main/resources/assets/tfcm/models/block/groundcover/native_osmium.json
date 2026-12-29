@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "tfcm:item/ore/normal_native_osmium",
-		"particle": "tfcm:item/ore/normal_native_osmium"
+		"0": "tfcm:block/groundcover/native_osmium",
+		"particle": "tfcm:block/groundcover/native_osmium"
 	},
 	"elements": [
 		{

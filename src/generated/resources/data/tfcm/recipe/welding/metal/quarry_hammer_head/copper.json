@@ -9,7 +9,7 @@
     "id": "tfcm:metal/quarry_hammer_head/copper"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/copper"
+    "tag": "c:double_sheets/copper"
   },
   "tier": 1
 }

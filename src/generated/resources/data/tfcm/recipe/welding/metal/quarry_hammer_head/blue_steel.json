@@ -9,7 +9,7 @@
     "id": "tfcm:metal/quarry_hammer_head/blue_steel"
   },
   "second_input": {
-    "tag": "c:heavy_sheets/blue_steel"
+    "tag": "c:double_sheets/blue_steel"
   },
   "tier": 6
 }
