@@ -445,7 +445,9 @@ def build_recipes(image):
                 # Borax is the only non-metal powder supplied by TFCM.
                 add(path, graphite if model.stem == 'borax' else copper, ores[model.stem])
             else:
-                add(path, project(processing/f'{form}.png'), ores[model.stem], processing=form)
+                palette_source = (ref('gem_powder/tfc/emerald.png')
+                                  if form == 'pellet' and model.stem == 'beryl' else ores[model.stem])
+                add(path, project(processing/f'{form}.png'), palette_source, processing=form)
     gem_shape = ref('project/tfcm/textures/item/powder/gem_shape.png')
     for swatch in sorted((REFERENCE/'gem_powder/tfc').glob('*.png')):
         target = ASSETS/'tfc/textures/item/powder'/swatch.name

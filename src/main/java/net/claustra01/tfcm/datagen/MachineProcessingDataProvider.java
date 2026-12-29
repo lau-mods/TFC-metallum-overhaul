@@ -90,6 +90,16 @@ public final class MachineProcessingDataProvider implements DataProvider {
                         create("compacting", series.powderItem(), 20, pellet)));
             }
         }
+        JsonArray berylPellet = new JsonArray();
+        berylPellet.add(stack("tfcm:ore_processing/pellet/beryl", 1, 1));
+        JsonObject berylCompacting = create("compacting", "tfc:powder/emerald", 20, berylPellet);
+        JsonArray berylConditions = new JsonArray();
+        berylConditions.add(ContentConditions.modLoaded("create"));
+        berylConditions.add(ContentConditions.ore("emerald"));
+        berylConditions.add(ContentConditions.metal("beryllium"));
+        berylCompacting.add("neoforge:conditions", berylConditions);
+        files.add(DataProvider.saveStable(output, berylCompacting,
+                recipes.resolve("create/compacting/pellet/beryl.json")));
         for (GemPowder gem : GEM_POWDERS) addGemPowder(output, files, gem);
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }

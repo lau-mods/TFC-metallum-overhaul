@@ -14,16 +14,19 @@ import net.claustra01.tfcm.TFCM;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
 import net.claustra01.tfcm.common.processing.ProcessingSeries;
 import net.claustra01.tfcm.registry.TFCMItems;
+import net.dries007.tfc.common.component.heat.HeatCapability;
 import net.dries007.tfc.common.recipes.HeatingRecipe;
 import net.dries007.tfc.common.recipes.QuernRecipe;
 import net.dries007.tfc.util.data.Deposit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -248,6 +251,34 @@ public final class TFCMProcessingGameTests {
                         "heating/ore_processing/" + form.id() + "/bauxite");
                 require(aluminum.getTemperature() == 660, "Wrong bauxite heating temperature for " + form.id());
             }
+            require(BuiltInRegistries.ITEM.containsKey(id("ore_processing/pellet/beryl")),
+                    "Beryl pellet is not registered");
+            String berylPath = "compat/create/compacting/pellet/beryl";
+            require(recipePresent(helper, berylPath) == create, "Wrong compacting availability for beryl");
+            JsonObject berylCompacting = resource("data/tfcm/recipe/" + berylPath + ".json");
+            JsonArray berylInputs = berylCompacting.getAsJsonArray("ingredients");
+            require(berylCompacting.get("type").getAsString().equals("create:compacting") && berylInputs.size() == 20,
+                    "Expected 20 inputs for compacting beryl");
+            for (var input : berylInputs) {
+                require(input.getAsJsonObject().get("item").getAsString().equals("tfc:powder/emerald"),
+                        "Wrong powder for beryl");
+            }
+            JsonArray berylResults = berylCompacting.getAsJsonArray("results");
+            require(berylResults.size() == 1 && berylResults.get(0).getAsJsonObject().get("count").getAsInt() == 1
+                    && berylResults.get(0).getAsJsonObject().get("id").getAsString()
+                            .equals("tfcm:ore_processing/pellet/beryl"),
+                    "Expected one beryl pellet");
+            HeatingRecipe berylHeating = (HeatingRecipe) recipe(helper, "heating/ore_processing/pellet/beryl");
+            ItemStack berylStack = new ItemStack(TFCMItems.BERYL_PELLET.get());
+            require(berylHeating.matches(berylStack) && berylHeating.getTemperature() == 1287
+                    && berylHeating.getDisplayOutputFluid().getAmount() == 100
+                    && BuiltInRegistries.FLUID.getKey(berylHeating.getDisplayOutputFluid().getFluid())
+                            .equals(ResourceLocation.parse("tfcm:metal/beryllium")),
+                    "Wrong heating recipe for beryl pellet");
+            require(HeatCapability.getDefinition(berylStack) != null, "Item heat missing for beryl pellet");
+            require(berylStack.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:metal/pellet/beryl")))
+                    && berylStack.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:metal/pellet"))),
+                    "Pellet tags missing for beryl pellet");
         });
     }
 

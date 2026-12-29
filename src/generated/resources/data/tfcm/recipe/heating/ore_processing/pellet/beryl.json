@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "tfcm:ore_enabled",
+      "ore": "emerald"
+    },
+    {
+      "type": "tfcm:metal_enabled",
+      "metal": "beryllium"
+    }
+  ],
+  "type": "tfc:heating",
+  "ingredient": {
+    "item": "tfcm:ore_processing/pellet/beryl"
+  },
+  "result_fluid": {
+    "amount": 100,
+    "id": "tfcm:metal/beryllium"
+  },
+  "temperature": 1287
+}
