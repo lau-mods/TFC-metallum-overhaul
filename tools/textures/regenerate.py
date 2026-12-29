@@ -427,8 +427,11 @@ def build_recipes(image):
         add(path,shape,colors,**options)
     for swatch in sorted((REFERENCE/'gem_powder').glob('*/*.png')):
         target = ASSETS/swatch.parent.name/'textures/item/powder'/swatch.name
-        add(target, ref('project/tfcm/textures/item/powder/gem_shape.png'),
-            ref(str(swatch.relative_to(REFERENCE))), sparkle=True)
+        if swatch.stem == 'fluorite':
+            add(target, ref('tfc/powder/graphite.png'), ref(str(swatch.relative_to(REFERENCE))))
+        else:
+            add(target, ref('project/tfcm/textures/item/powder/gem_shape.png'),
+                ref(str(swatch.relative_to(REFERENCE))), sparkle=True)
     return recipes,ores,used
 
 
