@@ -12,15 +12,18 @@ final class WorldgenLayout {
     static final int SECOND_Y = 58;
     static final int HEIGHT = SECOND_Y + 18;
     static final int ROW_HEIGHT = FIRST_Y + 18;
-    static final int COLUMNS = 8;
+    static final int COLUMNS = 9;
+    private static final int SLOT_SIZE = 18;
+    private static final int SLOT_GAP = 1;
     static final int RIGHT = 92;
-    static final int LAST_X = WIDTH - 18;
+    static final int LAST_X = column(COLUMNS - 1);
     private static final int COLOR = 0xFF404040;
 
     private WorldgenLayout() {}
 
     static int column(int index) {
-        return index * 20;
+        // JEI draws the standard background one pixel outside the item.
+        return 1 + index * (SLOT_SIZE + SLOT_GAP);
     }
 
     static void draw(GuiGraphics graphics, String name, String dimension, int minY, int maxY, int rarity) {
