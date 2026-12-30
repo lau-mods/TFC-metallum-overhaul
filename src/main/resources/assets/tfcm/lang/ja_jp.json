@@ -6,7 +6,7 @@
   "tfcm.jei.ore_vein.dimension.minecraft.overworld": "オーバーワールド",
   "tfcm.jei.ore_vein.dimension.minecraft.the_end": "ジ・エンド",
   "tfcm.jei.ore_vein.dimension.minecraft.the_nether": "ネザー",
-  "tfcm.jei.ore_vein.indicator": "目印",
+  "tfcm.jei.ore_vein.indicator": ":目印",
   "tfcm.jei.ore_vein.indicator.no_surface": "地表: なし",
   "tfcm.jei.ore_vein.indicator.surface": "地表: 1/%s（%s ブロック以内に鉱脈）",
   "tfcm.jei.ore_vein.indicator.underground": "地下: %s × 1/%s",

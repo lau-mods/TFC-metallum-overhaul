@@ -1,5 +1,7 @@
 package net.claustra01.tfcm.compat.jei;
 
+import java.util.Optional;
+
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -20,6 +22,8 @@ import net.minecraft.resources.ResourceLocation;
 /** One YAML vein: its ore names, the rock it replaces, the weighted ores it places there and its indicator. */
 final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
     static final RecipeType<VeinDisplay> TYPE = RecipeType.create(TFCM.MOD_ID, "ore_vein", VeinDisplay.class);
+
+    private static final int LABEL_GAP = 5;
 
     private final IDrawable icon;
 
@@ -65,12 +69,11 @@ final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
                     .addRichTooltipCallback((view, tooltip) -> tooltip.add(Component.translatable(
                             "tfcm.jei.ore_vein.chance", SluiceRecipeCategory.percent(ore.chance()))));
         }
-        vein.indicator().filter(indicator -> !indicator.stacks().isEmpty()).ifPresent(indicator -> builder
+        visibleIndicator(vein).ifPresent(indicator -> builder
                 .addOutputSlot(WorldgenLayout.column(0), WorldgenLayout.SECOND_Y)
                 .addItemStacks(indicator.stacks())
                 .setStandardSlotBackground()
                 .addRichTooltipCallback((view, tooltip) -> {
-                    tooltip.add(Component.translatable("tfcm.jei.ore_vein.indicator"));
                     tooltip.add(indicator.rarity() > 0
                             ? Component.translatable("tfcm.jei.ore_vein.indicator.surface",
                                     indicator.rarity(), indicator.depth())
@@ -87,11 +90,17 @@ final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
                 vein.minY(), vein.maxY(), vein.rarity());
 
         Font font = Minecraft.getInstance().font;
+        int labelY = WorldgenLayout.SECOND_Y + (16 - font.lineHeight) / 2;
+        int center = WorldgenLayout.WIDTH / 2;
+        if (visibleIndicator(vein).isPresent()) {
+            int left = WorldgenLayout.column(0) + 16 + LABEL_GAP;
+            Component indicator = Component.translatable("tfcm.jei.ore_vein.indicator");
+            WorldgenLayout.text(graphics, indicator, left, labelY, center - left);
+        }
         Component spawnIn = Component.translatable("tfcm.jei.ore_vein.spawn_in");
-        int labelRight = WorldgenLayout.LAST_X - 5;
-        int labelWidth = Math.min(font.width(spawnIn), labelRight - WorldgenLayout.column(1));
-        WorldgenLayout.text(graphics, spawnIn, labelRight - labelWidth,
-                WorldgenLayout.SECOND_Y + (16 - font.lineHeight) / 2, labelWidth);
+        int right = WorldgenLayout.LAST_X - LABEL_GAP;
+        int width = Math.min(font.width(spawnIn), right - center);
+        WorldgenLayout.text(graphics, spawnIn, right - width, labelY, width);
 
         graphics.pose().pushPose();
         graphics.pose().scale(.5f, .5f, 1);
@@ -101,5 +110,9 @@ final class OreVeinRecipeCategory implements IRecipeCategory<VeinDisplay> {
                     (WorldgenLayout.FIRST_Y + 19) * 2, 0xFF555555, false);
         }
         graphics.pose().popPose();
+    }
+
+    private static Optional<VeinDisplay.Indicator> visibleIndicator(VeinDisplay vein) {
+        return vein.indicator().filter(indicator -> !indicator.stacks().isEmpty());
     }
 }

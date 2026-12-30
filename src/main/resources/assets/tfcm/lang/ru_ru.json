@@ -6,7 +6,7 @@
   "tfcm.jei.ore_vein.dimension.minecraft.overworld": "Верхний мир",
   "tfcm.jei.ore_vein.dimension.minecraft.the_end": "Край",
   "tfcm.jei.ore_vein.dimension.minecraft.the_nether": "Нижний мир",
-  "tfcm.jei.ore_vein.indicator": "Признак",
+  "tfcm.jei.ore_vein.indicator": ":Признак",
   "tfcm.jei.ore_vein.indicator.no_surface": "На поверхности: отсутствует",
   "tfcm.jei.ore_vein.indicator.surface": "На поверхности: 1/%s, жила в пределах %s блоков",
   "tfcm.jei.ore_vein.indicator.underground": "Под землёй: %s × 1/%s",

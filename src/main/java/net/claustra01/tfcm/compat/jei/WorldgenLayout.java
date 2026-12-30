@@ -12,7 +12,7 @@ final class WorldgenLayout {
     static final int SECOND_Y = 58;
     static final int HEIGHT = SECOND_Y + 18;
     static final int ROW_HEIGHT = FIRST_Y + 18;
-    static final int COLUMNS = 6;
+    static final int COLUMNS = 8;
     static final int RIGHT = 92;
     static final int LAST_X = WIDTH - 18;
     private static final int COLOR = 0xFF404040;

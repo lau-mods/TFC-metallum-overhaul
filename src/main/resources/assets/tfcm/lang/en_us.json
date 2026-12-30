@@ -6,7 +6,7 @@
   "tfcm.jei.ore_vein.dimension.minecraft.overworld": "Overworld",
   "tfcm.jei.ore_vein.dimension.minecraft.the_end": "The End",
   "tfcm.jei.ore_vein.dimension.minecraft.the_nether": "The Nether",
-  "tfcm.jei.ore_vein.indicator": "Indicator",
+  "tfcm.jei.ore_vein.indicator": ":Indicator",
   "tfcm.jei.ore_vein.indicator.no_surface": "Surface: none",
   "tfcm.jei.ore_vein.indicator.surface": "Surface: 1/%s, vein within %s blocks",
   "tfcm.jei.ore_vein.indicator.underground": "Underground: %s × 1/%s",
