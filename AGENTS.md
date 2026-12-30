@@ -142,7 +142,8 @@
 
 ## M12 content toggles
 
-- Common Configの`disabledMetals`は`Metal`の33 ID、`disabledOres`は`Ore`、`ProcessingSeries`、`TfcOre`（地表sampleのみの4種を含む）のIDを受け付ける。指定可能な全IDは設定ファイルのコメントへ自動出力する。
+- Common Configの`disabledMetals`は`Metal`の全ID、`disabledOres`は`Ore`、`ProcessingSeries`、`TfcOre`（地表sampleのみの4種を含む）のIDを受け付ける。指定可能な全IDは設定ファイルのコメントへ自動出力する。
+- `disabledMetals`の既定値は`desh`、`ostrum`、`calorite`、`etrium`、`refined_obsidian`、`refined_glowstone`、`draconium`、`awakened_draconium`。既存の設定値は上書きしない。
 - 未知名は無視する。設定はレジストリ登録前に読み込み、変更反映にはゲーム再起動が必要。
 - 登録対象と生成データには`tfcm:metal_enabled`、`tfcm:ore_enabled`のload conditionを適用し、集合tagでは任意entryを用いる。参照元のloot poolや合金入力は該当entryだけを無効化する。
 - `runGameTestServerContentConfig`でLead、Galena、未知名を検証し、続く`runGameTestServerFreshConfig`で新規設定のコメントと既定値を検証する。

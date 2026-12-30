@@ -34,7 +34,8 @@ public final class TFCMConfig {
     public static final ModConfigSpec.IntValue PROSPECTOR_DRILL_SECONDARY_RADIUS;
     public static final ModConfigSpec.IntValue PROSPECTOR_DRILL_DISPLACEMENT;
     private static final List<String> DEFAULT_DISABLED_METALS = List.of(
-            "desh", "ostrum", "calorite", "etrium");
+            "desh", "ostrum", "calorite", "etrium",
+            "refined_obsidian", "refined_glowstone", "draconium", "awakened_draconium");
     private static final List<String> DEFAULT_DISABLED_ORES = List.of(
             "desh", "ostrum", "calorite");
     private static final List<String> DEFAULT_ORE_HOSTS = List.of(
