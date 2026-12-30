@@ -15,6 +15,7 @@
 ## M02 metals
 
 - 54金属の通常item IDは`tfcm:metal/<form>/<metal>`、block IDは`tfcm:metal/block/<metal>`、slab/stairsはblock ID末尾に`_slab`/`_stairs`を付ける。溶融流体は`tfcm:metal/<metal>`、bucketは`tfcm:bucket/metal/<metal>`を使用する。
+- 流体の翻訳キーは流体源と流れで共通とし、`fluid.tfcm.metal.<metal>`と`fluid.tfcm.molten_andesite`を使う。英語の流体名には`Molten`を付けず、設置ブロック・バケツの表示名には残す。FirmaLifeのChromiumとStainless Steelも`AssetOverridePack`で`assets/firmalife/lang/en_us.json`の流体名2件を優先する。
 - タングステン鋼の中間材は`tfcm:metal/ingot/weak_tungsten_steel`と`tfcm:metal/ingot/high_carbon_tungsten_steel`。Weakの溶融流体・バケツは通常金属と同じ命名で登録し、2種の中間材とともに`tungsten_steel`の有効化設定に従う。独立流体は`tfcm:molten_andesite`とする。金属別データには`tfcm:metal_enabled` load conditionを付ける。
 - `MetalDataProvider`がcasting、anvil、welding、heating、alloy、fluid/item heat、item size、common item/block/fluid tag、採掘tag、block lootを`src/generated/resources`へ生成する。変更後は`./gradlew runData`で生成物を同期する。
 - Double IngotとDouble SheetのWelding tierはTFCと同じく金属tierの1つ下（最小0）とし、同金属の金床を作る前に製作できるようにする。Metal Block、Slab、Stairsの表示名はTFCと同じ`<Metal> Plated Block/Slab/Stairs`とする。

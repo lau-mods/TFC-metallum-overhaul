@@ -130,7 +130,11 @@ public final class TFCMAssetIntegrityGameTests {
             ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(block);
             require(blockId.getNamespace().equals(TFCM.MOD_ID), "Fluid block " + id);
             checkBlockstateModels(readJson("assets/tfcm/blockstates/" + blockId.getPath() + ".json"));
-            require(language.has(block.getDescriptionId()), "Fluid translation " + id);
+            require(language.has(block.getDescriptionId()), "Fluid block translation " + id);
+            String key = fluid.getFluidType().getDescriptionId();
+            String source = id.getPath().replace("flowing_", "").replace('/', '.');
+            require(key.equals("fluid.tfcm." + source) && language.has(key), "Fluid translation " + id + " -> " + key);
+            require(!language.get(key).getAsString().startsWith("Molten "), "Unexpected fluid prefix " + key);
         });
     }
 

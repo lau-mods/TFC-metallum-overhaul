@@ -32,13 +32,13 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforgespi.locating.IModFile;
 
 /**
- * Exposes TFCM's texture overrides for other mods (FirmaLife, TFC) in a TOP built-in client pack
+ * Exposes TFCM's texture and language overrides for other mods (FirmaLife, TFC) in a TOP built-in client pack
  * so they always take precedence over mod_resources regardless of mod file load order.
  */
 public final class AssetOverridePack extends AbstractPackResources {
     private static final Gson GSON = new Gson();
     private static final Map<String, List<String>> OVERRIDE_PREFIXES = Map.of(
-            "firmalife", List.of("textures/item/metal/rod/"),
+            "firmalife", List.of("textures/item/metal/rod/", "lang/en_us.json"),
             "tfc", List.of("textures/item/metal/rod/", "textures/item/powder/"));
 
     private final IModFile modFile;
@@ -131,7 +131,7 @@ public final class AssetOverridePack extends AbstractPackResources {
     private static byte[] packMcmeta() {
         JsonObject pack = new JsonObject();
         pack.addProperty("pack_format", SharedConstants.getCurrentVersion().getPackVersion(PackType.CLIENT_RESOURCES));
-        pack.addProperty("description", "TFCM texture overrides for TFC and FirmaLife");
+        pack.addProperty("description", "TFCM texture and language overrides for TFC and FirmaLife");
         JsonObject root = new JsonObject();
         root.add("pack", pack);
         return GSON.toJson(root).getBytes(StandardCharsets.UTF_8);
