@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "tfcm:block/mineral/budding_certus_quartz"
+    "all": "ae2:block/flawless_budding_quartz"
   }
 }

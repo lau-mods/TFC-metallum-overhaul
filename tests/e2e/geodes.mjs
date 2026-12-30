@@ -7,7 +7,8 @@ await scenario(async ({ clients }) => {
   command(client, 'time set clear');
   command(client, 'fill -9 -60 -12 9 -60 3 minecraft:smooth_stone');
   command(client, 'fill -9 -59 1 9 -50 1 tfc:rock/raw/quartzite');
-  const minerals = ['quartz', 'amethyst', 'certus_quartz'];
+  const minerals = ['quartz', 'amethyst'];
+  if (process.env.TFCM_AE2 === 'true') minerals.push('certus_quartz');
   for (let row = 0; row < minerals.length; row++) {
     const mineral = minerals[row];
     const y = -58 + row * 3;
@@ -24,5 +25,5 @@ await scenario(async ({ clients }) => {
   await camera(client, { x: -0.5, y: -57, z: -11.5, yaw: 0, pitch: 0 }, 5000);
   const status = mct(client, 'status', 'health');
   if (status.health <= 0) throw new Error('Player died before the geode screenshot');
-  screenshot(client, 'AC-F023-001', 'three-mineral-block-budding-buds-and-clusters');
+  screenshot(client, 'AC-F023-001', 'mineral-block-budding-buds-and-clusters');
 });

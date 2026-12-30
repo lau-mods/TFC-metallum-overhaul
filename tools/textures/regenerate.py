@@ -499,8 +499,7 @@ def build_recipes(image):
         target = ASSETS/'tfc/textures/item/powder'/swatch.name
         add(target, gem_shape, ref(str(swatch.relative_to(REFERENCE))), sparkle=True)
     for name, source in (('quartz', 'tfcm/textures/item/gem/cut_quartz.png'),
-                         ('rose_quartz', 'tfcm/textures/item/gem/rose_quartz.png'),
-                         ('certus_quartz', 'tfcm/textures/item/gem/certus_quartz.png')):
+                         ('rose_quartz', 'tfcm/textures/item/gem/rose_quartz.png')):
         add(ASSETS/f'tfcm/textures/item/powder/{name}.png', gem_shape, source, sparkle=True)
     add(ASSETS/'tfcm/textures/item/powder/fluorite.png', ref('tfc/powder/graphite.png'),
         'tfcm/textures/block/ore/fluorite.png')
@@ -605,7 +604,7 @@ def main():
         current = load(ASSETS/relative) if (ASSETS/relative).exists() else None
         if current is None or current.size != result.size or current.tobytes() != result.tobytes():
             differences.append(relative)
-    roots = ['tfc/textures/item/powder','tfcm/textures/item/powder','tfcm/textures/item/metal','tfcm/textures/block/metal','tfc/textures/block/metal/smooth',
+    roots = ['tfc/textures/item/powder','tfcm/textures/item/metal','tfcm/textures/block/metal','tfc/textures/block/metal/smooth',
              'tfcm/textures/models/armor','tfcm/textures/entity/projectiles','tfcm/textures/item/ore_processing',
              'tfcm/textures/entity/horse/armor','tfc/textures/item/metal/rod','firmalife/textures/item/metal/rod']
     expected = {str(p.relative_to(ASSETS)) for directory in roots for p in (ASSETS/directory).rglob('*.png')}

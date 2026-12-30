@@ -18,8 +18,6 @@ FirmaLife 3.0.15
 
 Imported textures and models
 ----------------------------
-Applied Energistics 2 (AE2)
-  Certus Quartz gem (certus_quartz_crystal) and all six geode textures.
 TFC More Items 1.2.1
   Arrow parts, bow parts, bamboo, leather and plant materials, long stick
   and wooden handles. Leather String uses the Bamboo String silhouette.

@@ -26,17 +26,17 @@ public final class MachineProcessingDataProvider implements DataProvider {
             new GemPowder("tfc:powder/ruby", null, tfcGem("ruby")),
             new GemPowder("tfc:powder/sapphire", null, tfcGem("sapphire")),
             new GemPowder("tfc:powder/topaz", null, tfcGem("topaz")),
-            new GemPowder("tfcm:powder/quartz", "quartz", List.of(
+            new GemPowder("tfcm:powder/quartz", ContentConditions.ore("quartz"), List.of(
                     new GemSource("tfcm:gem/cut_quartz", "gem"),
                     new GemSource("tfcm:ore/quartz", "ore"))),
-            new GemPowder("tfcm:powder/rose_quartz", "rose_quartz", List.of(
+            new GemPowder("tfcm:powder/rose_quartz", ContentConditions.ore("rose_quartz"), List.of(
                     new GemSource("tfcm:gem/rose_quartz", "gem"),
                     new GemSource("tfcm:ore/rose_quartz", "ore"))),
-            new GemPowder("tfcm:powder/fluorite", "fluorite",
+            new GemPowder("tfcm:powder/fluorite", ContentConditions.ore("fluorite"),
                     List.of(new GemSource("tfcm:ore/fluorite", "ore"))),
-            new GemPowder("tfcm:powder/apatite", "apatite",
+            new GemPowder("tfcm:powder/apatite", ContentConditions.ore("apatite"),
                     List.of(new GemSource("tfcm:ore/apatite", "ore"))),
-            new GemPowder("tfcm:powder/certus_quartz", null,
+            new GemPowder("tfcm:powder/certus_quartz", ContentConditions.modLoaded("ae2"),
                     List.of(new GemSource("tfcm:gem/certus_quartz", "gem"))));
 
     private final Path recipes;
@@ -154,10 +154,10 @@ public final class MachineProcessingDataProvider implements DataProvider {
     }
 
     private CompletableFuture<?> saveGem(CachedOutput output, String mod, String path, JsonObject recipe,
-            String oreCondition) {
+            JsonObject condition) {
         JsonArray conditions = new JsonArray();
         conditions.add(ContentConditions.modLoaded(mod));
-        if (oreCondition != null) conditions.add(ContentConditions.ore(oreCondition));
+        if (condition != null) conditions.add(condition);
         recipe.add("neoforge:conditions", conditions);
         return DataProvider.saveStable(output, recipe, recipes.resolve(mod + "/" + path + ".json"));
     }
@@ -268,7 +268,7 @@ public final class MachineProcessingDataProvider implements DataProvider {
         return List.of(new GemSource("tfc:gem/" + name, "gem"), new GemSource("tfc:ore/" + name, "ore"));
     }
 
-    private record GemPowder(String powder, String condition, List<GemSource> sources) {
+    private record GemPowder(String powder, JsonObject condition, List<GemSource> sources) {
     }
 
     private record GemSource(String item, String kind) {

@@ -1,5 +1,6 @@
 package net.claustra01.tfcm.datagen;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 
 final class ContentConditions {
@@ -29,6 +30,13 @@ final class ContentConditions {
         condition.addProperty("type", "neoforge:mod_loaded");
         condition.addProperty("modid", id);
         return condition;
+    }
+
+    static JsonObject requiresAe2(JsonObject json) {
+        JsonArray conditions = new JsonArray();
+        conditions.add(modLoaded("ae2"));
+        json.add("neoforge:conditions", conditions);
+        return json;
     }
 
     private ContentConditions() {

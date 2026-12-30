@@ -6,6 +6,8 @@ import java.util.function.Supplier;
 
 import net.claustra01.tfcm.common.condition.MetalEnabledCondition;
 import net.claustra01.tfcm.common.condition.OreEnabledCondition;
+import net.claustra01.tfcm.common.metal.MetalForm;
+import net.claustra01.tfcm.common.metal.TfcMetal;
 import net.claustra01.tfcm.common.ore.DynamicOreHostPack;
 import net.claustra01.tfcm.common.ore.OreProspecting;
 import net.claustra01.tfcm.common.processing.ProcessingForm;
@@ -32,7 +34,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -68,7 +69,8 @@ public final class TFCM {
         var creativeTabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
         creativeTabs.register("items", () -> CreativeModeTab.builder()
                         .title(Component.translatable("itemGroup.tfcm"))
-                        .icon(() -> new ItemStack(TFCMItems.CERTUS_QUARTZ.get()))
+                        .icon(() -> BuiltInRegistries.ITEM.get(ResourceLocation.parse(
+                                TfcMetal.COPPER.item(MetalForm.GEAR))).getDefaultInstance())
                         .displayItems((parameters, output) -> BuiltInRegistries.ITEM.stream()
                                 .filter(item -> BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(MOD_ID))
                                 .forEach(output::accept))

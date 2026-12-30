@@ -58,7 +58,7 @@ public record GeodeDisplay(String dimension, int minY, int maxY, int rarity, Lis
 
     /** Use the same drop as the generated loot table. Other mods' clusters may not drop a cut gem. */
     public static ItemStack cutGem(ItemStack cluster) {
-        for (GeodeMineral mineral : GeodeMineral.values()) {
+        for (GeodeMineral mineral : TFCMBlocks.CLUSTERS.keySet()) {
             if (cluster.is(TFCMBlocks.CLUSTERS.get(mineral).get().asItem())) {
                 return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(mineral.clusterDrop())),
                         GeodeMineral.CLUSTER_DROP_COUNT);

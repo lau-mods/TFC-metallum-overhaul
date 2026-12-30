@@ -809,6 +809,8 @@ Expected Result: Quarry Hammerが製作でき、Mining Hammerとの性能の違�
 ### F-022: Gem・Quartz・Fluorite・Apatite
 #### Description
 
+Certus Quartzの結晶、粉、地表サンプル、晶洞とその加工はApplied Energistics 2（AE2）の導入時のみ有効とする。粉はTFCMの宝石粉テクスチャを同梱し、結晶、地表サンプル、晶洞はAE2のリソースを直接参照する。
+
 Raw Quartz `tfcm:ore/quartz`、Cut Quartz `tfcm:gem/cut_quartz`、Certus Quartz `tfcm:gem/certus_quartz`、Certus Quartz Powder `tfcm:powder/certus_quartz`、Rose Quartz `tfcm:ore/rose_quartz`・`tfcm:gem/rose_quartz`・`tfcm:powder/rose_quartz` を登録する。Rose QuartzはQuartzと同じく岩石ホストの鉱石ブロック・small ore・Raw itemを持ち、RawをTFC Sandpaperでgemへ研磨する。QuartzとRose Quartzはraw ore itemとgemの両方から、FluoriteとApatiteはraw ore itemから、Quernで各4個の対応Powderへ粉砕する。Certus Quartzはgemのみから4個のCertus Quartz Powderへ粉砕する。同じ4個の粉砕を、Create導入時はMillstone、Immersive Engineering導入時はCrusherでも行え、TFCのgem powder 9種（Amethyst、Diamond、Emerald、Lapis Lazuli、Opal、Pyrite、Ruby、Sapphire、Topaz）もgem・raw oreの両方から同様に粉砕できる。Quartzの研磨はTFCの既存宝石加工レシピに準じ、同じ材料・製作手順・工具損耗規則を用いる。特定の別Modを必要とする道具を要求しない。Cut Quartzを`c:gems/quartz`、Rose Quartzを`c:gems/rose_quartz`、Certus QuartzをAE2互換の`c:gems/certus_quartz`で扱い、`c:gems`は3つを参照する。Fluorite・Apatite・Quartz・Rose Quartz・Certus QuartzのPowderはTFCのgem powderおよびbowl powder、Rose QuartzとCertus QuartzのPowderはそれぞれ`c:dusts/rose_quartz`・`c:dusts/certus_quartz`として登録する。
 
 Apatite Powder `tfcm:powder/apatite` はTFCの肥料として1個でリンを50%補給する。窒素とカリウムの補給量は0とする。
@@ -817,7 +819,7 @@ Apatite Powder `tfcm:powder/apatite` はTFCの肥料として1個でリンを50%
 ##### AC-F022-001: Gemの登録と研磨
 Preconditions: Raw QuartzとTFCのGem加工設備・材料がある。
 Action: Quartzを加工する。  
-Expected Result: Cut Quartzを入手でき、他の必須Modを増やさない。Certus QuartzとRose Quartzも別アイテムとして登録され、Raw Rose QuartzからRose Quartz gemを作れる。
+Expected Result: Cut Quartzを入手でき、他の必須Modを増やさない。AE2導入時はCertus QuartzとRose Quartzも別アイテムとして登録され、Raw Rose QuartzからRose Quartz gemを作れる。
 
 ##### AC-F022-002: Quern粉砕
 Preconditions: Quartz、Rose Quartz、Fluorite、Apatite、Certus Quartzが各1個ある。
@@ -832,7 +834,7 @@ Expected Result: Quernと同じ4個のPowderが生成され、TFCのgem powder 9
 ### F-023: Quartz・Amethyst・Certus Quartz晶洞
 #### Description
 
-Quartz、Amethyst、Certus Quartzの3系統について、鉱物ブロック、Budding Block、Small・Medium・Large Bud、Clusterを実装する。各晶洞の外殻はTFC Hardened Basalt、中間層はRaw Quartzite、内層の候補weightはBudding Block:鉱物Block:Raw Quartzite = 2:5:1とする。標準生成高度はY -48から32、試行頻度は平均300チャンク当たり1回とする。各系統のbud成長・cluster化はTFC環境で機能させる。
+Quartz、Amethyst、およびAE2導入時のCertus Quartzについて、鉱物ブロック、Budding Block、Small・Medium・Large Bud、Clusterを実装する。各晶洞の外殻はTFC Hardened Basalt、中間層はRaw Quartzite、内層の候補weightはBudding Block:鉱物Block:Raw Quartzite = 2:5:1とする。標準生成高度はY -48から32、試行頻度は平均300チャンク当たり1回とする。各系統のbud成長・cluster化はTFC環境で機能させる。
 
 | 系統 | 成熟Clusterのドロップ |
 |---|---|
@@ -842,7 +844,7 @@ Quartz、Amethyst、Certus Quartzの3系統について、鉱物ブロック、B
 
 #### Acceptance Criteria
 ##### AC-F023-001: 3系統の全ブロック
-Preconditions: 3晶洞系統を有効にする。  
+Preconditions: AE2を導入して3晶洞系統を有効にする。
 Action: Block、Budding Block、3段階Bud、Clusterを列挙し設置する。  
 Expected Result: 各系統の必要なBlock・item・モデル・dropが存在する。
 

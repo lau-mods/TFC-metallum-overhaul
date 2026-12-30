@@ -21,7 +21,7 @@ await scenario(async ({ clients }) => {
   command(client, 'setblock -1 1 3 tfcm:ore/normal_native_platinum/granite');
   command(client, 'setblock 0 1 3 tfcm:mineral/quartz_block');
   command(client, 'setblock 1 1 3 tfcm:metal/block/naquadah');
-  command(client, 'setblock 2 1 3 tfcm:mineral/budding_certus_quartz');
+  command(client, 'setblock 2 1 3 tfcm:mineral/budding_quartz');
   assert.match(JSON.stringify(mct(client, 'block', 'get', '1', '1', '3')), /tfcm:metal\/block\/naquadah/);
   command(client, 'summon minecraft:armor_stand 3.5 1 3.5 {NoGravity:1b,ShowArms:1b,ArmorItems:[{id:"tfcm:metal/boots/titanium",count:1},{id:"tfcm:metal/greaves/titanium",count:1},{id:"tfcm:metal/chestplate/titanium",count:1},{id:"tfcm:metal/helmet/titanium",count:1}]}');
   const items = [
@@ -33,7 +33,7 @@ await scenario(async ({ clients }) => {
     'tfcm:metal/dust/naquadah',
     'tfcm:metal/sword/tungsten_steel',
     'tfcm:ore_processing/powder/native_platinum',
-    'tfcm:gem/certus_quartz'
+    'tfcm:gem/cut_quartz'
   ];
   for (let slot = 0; slot < items.length; slot++) {
     command(client, `item replace entity @s hotbar.${slot} with ${items[slot]}`);

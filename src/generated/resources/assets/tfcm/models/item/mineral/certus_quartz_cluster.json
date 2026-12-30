@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "tfcm:block/mineral/certus_quartz_cluster"
+    "layer0": "ae2:block/quartz_cluster"
   }
 }

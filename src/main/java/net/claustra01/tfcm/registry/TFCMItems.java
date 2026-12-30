@@ -38,7 +38,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -69,8 +68,10 @@ public final class TFCMItems {
             new EnumMap<>(ProcessingSeries.class);
     public static final Map<SandPile, DeferredItem<Item>> SAND_PILES = new EnumMap<>(SandPile.class);
     public static final DeferredItem<Item> CUT_QUARTZ = ITEMS.registerSimpleItem("gem/cut_quartz");
-    public static final DeferredItem<Item> CERTUS_QUARTZ = ITEMS.registerSimpleItem("gem/certus_quartz");
-    public static final DeferredItem<Item> CERTUS_QUARTZ_POWDER = ITEMS.registerSimpleItem("powder/certus_quartz");
+    public static final DeferredItem<Item> CERTUS_QUARTZ =
+            GeodeMineral.CERTUS_QUARTZ.enabled() ? ITEMS.registerSimpleItem("gem/certus_quartz") : null;
+    public static final DeferredItem<Item> CERTUS_QUARTZ_POWDER =
+            GeodeMineral.CERTUS_QUARTZ.enabled() ? ITEMS.registerSimpleItem("powder/certus_quartz") : null;
     public static final DeferredItem<Item> ROSE_QUARTZ = ITEMS.registerSimpleItem("gem/rose_quartz");
     public static final DeferredItem<BlockItem> PLANT_BLOCK = ITEMS.register("plant_block",
             () -> new BlockItem(TFCMBlocks.PLANT_BLOCK.get(), new Item.Properties()));
@@ -195,7 +196,7 @@ public final class TFCMItems {
         TFCMBlocks.ORES.values().forEach(blocks -> blocks.forEach(TFCMItems::registerOreBlockItem));
         TFCMBlocks.TFC_ORES.forEach(TFCMItems::registerOreBlockItem);
         TFCMBlocks.CHROMITE_ORES.forEach(TFCMItems::registerOreBlockItem);
-        for (GeodeMineral mineral : GeodeMineral.values()) {
+        for (GeodeMineral mineral : TFCMBlocks.MINERAL_BLOCKS.keySet()) {
             registerGeodeBlock("mineral/" + mineral.id() + "_block", TFCMBlocks.MINERAL_BLOCKS.get(mineral));
             registerGeodeBlock("mineral/budding_" + mineral.id(), TFCMBlocks.BUDDING_BLOCKS.get(mineral));
             registerGeodeBlock("mineral/small_" + mineral.id() + "_bud", TFCMBlocks.SMALL_BUDS.get(mineral));

@@ -32,16 +32,22 @@ public final class GeodeDataProvider implements DataProvider {
             addAssets(output, files, mineral);
             addLoot(output, files, mineral);
             files.add(save(output, data, "tfcm/worldgen/configured_feature/" + mineral.id() + "_geode",
-                    configuredFeature(mineral)));
+                    geodeData(mineral, configuredFeature(mineral))));
             files.add(save(output, data, "tfcm/worldgen/placed_feature/" + mineral.id() + "_geode",
-                    placedFeature(mineral)));
+                    geodeData(mineral, placedFeature(mineral))));
             geodeBlocks.add("tfcm:mineral/" + mineral.id() + "_block");
             geodeBlocks.add("tfcm:mineral/budding_" + mineral.id());
             geodeBlocks.add("tfcm:mineral/small_" + mineral.id() + "_bud");
             geodeBlocks.add("tfcm:mineral/medium_" + mineral.id() + "_bud");
             geodeBlocks.add("tfcm:mineral/large_" + mineral.id() + "_bud");
             geodeBlocks.add("tfcm:mineral/" + mineral.id() + "_cluster");
-            features.add("tfcm:" + mineral.id() + "_geode");
+            String feature = "tfcm:" + mineral.id() + "_geode";
+            if (mineral == GeodeMineral.CERTUS_QUARTZ) {
+                files.add(save(output, data, "tfcm/neoforge/biome_modifier/add_certus_quartz_geode",
+                        ContentConditions.requiresAe2(biomeModifier(List.of(feature)))));
+            } else {
+                features.add(feature);
+            }
         }
         files.add(save(output, data, "tfcm/tags/block/geode_blocks", tag(geodeBlocks)));
         files.add(save(output, data, "tfcm/tags/worldgen/biome/tfc_overworld", tfcBiomes()));
@@ -95,23 +101,34 @@ public final class GeodeDataProvider implements DataProvider {
     private void addLoot(CachedOutput output, List<CompletableFuture<?>> files, GeodeMineral mineral) {
         String id = mineral.id();
         files.add(save(output, data, "tfcm/loot_table/blocks/mineral/" + id + "_block",
-                blockLoot("tfcm:mineral/" + id + "_block", 1)));
+                geodeData(mineral, blockLoot("tfcm:mineral/" + id + "_block", 1))));
         files.add(save(output, data, "tfcm/loot_table/blocks/mineral/budding_" + id,
-                blockLoot("tfcm:mineral/budding_" + id, 1)));
+                geodeData(mineral, blockLoot("tfcm:mineral/budding_" + id, 1))));
         for (String stage : List.of("small", "medium", "large")) {
             String name = stage + "_" + id + "_bud";
             files.add(save(output, data, "tfcm/loot_table/blocks/mineral/" + name,
-                    blockLoot("tfcm:mineral/" + name, 1)));
+                    geodeData(mineral, blockLoot("tfcm:mineral/" + name, 1))));
         }
         files.add(save(output, data, "tfcm/loot_table/blocks/mineral/" + id + "_cluster",
-                blockLoot(mineral.clusterDrop(), GeodeMineral.CLUSTER_DROP_COUNT)));
+                geodeData(mineral, blockLoot(mineral.clusterDrop(), GeodeMineral.CLUSTER_DROP_COUNT))));
     }
 
     private CompletableFuture<?> save(CachedOutput output, Path root, String location, JsonObject json) {
         return DataProvider.saveStable(output, json, root.resolve(location + ".json"));
     }
 
+    private static JsonObject geodeData(GeodeMineral mineral, JsonObject json) {
+        return mineral == GeodeMineral.CERTUS_QUARTZ ? ContentConditions.requiresAe2(json) : json;
+    }
+
     private static String texture(GeodeMineral mineral, String local, String vanilla) {
+        if (mineral == GeodeMineral.CERTUS_QUARTZ) {
+            return "ae2:block/" + switch (local) {
+                case "certus_quartz_block" -> "quartz_block_empty";
+                case "budding_certus_quartz" -> "flawless_budding_quartz";
+                default -> local.replace("certus_quartz", "quartz");
+            };
+        }
         return mineral == GeodeMineral.AMETHYST ? "minecraft:block/" + vanilla : "tfcm:block/mineral/" + local;
     }
 
@@ -330,7 +347,10 @@ public final class GeodeDataProvider implements DataProvider {
         JsonObject json = new JsonObject();
         json.addProperty("replace", false);
         JsonArray array = new JsonArray();
-        values.forEach(array::add);
+        for (String value : values) {
+            if (value.contains(GeodeMineral.CERTUS_QUARTZ.id())) array.add(ContentConditions.optional(value));
+            else array.add(value);
+        }
         json.add("values", array);
         return json;
     }

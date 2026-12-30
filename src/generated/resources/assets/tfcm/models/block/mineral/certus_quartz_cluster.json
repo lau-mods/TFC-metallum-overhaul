@@ -2,6 +2,6 @@
   "parent": "minecraft:block/cross",
   "render_type": "minecraft:cutout",
   "textures": {
-    "cross": "tfcm:block/mineral/certus_quartz_cluster"
+    "cross": "ae2:block/quartz_cluster"
   }
 }

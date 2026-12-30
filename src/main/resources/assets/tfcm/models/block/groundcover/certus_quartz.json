@@ -336,7 +336,7 @@
     }
   ],
   "textures": {
-    "0": "tfcm:item/gem/certus_quartz",
-    "particle": "tfcm:item/gem/certus_quartz"
+    "0": "ae2:item/certus_quartz_crystal",
+    "particle": "ae2:item/certus_quartz_crystal"
   }
 }

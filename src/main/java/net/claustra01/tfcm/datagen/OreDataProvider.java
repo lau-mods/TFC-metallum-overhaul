@@ -81,7 +81,7 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, data, "tfcm/tfc/fertilizer/powder/apatite",
                 conditioned("apatite", null, apatiteFertilizer)));
         files.add(save(output, data, "tfcm/recipe/quern/certus_quartz",
-                quern("certus_quartz", "tfcm:gem/certus_quartz")));
+                ContentConditions.requiresAe2(quern("certus_quartz", "tfcm:gem/certus_quartz"))));
         files.add(save(output, data, "tfcm/recipe/crafting/cut_quartz",
                 conditioned("quartz", null, polishing("tfcm:ore/quartz", "tfcm:gem/cut_quartz"))));
         files.add(save(output, data, "tfcm/recipe/crafting/rose_quartz",
@@ -96,8 +96,11 @@ public final class OreDataProvider implements DataProvider {
         files.add(save(output, assets, "tfcm/models/item/gem/cut_quartz", generatedModel("tfcm:item/gem/cut_quartz")));
         files.add(save(output, assets, "tfcm/models/item/gem/rose_quartz",
                 generatedModel("tfcm:item/gem/rose_quartz")));
-        files.add(save(output, assets, "tfcm/models/item/gem/certus_quartz", generatedModel("tfcm:item/gem/certus_quartz")));
-        addGroundcover(output, files, "certus_quartz", "tfcm:item/gem/certus_quartz", "tfcm:gem/certus_quartz", false);
+        files.add(save(output, assets, "tfcm/models/item/gem/certus_quartz", generatedModel("ae2:item/certus_quartz_crystal")));
+        // The sample model has fixed UVs so datagen never needs AE2's texture on the classpath.
+        files.add(save(output, assets, "tfcm/blockstates/ore/small_certus_quartz", smallBlockState("certus_quartz")));
+        files.add(save(output, data, "tfcm/loot_table/blocks/ore/small_certus_quartz",
+                ContentConditions.requiresAe2(blockLoot("tfcm:gem/certus_quartz", null))));
         return CompletableFuture.allOf(files.toArray(CompletableFuture[]::new));
     }
 
@@ -144,15 +147,10 @@ public final class OreDataProvider implements DataProvider {
     // Surface samples of ungraded ores: placed like a small ore, but only ever yield the raw item.
     private void addGroundcover(CachedOutput output, List<CompletableFuture<?>> files, String ore, String texture,
             String drop) {
-        addGroundcover(output, files, ore, texture, drop, true);
-    }
-
-    private void addGroundcover(CachedOutput output, List<CompletableFuture<?>> files, String ore, String texture,
-            String drop, boolean conditioned) {
         files.add(save(output, assets, "tfcm/models/block/groundcover/" + ore, indicators.model(ore, texture)));
         files.add(save(output, assets, "tfcm/blockstates/ore/small_" + ore, smallBlockState(ore)));
         files.add(save(output, data, "tfcm/loot_table/blocks/ore/small_" + ore,
-                blockLoot(drop, conditioned ? ore : null)));
+                blockLoot(drop, ore)));
     }
 
     private void addItemTags(CachedOutput output, List<CompletableFuture<?>> files) {

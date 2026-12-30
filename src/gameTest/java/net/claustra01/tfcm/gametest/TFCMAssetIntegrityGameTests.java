@@ -78,6 +78,9 @@ public final class TFCMAssetIntegrityGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void registeredContentHasModelsTranslationsAndBlockLoot(GameTestHelper helper) {
         JsonObject language = readJson("assets/tfcm/lang/en_us.json");
+        var tab = BuiltInRegistries.CREATIVE_MODE_TAB.get(ResourceLocation.parse("tfcm:items"));
+        require(tab != null && tab.getIconItem().is(stack("tfcm:metal/gear/copper").getItem()),
+                "Creative tab must use Copper Gear with or without AE2");
         checkItems(language);
         checkBlocks(language);
         checkFluids(language);

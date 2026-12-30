@@ -57,7 +57,7 @@ public final class TFCMBlocks {
     public static final Map<GeodeMineral, DeferredBlock<AmethystClusterBlock>> CLUSTERS =
             new EnumMap<>(GeodeMineral.class);
     public static final DeferredBlock<GroundcoverBlock> CERTUS_QUARTZ_GROUNDCOVER =
-            registerGroundcover("certus_quartz");
+            GeodeMineral.CERTUS_QUARTZ.enabled() ? registerGroundcover("certus_quartz") : null;
     public static final DeferredBlock<Block> PLANT_BLOCK = BLOCKS.register("plant_block",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(.5f).randomTicks()));
     public static final DeferredBlock<LiquidBlock> MOLTEN_ANDESITE = BLOCKS.register("molten_andesite",
@@ -139,6 +139,7 @@ public final class TFCMBlocks {
 
     private static void registerGeodeBlocks() {
         for (GeodeMineral mineral : GeodeMineral.values()) {
+            if (!mineral.enabled()) continue;
             String id = mineral.id();
             MINERAL_BLOCKS.put(mineral, BLOCKS.register("mineral/" + id + "_block",
                     () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK))));

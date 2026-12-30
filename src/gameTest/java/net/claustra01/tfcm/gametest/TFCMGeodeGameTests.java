@@ -38,6 +38,7 @@ import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 @GameTestHolder(TFCM.MOD_ID)
@@ -49,16 +50,17 @@ public final class TFCMGeodeGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
-    public static void threeMineralsHaveEveryBlockItemModelAndDrop(GameTestHelper helper) {
+    public static void enabledMineralsHaveEveryBlockItemModelAndDrop(GameTestHelper helper) {
         helper.succeedIf(() -> {
-            require(TFCMBlocks.MINERAL_BLOCKS.size() == 3 && TFCMBlocks.BUDDING_BLOCKS.size() == 3
-                    && TFCMBlocks.SMALL_BUDS.size() == 3 && TFCMBlocks.MEDIUM_BUDS.size() == 3
-                    && TFCMBlocks.LARGE_BUDS.size() == 3 && TFCMBlocks.CLUSTERS.size() == 3,
+            int countExpected = ModList.get().isLoaded("ae2") ? 3 : 2;
+            require(TFCMBlocks.MINERAL_BLOCKS.size() == countExpected && TFCMBlocks.BUDDING_BLOCKS.size() == countExpected
+                    && TFCMBlocks.SMALL_BUDS.size() == countExpected && TFCMBlocks.MEDIUM_BUDS.size() == countExpected
+                    && TFCMBlocks.LARGE_BUDS.size() == countExpected && TFCMBlocks.CLUSTERS.size() == countExpected,
                     "Every geode mineral must register six blocks");
             var player = helper.makeMockPlayer(GameType.SURVIVAL);
             BlockPos position = new BlockPos(1, 2, 1);
             helper.setBlock(position.below(), Blocks.STONE);
-            for (GeodeMineral mineral : GeodeMineral.values()) {
+            for (GeodeMineral mineral : TFCMBlocks.MINERAL_BLOCKS.keySet()) {
                 List<Block> blocks = List.of(TFCMBlocks.MINERAL_BLOCKS.get(mineral).get(),
                         TFCMBlocks.BUDDING_BLOCKS.get(mineral).get(), TFCMBlocks.SMALL_BUDS.get(mineral).get(),
                         TFCMBlocks.MEDIUM_BUDS.get(mineral).get(), TFCMBlocks.LARGE_BUDS.get(mineral).get(),
@@ -97,7 +99,7 @@ public final class TFCMGeodeGameTests {
         helper.succeedIf(() -> {
             var configuredFeatures = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
             var placedFeatures = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE);
-            for (GeodeMineral mineral : GeodeMineral.values()) {
+            for (GeodeMineral mineral : TFCMBlocks.MINERAL_BLOCKS.keySet()) {
                 ResourceLocation id = id(mineral.id() + "_geode");
                 var configured = configuredFeatures.get(id);
                 require(configured != null && configured.config() instanceof GeodeConfiguration,
@@ -136,15 +138,22 @@ public final class TFCMGeodeGameTests {
             var modifiers = helper.getLevel().registryAccess().registryOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS);
             var modifier = modifiers.get(id("add_geodes"));
             require(modifier instanceof BiomeModifiers.AddFeaturesBiomeModifier,
-                    "All three geodes are not attached to TFC overworld biomes");
+                    "Base geodes are not attached to TFC overworld biomes");
             var addFeatures = (BiomeModifiers.AddFeaturesBiomeModifier) modifier;
             require(addFeatures.biomes().unwrapKey().isPresent()
                     && addFeatures.biomes().unwrapKey().get().location().equals(id("tfc_overworld"))
                     && addFeatures.biomes().size() > 0
-                    && addFeatures.features().size() == 3
+                    && addFeatures.features().size() == 2
                     && addFeatures.step() == GenerationStep.Decoration.UNDERGROUND_ORES,
                     "Geode biome tag, feature count, or generation step is wrong");
-            for (GeodeMineral mineral : GeodeMineral.values()) {
+            boolean ae2 = ModList.get().isLoaded("ae2");
+            var certus = id("certus_quartz_geode");
+            var extra = modifiers.get(id("add_certus_quartz_geode"));
+            require(configuredFeatures.containsKey(certus) == ae2 && placedFeatures.containsKey(certus) == ae2
+                    && (extra != null) == ae2, "Certus geode worldgen requires AE2");
+            if (ae2) require(extra instanceof BiomeModifiers.AddFeaturesBiomeModifier added
+                    && added.features().stream().anyMatch(holder -> holder.is(certus)), "Missing Certus feature");
+            for (GeodeMineral mineral : List.of(GeodeMineral.QUARTZ, GeodeMineral.AMETHYST)) {
                 ResourceLocation feature = id(mineral.id() + "_geode");
                 require(addFeatures.features().stream().anyMatch(holder -> holder.is(feature)),
                         "Biome modifier is missing placed feature " + feature);
