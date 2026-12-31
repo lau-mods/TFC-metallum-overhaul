@@ -35,7 +35,7 @@ TerraFirmaCraft 4.2.12
   tfc/powder/graphite.png — Borax, Cryolite, Fluorite and Apatite powders. The same outline
   is used by project/tfcm/textures/item/powder/gem_shape.png for gem powders.
 TFC: Hammer Time
-  Mining Hammer and Excavator use the sledgehammer and excavator shapes.
+  Excavator and Excavator Head retain the excavator shapes.
 TFC Hot or Not (CurseForge file 7342480)
   hotornot/ — tongs and tong parts.
 Butchercraft 2.6.5 (CurseForge file 7777338)
