@@ -8,21 +8,15 @@ See LICENCE and src/main/resources/META-INF/*-texture-credits.txt for notices.
 Assets resolved at runtime
 --------------------------
 Minecraft 1.21.1
-  Amethyst geode (block, budding block, three buds and cluster), Netherrack
-  and End Stone host textures. The models refer to minecraft:block/ directly.
+  Amethyst geode (block, budding block, three buds and cluster).
+  The models refer to minecraft:block/ directly.
 TerraFirmaCraft 4.2.12
   Raw rock hosts, existing ore overlays and powder items, gravel and sand
   in pans. Equipment, anvils and pans also use TFC parent models.
 FirmaLife 3.0.15
   Chromite ore overlays used on the additional host blocks.
 
-Imported textures and models
-----------------------------
-Precision Prospecting 2.1 (Modrinth 6byVqPH3)
-  precisionprospecting/ — drill and head sprites for the nine TFC tool
-  metals, ceramic mold sprites and recolored drill variants.
-
-Recolored or adapted shapes
+Imported or Recolored textures and shapes
 ---------------------------
 Minecraft 1.21.1
   Hardened Stick uses the vanilla stick shape.
@@ -34,10 +28,11 @@ TerraFirmaCraft 4.2.12
   tfc/powder/native_copper.png — local metal ore processing powders.
   tfc/powder/graphite.png — Borax, Cryolite, Fluorite and Apatite powders. The same outline
   is used by project/tfcm/textures/item/powder/gem_shape.png for gem powders.
-TFC: Hammer Time
-  Excavator and Excavator Head retain the excavator shapes.
 TFC Hot or Not (CurseForge file 7342480)
   hotornot/ — tongs and tong parts.
+Precision Prospecting 2.1 (Modrinth 6byVqPH3)
+  precisionprospecting/ — drill and head sprites for the nine TFC tool
+  metals, ceramic mold sprites and recolored drill variants.
 Butchercraft 2.6.5 (CurseForge file 7777338)
   butchercraft/ — butcher knife, skinning knife, bonesaw and gut knife.
 Survivor's Butchery 2.0.8-beta (CurseForge file 9480854)
