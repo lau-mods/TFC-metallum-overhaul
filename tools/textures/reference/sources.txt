@@ -18,9 +18,6 @@ FirmaLife 3.0.15
 
 Imported textures and models
 ----------------------------
-TFC More Items 1.2.1
-  Arrow parts, bow parts, bamboo, leather and plant materials, long stick
-  and wooden handles. Leather String uses the Bamboo String silhouette.
 Precision Prospecting 2.1 (Modrinth 6byVqPH3)
   precisionprospecting/ — drill and head sprites for the nine TFC tool
   metals, ceramic mold sprites and recolored drill variants.
