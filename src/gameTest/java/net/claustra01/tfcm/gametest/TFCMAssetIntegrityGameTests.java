@@ -327,7 +327,7 @@ public final class TFCMAssetIntegrityGameTests {
 
     @GameTest(template = "empty", batch = BATCH)
     public static void metalSpritesHaveExpectedShapes(GameTestHelper helper) {
-        checkHash("assets/tfcm/textures/item/metal/mining_hammer/copper.png", "86a8a5ccb6d27ff1d16cd011e1fbd249d00132e254a792bd63ce002cee2058c5");
+        checkHash("assets/tfcm/textures/item/metal/mining_hammer/copper.png", "b0eb3028496766a0491215e1058f3044eb19f62d46e2635a3591108779897bd8");
         for (Metal metal : Metal.values()) {
             try (var nuggetStream = TFCMAssetIntegrityGameTests.class.getResourceAsStream(
                     "/assets/tfcm/textures/item/metal/nugget/" + metal.id() + ".png");

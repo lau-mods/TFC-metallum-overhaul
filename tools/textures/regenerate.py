@@ -126,8 +126,11 @@ SCRAPING_LOW_TIER = {'copper', 'bismuth_bronze', 'black_bronze', 'bronze'}
 PROSPECTING_SHAPES = dict(invar='wrought_iron', titanium='red_steel',
                           netherite='red_steel', tungsten_steel='red_steel')
 TOOL_METALS = 'copper bismuth_bronze black_bronze bronze wrought_iron steel black_steel blue_steel red_steel'.split()
-AREA = dict(mining_hammer='hammer',quarry_hammer='hammer',excavator='shovel')
-PRESERVED_TFC_FORMS = {*AREA,*(name+'_head' for name in AREA),*PROSPECTING}
+AREA = {'mining_hammer', 'quarry_hammer', 'excavator'}
+# Authored wooden handles in the project area-tool references, including the
+# darker shade used by the Bismuth Bronze, Black Bronze and Black Steel quarry hammers.
+AREA_WOOD = {(40, 30, 11), (55, 41, 16), (73, 54, 21), (86, 59, 9), (104, 78, 30), (137, 103, 39)}
+PRESERVED_TFC_FORMS = set(PROSPECTING)
 # Shade positions along the finished ingot palette, measured on a 0–6 scale.
 FITTING_SHADES = {
     ('crossguard', 4): (.45, 1.5, 2.65, 4.25),
@@ -327,18 +330,12 @@ def build_recipes(image):
                 options['ramp'] = tfc('ingot', 'copper')
         elif form.removesuffix('_head') in AREA:
             shape=project(path)
-            if metal in TFC_METALS:
-                add(path,shape)  # Keep the existing TFC-metal tools/heads byte-identical.
-                continue
-            tool=AREA[form.removesuffix('_head')]
-            tone=tfc(tool+('_head' if form.endswith('_head') else ''),base)
+            # Area tools and heads use the same full ingot ramp as every other
+            # TFC-style metal item, including the brightest highlight shade.
+            tone=tfc('ingot',base)
             if not form.endswith('_head'):
-                # The authored area-tool handles use the TFC Hammer's wood.
-                # Some silhouettes omit its brightest shade entirely, so an
-                # intersection across all area tools loses valid wooden pixels.
-                wood=set(pixels(image(tfc('hammer','wrought_iron')))) & set(pixels(image(tfc('hammer','steel'))))
-                options['fixed']=[i for i,p in enumerate(pixels(image(shape))) if p[3] and p in wood]
-                options['tone_fixed']=fixed(tone,[tfc(tool,other(base))])
+                options['fixed']=[i for i,p in enumerate(pixels(image(shape)))
+                                  if p[3] and p[:3] in AREA_WOOD]
         elif form in ('crossguard','pommel'):
             shape_base=TOOL_SHAPES[metal][0] if metal in TOOL_SHAPES else base
             shape=ref(f'metaltools/{form}/{shape_base}.png')
