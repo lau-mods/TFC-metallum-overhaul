@@ -92,18 +92,9 @@ public final class ScrapingKnifeDataProvider implements DataProvider {
         keys.put("H", tag("c:handle/short"));
         keys.put("X", item(itemId(metal.id(), BLADE)));
         keys.put("G", tag("c:glue"));
-        String[] pattern;
-        int inputRow;
-        if (metal.tierLevel() <= 2) {
-            keys.put("N", tag("c:leather/string"));
-            pattern = new String[] {"HXH", "NGN"};
-            inputRow = 0;
-        } else {
-            keys.put("N", tag("c:rivets/" + metal.id()));
-            keys.put("R", tag("c:rings/" + metal.id()));
-            pattern = new String[] {"NRN", "HXH", " G "};
-            inputRow = 1;
-        }
+        keys.put("N", tag(metal.tierLevel() <= 2 ? "c:leather/string" : "c:rivets/" + metal.id()));
+        String[] pattern = new String[] {"NGN", "HXH"};
+        int inputRow = 1;
         JsonArray rows = new JsonArray();
         for (String row : pattern) rows.add(row);
         json.add("pattern", rows);

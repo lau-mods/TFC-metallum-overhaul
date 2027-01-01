@@ -18,17 +18,13 @@
     "N": {
       "tag": "c:rivets/netherite"
     },
-    "R": {
-      "tag": "c:rings/netherite"
-    },
     "X": {
       "item": "tfcm:metal/scraping_knife_blade/netherite"
     }
   },
   "pattern": [
-    "NRN",
-    "HXH",
-    " G "
+    "NGN",
+    "HXH"
   ],
   "result": {
     "modifiers": [

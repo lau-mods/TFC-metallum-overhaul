@@ -133,7 +133,7 @@ public final class TFCMScrapingKnifeGameTests {
                 require(assembly.getWidth() == input.width() && assembly.getHeight() == input.height(),
                         "Wrong assembly dimensions for " + metal.id());
                 assertIngredients(assembly, input, metal.id());
-                ItemStack blade = input.getItem(metal.tierLevel() <= 2 ? 1 : 4);
+                ItemStack blade = input.getItem(4);
                 ForgingBonusComponent.set(blade, ForgingBonus.PERFECT);
                 require(assembly.matches(input, helper.getLevel()), "Assembly does not match for " + metal.id());
                 ItemStack result = assembly.assemble(input, helper.getLevel().registryAccess());
@@ -267,12 +267,10 @@ public final class TFCMScrapingKnifeGameTests {
         ItemStack glue = tagStack("c", "glue");
         if (metal.tierLevel() <= 2) {
             ItemStack leather = tagStack("c", "leather/string");
-            return CraftingInput.of(3, 2, List.of(handle.copy(), blade, handle, leather.copy(), glue, leather));
+            return CraftingInput.of(3, 2, List.of(leather.copy(), glue, leather, handle.copy(), blade, handle));
         }
         ItemStack rivet = tagStack("c", "rivets/" + metal.id());
-        ItemStack ring = tagStack("c", "rings/" + metal.id());
-        return CraftingInput.of(3, 3, List.of(rivet.copy(), ring, rivet, handle.copy(), blade, handle,
-                ItemStack.EMPTY, glue, ItemStack.EMPTY));
+        return CraftingInput.of(3, 2, List.of(rivet.copy(), glue, rivet.copy(), handle.copy(), blade, handle));
     }
 
     private static void assertIngredients(CraftingRecipe recipe, CraftingInput expected, String metal) {

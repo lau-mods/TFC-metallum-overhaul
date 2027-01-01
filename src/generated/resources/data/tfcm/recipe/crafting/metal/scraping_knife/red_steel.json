@@ -12,17 +12,13 @@
     "N": {
       "tag": "c:rivets/red_steel"
     },
-    "R": {
-      "tag": "c:rings/red_steel"
-    },
     "X": {
       "item": "tfcm:metal/scraping_knife_blade/red_steel"
     }
   },
   "pattern": [
-    "NRN",
-    "HXH",
-    " G "
+    "NGN",
+    "HXH"
   ],
   "result": {
     "modifiers": [

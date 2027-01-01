@@ -18,17 +18,13 @@
     "N": {
       "tag": "c:rivets/tungsten_steel"
     },
-    "R": {
-      "tag": "c:rings/tungsten_steel"
-    },
     "X": {
       "item": "tfcm:metal/scraping_knife_blade/tungsten_steel"
     }
   },
   "pattern": [
-    "NRN",
-    "HXH",
-    " G "
+    "NGN",
+    "HXH"
   ],
   "result": {
     "modifiers": [

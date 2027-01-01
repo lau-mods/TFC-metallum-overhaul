@@ -12,17 +12,13 @@
     "N": {
       "tag": "c:rivets/wrought_iron"
     },
-    "R": {
-      "tag": "c:rings/wrought_iron"
-    },
     "X": {
       "item": "tfcm:metal/scraping_knife_blade/wrought_iron"
     }
   },
   "pattern": [
-    "NRN",
-    "HXH",
-    " G "
+    "NGN",
+    "HXH"
   ],
   "result": {
     "modifiers": [

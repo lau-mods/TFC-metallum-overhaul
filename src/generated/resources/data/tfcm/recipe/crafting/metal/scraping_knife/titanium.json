@@ -18,17 +18,13 @@
     "N": {
       "tag": "c:rivets/titanium"
     },
-    "R": {
-      "tag": "c:rings/titanium"
-    },
     "X": {
       "item": "tfcm:metal/scraping_knife_blade/titanium"
     }
   },
   "pattern": [
-    "NRN",
-    "HXH",
-    " G "
+    "NGN",
+    "HXH"
   ],
   "result": {
     "modifiers": [

@@ -18,17 +18,13 @@
     "N": {
       "tag": "c:rivets/invar"
     },
-    "R": {
-      "tag": "c:rings/invar"
-    },
     "X": {
       "item": "tfcm:metal/scraping_knife_blade/invar"
     }
   },
   "pattern": [
-    "NRN",
-    "HXH",
-    " G "
+    "NGN",
+    "HXH"
   ],
   "result": {
     "modifiers": [
