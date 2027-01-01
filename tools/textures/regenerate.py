@@ -13,7 +13,7 @@ from pathlib import Path
 import shutil
 
 from PIL import Image
-from palette_transfer import lab, load, normalize, palette, pixels, recolor, recolor_smooth, rgb, sample
+from palette_transfer import blend, lab, load, normalize, palette, pixels, recolor, recolor_smooth, rgb, sample
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -330,12 +330,23 @@ def build_recipes(image):
                 options['ramp'] = tfc('ingot', 'copper')
         elif form.removesuffix('_head') in AREA:
             shape=project(path)
-            # Area tools and heads use the same full ingot ramp as every other
-            # TFC-style metal item, including the brightest highlight shade.
+            # Hammer tools and heads use the same full ingot ramp as every
+            # other TFC-style metal item, including the brightest highlight.
             tone=tfc('ingot',base)
             if not form.endswith('_head'):
                 options['fixed']=[i for i,p in enumerate(pixels(image(shape)))
                                   if p[3] and p[:3] in AREA_WOOD]
+            if form.removesuffix('_head') == 'excavator':
+                # Excavator sits halfway between its original Shovel-range
+                # palette (the reference PNG for TFC metals) and the full
+                # ingot ramp used by the hammer tools.
+                if metal in TFC_METALS:
+                    options['blend_reference'] = True
+                else:
+                    tool='shovel'
+                    options['blend_tone']=tfc(tool+('_head' if form.endswith('_head') else ''),base)
+                    if not form.endswith('_head'):
+                        options['blend_tone_fixed']=fixed(options['blend_tone'],[tfc(tool,other(base))])
         elif form in ('crossguard','pommel'):
             shape_base=TOOL_SHAPES[metal][0] if metal in TOOL_SHAPES else base
             shape=ref(f'metaltools/{form}/{shape_base}.png')
@@ -567,9 +578,19 @@ def main():
                                for c in corrected),relative
                     cache[key] = dict(zip(original,corrected))
                 correction = cache[key]
-            colors = sparkle_gem_palette(source) if r.get('sparkle') else palette(source)
-            if correction:
-                colors = [correction[c] for c in colors]
+            base_colors = sparkle_gem_palette(source) if r.get('sparkle') else palette(source)
+            colors = [correction[c] for c in base_colors] if correction else base_colors
+            blend_colors = None
+            if 'blend_tone' in r:
+                names = [r['blend_tone']]
+                key = (r['palette'],tuple(names),tuple(r.get('blend_tone_fixed',[])))
+                if key not in cache:
+                    original = palette(source)
+                    target = sorted({c for name in names for c in palette(image(name),r.get('blend_tone_fixed',[]))},
+                                    key=lambda c:(.2126*c[0]+.7152*c[1]+.0722*c[2],c))
+                    corrected = normalize(original,target)
+                    cache[key] = dict(zip(original,corrected))
+                blend_colors = [cache[key][c] for c in base_colors]
             if 'fitting' in r:
                 # Rebuild the ingot in memory so generation never depends on installed outputs.
                 ingot = recolor(image(r['tone']), colors)
@@ -581,6 +602,10 @@ def main():
                 result = recolor_smooth(shape, source, image(r['smooth_ingot']), shape)
             else:
                 result = recolor(shape, colors, fixed, ramp=ramp)
+            if 'blend_reference' in r:
+                result = blend(result, shape)
+            elif blend_colors is not None:
+                result = blend(result, recolor(shape, blend_colors, fixed, ramp=ramp))
             method = 'D smooth' if 'smooth_ingot' in r else 'gem sparkle' if r.get('sparkle') else 'L' if correction else 'source palette'
             records.append([relative,0,method,len(colors),len(palette(result,fixed)),len(fixed)])
         assert list(result.size) == r['size'],(relative,result.size,r['size'])

@@ -79,6 +79,16 @@ def sample(colors, t):
     f = pos-i
     return tuple(round(a*(1-f)+b*f) for a, b in zip(colors[i], colors[min(i+1,len(colors)-1)]))
 
+def blend(a, b, t=.5):
+    assert a.size == b.size
+    pa, pb = pixels(a), pixels(b)
+    assert all(x[3] == y[3] for x, y in zip(pa, pb))
+    out = Image.new('RGBA', a.size)
+    out.putdata([(*[int(x + (y - x)*t + .5) for x, y in zip(p[:3], q[:3])], p[3])
+                 for p, q in zip(pa, pb)])
+    return out
+
+
 def recolor(shape, colors, fixed=(), *, ramp=None):
     fixed = set(fixed)
     # Preserve shade positions when the sprite uses only part of a shared ramp.
