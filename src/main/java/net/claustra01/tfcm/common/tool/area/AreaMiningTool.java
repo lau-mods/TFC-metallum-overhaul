@@ -29,7 +29,7 @@ public final class AreaMiningTool extends ToolItem {
     public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miner) {
         boolean result = super.mineBlock(stack, level, state, pos, miner);
         if (level instanceof ServerLevel serverLevel && miner instanceof ServerPlayer player) {
-            Direction face = AreaBreakEvents.takeFace(player, pos);
+            Direction face = player.isShiftKeyDown() ? null : AreaBreakEvents.takeFace(player, pos);
             if (face != null) AreaBreakHandler.breakArea(serverLevel, player, stack, pos, face, type);
         }
         return result;

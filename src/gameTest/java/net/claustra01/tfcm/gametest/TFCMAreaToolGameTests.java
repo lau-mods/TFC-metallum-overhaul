@@ -117,6 +117,32 @@ public final class TFCMAreaToolGameTests {
     }
 
     @GameTest(template = "empty", batch = BATCH)
+    public static void sneakingBreakOnlyBreaksOrigin(GameTestHelper helper) {
+        helper.succeedIf(() -> {
+            ServerPlayer player = survivalPlayer(helper);
+            ItemStack hammer = tool(EquipmentMetal.COPPER, AreaToolType.MINING_HAMMER);
+            player.setItemInHand(InteractionHand.MAIN_HAND, hammer);
+            BlockPos origin = helper.absolutePos(new BlockPos(5, 4, 5));
+            helper.getLevel().setBlock(origin, Blocks.STONE.defaultBlockState(), 3);
+            List<BlockPos> candidates = AreaBreakHandler.positions(origin, Direction.NORTH,
+                    AreaToolType.MINING_HAMMER);
+            candidates.forEach(pos -> helper.getLevel().setBlock(pos, Blocks.STONE.defaultBlockState(), 3));
+            lookAtFace(player, origin, Direction.NORTH);
+            player.setShiftKeyDown(true);
+            try {
+                int damage = hammer.getDamageValue();
+                require(player.gameMode.destroyBlock(origin), "The sneaking player path did not break the origin");
+                require(helper.getLevel().isEmptyBlock(origin), "Sneaking did not break the targeted block");
+                require(candidates.stream().allMatch(pos -> helper.getLevel().getBlockState(pos).is(Blocks.STONE)),
+                        "Sneaking triggered area mining on additional blocks");
+                require(hammer.getDamageValue() - damage == 1, "Sneaking consumed extra durability");
+            } finally {
+                player.setShiftKeyDown(false);
+            }
+        });
+    }
+
+    @GameTest(template = "empty", batch = BATCH)
     public static void allMetalsRegisterMatchingToolsHeadsAndTiers(GameTestHelper helper) {
         helper.succeedIf(() -> {
             for (EquipmentMetal metal : EquipmentMetal.values()) {

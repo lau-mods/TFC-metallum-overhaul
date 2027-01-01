@@ -33,6 +33,7 @@ public final class AreaBreakEvents {
         if (!(event.getLevel() instanceof ServerLevel) || !(event.getPlayer() instanceof ServerPlayer player)) {
             return;
         }
+        if (player.isShiftKeyDown()) return;
         ItemStack tool = player.getMainHandItem();
         if (!(tool.getItem() instanceof AreaMiningTool areaTool) || !areaTool.canStart(event.getState())
                 || !tool.isCorrectToolForDrops(event.getState())) return;
@@ -56,7 +57,7 @@ public final class AreaBreakEvents {
             BlockEvent.BreakEvent broken = entry.event();
             ServerPlayer player = (ServerPlayer) broken.getPlayer();
             ServerLevel level = (ServerLevel) broken.getLevel();
-            if (!broken.isCanceled() && player.isCreative() && player.serverLevel() == level
+            if (!broken.isCanceled() && player.isCreative() && !player.isShiftKeyDown() && player.serverLevel() == level
                     && player.getMainHandItem() == entry.tool()
                     && !level.getBlockState(broken.getPos()).is(broken.getState().getBlock())) {
                 AreaBreakHandler.breakArea(level, player, entry.tool(), broken.getPos(), entry.face(), entry.type());
